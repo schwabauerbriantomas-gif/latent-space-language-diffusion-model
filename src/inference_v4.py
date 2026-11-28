@@ -162,6 +162,7 @@ def generate_full_parallel(
     # Initialize: prompt + masks
     full = torch.full((n_samples, seq_len), mask_id, device=device, dtype=torch.long)
     full[:, :prompt_len] = torch.tensor(prompt_ids[:prompt_len], device=device)
+    total_masked = (full == mask_id).sum(dim=1)          # per sample, fixed reference for the schedule
 
     # Special token mask for guidance
     special_ids = {pad_id, mask_id, tokenizer.bos_id, tokenizer.eos_id}
@@ -212,15 +213,22 @@ def generate_full_parallel(
         conf = probs.max(dim=-1)[0]  # [n_samples, seq_len]
         conf[~mask_positions] = -1.0
 
-        # Cosine unmasking schedule: more tokens early, fewer late
+        # Cosine unmasking schedule on the CUMULATIVE fraction of masked positions
+        # (same curve as sample_full_parallel_v4). Audit 2026-11-27: the previous formula
+        # n_masked*cos_factor/(n_steps-step) yields int(≈1.5)=1 token per step, so after
+        # n_steps steps ~n_steps tokens are filled and the rest stay <mask> (silently dropped
+        # at decode: 45 words instead of ~98 tokens at n_steps=64).
         progress = step / n_steps
-        cos_factor = 0.5 * (1 + math.cos(progress * math.pi))  # 1→0
         for bi in range(n_samples):
             n_masked = mask_positions[bi].sum().item()
             if n_masked == 0:
                 continue
-            n_unmask = max(1, int(n_masked * cos_factor / max(n_steps - step, 1)))
+            f_next = 0.5 * (1 - math.cos(min(progress + 1 / n_steps, 1.0) * math.pi))
+            already = total_masked[bi].item() - n_masked
+            n_unmask = max(1, int(round(total_masked[bi].item() * f_next)) - already)
             n_unmask = min(n_unmask, n_masked)
+            if step == n_steps - 1:
+                n_unmask = n_masked                                     # always fill completely
             top_conf, top_idx = conf[bi].topk(n_unmask)
             valid = top_conf > 0
             if valid.any():

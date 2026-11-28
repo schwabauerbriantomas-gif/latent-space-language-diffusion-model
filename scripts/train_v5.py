@@ -1,0 +1,272 @@
+"""
+train_v5 — recipe-fix training for the MDLM v4 architecture (audit 2026-11-27).
+
+Same model (src/mdlm_v4_optimized.MDLMBPEV4), same optimizer/schedule/precision
+as train_v4.py. Each deviation from the v4.1 recipe is an independent flag so
+the A/B is attributable; with default flags the run reproduces train_v4.py
+(--loss-type plain).
+
+  --t-dist {logitnormal,uniform}   u = mask rate. logitnormal (v4.1): u=sigmoid(N(0,1)),
+                                   mean CE over masked positions -> a RE-WEIGHTED objective that
+                                   under-trains u->0 and u->1 (P(u>0.9)=1.4%). uniform: unbiased
+                                   ELBO estimator (Sahoo et al. 2024 eq.10/12: sum-over-masked with
+                                   weight 1/u == mean-over-masked with no weight, u~U(0,1)).
+  --dropout FLOAT                  attention dropout (v4.1: 0.1). 0.0 = no regulariser for an
+                                   under-trained model.
+  --mask-specials                  let <bos>/<eos> be masked and predicted -> trainable document
+                                   end. v4.1 never masked them: measured 0/146 <eos> recovered,
+                                   -log p(eos|eos)=10.8. <pad> is always protected.
+  --no-wd-1d                       AdamW weight decay only on >=2-d params (norms, biases,
+                                   embeddings, ada_ln excluded).
+  --data PATH                      token .npy [N, seq_len] int16 (v4 cross-doc / v6 intra-doc).
+  --max-steps N                    cap optimizer steps (LR schedule sized to this).
+  --tag NAME                       checkpoint / result prefix.
+"""
+import json
+import sys
+import time
+import math
+import argparse
+import os
+import random
+import numpy as np
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, TensorDataset
+
+# inductor's compile-worker pool defaults to one worker per core (~500 MB each, kept alive for the
+# process lifetime). 2 is enough here and saves ~2 GB of RAM on the 9.9 GB WSL box.
+import torch._inductor.config as _ind_cfg
+_ind_cfg.compile_threads = 2
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "src"))
+
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+CHECKPOINT_DIR = REPO / "checkpoints"
+RESULTS_DIR = REPO / "results"
+CHECKPOINT_DIR.mkdir(exist_ok=True)
+RESULTS_DIR.mkdir(exist_ok=True)
+
+
+def load_windows(path, seq_len):
+    arr = np.load(path, mmap_mode="r")
+    assert arr.shape[1] == seq_len, f"{path}: seq_len {arr.shape[1]} != {seq_len}"
+    return np.array(arr, dtype=np.int16), len(arr)
+
+
+def mask_forward_loss(model, tokens, mask_id, t_dist, protect_ids, mask_pad_input=False):
+    """Mean CE over masked positions. protect_ids: token ids never masked (never targets).
+    mask_pad_input: <pad> is shown as <mask> (so <eos> cannot be located by a visible pad block at
+    training time — that cue does not exist at inference) but stays excluded from the targets."""
+    B = tokens.shape[0]
+    if t_dist == "uniform":
+        t = torch.rand(B, device=tokens.device)
+    else:
+        t = torch.sigmoid(torch.randn(B, device=tokens.device))
+    mp = torch.rand_like(tokens.float()) < t[:, None]
+    if protect_ids is not None and protect_ids.numel() > 0:
+        mp = mp & ~torch.isin(tokens, protect_ids)
+    tgt = mp
+    if mask_pad_input:
+        mp = mp | (tokens == 0)
+        tgt = mp & (tokens != 0)
+    if not tgt.any():
+        return None
+    masked = torch.where(mp, mask_id, tokens)
+    with torch.amp.autocast('cuda', dtype=torch.bfloat16):
+        hidden = model(masked, t, return_pre_proj=True)
+    mf = tgt.reshape(-1)
+    hm = hidden.reshape(-1, hidden.shape[-1])[mf]
+    tm = tokens.reshape(-1)[mf]
+    logits = F.linear(hm.float(), model.token_emb.weight.float())
+    return F.cross_entropy(logits, tm)
+
+
+def quick_eval(model, val_loader, mask_id, protect_ids, n_batches=20, eval_t=0.5, seq_len=128):
+    """Deterministic held-out CE at t=eval_t (train_v4 protocol: seed 1234, 20x32, protect specials)."""
+    model.eval()
+    losses = []
+    gen = torch.Generator(device="cpu"); gen.manual_seed(1234)
+    with torch.no_grad():
+        for i, batch in enumerate(val_loader):
+            if i >= n_batches:
+                break
+            tokens = batch[0].to(DEVICE).long()
+            rand = torch.rand(tokens.shape, generator=gen).to(tokens.device)
+            mp = rand < eval_t
+            mp = mp & ~torch.isin(tokens, protect_ids)
+            if mp.sum() == 0:
+                continue
+            masked = torch.where(mp, mask_id, tokens)
+            t = torch.full((tokens.shape[0],), float(eval_t), device=tokens.device)
+            with torch.amp.autocast('cuda', dtype=torch.bfloat16):
+                hidden = model(masked, t, return_pre_proj=True)
+            mf = mp.reshape(-1)
+            hm = hidden.reshape(-1, hidden.shape[-1])[mf]
+            tm = tokens.reshape(-1)[mf]
+            logits = F.linear(hm.float(), model.token_emb.weight.float())
+            losses.append(F.cross_entropy(logits, tm).item())
+    model.train()
+    return float(np.mean(losses)) if losses else float("nan")
+
+
+def train(args):
+    from mdlm_v4_optimized import MDLMConfig as MDLMConfigV4, MDLMBPEV4, BPETokenizer
+    from sampler_v5 import sample_full_parallel_v5
+
+    tag = args.tag
+    print("=" * 70); print(f"TRAINING MDLM v4-arch — recipe {tag}"); print("=" * 70)
+    print(vars(args))
+
+    tokens16, n_seqs = load_windows(args.data, args.seq_len)
+    print(f"  Data: {args.data} -> {n_seqs:,} windows x {args.seq_len}")
+    n_val = max(1, int(n_seqs * args.val_frac))
+    val_t = torch.from_numpy(tokens16[:n_val]); train_t = torch.from_numpy(tokens16[n_val:])
+    # num_workers=0: the int16 tensor is already in this process; forked workers kept COW copies
+    # (~660 MB each on a 9.9 GB WSL box). The per-batch cast is microseconds.
+    loader = DataLoader(TensorDataset(train_t), batch_size=args.batch_size, shuffle=True, drop_last=True,
+                        num_workers=0)
+    val_loader = DataLoader(TensorDataset(val_t), batch_size=args.batch_size, shuffle=False, drop_last=False)
+    print(f"  Held-out: {n_val:,} windows (first {args.val_frac:.0%}, contiguous)")
+
+    tokenizer = BPETokenizer()
+    config = MDLMConfigV4(vocab_size=tokenizer.vocab_size, d_model=1024, n_heads=16, n_layers=10,
+                          max_seq_len=256, dropout=args.dropout,
+                          use_checkpointing=args.checkpointing)
+    model = MDLMBPEV4(config, pad_id=tokenizer.pad_id, mask_id=tokenizer.mask_id).to(DEVICE)
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"  Model: {n_params:,} ({n_params/1e6:.1f}M) dropout={config.dropout}")
+
+    batches_per_epoch = len(loader)
+    total_optimizer_steps = min(args.epochs * batches_per_epoch // args.accum, args.max_steps)
+    print(f"  Epochs: {args.epochs}, micro-batch: {args.batch_size}, accum: {args.accum} -> "
+          f"opt steps: {total_optimizer_steps:,} (epoch = {batches_per_epoch // args.accum:,})")
+
+    if not args.no_compile:
+        # max-autotune (train_v4.py default) crashes under torch>=2.7 with grad accumulation when
+        # CUDAGraphs are captured ("accessing gradient tensor output of CUDAGraphs ... overwritten").
+        print(f"  torch.compile ({args.compile_mode}) ..."); t0 = time.time()
+        model = torch.compile(model, mode=args.compile_mode)
+        print(f"    compiled in {time.time()-t0:.0f}s")
+
+    if args.no_wd_1d:
+        decay = [p for p in model.parameters() if p.requires_grad and p.dim() >= 2]
+        nodecay = [p for p in model.parameters() if p.requires_grad and p.dim() < 2]
+        groups = [{"params": decay, "weight_decay": 0.01}, {"params": nodecay, "weight_decay": 0.0}]
+        print(f"  AdamW groups: decay={sum(p.numel() for p in decay):,} nodecay={sum(p.numel() for p in nodecay):,}")
+    else:
+        groups = [{"params": model.parameters(), "weight_decay": 0.01}]
+    optimizer = torch.optim.AdamW(groups, lr=args.lr, betas=(0.9, 0.95))
+    scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=args.lr,
+                                                     total_steps=total_optimizer_steps, pct_start=0.05)
+
+    protect_ids = torch.tensor([tokenizer.pad_id], device=DEVICE) if args.mask_specials else \
+        torch.tensor([tokenizer.pad_id, tokenizer.bos_id, tokenizer.eos_id], device=DEVICE)
+    eval_protect = torch.tensor([tokenizer.pad_id, tokenizer.bos_id, tokenizer.eos_id], device=DEVICE)
+    print(f"  protect_ids (train) = {protect_ids.tolist()}  t-dist = {args.t_dist}")
+
+    model.train()
+    micro_step = opt_step = 0
+    best_eval = float('inf'); losses = []; accum_loss = 0.0; ep_loss = ep_count = 0
+    start = time.time(); torch.cuda.reset_peak_memory_stats()
+    done = False
+    for epoch in range(args.epochs):
+        if done: break
+        for batch in loader:
+            micro_step += 1
+            bt = batch[0].to(DEVICE, non_blocking=True).long()
+            with torch.amp.autocast('cuda', dtype=torch.bfloat16):
+                loss = mask_forward_loss(model, bt, tokenizer.mask_id, args.t_dist, protect_ids,
+                                         mask_pad_input=args.mask_pad_input)
+                if loss is None:
+                    loss = torch.zeros((), device=DEVICE, requires_grad=True)
+                loss = loss / args.accum
+            loss.backward()
+            accum_loss += loss.item()
+
+            if micro_step % args.accum == 0:
+                opt_step += 1
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                optimizer.step()
+                if opt_step <= total_optimizer_steps:
+                    scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
+                ep_loss += accum_loss; ep_count += 1; losses.append(accum_loss); accum_loss = 0.0
+
+                if opt_step % 100 == 0:
+                    el = time.time() - start
+                    print(f"  [{time.strftime('%H:%M:%S')} E{epoch+1} O{opt_step:,}] loss={losses[-1]:.4f} avg={ep_loss/ep_count:.4f} "
+                          f"lr={optimizer.param_groups[0]['lr']:.2e} {opt_step/el:.2f} opt/s "
+                          f"{micro_step*args.batch_size*args.seq_len/el:,.0f} tok/s "
+                          f"VRAM={torch.cuda.max_memory_allocated()/1e9:.1f}GB", flush=True)
+
+                if opt_step % args.eval_every == 0 or opt_step == total_optimizer_steps:
+                    eval_loss = quick_eval(model, val_loader, tokenizer.mask_id, eval_protect, eval_t=args.eval_t)
+                    ppl = math.exp(eval_loss)
+                    print(f"    -> val CE@t={args.eval_t}={eval_loss:.4f} PPL={ppl:.1f} (step {opt_step:,})", flush=True)
+                    if eval_loss < best_eval:
+                        best_eval = eval_loss
+                        raw = model._orig_mod if hasattr(model, '_orig_mod') else model
+                        torch.save({"model_state": raw.state_dict(), "config": config.to_dict(),
+                                    "step": opt_step, "eval_loss": eval_loss, "ppl": ppl,
+                                    "version": "v4", "recipe": vars(args)},
+                                   CHECKPOINT_DIR / f"{tag}_best.pt")
+                        texts = sample_full_parallel_v5(raw, tokenizer, seq_len=args.seq_len, n_samples=2,
+                                                        n_steps=32, temperature=0.7, device=DEVICE)
+                        for i, s in enumerate(texts):
+                            print(f"      [{i}] {s.strip()[:140]}", flush=True)
+                if opt_step >= total_optimizer_steps:
+                    done = True; break
+
+    el = time.time() - start
+    print(f"\n{'='*70}\nDONE {tag}: {el/60:.1f} min, {opt_step:,} opt steps, best val CE {best_eval:.4f} "
+          f"(PPL {math.exp(best_eval):.1f}), peak VRAM {torch.cuda.max_memory_allocated()/1e9:.1f} GB")
+    raw = model._orig_mod if hasattr(model, '_orig_mod') else model
+    # receipt FIRST: a failed final save (DrvFS I/O error under contention, r1_fixed 2026-11-28) must not
+    # lose the training record. The *_best.pt checkpoint was already written during training.
+    json.dump({"tag": tag, "recipe": vars(args), "optimizer_steps": opt_step, "time_s": el,
+               "best_val_ce": best_eval, "best_val_ppl": math.exp(best_eval), "params": n_params,
+               "data_windows": n_seqs, "peak_vram_gb": torch.cuda.max_memory_allocated()/1e9},
+              open(RESULTS_DIR / f"{tag}_training.json", "w"), indent=1)
+    try:
+        torch.save({"model_state": raw.state_dict(), "config": config.to_dict(), "step": opt_step,
+                    "losses": losses[-2000:], "version": "v4", "recipe": vars(args)}, CHECKPOINT_DIR / f"{tag}_final.pt")
+    except Exception as e:  # keep the run's verdict; the final weights are not the selected ones
+        print(f"WARNING: final checkpoint save failed ({type(e).__name__}: {e}); *_best.pt is intact")
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--epochs", type=int, default=3)
+    ap.add_argument("--max-steps", type=int, default=20000)
+    ap.add_argument("--batch-size", type=int, default=32)
+    ap.add_argument("--accum", type=int, default=4)
+    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--seq-len", type=int, default=128)
+    ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--t-dist", choices=["logitnormal", "uniform"], default="logitnormal")
+    ap.add_argument("--mask-specials", action="store_true")
+    ap.add_argument("--mask-pad-input", action="store_true",
+                    help="show <pad> as <mask> (never a target) so <eos> is learned from content, not from a pad block")
+    ap.add_argument("--no-wd-1d", action="store_true")
+    ap.add_argument("--no-compile", action="store_true")
+    ap.add_argument("--compile-mode", default="max-autotune-no-cudagraphs")
+    ap.add_argument("--checkpointing", action="store_true")
+    ap.add_argument("--val-frac", type=float, default=0.05)
+    ap.add_argument("--eval-t", type=float, default=0.5)
+    ap.add_argument("--eval-every", type=int, default=1000)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--data", default=str(REPO / "data" / "train_tokens_v4_128.npy"))
+    ap.add_argument("--tag", default="mdlm_v5")
+    args = ap.parse_args()
+
+    random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+    train(args)

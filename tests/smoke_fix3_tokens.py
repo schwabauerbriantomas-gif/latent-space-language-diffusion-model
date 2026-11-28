@@ -16,7 +16,7 @@ import sys, math, re
 import types
 from pathlib import Path
 
-REPO = Path("/home/schwabauer/swarm_lsd/wt_eval")
+REPO = Path(__file__).resolve().parent.parent  # repo root (was a hard-coded swarm scratch path)
 sys.path.insert(0, str(REPO / "scripts"))
 
 # Import the module WITHOUT triggering its torch/cuda imports: stub heavy deps

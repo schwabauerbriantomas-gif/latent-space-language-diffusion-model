@@ -42,11 +42,12 @@ The training code that produced the diverged runs weighted the loss by `1/(1-t)`
 | Parameters | 182,795,264 (182.8M) | exact, counted from safetensors header |
 | Architecture | d_model=1024, 10 layers, 16 heads, d_ff=2816 | RMSNorm + SwiGLU + RoPE + weight tying |
 | Vocab | 10,000 BPE | tokenizer included |
-| Training data | 27.2M tokens (100K docs, Ultra-FineWeb) | deliberately small; single-GPU budget |
-| Perplexity (plain CE, masked positions) | **54.1** | deterministic held-out eval (t=0.5, audited protocol, receipt in results/val_ppl_v41_audited.json) |
+| Training data | 135.9M tokens (500K docs, Ultra-FineWeb; 1,061,979 windows × 128) | corrected by audit 2026-11-27 — the earlier "27.2M / 100K docs" described an older dataset; 20K steps × 16,384 tokens = 327.7M tokens seen |
+| Perplexity (plain CE, masked positions) | **54.1** | deterministic held-out eval (t=0.5, audited protocol, receipt in results/val_ppl_v41_audited.json); reproduced to the digit by `scripts/eval_ce.py` (CE 3.991344) |
+| CE vs mask rate (nats) | u=0.05: 2.12 · 0.5: 3.99 · 0.9: 6.51 · 1.0: 7.38 | `results/audit_ce_v41.json`; ELBO_hat 4.11 nats (PPL 60.7) |
 | Forward throughput, batch 1 / 8 / 32 | 6,024 / 56,225 / 130,782 TPS | RTX 3090, seq=128 |
 | Full-parallel generation | ~58–113 tok/s (12 samples, no guidance) | 32 diffusion steps, seq=128 |
-| Training time | ~50 min | single RTX 3090 |
+| Training time | ~2.8 h at 2.0 opt/s (20K steps) | single RTX 3090; corrected by audit (was "~50 min") |
 
 ## 📏 Honest speed framing
 
@@ -61,9 +62,11 @@ We cite the AR-control number because it is the comparison a reviewer actually c
 ## 🚧 Known limitations (measured, not vibes)
 
 - **Quality**: an equal-size AR control trained with 30× more tokens reaches perplexity ~18 vs our ~54.1. This model demonstrates an architecture, not a product.
-- **Data**: 27.2M training tokens (vs trillions for production models).
+- **Data**: 135.9M training tokens, 327.7M tokens seen (vs trillions for production models).
+- **Never terminates** (measured, audit 2026-11-27): `<eos>` was never a training target, so the model cannot emit it (0/144 recovered when forced, −log p ≈ 10.7). Every sample is a fixed 128-token block; truncate at a sentence boundary yourself.
 - **Prompt adherence**: unconditional-style generation; there is no instruction tuning.
 - Known failed experiments (kept for transparency): embedding-based drift detection, token-level oracle replacement, guided-MDLM regeneration — see GitHub repo docs.
+- Full audit with receipts: `docs/audit_2026-11-27.md` in the GitHub repo.
 
 ## 🚀 Usage (tested end-to-end)
 

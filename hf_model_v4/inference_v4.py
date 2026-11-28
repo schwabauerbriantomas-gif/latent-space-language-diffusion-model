@@ -46,7 +46,13 @@ def apply_frequency_penalty_batch(logits, tokens, penalty=0.4, special_mask=None
 
 
 def apply_repetition_penalty_batch(logits, tokens, penalty=1.3, special_mask=None):
-    """Keskar et al. repetition penalty — fully vectorized."""
+    """Keskar et al. repetition penalty — fully vectorized.
+
+    For tokens already used: subtract (penalty - 1) from the logit.
+    A uniform subtraction always lowers the used-token probability,
+    regardless of the logit's sign. (The previous divide-by-penalty
+    form RAISED negative logits.)
+    """
     if penalty == 1.0:
         return logits
     b, s, v = logits.shape
@@ -54,9 +60,8 @@ def apply_repetition_penalty_batch(logits, tokens, penalty=1.3, special_mask=Non
     used.scatter_(1, tokens, True)
     if special_mask is not None:
         used[:, special_mask] = False
-    factor = torch.where(used, torch.tensor(1.0 / penalty, device=logits.device),
-                         torch.tensor(1.0, device=logits.device))
-    return logits * factor.unsqueeze(1)
+    pen = torch.abs(torch.tensor(penalty - 1.0, device=logits.device))
+    return logits - pen * used.unsqueeze(1)
 
 
 def apply_no_repeat_bigram_batch(logits, tokens, special_mask=None):
@@ -75,12 +80,24 @@ def apply_no_repeat_bigram_batch(logits, tokens, special_mask=None):
     # prefixes[b, i] = tokens[b, i], nexts[b, i] = tokens[b, i+1]
     prefixes = tokens[:, :-1]  # [b, seq-1]
     nexts = tokens[:, 1:]      # [b, seq-1]
+    # Only consider bigrams where BOTH tokens are real (unmasked) content:
+    # a bigram computed against a still-masked predecessor never existed in
+    # the text and must not feed the ban set.
+    mask_pad_ids = [0, 1, 2, 3]  # pad/mask/eos/unk — never real content
+    real = ~torch.isin(tokens, torch.tensor(
+        mask_pad_ids, device=tokens.device))
+    real_prefix = real[:, :-1]
+    real_next = real[:, 1:]
 
     for bi in range(b):
         seq_t = tokens[bi]  # [seq]
         for pos in range(1, seq_len):
             cur_prefix = seq_t[pos - 1]
-            match = (prefixes[bi] == cur_prefix)
+            if cur_prefix.item() in mask_pad_ids:
+                # Current predecessor is still masked (or special): there is
+                # no real previous token at this position — nothing to ban.
+                continue
+            match = (prefixes[bi] == cur_prefix) & real_prefix[bi] & real_next[bi]
             if special_mask is not None:
                 match = match & (~special_mask[nexts[bi]])
             if match.any():
@@ -145,6 +162,7 @@ def generate_full_parallel(
     # Initialize: prompt + masks
     full = torch.full((n_samples, seq_len), mask_id, device=device, dtype=torch.long)
     full[:, :prompt_len] = torch.tensor(prompt_ids[:prompt_len], device=device)
+    total_masked = (full == mask_id).sum(dim=1)          # per sample, fixed reference for the schedule
 
     # Special token mask for guidance
     special_ids = {pad_id, mask_id, tokenizer.bos_id, tokenizer.eos_id}
@@ -177,6 +195,11 @@ def generate_full_parallel(
 
         # Apply temperature and sample
         temp_logits = logits / max(temperature, 0.01)
+        # NaN guard (port of v3 clamp): if the n-gram ban sets EVERY logit of a
+        # row to -inf, softmax returns NaN. Cap -inf at -1e9 so a fully-banned
+        # row degrades to (near-)uniform instead of NaN.
+        temp_logits = torch.where(
+            torch.isinf(temp_logits) & (temp_logits < 0), -1e9, temp_logits)
         probs = F.softmax(temp_logits, dim=-1)
         
         if top_p < 1.0:
@@ -190,15 +213,22 @@ def generate_full_parallel(
         conf = probs.max(dim=-1)[0]  # [n_samples, seq_len]
         conf[~mask_positions] = -1.0
 
-        # Cosine unmasking schedule: more tokens early, fewer late
+        # Cosine unmasking schedule on the CUMULATIVE fraction of masked positions
+        # (same curve as sample_full_parallel_v4). Audit 2026-11-27: the previous formula
+        # n_masked*cos_factor/(n_steps-step) yields int(≈1.5)=1 token per step, so after
+        # n_steps steps ~n_steps tokens are filled and the rest stay <mask> (silently dropped
+        # at decode: 45 words instead of ~98 tokens at n_steps=64).
         progress = step / n_steps
-        cos_factor = 0.5 * (1 + math.cos(progress * math.pi))  # 1→0
         for bi in range(n_samples):
             n_masked = mask_positions[bi].sum().item()
             if n_masked == 0:
                 continue
-            n_unmask = max(1, int(n_masked * cos_factor / max(n_steps - step, 1)))
+            f_next = 0.5 * (1 - math.cos(min(progress + 1 / n_steps, 1.0) * math.pi))
+            already = total_masked[bi].item() - n_masked
+            n_unmask = max(1, int(round(total_masked[bi].item() * f_next)) - already)
             n_unmask = min(n_unmask, n_masked)
+            if step == n_steps - 1:
+                n_unmask = n_masked                                     # always fill completely
             top_conf, top_idx = conf[bi].topk(n_unmask)
             valid = top_conf > 0
             if valid.any():

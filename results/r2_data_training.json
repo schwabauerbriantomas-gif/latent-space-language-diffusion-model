@@ -1,0 +1,31 @@
+{
+ "tag": "r2_data",
+ "recipe": {
+  "epochs": 3,
+  "max_steps": 20000,
+  "batch_size": 32,
+  "accum": 4,
+  "lr": 0.0003,
+  "seq_len": 128,
+  "dropout": 0.1,
+  "t_dist": "logitnormal",
+  "mask_specials": false,
+  "no_wd_1d": false,
+  "no_compile": false,
+  "compile_mode": "max-autotune-no-cudagraphs",
+  "checkpointing": false,
+  "val_frac": 0.05,
+  "eval_t": 0.5,
+  "eval_every": 1000,
+  "seed": 42,
+  "data": "data/train_tokens_v6_128.npy",
+  "tag": "r2_data"
+ },
+ "optimizer_steps": 20000,
+ "time_s": 7634.0815806388855,
+ "best_val_ce": 3.5043654918670653,
+ "best_val_ppl": 33.26033320375099,
+ "params": 182795264,
+ "data_windows": 1152966,
+ "peak_vram_gb": 5.217150976
+}

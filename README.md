@@ -55,8 +55,8 @@ All v4 code is `torch.compile` compatible and uses Flash Attention throughout.
 | Metric | v3 | v4 | Notes |
 |--------|----|----|-------|
 | Model parameters | 201M | **183M** | d_model=1024, 10 layers, 16 heads |
-| Training data | 272M tokens | 27.2M tokens | 100K docs from Ultra-FineWeb |
-| Perplexity (plain CE, comparable) | 102.6 | **54.1** | v4.1 uses 10× less data; loss = plain CE on masked positions (see Release v4.1 below) |
+| Training data | 272M tokens | 135.9M tokens | 500K docs from Ultra-FineWeb (1,061,979 windows × 128; corrected by audit 2026-11-27 — see `docs/audit_2026-11-27.md`) |
+| Perplexity (plain CE, comparable) | 102.6 | **54.1** | v4.1 (20K steps, 327.7M tokens seen); loss = plain CE on masked positions (see Release v4.1 below) |
 | Forward throughput (batch=1) | 5,595 TPS | **5,952 TPS** | **+6.4% faster** |
 | Forward throughput (batch=8) | 40,000 TPS | **53,783 TPS** | **+34.5% faster** |
 | Forward throughput (batch=32) | 127,187 TPS | 123,341 TPS | Comparable |
@@ -67,7 +67,7 @@ All v4 code is `torch.compile` compatible and uses Flash Attention throughout.
 
 **Hardware**: Single NVIDIA RTX 3090 (24GB VRAM), 12GB system RAM (WSL2).
 
-**Note on perplexity**: v4's PPL (251.3) is not directly comparable to v3's (102.6). The v4 model was trained on 100K documents (27.2M tokens) vs v3's 1M documents (272M tokens) — a 10× reduction in training data. Additionally, v4 uses ELBO-weighted loss which optimizes for generation quality at t≈0.5 rather than next-token prediction at t≈0. The forward throughput improvements (+34.5% at batch=8) and generation speed (3.1× faster) are the architecture-level gains that hold regardless of training data scale.
+**Note on perplexity**: v4's PPL (251.3) is not directly comparable to v3's (102.6). The v4 table row above reflects v4.1 (20K steps on 500K docs = 135.9M tokens; the original v4 run used a 100K-doc set and the ELBO-weighted loss that later diverged — see Release v4.1). Additionally, v4.1 uses plain CE on masked positions with logit-normal masking rates rather than the ELBO; the audit (`docs/audit_2026-11-27.md`) measures the consequences and the fixes. The forward throughput improvements (+34.5% at batch=8) and generation speed (3.1× faster) are the architecture-level gains that hold regardless of training data scale.
 
 ## Architecture
 

@@ -12,7 +12,7 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 from pathlib import Path
 
-REPO = Path("/home/schwabauer/swarm_lsd/wt_eval")
+REPO = Path(__file__).resolve().parent.parent  # repo root (was a hard-coded swarm scratch path)
 sys.path.insert(0, str(REPO / "scripts"))
 
 torch.manual_seed(0)

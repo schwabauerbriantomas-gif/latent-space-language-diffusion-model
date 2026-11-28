@@ -1,0 +1,31 @@
+{
+ "tag": "r3_loss",
+ "recipe": {
+  "epochs": 3,
+  "max_steps": 20000,
+  "batch_size": 32,
+  "accum": 4,
+  "lr": 0.0003,
+  "seq_len": 128,
+  "dropout": 0.0,
+  "t_dist": "uniform",
+  "mask_specials": false,
+  "no_wd_1d": true,
+  "no_compile": false,
+  "compile_mode": "max-autotune-no-cudagraphs",
+  "checkpointing": false,
+  "val_frac": 0.05,
+  "eval_t": 0.5,
+  "eval_every": 1000,
+  "seed": 42,
+  "data": "data/train_tokens_v4_128.npy",
+  "tag": "r3_loss"
+ },
+ "optimizer_steps": 20000,
+ "time_s": 7087.335822343826,
+ "best_val_ce": 3.6507874369621276,
+ "best_val_ppl": 38.50497435455859,
+ "params": 182795264,
+ "data_windows": 1061979,
+ "peak_vram_gb": 5.262490624
+}
