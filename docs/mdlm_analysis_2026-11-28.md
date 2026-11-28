@@ -172,3 +172,38 @@ Smoke (`scripts/train_jepa_smoke.py`, `jepa_chain.sh`): ventanas de TinyStories,
 - Por qué: en texto el espacio de tokens ya es el latente correcto (discreto, abstracto); JEPA gana en visión evitando predecir píxeles, un problema que los tokens no tienen. Además el teacher EMA a 1.5K pasos es un blanco móvil y el weight-tying del MDLM hace que su hidden sea un vector de logits linealmente decodificable por construcción.
 - Lo que sí transfiere de H-JEPA: máscara pasado→futuro, acciones como tokens del contexto, jerarquía por strides. Nada requiere la loss JEPA. Para estados continuos (frames) este MDLM no aplica sin tokenizar (VQ), y ahí el objetivo vuelve a ser CE de tokens (línea Genie).
 - Caveat: 1,5K pasos es poco para JEPA; la falsificación es barata y negativa — no invertir más sin una señal distinta.
+
+## 7. ¿Transfiere la simulación de control de H-JEPA al MDLM? (FourRoom de tokens, medido 28-nov)
+
+H-JEPA (arXiv 2610.06805): JEPA condicionado a acciones (L2 en latente + SIGReg, EMA), planificación top-down por
+**gradiente sobre acciones continuas** minimizando ‖ẑ_H − g‖², lazo cerrado. Hallazgo propio: el costo del latente de
+nivel 1 es casi plano lejos del goal ("cost geometry"); la jerarquía (stride 2) lo arregla (AntMaze 18 % → 73 %).
+
+Experimento (`scripts/gridworld_wm.py`): FourRoom discreto 8×8 + distractor teletransportante; observación = 64 tokens/frame,
+5 acciones; 20K trayectorias aleatorias; MISMO backbone (MDLMBPEV4, 4 capas, d128, ~0.9M) entrenado 3000 pasos como
+**MDLM** (ELBO, acciones siempre visibles) o como **JEPA nivel 1** (L2 + EMA 0.99 + VICReg). Planificador PLANO, lazo cerrado,
+125 planes de 3 acciones enumerados por paso, presupuesto 25 pasos, 100 configuraciones (BFS medio 6.4). Recibos: `results/gridworld_wm.json`.
+
+| Variante (costo) | éxito | corto ≤4 | medio 5-9 | largo ≥10 | fwd/paso |
+|---|---|---|---|---|---|
+| random | 13 % | 7/27 | 6/60 | 0/13 | 0 |
+| jepa_latent (‖ẑ−g‖², H-JEPA eq. 4) | 3 % | 3/27 | 0/60 | 0/13 | 1 |
+| mdlm_latent (‖ẑ−g‖²) | 8 % | 7/27 | 1/60 | 0/13 | 1 |
+| mdlm_token (−log p(agente en celda goal)) | 24 % | 19/27 | 5/60 | 0/13 | 1 |
+| **mdlm_decoded_ar (decodifica t+1..t+3, distancia BFS)** | **36 %** | 17/27 | 19/60 | 0/13 | 15 |
+
+Run 1 (1500 pasos, mismo protocolo, log pisado por el run 2 — números de la salida de terminal): random 13 · jepa 9 ·
+mdlm_latent 4 · mdlm_token 9 · mdlm_decoded (one-shot, 8 rondas) 2 %.
+
+Diagnóstico del world model: celda del agente a 1 paso 79 % (baseline copiar frame previo 39.5 %); a 3 pasos one-shot 34 %
+(copiar 22 %) → la imaginación multi-frame en una pasada se degrada; decodificar frame a frame (autoregresivo, con commit)
+es lo que recupera señal. Video: `scripts/gridworld_video.py` (data con torch, render con matplotlib+ffmpeg).
+
+Lectura:
+- La receta H-JEPA tal cual NO transfiere a tokens: el costo latente plano no guía ni en JEPA ni en MDLM (≤ random). Es el mismo
+  fenómeno de "cost geometry" que el paper resuelve con jerarquía; acá lo replica el nivel 1 en texto.
+- Lo que sí transfiere es la parte generativa que JEPA no tiene: costo probabilístico en tokens (24 %) y **simular-decodificar-medir**
+  (36 %): se imagina el frame final y se le aplica la métrica del dominio (BFS). El modelo acierta la celda imaginada ~1 de cada 2
+  veces a 3 pasos → el planificador es "medio random": de ahí el 36 % vs 100 % del oráculo BFS.
+- Todos los planificadores planos fallan a ≥10 pasos (0/13): falta la jerarquía (stride 2, subgoals), igual que en H-JEPA.
+- Las acciones por gradiente no aplican (tokens) pero enumerar 125 planes en un batch es gratis a esta escala; en dominios reales → CEM/muestreo.
