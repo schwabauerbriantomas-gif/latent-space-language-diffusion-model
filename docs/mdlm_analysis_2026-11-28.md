@@ -207,3 +207,27 @@ Lectura:
   veces a 3 pasos → el planificador es "medio random": de ahí el 36 % vs 100 % del oráculo BFS.
 - Todos los planificadores planos fallan a ≥10 pasos (0/13): falta la jerarquía (stride 2, subgoals), igual que en H-JEPA.
 - Las acciones por gradiente no aplican (tokens) pero enumerar 125 planes en un batch es gratis a esta escala; en dominios reales → CEM/muestreo.
+
+## 8. Las dos leyes del MDLM, verificadas en Lean 4 (Mathlib, 28-nov)
+
+Archivo: `formal/MdlmLaws.lean` (proyecto `~/lean-verify/mdlm_laws`, Lean v4.37.0-rc1). `lake env lean MdlmLaws.lean` → 0 errores,
+0 `sorry`; `#print axioms` de los 6 teoremas: solo `propext, Classical.choice, Quot.sound`. Chequeo numérico exacto (Fraction):
+`scripts/verify_mdlm_laws.py` → 1050/1050 posteriores idénticas entre α ∈ {0.1, 0.5, 0.9}; E[w]=1 y E[w²]=H_T exactos (T=1…1000).
+
+**Ley A — posterior time-agnostic (`posterior_indep`, `posterior_marginal_indep`).** Con corrupción mask-only
+q(x_t|x_0) = Π_i [α·1{x_tⁱ=x_0ⁱ} + (1-α)·1{x_tⁱ=M}], para cualquier distribución de datos p sobre secuencias y cualquier
+observación corrupta x_t: p(x_0|x_t, α) = p(x_0|x_t, β) para todo 0<α,β<1. Prueba (`qKernel_eq`): la dependencia en α es la
+constante α^|S|·(1-α)^(n-|S|) (S = posiciones visibles) que se cancela entre numerador y denominador. Corolario: el denoiser
+Bayes-óptimo `p*(x_0ⁱ=a | x_t)` es la misma función para todo nivel de ruido (Zheng et al. 2025, formalizado acá).
+Consecuencia para este repo: el camino t→AdaLN (13 % de los parámetros en v4.1, 31 % en 29M) no puede aportar información
+sobre el objetivo óptimo; lo medido (ΔCE 0,022 nats al mentir t) es exactamente lo que la ley predice.
+
+**Ley B — pesos del estimador del ELBO (`expected_weight`, `second_moment`, `harmonic_double`).** Tiempo discreto, schedule
+lineal, paso k ~ U{1..T}, cada token enmascarado con prob. k/T, CE ponderado por T/k (Sahoo et al. 2024, forma discreta).
+Por token: E[w] = 1 (insesgado, exacto), E[w²] = H_T (número armónico) ⇒ Var[w] = H_T − 1, y H_{2T} ≥ H_T + 1/2 ⇒ diverge
+como log T; en tiempo continuo (∫_0^1 dt/t) la varianza es infinita. Consecuencia práctica: el estimador con reweighting 1/t
+tiene cola pesada cerca de t→0; el repo usa la media sobre tokens enmascarados sin peso (`--t-dist uniform`), que es la
+forma estable, y `ELBO_hat` con grilla/trapezoide recorta la cola. La ley dice por qué: no es un detalle de implementación.
+
+Qué NO prueba esto: que el modelo entrenado alcance el óptimo (Law A es sobre el denoiser óptimo; el 29M usa t como knob de
+entropía porque está subentrenado/parametrizado para eso), ni la equivalencia ELBO_hat ≈ NELBO (sigue sin verificarse).
