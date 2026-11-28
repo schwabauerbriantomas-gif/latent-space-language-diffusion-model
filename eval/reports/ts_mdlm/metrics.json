@@ -1,0 +1,50 @@
+{
+ "tag": "ts_mdlm",
+ "kind": "mdlm",
+ "ckpt": "checkpoints/ts_mdlm_best.pt",
+ "params": 28861952,
+ "ce": 1.4681,
+ "ppl": 4.34,
+ "steps": 128,
+ "temp": 0.7,
+ "seed": 42,
+ "n_prompts": 60,
+ "n_with_eos": 58,
+ "mean_words": 63.4,
+ "S1_degeneration": {
+  "rep2": 0.07450996932505836,
+  "rep3": 0.02609406913034227,
+  "rep4": 0.008761603274856117,
+  "longest_run": 1.105263157894737,
+  "distinct2": 0.9254900306749416,
+  "distinct3": 0.9739059308696577,
+  "entropy": 4.87012431326235,
+  "zipf": 0.47230959011564017,
+  "self_bleu4": 0.20402389247806213
+ },
+ "S1_refs_baseline": {
+  "rep2": 0.09453954173970222,
+  "rep3": 0.036482790363331304,
+  "rep4": 0.015608169208874404,
+  "longest_run": 1.0333333333333334,
+  "distinct2": 0.9054604582602976,
+  "distinct3": 0.9635172096366688,
+  "entropy": 5.700238919569942,
+  "zipf": 0.5309508618701017,
+  "self_bleu4": 0.026295361824302494
+ },
+ "S2_genppl": {
+  "gpt2-large": {
+   "samples_ppl": 21.11,
+   "refs_ppl": 11.51,
+   "ratio_samples_over_refs": 1.834
+  },
+  "EleutherAI/pythia-1.4b": {
+   "samples_ppl": 19.78,
+   "refs_ppl": 9.95,
+   "ratio_samples_over_refs": 1.987
+  }
+ },
+ "S6_cola": 0.7532,
+ "S6_cola_refs": 0.8295
+}

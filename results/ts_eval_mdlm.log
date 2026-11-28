@@ -1,0 +1,69 @@
+/mnt/d/latent-space-language-diffusion-model/scripts/eval_stories.py:38: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  bt = torch.from_numpy(np.ascontiguousarray(arr[i * bs:(i + 1) * bs])).long().to(DEV)
+ts_mdlm: 28.9M params, CE on ts_valid_256.npy = 1.4681 (PPL 4.34, kind=mdlm)
+  gen 10/60 (37s)
+  gen 20/60 (73s)
+  gen 30/60 (113s)
+  gen 40/60 (144s)
+  gen 50/60 (174s)
+  gen 60/60 (203s)
+  S1 done: {"rep2": 0.07450996932505836, "rep3": 0.02609406913034227, "rep4": 0.008761603274856117, "longest_run": 1.105263157894737, "distinct2": 0.9254900306749416, "distinct3": 0.9739059308696577, "entropy": 4.87012431326235, "zipf": 0.47230959011564017, "self_bleu4": 0.20402389247806213}
+  S2 ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/436 [00:00<?, ?it/s]Loading weights:   0%|          | 2/436 [00:02<10:12,  1.41s/it]Loading weights:   2%|▏         | 10/436 [00:03<01:51,  3.81it/s]Loading weights:   3%|▎         | 12/436 [00:03<01:34,  4.49it/s]Loading weights:   3%|▎         | 14/436 [00:03<01:20,  5.25it/s]Loading weights:   5%|▌         | 22/436 [00:07<02:23,  2.89it/s]Loading weights:   8%|▊         | 36/436 [00:09<01:32,  4.31it/s]Loading weights:   9%|▊         | 38/436 [00:10<01:38,  4.03it/s]Loading weights:  11%|█         | 46/436 [00:16<02:56,  2.21it/s]Loading weights:  17%|█▋        | 72/436 [00:16<01:03,  5.76it/s]Loading weights:  19%|█▉        | 82/436 [00:20<01:14,  4.75it/s]Loading weights:  22%|██▏       | 94/436 [00:21<01:06,  5.18it/s]Loading weights:  22%|██▏       | 96/436 [00:22<01:07,  5.02it/s]Loading weights:  24%|██▍       | 106/436 [00:25<01:14,  4.42it/s]Loading weights:  27%|██▋       | 118/436 [00:25<00:51,  6.15it/s]Loading weights:  28%|██▊       | 120/436 [00:30<01:49,  2.89it/s]Loading weights:  33%|███▎      | 142/436 [00:31<00:47,  6.22it/s]Loading weights:  33%|███▎      | 146/436 [00:31<00:45,  6.39it/s]Loading weights:  34%|███▍      | 149/436 [00:31<00:43,  6.66it/s]Loading weights:  35%|███▌      | 154/436 [00:34<01:03,  4.46it/s]Loading weights:  38%|███▊      | 166/436 [00:37<01:06,  4.06it/s]Loading weights:  39%|███▊      | 168/436 [00:38<01:07,  3.94it/s]Loading weights:  39%|███▉      | 169/436 [00:38<01:06,  4.01it/s]Loading weights:  41%|████      | 178/436 [00:39<00:45,  5.64it/s]Loading weights:  41%|████▏     | 180/436 [00:43<01:45,  2.43it/s]Loading weights:  46%|████▋     | 202/436 [00:44<00:41,  5.61it/s]Loading weights:  47%|████▋     | 204/436 [00:45<00:43,  5.31it/s]Loading weights:  49%|████▉     | 214/436 [00:46<00:36,  6.12it/s]Loading weights:  50%|████▉     | 216/436 [00:48<00:50,  4.35it/s]Loading weights:  50%|█████     | 218/436 [00:50<01:12,  3.02it/s]Loading weights:  55%|█████▍    | 238/436 [00:51<00:32,  6.10it/s]Loading weights:  55%|█████▌    | 240/436 [00:52<00:32,  6.03it/s]Loading weights:  57%|█████▋    | 250/436 [00:56<00:48,  3.80it/s]Loading weights:  60%|██████    | 262/436 [00:56<00:30,  5.78it/s]Loading weights:  61%|██████    | 264/436 [00:57<00:32,  5.37it/s]Loading weights:  63%|██████▎   | 274/436 [01:00<00:36,  4.39it/s]Loading weights:  66%|██████▌   | 286/436 [01:02<00:31,  4.71it/s]Loading weights:  66%|██████▌   | 288/436 [01:04<00:40,  3.68it/s]Loading weights:  68%|██████▊   | 298/436 [01:06<00:33,  4.06it/s]Loading weights:  69%|██████▉   | 300/436 [01:07<00:35,  3.85it/s]Loading weights:  71%|███████   | 310/436 [01:11<00:38,  3.24it/s]Loading weights:  74%|███████▍  | 322/436 [01:14<00:34,  3.27it/s]Loading weights:  74%|███████▍  | 324/436 [01:16<00:41,  2.67it/s]Loading weights:  77%|███████▋  | 336/436 [01:17<00:24,  4.09it/s]Loading weights:  79%|███████▉  | 346/436 [01:22<00:27,  3.27it/s]Loading weights:  80%|███████▉  | 348/436 [01:26<00:43,  2.00it/s]Loading weights:  82%|████████▏ | 358/436 [01:29<00:30,  2.59it/s]Loading weights:  83%|████████▎ | 360/436 [01:31<00:34,  2.19it/s]Loading weights:  83%|████████▎ | 361/436 [01:31<00:32,  2.30it/s]Loading weights:  88%|████████▊ | 382/436 [01:34<00:13,  4.13it/s]Loading weights:  90%|█████████ | 394/436 [01:36<00:08,  4.87it/s]Loading weights:  91%|█████████ | 396/436 [01:37<00:10,  3.83it/s]Loading weights:  94%|█████████▎| 408/436 [01:40<00:06,  4.38it/s]Loading weights:  96%|█████████▌| 418/436 [01:40<00:03,  5.75it/s]Loading weights:  96%|█████████▋| 420/436 [01:41<00:02,  5.41it/s]Loading weights:  97%|█████████▋| 422/436 [01:42<00:02,  4.87it/s]Loading weights:  99%|█████████▊| 430/436 [01:45<00:01,  3.37it/s]Loading weights:  99%|█████████▉| 432/436 [01:46<00:01,  3.37it/s]Loading weights: 100%|██████████| 436/436 [01:51<00:00,  1.73it/s]Loading weights: 100%|██████████| 436/436 [01:51<00:00,  3.90it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/292 [00:00<00:01, 234.70it/s]Loading weights:  16%|█▋        | 48/292 [00:00<00:01, 157.44it/s]Loading weights:  23%|██▎       | 66/292 [00:00<00:01, 153.07it/s]Loading weights:  28%|██▊       | 83/292 [00:00<00:01, 156.06it/s]Loading weights:  35%|███▍      | 102/292 [00:00<00:01, 160.97it/s]Loading weights:  41%|████      | 120/292 [00:00<00:01, 160.00it/s]Loading weights:  49%|████▊     | 142/292 [00:00<00:00, 173.67it/s]Loading weights:  55%|█████▌    | 162/292 [00:00<00:00, 179.97it/s]Loading weights:  62%|██████▏   | 181/292 [00:01<00:00, 175.54it/s]Loading weights:  68%|██████▊   | 199/292 [00:01<00:00, 166.80it/s]Loading weights:  74%|███████▍  | 216/292 [00:01<00:00, 145.02it/s]Loading weights:  79%|███████▉  | 232/292 [00:01<00:00, 79.72it/s] Loading weights: 100%|██████████| 292/292 [00:01<00:00, 163.29it/s]
+  S6 ...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 5032.53it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: textattack/roberta-base-CoLA
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{
+ "tag": "ts_mdlm",
+ "kind": "mdlm",
+ "ckpt": "checkpoints/ts_mdlm_best.pt",
+ "params": 28861952,
+ "ce": 1.4681,
+ "ppl": 4.34,
+ "steps": 128,
+ "temp": 0.7,
+ "seed": 42,
+ "n_prompts": 60,
+ "n_with_eos": 58,
+ "mean_words": 63.4,
+ "S1_degeneration": {
+  "rep2": 0.07450996932505836,
+  "rep3": 0.02609406913034227,
+  "rep4": 0.008761603274856117,
+  "longest_run": 1.105263157894737,
+  "distinct2": 0.9254900306749416,
+  "distinct3": 0.9739059308696577,
+  "entropy": 4.87012431326235,
+  "zipf": 0.47230959011564017,
+  "self_bleu4": 0.20402389247806213
+ },
+ "S2_genppl": {
+  "gpt2-large": {
+   "samples_ppl": 21.11,
+   "refs_ppl": 11.51,
+   "ratio_samples_over_refs": 1.834
+  },
+  "EleutherAI/pythia-1.4b": {
+   "samples_ppl": 19.78,
+   "refs_ppl": 9.95,
+   "ratio_samples_over_refs": 1.987
+  }
+ },
+ "S6_cola": 0.7532,
+ "S6_cola_refs": 0.8295
+}
+  > Once upon a time, Sara found a red ball. It was a big red ball. She loved to play with it. One day, she took her red ball outside to play. She played with the red ball all day long. She was happy she. The red ball was happy too.
+  > Timmy was very happy today because she had a teddy bear. The teddy bear was soft and soft. Mia and Timmy played with the teddy bear all day. They had so much fun.
+  > One sunny morning, Anna woke up early and saw a little boat in the garden. She was amazed and said it was a beautiful day. She took the boat to the garden and went to to play with her friends in the sunshine. They spent the boat day ever, and it was shining in the sun. Anna smiled and said hello “bb
+  > Emma and her best friend went to the park to play with a new book. They were very happy and excited to play together. They read the book together and had a lot of fun.
+  > It was a cold day, but Sara wanted to go outside and play. She put on her shoes and ran to school. She hugged her mom and dad. She felt happy and tired.

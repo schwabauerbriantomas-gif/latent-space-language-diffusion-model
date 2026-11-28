@@ -1,0 +1,293 @@
+======================================================================
+TRAINING AR CONTROL — ts_ar
+======================================================================
+{'epochs': 3, 'max_steps': 20000, 'batch_size': 128, 'accum': 1, 'lr': 0.0003, 'wd': 0.01, 'seq_len': 256, 'dropout': 0.0, 'no_compile': False, 'eval_every': 1000, 'seed': 42, 'data': '/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_train_256.npy', 'val_data': '/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_valid_256.npy', 'tokenizer': 'tokenizer/bpe_tokenizer_stories_4096.json', 'd_model': 512, 'n_layers': 8, 'n_heads': 8, 'd_ff': None, 'max_seq_len': 256, 'tag': 'ts_ar'}
+/mnt/d/latent-space-language-diffusion-model/scripts/train_ar_v2.py:80: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train_t = torch.from_numpy(np.ascontiguousarray(t16)); val_t = torch.from_numpy(np.ascontiguousarray(v16))
+  Data: 2,998,743 train windows, 30,363 held-out windows x 256
+  Model: 27,309,056 (27.3M) d_model=512 layers=8 d_ff=2048
+  compiling...
+  compiled in 365s
+  [    460s E0 O100] loss=6.2378 avg=6.9581 lr=1.91e-05 0.22 opt/s 7,117 tok/s VRAM=7.2GB
+  [    474s E0 O200] loss=4.9361 avg=5.5436 lr=3.96e-05 0.42 opt/s 13,828 tok/s VRAM=7.2GB
+  [    487s E0 O300] loss=4.1134 avg=4.4664 lr=7.15e-05 0.62 opt/s 20,177 tok/s VRAM=7.2GB
+  [    501s E0 O400] loss=3.6294 avg=3.7693 lr=1.12e-04 0.80 opt/s 26,171 tok/s VRAM=7.2GB
+  [    514s E0 O500] loss=3.0802 avg=3.2996 lr=1.56e-04 0.97 opt/s 31,870 tok/s VRAM=7.2GB
+  [    528s E0 O600] loss=2.7530 avg=2.9744 lr=2.01e-04 1.14 opt/s 37,266 tok/s VRAM=7.2GB
+  [    541s E0 O700] loss=2.7116 avg=2.7404 lr=2.41e-04 1.29 opt/s 42,402 tok/s VRAM=7.2GB
+  [    555s E0 O800] loss=2.4320 avg=2.5472 lr=2.73e-04 1.44 opt/s 47,231 tok/s VRAM=7.2GB
+  [    570s E0 O900] loss=2.2508 avg=2.3815 lr=2.93e-04 1.58 opt/s 51,707 tok/s VRAM=7.2GB
+  [    585s E0 O1,000] loss=2.1800 avg=2.2733 lr=3.00e-04 1.71 opt/s 55,999 tok/s VRAM=7.2GB
+  >> val CE=2.2030 PPL=9.05 (step 1,000)
+     sample:  She loved to sail on her little house. One day, she found a big bottle. The bottle had a lot of dirt on it. She picked it up and saw that it was very pretty. Lily was very happy. She wanted to help the bottle. So, she went to the park to rest. As she walked, she saw a little bird. The bird was sad. It needed help. Lily wanted to help the bird. She picked up the bottle with the bottle of paper. The bird wanted the bottle to help Lily find the bottle. She took the bottle and pulled it down. She was so happy. The bird was not good anymore. The bird nodded and flew away. Lily was happy to see the bird again.
+     sample:  It was a fun day, and the kids played with the ball. The ball went up to the ball and said, "Hello, little ball! I am playing with you!" Tom was not surprised, but he wanted to play with the ball. He jumped on the ball and started to play with the ball. Tom was holding a ball, but he was not nice. He jumped and ran to get the ball. The ball jumped higher and higher. Tom was so happy. Tom's friend, a little girl named Sue, came to help him. She was not tired anymore. She had a friend named Tom. Tom said, "Hi, Tom! I want to play with you." Amy was surprised but could not play with Tom. She
+     -> saved best
+  [    694s E0 O1,100] loss=2.1209 avg=2.1731 lr=3.00e-04 1.59 opt/s 51,960 tok/s VRAM=7.2GB
+  [    710s E0 O1,200] loss=2.0684 avg=2.0870 lr=3.00e-04 1.69 opt/s 55,416 tok/s VRAM=7.2GB
+  [    726s E0 O1,300] loss=1.9479 avg=2.0171 lr=3.00e-04 1.79 opt/s 58,712 tok/s VRAM=7.2GB
+  [    742s E0 O1,400] loss=1.9433 avg=1.9605 lr=3.00e-04 1.89 opt/s 61,860 tok/s VRAM=7.2GB
+  [    759s E0 O1,500] loss=1.8627 avg=1.9136 lr=2.99e-04 1.98 opt/s 64,784 tok/s VRAM=7.2GB
+  [    776s E0 O1,600] loss=1.8412 avg=1.8629 lr=2.99e-04 2.06 opt/s 67,555 tok/s VRAM=7.2GB
+  [    792s E0 O1,700] loss=1.7854 avg=1.8252 lr=2.99e-04 2.15 opt/s 70,321 tok/s VRAM=7.2GB
+  [    809s E0 O1,800] loss=1.8007 avg=1.7973 lr=2.99e-04 2.23 opt/s 72,929 tok/s VRAM=7.2GB
+  [    825s E0 O1,900] loss=1.7261 avg=1.7689 lr=2.98e-04 2.30 opt/s 75,438 tok/s VRAM=7.2GB
+  [    841s E0 O2,000] loss=1.7627 avg=1.7433 lr=2.98e-04 2.38 opt/s 77,925 tok/s VRAM=7.2GB
+  >> val CE=1.7173 PPL=5.57 (step 2,000)
+     sample:  She had a pet dog named Spot. Lily and Spot loved to play with their toys. One day, Lily and Spot went to the park. They saw a big tree with a lot of birds. The birds were singing and singing. Lily and Spot looked at each other. They wanted to play with the birds too. Lily said, "Let's make a new friend!" Spot wagged his tail and barked. They played with the birds all day. The sun was shining, and it was a happy day.
+     sample:  He picked it up and showed it to his friend, Sue. They both wanted the shiny red ball. Tom said, "This is mine, and I found it first." Sue thought about it. She said, "But we need to order it for a party. We can ask Mom for permission." Tom and Sue wanted to help, so they went to the store to buy a new red ball. At the store, they saw a big man who was very nice. He was looking for a red ball. Tom and Sue asked, "Can we help him?" The man said, "Of course!" But the man was not happy. He said, "I hate the red ball too! It is for the party. You
+     -> saved best
+  [    872s E0 O2,100] loss=1.7180 avg=1.7161 lr=2.98e-04 2.41 opt/s 78,877 tok/s VRAM=7.2GB
+  [    888s E0 O2,200] loss=1.6284 avg=1.6959 lr=2.97e-04 2.48 opt/s 81,164 tok/s VRAM=7.2GB
+  [    904s E0 O2,300] loss=1.6848 avg=1.6739 lr=2.97e-04 2.54 opt/s 83,329 tok/s VRAM=7.2GB
+  [    921s E0 O2,400] loss=1.7024 avg=1.6642 lr=2.96e-04 2.61 opt/s 85,429 tok/s VRAM=7.2GB
+  [    936s E0 O2,500] loss=1.6592 avg=1.6376 lr=2.95e-04 2.67 opt/s 87,506 tok/s VRAM=7.2GB
+  [    951s E0 O2,600] loss=1.6162 avg=1.6235 lr=2.95e-04 2.73 opt/s 89,619 tok/s VRAM=7.2GB
+  [    965s E0 O2,700] loss=1.5944 avg=1.6124 lr=2.94e-04 2.80 opt/s 91,719 tok/s VRAM=7.2GB
+  [    979s E0 O2,800] loss=1.5882 avg=1.5995 lr=2.93e-04 2.86 opt/s 93,746 tok/s VRAM=7.2GB
+  [    995s E0 O2,900] loss=1.5260 avg=1.5843 lr=2.93e-04 2.91 opt/s 95,490 tok/s VRAM=7.2GB
+  [   1012s E0 O3,000] loss=1.5553 avg=1.5733 lr=2.92e-04 2.96 opt/s 97,119 tok/s VRAM=7.2GB
+  >> val CE=1.5576 PPL=4.75 (step 3,000)
+     sample:  She had a big box of wrapped paper. She loved to draw. One day, she drew a little bird in her box. Lily was very upset. She did not know what to do. Lily asked her friend, Tom, for help. Tom was very good at picking up things. He could lift big things and put them in his box. Lily was very happy. She said, "Thank you, Tom!" Tom smiled and said, "You're welcome, Lily. I'm glad I could help." They played with the box and had a fun day.
+     sample:  He wanted to play with it. He put the ball on the ground and ran to his friend, Sue. "Look, Sue!" Tom said. "I found a red ball that looks like a skeleton!" Sue looked at the ball and smiled. "That's a skeleton, Tom!" she said. Tom and Sue played with the ball all day. They threw it up and down, up and down, and even down. When the ball became very hot, they put it on their heads. They sat down and took a cool drink from their skin. "This is a very interesting skeleton," Sue said. "It can be because of us!" They all laughed and had fun with the red ball.
+     -> saved best
+  [   1035s E0 O3,100] loss=1.5185 avg=1.5701 lr=2.91e-04 2.99 opt/s 98,114 tok/s VRAM=7.2GB
+  [   1052s E0 O3,200] loss=1.6233 avg=1.5515 lr=2.90e-04 3.04 opt/s 99,684 tok/s VRAM=7.2GB
+  [   1070s E0 O3,300] loss=1.5312 avg=1.5366 lr=2.89e-04 3.08 opt/s 101,038 tok/s VRAM=7.2GB
+  [   1089s E0 O3,400] loss=1.5583 avg=1.5254 lr=2.88e-04 3.12 opt/s 102,352 tok/s VRAM=7.2GB
+  [   1105s E0 O3,500] loss=1.5771 avg=1.5250 lr=2.87e-04 3.17 opt/s 103,811 tok/s VRAM=7.2GB
+  [   1119s E0 O3,600] loss=1.5402 avg=1.5085 lr=2.86e-04 3.22 opt/s 105,404 tok/s VRAM=7.2GB
+  [   1133s E0 O3,700] loss=1.5318 avg=1.5022 lr=2.85e-04 3.27 opt/s 107,000 tok/s VRAM=7.2GB
+  [   1148s E0 O3,800] loss=1.5189 avg=1.5026 lr=2.84e-04 3.31 opt/s 108,486 tok/s VRAM=7.2GB
+  [   1162s E0 O3,900] loss=1.5028 avg=1.4851 lr=2.83e-04 3.36 opt/s 109,952 tok/s VRAM=7.2GB
+  [   1177s E0 O4,000] loss=1.4449 avg=1.4835 lr=2.82e-04 3.40 opt/s 111,327 tok/s VRAM=7.2GB
+  >> val CE=1.4731 PPL=4.36 (step 4,000)
+     sample:  She had an adorable dog named Spot. Spot was Lily's best friend. They played together every day. Lily would always give Spot a hug and a kiss. One day, Lily went to the park with her mom. She saw a big tree with a swing. She wanted to play on the swing, so she asked her mom if she could. Her mom said yes, so Lily sat on the swing and let go be careful. Lily sat on the swing and started to swing back and forth. She felt very happy. Spot was happy too, because he had a friend, Lily. They played together all day long. When the sun went down, Lily's mom called them. Lily hugged her mom and said, "I had a fun day
+     sample:  He wanted to play with it, but it was too high and too high for him to reach. He tried to jump, but he could not get the ball. Tom saw a big tree. He had an idea. He saw a long stick on the ground. He had an idea. He put the stick on the ground and pushed it. The ball fell down, and Tom was happy. Then, Tom kicked the ball very hard. The ball flew high up in the sky. Tom laughed and played with the ball all day. The ball was not sad anymore.
+     -> saved best
+  [   1199s E0 O4,100] loss=1.5296 avg=1.4726 lr=2.81e-04 3.42 opt/s 112,057 tok/s VRAM=7.2GB
+  [   1214s E0 O4,200] loss=1.4531 avg=1.4723 lr=2.79e-04 3.46 opt/s 113,361 tok/s VRAM=7.2GB
+  [   1229s E0 O4,300] loss=1.4757 avg=1.4633 lr=2.78e-04 3.50 opt/s 114,691 tok/s VRAM=7.2GB
+  [   1243s E0 O4,400] loss=1.4206 avg=1.4594 lr=2.77e-04 3.54 opt/s 115,964 tok/s VRAM=7.2GB
+  [   1258s E0 O4,500] loss=1.4713 avg=1.4544 lr=2.76e-04 3.58 opt/s 117,221 tok/s VRAM=7.2GB
+  [   1273s E0 O4,600] loss=1.4304 avg=1.4413 lr=2.74e-04 3.61 opt/s 118,439 tok/s VRAM=7.2GB
+  [   1288s E0 O4,700] loss=1.4698 avg=1.4408 lr=2.73e-04 3.65 opt/s 119,586 tok/s VRAM=7.2GB
+  [   1303s E0 O4,800] loss=1.4283 avg=1.4362 lr=2.71e-04 3.68 opt/s 120,685 tok/s VRAM=7.2GB
+  [   1318s E0 O4,900] loss=1.4629 avg=1.4298 lr=2.70e-04 3.72 opt/s 121,781 tok/s VRAM=7.2GB
+  [   1334s E0 O5,000] loss=1.3857 avg=1.4273 lr=2.68e-04 3.75 opt/s 122,826 tok/s VRAM=7.2GB
+  >> val CE=1.4159 PPL=4.12 (step 5,000)
+     sample:  She loved to play with her toys and learn new things. One day, she found a big book with many pages. Lily was very happy and excited to see what was inside the book. Lily opened the book and saw many pages. There was a page with a picture of a pretty flower. She wanted to show her friend, Tim. So, she ran to Tim's house and said, "Tim, come see my new book!" Tim came over and looked at the book. He saw a picture of a flower. He liked the flower. Lily told Tim about the flower. They both wanted to look at the pretty flower together. So, Lily and Tim took turns looking at the flower, trying to pick it again. They
+     sample:  He was very happy. He wanted to show it to his best friend, Sam the cat. Tom ran to Sam's house and said, "Look, Sam! I found a shiny ball!" Sam looked at the ball and said, "Wow, that's a great ball! Can I play with it too?" Tom said, "Yes, but be careful. It is very special." Sam played with the ball all day, and he showed it to Sam. They had a lot of fun. But then, something unexpected happened. A big dog came running to them. The dog saw the shiny ball and thought it was a toy. The dog picked it up with its mouth and ran away. Tom and Sam were sad. They knew they should
+     -> saved best
+  [   1356s E0 O5,100] loss=1.3878 avg=1.4190 lr=2.67e-04 3.76 opt/s 123,274 tok/s VRAM=7.2GB
+  [   1371s E0 O5,200] loss=1.3951 avg=1.4145 lr=2.65e-04 3.79 opt/s 124,315 tok/s VRAM=7.2GB
+  [   1386s E0 O5,300] loss=1.3770 avg=1.4153 lr=2.64e-04 3.82 opt/s 125,327 tok/s VRAM=7.2GB
+  [   1402s E0 O5,400] loss=1.3582 avg=1.4066 lr=2.62e-04 3.85 opt/s 126,231 tok/s VRAM=7.2GB
+  [   1417s E0 O5,500] loss=1.4083 avg=1.3976 lr=2.60e-04 3.88 opt/s 127,194 tok/s VRAM=7.2GB
+  [   1432s E0 O5,600] loss=1.3668 avg=1.3976 lr=2.59e-04 3.91 opt/s 128,125 tok/s VRAM=7.2GB
+  [   1447s E0 O5,700] loss=1.3848 avg=1.3971 lr=2.57e-04 3.94 opt/s 129,076 tok/s VRAM=7.2GB
+  [   1462s E0 O5,800] loss=1.4061 avg=1.3890 lr=2.55e-04 3.97 opt/s 129,991 tok/s VRAM=7.2GB
+  [   1477s E0 O5,900] loss=1.3972 avg=1.3849 lr=2.53e-04 3.99 opt/s 130,883 tok/s VRAM=7.2GB
+  [   1492s E0 O6,000] loss=1.3804 avg=1.3736 lr=2.52e-04 4.02 opt/s 131,772 tok/s VRAM=7.2GB
+  >> val CE=1.3739 PPL=3.95 (step 6,000)
+     sample:  She had a toy named Mr. Bear. Mr. Bear was very flexible. He could bend and twist in many ways. Lily loved to play with Mr. Bear, but she always tried to bend it up and bend it. One day, Lily and Mr. Bear went to the park. They saw a big tree. It was a perfect tree for Mr. Bear. Lily wanted to climb the tree, but Mr. Bear said, "No, Lily. You can't go up there. It's not safe." Lily was sad, but she listened to Mr. Bear. She sat on a little chair to stay at the park. Then, something unexpected happened. A little bird flew down and landed on Mr. Bear's
+     sample:  He was so happy. He wanted to show his friend, Sue. Tom ran to Sue's house with the shiny red ball. When Tom got to Sue's house, he said, "Look, Sue! I found a shiny red ball!" Sue looked at the ball and said, "Wow! That's a nice ball. Let's play with it!" They played with the ball all day. They threw it up and down, and they rolled it on the ground. The sun was going down and the sky was blue. Tom and Sue were having so much fun. But then, something unexpected happened. The round ball got stuck in a tree. Tom and Sue tried to get it down, but they couldn't. The round ball fell and
+     -> saved best
+  [   1513s E0 O6,100] loss=1.3814 avg=1.3781 lr=2.50e-04 4.03 opt/s 132,077 tok/s VRAM=7.2GB
+  [   1529s E0 O6,200] loss=1.4249 avg=1.3748 lr=2.48e-04 4.06 opt/s 132,901 tok/s VRAM=7.2GB
+  [   1547s E0 O6,300] loss=1.3359 avg=1.3664 lr=2.46e-04 4.07 opt/s 133,482 tok/s VRAM=7.2GB
+  [   1561s E0 O6,400] loss=1.3575 avg=1.3741 lr=2.44e-04 4.10 opt/s 134,313 tok/s VRAM=7.2GB
+  [   1576s E0 O6,500] loss=1.3978 avg=1.3671 lr=2.42e-04 4.12 opt/s 135,144 tok/s VRAM=7.2GB
+  [   1591s E0 O6,600] loss=1.3821 avg=1.3545 lr=2.40e-04 4.15 opt/s 135,955 tok/s VRAM=7.2GB
+  [   1605s E0 O6,700] loss=1.3467 avg=1.3554 lr=2.38e-04 4.17 opt/s 136,753 tok/s VRAM=7.2GB
+  [   1621s E0 O6,800] loss=1.3019 avg=1.3505 lr=2.36e-04 4.19 opt/s 137,419 tok/s VRAM=7.2GB
+  [   1636s E0 O6,900] loss=1.3625 avg=1.3476 lr=2.34e-04 4.22 opt/s 138,185 tok/s VRAM=7.2GB
+  [   1651s E0 O7,000] loss=1.3107 avg=1.3435 lr=2.32e-04 4.24 opt/s 138,944 tok/s VRAM=7.2GB
+  >> val CE=1.3409 PPL=3.82 (step 7,000)
+     sample:  Lily had a pretty, comfortable dress. She loved to wear her dress when she went outside to play. One day, Lily wanted to put on her dress. She put on her dress and went outside. Lily saw a big puddle. She did not want to get wet, so she ran inside the house. The sun was hot, and Lily wanted to do something fun. Lily saw her friend, Tim, outside. Tim was wearing a pretty dress. Lily said, "Tim, can you help me? I am wet and cold." Tim said, "Sure, Lily! Let's put on your dress and go play." They both put on their pretty dresses and went outside to play. They had a fun day playing with their
+     sample:  He was very happy. He wanted to play with it, but it was difficult to drop. Tom asked his friend, a girl named Sue, "Can you help me get the shiny red ball?" Sue said, "Yes, let's go." They walked to the park and found the shiny red ball. Tom and Sue played with the ball all day. They were very good friends. They laughed and had fun. Tom was happy that he could help his friend.
+     -> saved best
+  [   1671s E0 O7,100] loss=1.3020 avg=1.3410 lr=2.30e-04 4.25 opt/s 139,203 tok/s VRAM=7.2GB
+  [   1686s E0 O7,200] loss=1.3612 avg=1.3361 lr=2.28e-04 4.27 opt/s 139,937 tok/s VRAM=7.2GB
+  [   1701s E0 O7,300] loss=1.3275 avg=1.3367 lr=2.26e-04 4.29 opt/s 140,657 tok/s VRAM=7.2GB
+  [   1715s E0 O7,400] loss=1.3396 avg=1.3426 lr=2.24e-04 4.31 opt/s 141,378 tok/s VRAM=7.2GB
+  [   1730s E0 O7,500] loss=1.2666 avg=1.3316 lr=2.21e-04 4.34 opt/s 142,064 tok/s VRAM=7.2GB
+  [   1744s E0 O7,600] loss=1.3206 avg=1.3297 lr=2.19e-04 4.36 opt/s 142,767 tok/s VRAM=7.2GB
+  [   1759s E0 O7,700] loss=1.2806 avg=1.3236 lr=2.17e-04 4.38 opt/s 143,418 tok/s VRAM=7.2GB
+  [   1774s E0 O7,800] loss=1.3122 avg=1.3253 lr=2.15e-04 4.40 opt/s 144,089 tok/s VRAM=7.2GB
+  [   1789s E0 O7,900] loss=1.3336 avg=1.3225 lr=2.12e-04 4.42 opt/s 144,727 tok/s VRAM=7.2GB
+  [   1803s E0 O8,000] loss=1.3357 avg=1.3149 lr=2.10e-04 4.44 opt/s 145,371 tok/s VRAM=7.2GB
+  >> val CE=1.3127 PPL=3.72 (step 8,000)
+     sample:  She had a toy named Mr. Bunny. Mr. Bunny was a funny toy. Lily loved Mr. Bunny very much. They played together every day. One day, Lily and Mr. Bunny went to a big park. They saw other kids playing. They wanted to join them. Lily said, "I want to play with you, Mr. Bunny." Her friends were happy and said, "Yes, let's play together!" They played on the swings, the slide, and the seesaw. They had so much fun. Lily's mom called her for dinner. She made a tasty lunch for Lily and her friends. They all sat down and enjoyed their food. After dinner, Lily and Mr. Bunny played together. They laughed and smiled
+     sample:  He picked it up and showed it to his friend, Sam. Sam said, "Wow, that's a nice ball! Let's play with it." Tom and Sam played with the ball all day. They had so much fun. But then, something unexpected happened. A big bird came and took the ball away. Tom and Sam were very sad. They wanted their ball back. Tom and Sam had an idea. They worked together to make a new ball. It was even better than the one. They were happy once more. The bird flew away with the ball, and they played with it all day.
+     -> saved best
+  [   1824s E0 O8,100] loss=1.3960 avg=1.3160 lr=2.08e-04 4.44 opt/s 145,506 tok/s VRAM=7.2GB
+  [   1839s E0 O8,200] loss=1.3397 avg=1.3138 lr=2.06e-04 4.46 opt/s 146,136 tok/s VRAM=7.2GB
+  [   1854s E0 O8,300] loss=1.2867 avg=1.3094 lr=2.03e-04 4.48 opt/s 146,731 tok/s VRAM=7.2GB
+  [   1868s E0 O8,400] loss=1.3819 avg=1.3085 lr=2.01e-04 4.50 opt/s 147,338 tok/s VRAM=7.2GB
+  [   1884s E0 O8,500] loss=1.2623 avg=1.3080 lr=1.99e-04 4.51 opt/s 147,851 tok/s VRAM=7.2GB
+  [   1899s E0 O8,600] loss=1.3096 avg=1.3080 lr=1.96e-04 4.53 opt/s 148,405 tok/s VRAM=7.2GB
+  [   1914s E0 O8,700] loss=1.3050 avg=1.2984 lr=1.94e-04 4.55 opt/s 148,946 tok/s VRAM=7.2GB
+  [   1929s E0 O8,800] loss=1.3023 avg=1.2995 lr=1.92e-04 4.56 opt/s 149,486 tok/s VRAM=7.2GB
+  [   1944s E0 O8,900] loss=1.2636 avg=1.2960 lr=1.89e-04 4.58 opt/s 150,047 tok/s VRAM=7.2GB
+  [   1958s E0 O9,000] loss=1.2918 avg=1.2925 lr=1.87e-04 4.60 opt/s 150,608 tok/s VRAM=7.2GB
+  >> val CE=1.2872 PPL=3.62 (step 9,000)
+     sample:  Lily loved to play dress-up. She liked to put on pretty clothes and make her mom and dad happy. One day, Lily found a fancy dress in her mom's closet. The dress was very pretty and had many colors. Lily wanted to wear the fancy dress to show her friends. She put it on and went outside to play. But then, she saw a big dog. The dog was wearing a fancy dress too! Lily was surprised and didn't know what to do. Lily and the fancy dress played together all day. They had so much fun and became best friends. And from that day on, Lily always wore her fancy dress during time.
+     sample:  He wanted to play with it, but he did not know how. He saw a girl named Sue nearby and had an idea. Tom went to Sue and said, "Can you help me find my red ball?" Sue looked at the ball and said, "I found it near the big tree." They went to the big tree and looked for the red ball. They tried to get it, but it was too high. Then, they saw a weird bird in the tree. The bird had big wings. Tom and Sue were surprised. They did not know birds could have red balls. They called the bird and said, "Please give us our red ball!" The bird was surprised and dropped the red ball. Tom and Sue were happy. They
+     -> saved best
+  [   1980s E0 O9,100] loss=1.2491 avg=1.2862 lr=1.84e-04 4.60 opt/s 150,622 tok/s VRAM=7.2GB
+  [   1996s E0 O9,200] loss=1.2958 avg=1.2847 lr=1.82e-04 4.61 opt/s 151,069 tok/s VRAM=7.2GB
+  [   2010s E0 O9,300] loss=1.3371 avg=1.2891 lr=1.80e-04 4.63 opt/s 151,592 tok/s VRAM=7.2GB
+  [   2025s E0 O9,400] loss=1.3103 avg=1.2831 lr=1.77e-04 4.64 opt/s 152,108 tok/s VRAM=7.2GB
+  [   2040s E0 O9,500] loss=1.2603 avg=1.2826 lr=1.75e-04 4.66 opt/s 152,620 tok/s VRAM=7.2GB
+  [   2055s E0 O9,600] loss=1.2957 avg=1.2849 lr=1.72e-04 4.67 opt/s 153,109 tok/s VRAM=7.2GB
+  [   2069s E0 O9,700] loss=1.2363 avg=1.2811 lr=1.70e-04 4.69 opt/s 153,611 tok/s VRAM=7.2GB
+  [   2084s E0 O9,800] loss=1.2583 avg=1.2802 lr=1.67e-04 4.70 opt/s 154,089 tok/s VRAM=7.2GB
+  [   2099s E0 O9,900] loss=1.2274 avg=1.2733 lr=1.65e-04 4.72 opt/s 154,578 tok/s VRAM=7.2GB
+  [   2113s E0 O10,000] loss=1.3254 avg=1.2685 lr=1.62e-04 4.73 opt/s 155,044 tok/s VRAM=7.2GB
+  >> val CE=1.2667 PPL=3.55 (step 10,000)
+     sample:  Lily was an independent girl who liked to do things by herself. She loved to play outside, but she also liked to think about the things she did. One day, Lily found a big book with a picture of a rainbow. She wanted to read it, but she did not know how to read yet. Lily tried to guess what the book was about, but she did not know how to read it yet. Lily's big sister, Lily, saw her trying to read the book. She said, "Lily, you must learn to read before you do something new." Lily listened to her sister and tried to read too. She learned how to read and had fun. In the end, Lily was happy she learned to read and learned new things
+     sample:  He was very happy. He wanted to show his friend, Sue. Tom ran to Sue's house with the shiny red ball in his hand. When he got there, he said, "Look, Sue! I found a pretty ball!" Sue looked at the ball and smiled. "Wow, Tom! That is a nice ball. Can we play with it?" Tom asked. Sue nodded and said, "Yes, let's play!" They played with the shiny red ball all day. They laughed and had fun. When they were tired, they sat under a big tree to rest. They were happy to have found a new friend. The shiny red ball was a gift from a nice gift.
+     -> saved best
+  [   2134s E0 O10,100] loss=1.2980 avg=1.2738 lr=1.60e-04 4.73 opt/s 155,070 tok/s VRAM=7.2GB
+  [   2149s E0 O10,200] loss=1.2537 avg=1.2714 lr=1.57e-04 4.75 opt/s 155,529 tok/s VRAM=7.2GB
+  [   2164s E0 O10,300] loss=1.2833 avg=1.2625 lr=1.55e-04 4.76 opt/s 155,950 tok/s VRAM=7.2GB
+  [   2179s E0 O10,400] loss=1.2215 avg=1.2588 lr=1.52e-04 4.77 opt/s 156,391 tok/s VRAM=7.2GB
+  [   2194s E0 O10,500] loss=1.2610 avg=1.2673 lr=1.50e-04 4.79 opt/s 156,846 tok/s VRAM=7.2GB
+  [   2209s E0 O10,600] loss=1.2469 avg=1.2644 lr=1.47e-04 4.80 opt/s 157,274 tok/s VRAM=7.2GB
+  [   2223s E0 O10,700] loss=1.2792 avg=1.2493 lr=1.45e-04 4.81 opt/s 157,712 tok/s VRAM=7.2GB
+  [   2238s E0 O10,800] loss=1.2460 avg=1.2516 lr=1.43e-04 4.83 opt/s 158,135 tok/s VRAM=7.2GB
+  [   2253s E0 O10,900] loss=1.3253 avg=1.2601 lr=1.40e-04 4.84 opt/s 158,561 tok/s VRAM=7.2GB
+  [   2267s E0 O11,000] loss=1.2372 avg=1.2551 lr=1.38e-04 4.85 opt/s 158,979 tok/s VRAM=7.2GB
+  >> val CE=1.2479 PPL=3.48 (step 11,000)
+     sample:  She lived in a small house with her mom, dad, and her dog, Max. Lily liked to play with Max in the yard. They would run, jump, and laugh all day long. One day, Lily's mom told her to mind her toys and play inside. Lily didn't want to stop playing, but she knew she had to listen to her mom. So, she put her toys away and went to play with Max. They played with Max in the backyard, and Lily was happy to be with her mom. But, when the sun went down, Lily remembered she had to mind her toys. She remembered what her mom said and said, "Okay, I will mind my toys." Max wagged his tail and stayed with Lily
+     sample:  He was very happy. He showed the ball to his friend, Sue. Sue said, "Wow! That is a nice ball. What can we do with it?" Tom thought for a moment and said, "Let's play a game. We can pretend to be animals and roar." Sue thought it was a fun idea. She said, "That sounds like a good idea. Let's play." Tom and Sue played the game. They roared and roared. They had a great time. They played until the sun went down. They were very happy.
+     -> saved best
+  [   2288s E0 O11,100] loss=1.2799 avg=1.2511 lr=1.35e-04 4.85 opt/s 158,989 tok/s VRAM=7.2GB
+  [   2302s E0 O11,200] loss=1.2610 avg=1.2523 lr=1.33e-04 4.86 opt/s 159,397 tok/s VRAM=7.2GB
+  [   2317s E0 O11,300] loss=1.2863 avg=1.2449 lr=1.30e-04 4.88 opt/s 159,801 tok/s VRAM=7.2GB
+  [   2332s E0 O11,400] loss=1.2506 avg=1.2475 lr=1.28e-04 4.89 opt/s 160,200 tok/s VRAM=7.2GB
+  [   2347s E0 O11,500] loss=1.2413 avg=1.2431 lr=1.25e-04 4.90 opt/s 160,592 tok/s VRAM=7.2GB
+  [   2361s E0 O11,600] loss=1.2387 avg=1.2457 lr=1.23e-04 4.91 opt/s 160,985 tok/s VRAM=7.2GB
+  [   2376s E0 O11,700] loss=1.2448 avg=1.2399 lr=1.20e-04 4.92 opt/s 161,363 tok/s VRAM=7.2GB
+  [   2391s E0 O11,800] loss=1.1970 avg=1.2417 lr=1.18e-04 4.93 opt/s 161,702 tok/s VRAM=7.2GB
+  [   2407s E0 O11,900] loss=1.2387 avg=1.2356 lr=1.16e-04 4.94 opt/s 161,970 tok/s VRAM=7.2GB
+  [   2423s E0 O12,000] loss=1.2572 avg=1.2360 lr=1.13e-04 4.95 opt/s 162,296 tok/s VRAM=7.2GB
+  >> val CE=1.2294 PPL=3.42 (step 12,000)
+     sample:  She had a toy named Mr. Bear. Mr. Bear was very reliable. He always helped Lily when she needed it. They played together every day. One day, Lily wanted to play hide and seek with Mr. Bear. She put on her shoes and went outside. She found a good spot behind a big tree. Lily started to count, "One, two, three!" and she went to find Mr. Bear. Lily looked and looked, but she could not find him. She was sad. She sat down under the tree and started to cry. Then, she heard a soft whisper from under the tree. She looked behind the tree and saw her toy bunny! Lily was so happy. She picked up the bunny and hugged
+     sample:  He wanted to play with it, but his friend Sam wanted it too. Sam said, "I saw it first, so we should share it." Tom was sad and did not want to share the shiny red ball. He did not know what to do. He tried to catch the ball with his hands, but the ball was too fast. It rolled away and hit a tree. The tree shook and water splashed on Tom. Tom was wet and cold, but he did not care. He just wanted to play with the shiny red ball. In the end, Tom was glad he had the shiny red ball. He learned that sharing is important. He did not want to lose his friends. From that day on, Tom always shared his toys with
+     -> saved best
+  [   2444s E0 O12,100] loss=1.2073 avg=1.2328 lr=1.11e-04 4.95 opt/s 162,250 tok/s VRAM=7.2GB
+  [   2458s E0 O12,200] loss=1.2164 avg=1.2328 lr=1.08e-04 4.96 opt/s 162,625 tok/s VRAM=7.2GB
+  [   2473s E0 O12,300] loss=1.2405 avg=1.2318 lr=1.06e-04 4.97 opt/s 163,001 tok/s VRAM=7.2GB
+  [   2487s E0 O12,400] loss=1.2169 avg=1.2273 lr=1.04e-04 4.99 opt/s 163,377 tok/s VRAM=7.2GB
+  [   2502s E0 O12,500] loss=1.2642 avg=1.2248 lr=1.01e-04 5.00 opt/s 163,737 tok/s VRAM=7.2GB
+  [   2516s E0 O12,600] loss=1.2376 avg=1.2269 lr=9.89e-05 5.01 opt/s 164,104 tok/s VRAM=7.2GB
+  [   2531s E0 O12,700] loss=1.1952 avg=1.2189 lr=9.66e-05 5.02 opt/s 164,410 tok/s VRAM=7.2GB
+  [   2546s E0 O12,800] loss=1.2034 avg=1.2185 lr=9.43e-05 5.03 opt/s 164,766 tok/s VRAM=7.2GB
+  [   2560s E0 O12,900] loss=1.1730 avg=1.2193 lr=9.20e-05 5.04 opt/s 165,113 tok/s VRAM=7.2GB
+  [   2575s E0 O13,000] loss=1.1899 avg=1.2194 lr=8.97e-05 5.05 opt/s 165,457 tok/s VRAM=7.2GB
+  >> val CE=1.2146 PPL=3.37 (step 13,000)
+     sample:  She loved to play outside with her friends. One day, Lily saw a small bird. The bird looked sad and hurt. Lily wanted to help the bird. Lily said, "Don't worry, little bird. I will help you feel better." She gave the bird some water and food. The bird drank the water and started to feel better. One day, the bird was ready to fly. Lily was so happy. She watched the bird fly away. Then, she told her friends about the bird. They all came to see the bird fly too. They all learned that helping others can make you feel good too. The moral of the story is to always be kind and help others when you can.
+     sample:  He loved his new ball and played with it all day. Tom's friend, Sue, saw the red ball and wanted to play with it too. Tom did not want to share his ball, so he said, "I will not share it. I want to keep it all for myself." Sue was sad and went away. Later, Tom saw a big dog with a red bow on its neck. The dog looked dangerous and mean. Tom was scared, but he knew he had to be brave. He walked up to the dog and said, "Please, can we play with your red ball? My friend Tom won't be able to share it." The dog looked at Tom and wagged its tail. Tom felt happy that he could help
+     -> saved best
+  [   2595s E0 O13,100] loss=1.2083 avg=1.2197 lr=8.75e-05 5.05 opt/s 165,392 tok/s VRAM=7.2GB
+  [   2610s E0 O13,200] loss=1.2058 avg=1.2166 lr=8.52e-05 5.06 opt/s 165,740 tok/s VRAM=7.2GB
+  [   2624s E0 O13,300] loss=1.1779 avg=1.2149 lr=8.30e-05 5.07 opt/s 166,067 tok/s VRAM=7.2GB
+  [   2639s E0 O13,400] loss=1.1275 avg=1.2175 lr=8.08e-05 5.08 opt/s 166,401 tok/s VRAM=7.2GB
+  [   2653s E0 O13,500] loss=1.2049 avg=1.2142 lr=7.86e-05 5.09 opt/s 166,728 tok/s VRAM=7.2GB
+  [   2668s E0 O13,600] loss=1.2062 avg=1.2172 lr=7.64e-05 5.10 opt/s 167,051 tok/s VRAM=7.2GB
+  [   2682s E0 O13,700] loss=1.1647 avg=1.2072 lr=7.43e-05 5.11 opt/s 167,374 tok/s VRAM=7.2GB
+  [   2697s E0 O13,800] loss=1.1633 avg=1.2045 lr=7.21e-05 5.12 opt/s 167,683 tok/s VRAM=7.2GB
+  [   2712s E0 O13,900] loss=1.1770 avg=1.2098 lr=7.00e-05 5.13 opt/s 167,972 tok/s VRAM=7.2GB
+  [   2726s E0 O14,000] loss=1.2208 avg=1.2062 lr=6.79e-05 5.14 opt/s 168,282 tok/s VRAM=7.2GB
+  >> val CE=1.2008 PPL=3.32 (step 14,000)
+     sample:  She had a big, soft blanket that she loved very much. Lily took her blanket everywhere she went. She played with it, took it with her, and even slept with it at night. Her blanket was her favorite thing to have with her. One day, Lily's mom told her that she would receive a special gift if she was obedient and held her blanket tight. Lily was very excited and could not wait for the special gift. She waited and waited, and then, she took her blanket to her room. Lily's mom put the blanket on the floor and told her, "This is your special blanket, Lily. You will be so happy when you wake up." Lily smiled and hugged her blanket tight. She felt very loved
+     sample:  He picked it up and wanted to play with it. He saw a girl named Sue who had a clear, red ball. Tom said, "Hi, I'm Tom! Do you want to play with my ball?" Sue said, "Yes, I want to play!" They played catch with the ball and had lots of fun. But then, the ball went into a bush. Tom and Sue looked for the ball, but they could not find it. Tom said, "Let's remain here and wait for the ball to come back!" They remained in the bush and waited. Finally, the ball came back, but it was gone. Tom and Sue were very sad. They looked and looked for the ball, but they could not find
+     -> saved best
+  [   2747s E0 O14,100] loss=1.1467 avg=1.2062 lr=6.59e-05 5.13 opt/s 168,174 tok/s VRAM=7.2GB
+  [   2763s E0 O14,200] loss=1.1847 avg=1.2091 lr=6.38e-05 5.14 opt/s 168,432 tok/s VRAM=7.2GB
+  [   2777s E0 O14,300] loss=1.2214 avg=1.1988 lr=6.18e-05 5.15 opt/s 168,724 tok/s VRAM=7.2GB
+  [   2792s E0 O14,400] loss=1.2499 avg=1.2025 lr=5.98e-05 5.16 opt/s 169,016 tok/s VRAM=7.2GB
+  [   2806s E0 O14,500] loss=1.1653 avg=1.1994 lr=5.78e-05 5.17 opt/s 169,327 tok/s VRAM=7.2GB
+  [   2821s E0 O14,600] loss=1.2195 avg=1.2021 lr=5.59e-05 5.18 opt/s 169,611 tok/s VRAM=7.2GB
+  [   2835s E0 O14,700] loss=1.1879 avg=1.1974 lr=5.40e-05 5.19 opt/s 169,915 tok/s VRAM=7.2GB
+  [   2849s E0 O14,800] loss=1.1576 avg=1.1968 lr=5.21e-05 5.19 opt/s 170,211 tok/s VRAM=7.2GB
+  [   2863s E0 O14,900] loss=1.1582 avg=1.1919 lr=5.02e-05 5.20 opt/s 170,506 tok/s VRAM=7.2GB
+  [   2878s E0 O15,000] loss=1.2094 avg=1.1908 lr=4.84e-05 5.21 opt/s 170,797 tok/s VRAM=7.2GB
+  >> val CE=1.1895 PPL=3.29 (step 15,000)
+     sample:  She had a big, rough dog named Max. They liked to play together in the yard. One day, Lily and Max were playing with a ball. Lily threw the ball, and Max ran to get it. But, oh no! The ball rolled into a big hole in the wall. Lily was sad and scared. She did not know what to do. Max wagged his tail and barked. He wanted to help Lily. He had an idea. Max stood up tall and reached into the hole. He grabbed the ball and gave it back to Lily. She was so happy! They went to find Lily's mom. Max barked and wagged his tail, who was very proud of their teamwork. They all went inside to give Lily a
+     sample:  He was very happy. He played with the ball all day, throwing it high and low. Tom had a stubborn urge to throw the ball very far, far away. As Tom threw the ball, a little girl saw him. She stopped and stared at the ball. She thought it was funny. Tom stopped and looked at the girl. He thought the girl was nice, so he decided to play with her. They played with the red ball together. But then, something unexpected happened. The ball went too far and went into a big hole. Tom and the girl looked at each other. They both wanted the ball, but there was only one point. They decided to work together to get the ball out of the hole. They
+     -> saved best
+  [   2898s E0 O15,100] loss=1.1114 avg=1.1900 lr=4.66e-05 5.21 opt/s 170,723 tok/s VRAM=7.2GB
+  [   2913s E0 O15,200] loss=1.1890 avg=1.1916 lr=4.48e-05 5.22 opt/s 171,011 tok/s VRAM=7.2GB
+  [   2927s E0 O15,300] loss=1.1532 avg=1.1943 lr=4.30e-05 5.23 opt/s 171,296 tok/s VRAM=7.2GB
+  [   2941s E0 O15,400] loss=1.1485 avg=1.1894 lr=4.13e-05 5.24 opt/s 171,579 tok/s VRAM=7.2GB
+  [   2955s E0 O15,500] loss=1.2419 avg=1.1883 lr=3.96e-05 5.24 opt/s 171,854 tok/s VRAM=7.2GB
+  [   2970s E0 O15,600] loss=1.2258 avg=1.1863 lr=3.80e-05 5.25 opt/s 172,135 tok/s VRAM=7.2GB
+  [   2984s E0 O15,700] loss=1.1719 avg=1.1918 lr=3.63e-05 5.26 opt/s 172,400 tok/s VRAM=7.2GB
+  [   2998s E0 O15,800] loss=1.1971 avg=1.1783 lr=3.47e-05 5.27 opt/s 172,675 tok/s VRAM=7.2GB
+  [   3013s E0 O15,900] loss=1.2461 avg=1.1883 lr=3.32e-05 5.28 opt/s 172,918 tok/s VRAM=7.2GB
+  [   3027s E0 O16,000] loss=1.1753 avg=1.1850 lr=3.16e-05 5.29 opt/s 173,185 tok/s VRAM=7.2GB
+  >> val CE=1.1810 PPL=3.26 (step 16,000)
+     sample:  She loved to hug her big, soft teddy bear named Mr. Cuddles. Lily and Mr. Cuddles were best friends. They played together every day. One day, Lily and Mr. Cuddles went to the park. They saw a big, red ball. Lily wanted to play with it. She ran to the ball and kicked it. But, she missed Mr. Cuddles. She felt embarrassed because she did not want to miss him. Lily sat down and hugged Mr. Cuddles. He felt better. They played with the red ball together. Lily and Mr. Cuddles were so happy. They played until the sun went down. Then, Lily hugged her big, soft teddy bear again. She
+     sample:  He loved the ball very much. He played with it every day. Tom was very happy. One day, Tom was careless and left his ball near a big tree. A little girl saw the shiny red ball. She wanted to play too. She picked up the ball and ran away. Tom was sad and wanted to go home. He took the ball back to the park. When he got home, he saw the little girl again. She was playing with a ball. Tom was surprised. He thought the little girl would be sad too. But then, the little girl smiled. She said, "I found this ball. It is mine now. Thank you for finding it." Tom was happy. He learned to be more careful with his ball
+     -> saved best
+  [   3048s E0 O16,100] loss=1.1426 avg=1.1825 lr=3.01e-05 5.28 opt/s 173,088 tok/s VRAM=7.2GB
+  [   3062s E0 O16,200] loss=1.1904 avg=1.1856 lr=2.86e-05 5.29 opt/s 173,351 tok/s VRAM=7.2GB
+  [   3077s E0 O16,300] loss=1.1892 avg=1.1899 lr=2.72e-05 5.30 opt/s 173,605 tok/s VRAM=7.2GB
+  [   3091s E0 O16,400] loss=1.2457 avg=1.1829 lr=2.58e-05 5.31 opt/s 173,863 tok/s VRAM=7.2GB
+  [   3105s E0 O16,500] loss=1.1566 avg=1.1813 lr=2.44e-05 5.31 opt/s 174,119 tok/s VRAM=7.2GB
+  [   3120s E0 O16,600] loss=1.1652 avg=1.1750 lr=2.31e-05 5.32 opt/s 174,367 tok/s VRAM=7.2GB
+  [   3134s E0 O16,700] loss=1.1899 avg=1.1813 lr=2.18e-05 5.33 opt/s 174,619 tok/s VRAM=7.2GB
+  [   3148s E0 O16,800] loss=1.1625 avg=1.1777 lr=2.05e-05 5.34 opt/s 174,859 tok/s VRAM=7.2GB
+  [   3162s E0 O16,900] loss=1.2299 avg=1.1769 lr=1.93e-05 5.34 opt/s 175,110 tok/s VRAM=7.2GB
+  [   3177s E0 O17,000] loss=1.1274 avg=1.1761 lr=1.81e-05 5.35 opt/s 175,350 tok/s VRAM=7.2GB
+  >> val CE=1.1741 PPL=3.24 (step 17,000)
+     sample:  She loved to draw and paint. One day, she found a big book with a picture of a pepper on it. The book was full of many colors. Lily wanted to use the pepper to make her pictures pretty. Lily went to her friend, Tim. She said, "Tim, I want to use this pepper to make my pictures pretty. Can you help me?" Tim said, "Yes, Lily! Let's do it together!" So, they both drew pictures with the pepper. They used red, blue, and yellow colors. When they finished, they looked at their pictures and smiled. Lily and Tim were very happy with their pretty pictures. They showed their moms and dads the pictures they made. Their moms and dads were
+     sample:  He was very happy. He wanted to play with the ball. He kicked it and it went far away. Tom ran to find the ball. Tom saw a girl named Sue. Sue was sad. She was ashamed that her ball was gone. Tom asked, "Why are you sad, Sue?" Sue said, "I lost my ball. Now it is gone." Tom wanted to help Sue. He looked around the park. He saw a dog playing with the ball. Tom gave the ball to the dog. The dog was happy. Tom and the dog played with the ball together. They were both happy and not ashamed anymore.
+     -> saved best
+  [   3197s E0 O17,100] loss=1.1550 avg=1.1729 lr=1.69e-05 5.35 opt/s 175,272 tok/s VRAM=7.2GB
+  [   3211s E0 O17,200] loss=1.1977 avg=1.1778 lr=1.58e-05 5.36 opt/s 175,509 tok/s VRAM=7.2GB
+  [   3225s E0 O17,300] loss=1.2370 avg=1.1782 lr=1.47e-05 5.36 opt/s 175,752 tok/s VRAM=7.2GB
+  [   3240s E0 O17,400] loss=1.1668 avg=1.1762 lr=1.36e-05 5.37 opt/s 175,984 tok/s VRAM=7.2GB
+  [   3254s E0 O17,500] loss=1.1762 avg=1.1741 lr=1.26e-05 5.38 opt/s 176,220 tok/s VRAM=7.2GB
+  [   3269s E0 O17,600] loss=1.1568 avg=1.1738 lr=1.16e-05 5.38 opt/s 176,426 tok/s VRAM=7.2GB
+  [   3284s E0 O17,700] loss=1.1642 avg=1.1688 lr=1.07e-05 5.39 opt/s 176,638 tok/s VRAM=7.2GB
+  [   3299s E0 O17,800] loss=1.1279 avg=1.1695 lr=9.81e-06 5.40 opt/s 176,820 tok/s VRAM=7.2GB
+  [   3313s E0 O17,900] loss=1.1754 avg=1.1712 lr=8.94e-06 5.40 opt/s 177,030 tok/s VRAM=7.2GB
+  [   3329s E0 O18,000] loss=1.1508 avg=1.1744 lr=8.12e-06 5.41 opt/s 177,195 tok/s VRAM=7.2GB
+  >> val CE=1.1696 PPL=3.22 (step 18,000)
+     sample:  Lily had a job to deliver a big box to her friend, Tim. The box was very important to Tim's house, and he would carry it with the right hand. Lily loved her job very much. One day, Lily tried to deliver the big box to her friend, but it was too heavy. She felt sad and started to cry. Tim heard her and came to help her. Together, they tried to lift the big box, but it was still too heavy. Finally, they asked Tim to help them. Tim was very strong and he lifted the heavy box. They mailed the big box to Tim's friend, and they were very happy. Tim thanked Lily for her help, and they both went home with big smiles on their
+     sample:  He took the ball to his friend, Sally. Sally looked at the ball and felt jealous. She wanted a ball like Tom's. "Can I play with your ball, Tom?" asked Sally. Tom said, "Yes, but you have to give it back." Sally tried to take the ball from Tom, but he was fast. They played with the ball all day. Later, a dog came to the park. The dog saw the shiny red ball and wanted to play too. The dog took the ball in his mouth and ran away. Tom and Sally were sad. They lost the shiny ball. They could not play with it anymore. The day had a bad ending.
+     -> saved best
+  [   3349s E0 O18,100] loss=1.2022 avg=1.1804 lr=7.34e-06 5.40 opt/s 177,072 tok/s VRAM=7.2GB
+  [   3364s E0 O18,200] loss=1.1773 avg=1.1745 lr=6.59e-06 5.41 opt/s 177,259 tok/s VRAM=7.2GB
+  [   3380s E0 O18,300] loss=1.1707 avg=1.1732 lr=5.88e-06 5.41 opt/s 177,391 tok/s VRAM=7.2GB
+  [   3396s E0 O18,400] loss=1.1753 avg=1.1699 lr=5.21e-06 5.42 opt/s 177,531 tok/s VRAM=7.2GB
+  [   3412s E0 O18,500] loss=1.1396 avg=1.1752 lr=4.59e-06 5.42 opt/s 177,668 tok/s VRAM=7.2GB
+  [   3428s E0 O18,600] loss=1.1736 avg=1.1807 lr=4.00e-06 5.43 opt/s 177,801 tok/s VRAM=7.2GB
+  [   3444s E0 O18,700] loss=1.1609 avg=1.1738 lr=3.45e-06 5.43 opt/s 177,923 tok/s VRAM=7.2GB
+  [   3460s E0 O18,800] loss=1.2429 avg=1.1641 lr=2.94e-06 5.43 opt/s 178,063 tok/s VRAM=7.2GB
+  [   3475s E0 O18,900] loss=1.1736 avg=1.1738 lr=2.47e-06 5.44 opt/s 178,203 tok/s VRAM=7.2GB
+  [   3491s E0 O19,000] loss=1.1608 avg=1.1698 lr=2.04e-06 5.44 opt/s 178,353 tok/s VRAM=7.2GB
+  >> val CE=1.1671 PPL=3.21 (step 19,000)
+     sample:  She lived in a house with her mom and dad. Lily liked to play with her toys and her dog, Spot. One day, Lily and Spot went to the park to play. There, they saw a big tree. Lily wanted to climb the tree, but she was scared. Spot was a reliable friend and always helped her. Lily asked her mom, "Can you help me climb the tree?" Her mom said, "Yes, I will help you." Lily and her mom climbed the tree together. When they were high up, Lily was very happy. She could see the whole park from up high. Lily and Spot played all day at the park. When it was time to go home, Lily thanked her mom for helping her climb the
+     sample:  He was so happy! He wanted to show his friend, Sue. So, he took the ball to her house. When Tom got to Sue's house, he showed her the shiny red ball. Sue was very happy too. They played with the ball all day long. But then, something unexpected happened. The ball started to shrink! It got smaller and smaller until it was as small as a toy. Tom and Sue were surprised. They didn't know what to do with the big ball. They decided to take the ball back to the park. They knew they could find a new toy to play with. And so, they went to the park and found a big, bouncy ball. They played with the big, bouncy ball all
+     -> saved best
+  [   3513s E0 O19,100] loss=1.1715 avg=1.1753 lr=1.66e-06 5.44 opt/s 178,173 tok/s VRAM=7.2GB
+  [   3529s E0 O19,200] loss=1.1713 avg=1.1704 lr=1.31e-06 5.44 opt/s 178,288 tok/s VRAM=7.2GB
+  [   3545s E0 O19,300] loss=1.2126 avg=1.1730 lr=1.00e-06 5.44 opt/s 178,380 tok/s VRAM=7.2GB
+  [   3562s E0 O19,400] loss=1.1126 avg=1.1700 lr=7.36e-07 5.45 opt/s 178,488 tok/s VRAM=7.2GB
+  [   3577s E0 O19,500] loss=1.2371 avg=1.1720 lr=5.11e-07 5.45 opt/s 178,620 tok/s VRAM=7.2GB
+  [   3593s E0 O19,600] loss=1.1941 avg=1.1716 lr=3.28e-07 5.46 opt/s 178,753 tok/s VRAM=7.2GB
+  [   3610s E0 O19,700] loss=1.1677 avg=1.1726 lr=1.84e-07 5.46 opt/s 178,831 tok/s VRAM=7.2GB
+  [   3626s E0 O19,800] loss=1.1254 avg=1.1714 lr=8.24e-08 5.46 opt/s 178,927 tok/s VRAM=7.2GB
+  [   3642s E0 O19,900] loss=1.1997 avg=1.1728 lr=2.13e-08 5.46 opt/s 179,027 tok/s VRAM=7.2GB
+  [   3659s E0 O20,000] loss=1.1091 avg=1.1691 lr=1.20e-09 5.47 opt/s 179,120 tok/s VRAM=7.2GB
+  >> val CE=1.1666 PPL=3.21 (step 20,000)
+     sample:  Lily had a modest house with a big window. She liked to look out the window and watch the birds fly by. One day, Lily's friend, Tim, came over to play. "Let's play catch," said Tim. Lily and Tim played catch with the ball. They would throw it and try to catch it. They had lots of fun. But then, Lily threw the ball too hard. It hit a window and broke it. Lily was very sad. Tim felt bad and said, "I'm sorry, Lily. I didn't mean to break your window." Lily told him, "It's okay, Tim. We can fix it." They went to the store and bought a new window. They fixed it together, and
+     sample:  He thought it was the coolest ball ever. He wanted to play with it, but it was too big and heavy for him to carry. Tom saw his friend, Sam, and said, "Sam, can you help me carry this ball?" Sam looked at the ball and said, "Yes, I can help you, Tom." They both carried the ball together. It was a hot day, and the sun was shining brightly. They were very tired from playing, so they sat down under a big tree. They talked about the ball and how much fun it was to play with it in the hot sun. Tom was happy to have a friend like Sam to help him carry the ball. They played together until they felt tired and
+     -> saved best
+
+======================================================================
+DONE ts_ar: 61.1 min, 20,000 opt steps, best val CE 1.1666 (PPL 3.21), peak VRAM 7.2 GB

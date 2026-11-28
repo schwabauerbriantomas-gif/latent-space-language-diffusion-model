@@ -1,0 +1,33 @@
+{
+ "tag": "ts_ar",
+ "recipe": {
+  "epochs": 3,
+  "max_steps": 20000,
+  "batch_size": 128,
+  "accum": 1,
+  "lr": 0.0003,
+  "wd": 0.01,
+  "seq_len": 256,
+  "dropout": 0.0,
+  "no_compile": false,
+  "eval_every": 1000,
+  "seed": 42,
+  "data": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_train_256.npy",
+  "val_data": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_valid_256.npy",
+  "tokenizer": "tokenizer/bpe_tokenizer_stories_4096.json",
+  "d_model": 512,
+  "n_layers": 8,
+  "n_heads": 8,
+  "d_ff": null,
+  "max_seq_len": 256,
+  "tag": "ts_ar"
+ },
+ "optimizer_steps": 20000,
+ "time_s": 3665.979058742523,
+ "params": 27309056,
+ "best_val_ce": 1.1666466366180848,
+ "best_val_ppl": 3.211206221892753,
+ "data_windows": 2998743,
+ "tokens_seen": 655360000,
+ "peak_vram_gb": 7.216150528
+}
