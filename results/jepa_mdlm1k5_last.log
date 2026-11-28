@@ -1,0 +1,3 @@
+init from checkpoints/ts_mdlm_1k5_best.pt
+probe(init) {'acc_tok+1': 0.3174, 'acc_tok+8': 0.1289, 'acc_tok+32': 0.2998, 'r2_tgt_emb': 0.4334, 'ctx_feat_std': 1.062}
+probe(jepa) {'acc_tok+1': 0.3062, 'acc_tok+8': 0.1313, 'acc_tok+32': 0.3037, 'r2_tgt_emb': 0.4334, 'ctx_feat_std': 1.062}

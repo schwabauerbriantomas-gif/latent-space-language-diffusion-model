@@ -1,0 +1,11 @@
+{
+ "train_s": 441,
+ "params": 28861952,
+ "probe_jepa": {
+  "acc_tok+1": 0.1187,
+  "acc_tok+8": 0.123,
+  "acc_tok+32": 0.3042,
+  "r2_tgt_emb": 0.1369,
+  "ctx_feat_std": 0.811
+ }
+}

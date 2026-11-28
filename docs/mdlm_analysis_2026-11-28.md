@@ -131,3 +131,44 @@ Expectativa honesta: acercarse al +15-30 % de PPL del paper respecto del AR, **n
 Lo que la tabla dice del **repo**: ninguna de esas ventajas sale con el sampler actual (commits irreversibles, sin re-enmascarado, sin bloques semi-autoregresivos) ni a 0,3-0,7B tokens. Dream y LLaDA las obtienen con 0,6-2,3T tokens y samplers tipo LLaDA. Es decir: la arquitectura tiene nichos reales; este proyecto no está en ninguno de ellos todavía.
 
 Lo que **no** es su terreno: prosa abierta (§1.2), PPL como modelo del lenguaje (paper: +14-32 % con 33-262B tokens), MMLU/conocimiento (Dream 69,5 vs Qwen2.5 71,9 con 30× menos tokens — meritorio, pero no ventaja), y cualquier régimen de pocos tokens.
+
+---
+
+## 5. Loop-breaking del AR y guidance sobre el MDLM (medido, 28-nov)
+
+Modelo: `ts_mdlm` 29M; 60 prompts de `eval/prompts_stories.jsonl`; semilla 42; 128 pasos; T0,7. Recibos: `results/ab_loops.json`, `scripts/ab_loops.py`, sampler `src/sampler_v6.py`. (El "guidance" original de `inference_v4.py` —`use_guidance=True` por defecto— era exactamente el paquete de penalizaciones AR: frequency 0,4 + repetition 1,3 + no-repeat-bigram; en la auditoría web ya había empeorado los jueces 2,88/3,58 → 6,39/7,43.)
+
+| config | ratio gpt2 | CoLA | rep-2 | palabras | `<eos>` | s/cuento |
+|---|---|---|---|---|---|---|
+| base (v5) | **1,83** | **0,753** | 0,098 | 63 | 58 | 3,1 |
+| rep-penalty 1,3 (Keskar) | 3,47 | 0,680 | 0,108 | 63 | 60 | 3,1 |
+| no-repeat-trigrama bilateral | 2,12 | 0,738 | 0,062 | 73 | 57 | 3,4 |
+| rep + trigrama | 4,62 | 0,640 | 0,075 | 78 | 58 | 3,2 |
+| remasking de 5-gramas repetidos | 1,93 | 0,750 | 0,081 | 64 | 59 | 3,8 |
+| todo junto | 3,71 | 0,660 | 0,008 | 65 | 60 | 4,9 |
+| CFG w=1,5 (LLaDA-style, 2 pasadas) | 1,80 | 0,730 | 0,096 | 77 | 55 | 7,9 |
+| CFG w=2,0 | 2,08 | 0,701 | 0,090 | 80 | 58 | 5,1 |
+
+Conclusiones:
+- **Las penalizaciones de logits del AR no transfieren**: empeoran la calidad juzgada y se componen entre sí. Mecanismo: empujan masa hacia tokens fuera del contexto confirmado (en un modelo chico, cola pobre), castigan los nombres propios que *son* el tema del cuento, y en MDLM se aplican a todas las posiciones enmascaradas a la vez cada paso (en AR, a una por paso).
+- **El remasking es el único rompe-bucles casi neutro** (−17 % rep-2, +5 % ratio, CoLA igual): el mecanismo propio del MDLM (deshacer y re-denoizar) funciona donde el castigo de logits no.
+- **CFG no ayuda a este modelo**: w=1,5 neutro dentro del ruido, w=2 empeora (+14 % ratio, −0,05 CoLA), con 2× cómputo. La pasada unconditional es válida sin dropout (todo token era enmascarable), así que el problema no es de distribución sino de que el modelo no tiene una dirección condicional fuerte que amplificar a 29M.
+
+## 6. ¿Se entrena "como H-JEPA" (contexto → objetivo en latente)? (medido, 28-nov)
+
+H-JEPA (arXiv 2610.06805): jerarquía de JEPAs condicionados a acción, cada nivel predice más lejos en su latente; `L_pred + λ·SIGReg`, sin recompensa ni reconstrucción; teacher EMA + stop-grad; planificación top-down. Estructuralmente V-JEPA es "predicción enmascarada en embeddings" y el MDLM "predicción enmascarada en tokens": misma máscara, mismo backbone; cambia la loss (L1 a embeddings EMA + anti-colapso en vez de CE de tokens) y el patrón (futuro enmascarado, pasado visible).
+
+Smoke (`scripts/train_jepa_smoke.py`, `jepa_chain.sh`): ventanas de TinyStories, contexto = 128 primeros tokens, objetivo = 128 siguientes; 1.5K pasos idénticos (bs 128, lr 3e-4); JEPA = L1 + VICReg (sustituto de SIGReg) + EMA 0,99; sonda lineal sobre el último token del contexto:
+
+| backbone (1.5K pasos) | token ctx+1 | ctx+8 | ctx+32 | R² embedding medio del objetivo |
+|---|---|---|---|---|
+| init aleatorio | 12,7 % | 12,6 % | 32,6 % | 0,07 |
+| JEPA | 11,9 % | 12,3 % | 30,4 % | 0,14 |
+| MDLM-ELBO (CE@0.5 2,78 a 1,5K) | **31,7 %** | 12,9 % | 30,0 % | **0,43** |
+
+(ctx+32 no discrimina: es PAD en la mayoría de las ventanas. Con feature promediada sobre el contexto: random 10,7 / JEPA 10,2 / ELBO 12,9 % en ctx+1; R² 0,13 / 0,14 / 0,54.)
+
+- El JEPA entrenó sin colapso (L1 1,08 → 0,24; std de ẑ 0,62 vs 0,54 del target) pero **no produjo una representación del contexto predecible por encima del init aleatorio**; el ELBO al mismo presupuesto sí (2,5× en token+1, 3× en R²).
+- Por qué: en texto el espacio de tokens ya es el latente correcto (discreto, abstracto); JEPA gana en visión evitando predecir píxeles, un problema que los tokens no tienen. Además el teacher EMA a 1.5K pasos es un blanco móvil y el weight-tying del MDLM hace que su hidden sea un vector de logits linealmente decodificable por construcción.
+- Lo que sí transfiere de H-JEPA: máscara pasado→futuro, acciones como tokens del contexto, jerarquía por strides. Nada requiere la loss JEPA. Para estados continuos (frames) este MDLM no aplica sin tokenizar (VQ), y ahí el objetivo vuelve a ser CE de tokens (línea Genie).
+- Caveat: 1,5K pasos es poco para JEPA; la falsificación es barata y negativa — no invertir más sin una señal distinta.

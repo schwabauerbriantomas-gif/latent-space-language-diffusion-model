@@ -1,0 +1,17 @@
+[    1s step     1] L1 1.084 var 0.885 cov 0.003 std(z_hat) 0.115 std(z_tgt) 0.803
+[   27s step   100] L1 0.323 var 0.326 cov 2.531 std(z_hat) 0.677 std(z_tgt) 0.637
+[   53s step   200] L1 0.260 var 0.373 cov 2.030 std(z_hat) 0.630 std(z_tgt) 0.560
+[   78s step   300] L1 0.244 var 0.383 cov 1.943 std(z_hat) 0.619 std(z_tgt) 0.541
+[  104s step   400] L1 0.240 var 0.371 cov 2.008 std(z_hat) 0.631 std(z_tgt) 0.525
+[  130s step   500] L1 0.244 var 0.342 cov 2.289 std(z_hat) 0.661 std(z_tgt) 0.558
+[  156s step   600] L1 0.240 var 0.348 cov 2.186 std(z_hat) 0.655 std(z_tgt) 0.572
+[  182s step   700] L1 0.237 var 0.308 cov 2.618 std(z_hat) 0.694 std(z_tgt) 0.623
+[  208s step   800] L1 0.241 var 0.317 cov 2.388 std(z_hat) 0.686 std(z_tgt) 0.614
+[  234s step   900] L1 0.246 var 0.288 cov 2.688 std(z_hat) 0.715 std(z_tgt) 0.650
+[  260s step  1000] L1 0.269 var 0.260 cov 3.035 std(z_hat) 0.743 std(z_tgt) 0.683
+[  286s step  1100] L1 0.269 var 0.246 cov 3.018 std(z_hat) 0.757 std(z_tgt) 0.693
+[  311s step  1200] L1 0.277 var 0.221 cov 3.308 std(z_hat) 0.782 std(z_tgt) 0.744
+[  337s step  1300] L1 0.288 var 0.225 cov 3.267 std(z_hat) 0.778 std(z_tgt) 0.757
+[  363s step  1400] L1 0.312 var 0.196 cov 3.769 std(z_hat) 0.807 std(z_tgt) 0.789
+[  389s step  1500] L1 0.345 var 0.173 cov 3.661 std(z_hat) 0.830 std(z_tgt) 0.807
+probe(jepa) {'acc_tok+1': 0.1021, 'acc_tok+8': 0.1206, 'acc_tok+32': 0.312, 'r2_tgt_emb': 0.1394, 'ctx_feat_std': 0.779}

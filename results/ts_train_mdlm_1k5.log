@@ -1,0 +1,33 @@
+======================================================================
+TRAINING MDLM v4-arch — recipe ts_mdlm_1k5
+======================================================================
+{'epochs': 3, 'max_steps': 1500, 'batch_size': 128, 'accum': 1, 'lr': 0.0003, 'seq_len': 256, 'dropout': 0.0, 't_dist': 'uniform', 'mask_specials': True, 'mask_pad_input': True, 'no_wd_1d': True, 'no_compile': False, 'compile_mode': 'default', 'checkpointing': False, 'val_frac': 0.05, 'eval_t': 0.5, 'eval_every': 1500, 'seed': 42, 'data': '/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_train_256.npy', 'val_data': '/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_valid_256.npy', 'tokenizer': 'tokenizer/bpe_tokenizer_stories_4096.json', 'd_model': 512, 'n_layers': 8, 'n_heads': 8, 'd_ff': 768, 'max_seq_len': 256, 'tag': 'ts_mdlm_1k5'}
+  Data: /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_train_256.npy -> 2,998,743 windows x 256
+  Held-out: /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_valid_256.npy (30,363 windows, disjoint file)
+  Model: 28,861,952 (28.9M) dropout=0.0
+  Epochs: 3, micro-batch: 128, accum: 1 -> opt steps: 1,500 (epoch = 23,427)
+  torch.compile (default) ...
+    compiled in 3s
+  AdamW groups: decay=28,835,840 nodecay=26,112
+  protect_ids (train) = [0]  t-dist = uniform
+  [21:10:06 E1 O100] loss=5.6642 avg=6.3828 lr=3.00e-04 0.99 opt/s 32,418 tok/s VRAM=4.9GB
+  [21:10:16 E1 O200] loss=4.5895 avg=5.7565 lr=2.94e-04 1.80 opt/s 58,943 tok/s VRAM=4.9GB
+  [21:10:26 E1 O300] loss=4.0963 avg=5.2965 lr=2.82e-04 2.47 opt/s 81,046 tok/s VRAM=4.9GB
+  [21:10:36 E1 O400] loss=3.9290 avg=4.9818 lr=2.63e-04 3.04 opt/s 99,706 tok/s VRAM=4.9GB
+  [21:10:47 E1 O500] loss=3.9714 avg=4.7603 lr=2.39e-04 3.53 opt/s 115,587 tok/s VRAM=5.0GB
+  [21:10:57 E1 O600] loss=3.9006 avg=4.5965 lr=2.10e-04 3.95 opt/s 129,408 tok/s VRAM=5.0GB
+  [21:11:07 E1 O700] loss=3.7042 avg=4.4672 lr=1.78e-04 4.31 opt/s 141,208 tok/s VRAM=5.0GB
+  [21:11:18 E1 O800] loss=3.7566 avg=4.3617 lr=1.46e-04 4.63 opt/s 151,731 tok/s VRAM=5.0GB
+  [21:11:28 E1 O900] loss=3.6235 avg=4.2731 lr=1.13e-04 4.92 opt/s 161,181 tok/s VRAM=5.0GB
+  [21:11:38 E1 O1,000] loss=3.4293 avg=4.1994 lr=8.20e-05 5.18 opt/s 169,609 tok/s VRAM=5.0GB
+  [21:11:48 E1 O1,100] loss=3.6222 avg=4.1349 lr=5.44e-05 5.41 opt/s 177,157 tok/s VRAM=5.0GB
+  [21:11:59 E1 O1,200] loss=3.4789 avg=4.0783 lr=3.14e-05 5.62 opt/s 184,019 tok/s VRAM=5.0GB
+  [21:12:09 E1 O1,300] loss=3.2675 avg=4.0302 lr=1.42e-05 5.81 opt/s 190,242 tok/s VRAM=5.0GB
+  [21:12:19 E1 O1,400] loss=3.3674 avg=3.9865 lr=3.56e-06 5.98 opt/s 195,913 tok/s VRAM=5.0GB
+  [21:12:29 E1 O1,500] loss=3.5328 avg=3.9492 lr=1.56e-09 6.14 opt/s 201,127 tok/s VRAM=5.0GB
+    -> val CE@t=0.5=2.7811 PPL=16.1 (step 1,500)
+      [0] They are not better. They are happy. They don't smart. They share to fix the and be friends.. happy they..
+      [1] , Once Once upon a time, there was a big boy named Tim. Tim liked to sleep in his house all all day.. One day, Tim went many new together...
+
+======================================================================
+DONE ts_mdlm_1k5: 4.2 min, 1,500 opt steps, best val CE 2.7811 (PPL 16.1), peak VRAM 5.0 GB

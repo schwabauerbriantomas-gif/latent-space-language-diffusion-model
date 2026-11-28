@@ -1,0 +1,82 @@
+{
+ "base": {
+  "genppl_gpt2": 21.11,
+  "ratio": 1.834,
+  "cola": 0.753,
+  "rep2": 0.098,
+  "distinct2": 0.902,
+  "n_eos": 58,
+  "mean_words": 63.4,
+  "sec_per_story": 3.06
+ },
+ "rep": {
+  "genppl_gpt2": 39.97,
+  "ratio": 3.473,
+  "cola": 0.68,
+  "rep2": 0.108,
+  "distinct2": 0.892,
+  "n_eos": 60,
+  "mean_words": 62.8,
+  "sec_per_story": 3.11
+ },
+ "ngram": {
+  "genppl_gpt2": 24.4,
+  "ratio": 2.12,
+  "cola": 0.738,
+  "rep2": 0.062,
+  "distinct2": 0.938,
+  "n_eos": 57,
+  "mean_words": 73.2,
+  "sec_per_story": 3.42
+ },
+ "repngram": {
+  "genppl_gpt2": 53.11,
+  "ratio": 4.615,
+  "cola": 0.64,
+  "rep2": 0.075,
+  "distinct2": 0.925,
+  "n_eos": 58,
+  "mean_words": 77.7,
+  "sec_per_story": 3.17
+ },
+ "remask": {
+  "genppl_gpt2": 22.23,
+  "ratio": 1.931,
+  "cola": 0.75,
+  "rep2": 0.081,
+  "distinct2": 0.919,
+  "n_eos": 59,
+  "mean_words": 64.4,
+  "sec_per_story": 3.79
+ },
+ "all": {
+  "genppl_gpt2": 42.65,
+  "ratio": 3.706,
+  "cola": 0.66,
+  "rep2": 0.008,
+  "distinct2": 0.992,
+  "n_eos": 60,
+  "mean_words": 64.8,
+  "sec_per_story": 4.87
+ },
+ "cfg15": {
+  "genppl_gpt2": 20.68,
+  "ratio": 1.797,
+  "cola": 0.73,
+  "rep2": 0.096,
+  "distinct2": 0.904,
+  "n_eos": 55,
+  "mean_words": 76.5,
+  "sec_per_story": 7.92
+ },
+ "cfg20": {
+  "genppl_gpt2": 23.98,
+  "ratio": 2.083,
+  "cola": 0.701,
+  "rep2": 0.09,
+  "distinct2": 0.91,
+  "n_eos": 58,
+  "mean_words": 80.0,
+  "sec_per_story": 5.08
+ }
+}
