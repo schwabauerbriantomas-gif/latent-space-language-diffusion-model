@@ -1,0 +1,116 @@
+# MDLM: análisis, conclusión y criterio crítico de la arquitectura
+
+Fecha: 2026-11-28 · Autor: DeepHarness · Base: mediciones propias en `docs/audit_2026-11-27.md`, `results/`, `eval/reports/`
+Repo: `latent-space-language-diffusion-model` (GitHub schwabauerbriantomas-gif) · Hardware: RTX 3090 (WSL2, 12 GB RAM)
+
+---
+
+## 1. Resultados (todo medido, nada estimado)
+
+### 1.1 Texto web (Ultra-FineWeb, 135,9M tokens, held-out v4, protocolo comparable con el publicado)
+
+| Run (20K pasos = 327,7M tokens) | CE@0.5 (PPL) | gen-PPL ratio gpt2 / pythia | CoLA | `<eos>` |
+|---|---|---|---|---|
+| v4.1 publicado (183M) | 3,991 (54,1) | 3,80 / 4,45 | 0,427 | 0/100 |
+| R2 solo datos intra-doc | **3,604 (36,7)** | 1,88 / 2,15 | 0,495 | 0/100 |
+| R3 solo receta (u uniforme, dropout 0) | 3,651 (38,5) | 2,08 / 2,36 | 0,503 | 0/100 |
+| R1 datos + receta + specials enmascarables | 3,725 (41,5) | 2,15 / 2,42 | 0,491 | 0/100 |
+
+Texto: ensalada con gramática local en los cuatro. Un −10 % de CE con la mitad de ratio en los jueces **no cambia el régimen**: a 327M tokens de web no hay receta que dé coherencia.
+
+### 1.2 TinyStories (543M tokens, valid oficial, mismo presupuesto para ambos)
+
+| 20K pasos = 655M tokens | MDLM 29M | AR 27M | cuentos reales |
+|---|---|---|---|
+| CE en valid | 1,468 @ t=0,5 · ELBO_hat 2,13 | **1,169** (next-token) | — |
+| gen-PPL ratio gpt2-large / pythia-1.4b | 1,83 / 1,99 | **0,70 / 0,74** | 1,00 / 1,00 |
+| CoLA | 0,753 | **0,844** | 0,830 |
+| rep-2 / distinct-2 | 0,075 / 0,925 | 0,105 / 0,895 | 0,095 / 0,905 |
+| cuentos con `<eos>` | **58/60** | 40/60 (tope de 200 tokens) | — |
+| palabras de media | 63 | 142 | — |
+| tiempo de entrenamiento | 37 min | 61 min | — |
+
+### 1.3 Bugs encontrados y corregidos (efectos medidos)
+
+| Bug | Evidencia | Fix | Efecto |
+|---|---|---|---|
+| `<eos>` nunca era objetivo | 0/144 top-1, −log p 10,7 | `[bos]…[eos]` por documento + PAD como `<mask>` de entrada | `<eos>` 58/60 en TinyStories |
+| Loss re-ponderada (u logit-normal, P(u>0,9)=1,4 %) llamada "ELBO" | curva CE-vs-u sub-entrenada en u alto; el experimento que "descartó el ELBO" comparaba media vs suma ponderada | u uniforme (`--t-dist uniform`) | CE −8,5 % solo (R3) |
+| Schedule del sampler guiado dejaba ~35 % de posiciones en `<mask>` | 64 pasos llenaban 64 de 98; 45 palabras en vez de ~98 tokens | coseno acumulada + llenado final | 0 máscaras restantes (test CPU) |
+| Guidance del paquete HF empeora | ratio 2,88/3,58 → 6,39/7,43 con guidance | documentado; default off | — |
+| `hf_model_v4/inference_v4.py` era más viejo que HEAD | diff no vacío | sincronizado (subida al Hub pendiente de OK) | — |
+
+---
+
+## 2. Conclusión
+
+1. **El proyecto tenía bugs reales y están corregidos**; los fixes tienen efecto medido (terminación, −10 % CE, sampler completo). Eso era la parte "auditable" y está cerrada.
+2. **Sobre texto web, el techo no es la receta sino el presupuesto**: 327M tokens para 183M parámetros (≈0,1× Chinchilla). Ni R2 ni R3 cambiaron el texto.
+3. **Sobre TinyStories el MDLM deja de ser una patata** (cuentos reconocibles, 58/60 terminan) **pero pierde claro contra el AR a igual presupuesto**: ratio 0,70 vs 1,83, CoLA 0,844 vs 0,753, 2,3× más corto y con errores gramaticales. La intuición de Brian ("el problema no es solo el corpus") queda confirmada.
+4. **La brecha es consistente con la literatura, no una anomalía de este repo.** En el paper de MDLM (Sahoo et al., NeurIPS 2024): en OpenWebText, 137M parámetros y **262B tokens**, MDLM ≤23,21 PPL vs AR 17,54 (**+32 %**), y el AR fue entrenado con la **mitad** de pasos para igualar tokens vistos; en LM1B (110M, 33B tokens) queda a +14 %. Este proyecto está **400× por debajo** en tokens (0,33-0,66B) y mide una brecha mucho mayor (PPL 8,4 vs 3,2 en la cantidad comparable, +163 %), que es lo que cabe esperar a esa escala.
+5. **Criterio**: para un modelo que hable, el camino es el AR (ya entrenado: `checkpoints/ts_ar_best.pt`, 61 min de 3090) o el loop de Karpathy sobre él. El MDLM solo se justifica como línea de investigación en difusión enmascarada, en el régimen de decenas/cientos de miles de millones de tokens donde el propio paper lo pone a 15-30 % del AR — nunca a 0,3B tokens.
+
+---
+
+## 3. Criterio crítico de la arquitectura MDLM (la de este repo)
+
+### 3.1 El acondicionamiento temporal no se ganó sus parámetros (medido hoy)
+
+Test: CE con el 50 % enmascarado, mintiendo sobre `t` al modelo (`scratch/t_cond_test.py`):
+
+| `t` reportado | ts_mdlm 29M (CE) | v4.1 183M (CE) |
+|---|---|---|
+| 0,05 | 1,429 | 4,060 |
+| 0,2 | 1,431 | 4,059 |
+| **0,5 (verdadero)** | **1,468** | **4,058** |
+| 0,8 | 1,633 | 4,066 |
+| 0,95 | 1,960 | 4,080 |
+| aleatorio por muestra | 1,554 | 4,058 |
+
+- **v4.1 (183M) ignora el tiempo**: decirle que hay 5 % o 95 % de máscaras cambia la CE 0,022 nats (0,5 %). El camino temporal (embedding de t → AdaLN) es peso muerto: ≈13 % de los parámetros (2,1M por capa de 14,7M + 2,1M del MLP de t).
+- **ts_mdlm (29M) usa `t`, pero al revés**: reportar *menos* máscaras de las que hay **mejora** la CE (1,429 vs 1,468). Aprendió "`t` → nivel de entropía", no "`t` → cuánto inferir del contexto". El 31 % de sus parámetros va al AdaLN (1,05M de 3,28M por capa).
+
+Esto es exactamente lo que predice Zheng et al. (ICLR 2025, *Masked Diffusion Models are Secretly Time-Agnostic Masked Models*, arXiv 2409.02908): el entrenamiento y el muestreo de los MDM son libres de la variable temporal en teoría; el transformer puede contar las máscaras por sí mismo. Consecuencia práctica: **quitar el AdaLN temporal y gastar esos parámetros en capas** es la modificación arquitectónica con mejor relación costo/beneficio; la implementación del paper (MosaicBERT, sin AdaLN) ya lo hace así.
+
+Confianza: alta en la medición; media-alta en la interpretación (alternativa: el modelo infiere `t` del patrón de máscaras — eso también lo hace redundante).
+
+```
+bloque 29M (d=512, d_ff=768)            params   % del bloque
+atención q,k,v,o    4·d²                 1,05M      32 %
+SwiGLU gate/up/down 3·d·d_ff            1,18M      36 %
+AdaLN  t → 6·d     2048×512             1,05M      32 %   ← tiempo: redundante (§3.1)
+```
+
+### 3.2 La mitad de la señal supervisada por paso
+Con u ~ U(0,1), E[u] = 0,5: en cada paso sólo la mitad de los tokens son objetivo; en el AR lo son todos. A igualdad de cómputo, el MDLM recibe **la mitad de los targets**. El paper lo compensa dándole a MDLM el doble de pasos que al AR. En este proyecto nunca hubo una compensación ni una comparación a igual presupuesto: el control AR previo del repo (199M, PPL 18 en web) había visto ~30× más tokens que el MDLM publicado.
+
+### 3.3 Una clase de función más difícil con menos información
+El AR aprende n condicionales p(x_i | x_<i). El MDLM pide **p(x_i | cualquier subconjunto)** — 2ⁿ contextos — y el único resumen explícito que recibe es *cuántos* tokens faltan, no *cuáles* (eso debe deducirlo del patrón). Con un modelo que además ignora `t` (§3.1), la calibración por paso es imposible: la confianza del sampler no refleja la incertidumbre real. Por eso la "corrección teórica" del sampler (confianza = p(token muestreado), como MDLM/LLaDA) **colapsó en repetición** sobre v4.1 (rep-2 0,52 vs 0,08) y el ranking por max-prob — estadística distinta, rompe-bucles por accidente — funciona mejor. Síntoma de descalibración, no un bug del sampler.
+
+### 3.4 El sampler compromete ruido temprano e irreversible
+La programación cosenoida asigna ~la mitad de los commits al primer tercio de los pasos, cuando la CE es de 4-7 nats (u ≥ 0,7 en las curvas medidas). Esos tokens se eligen **en paralelo sin condicionarse entre sí** y nunca se re-enmascaran: "the red ball saw a ball. a ball was near the ball". El drift es idéntico con datos intra-doc y cross-doc (−0,106 vs −0,107): el defecto es estructural. El AR no lo tiene porque cada token ve todos los anteriores.
+
+### 3.5 El costo de inferencia no lo paga el paralelismo
+128 pasadas completas sobre 256 tokens (3 s por cuento) contra 142 tokens autoregresivos **sin KV cache** (5,7 s); con cache el AR es un orden de magnitud más barato. A este tamaño "difusión = más rápido" no se cumple; el first-hitting sampler de Zheng et al. (20×) es la respuesta conocida si se insiste.
+
+### 3.6 Decisiones de diseño del v4 (183M) que limitan por sí solas
+- Contexto 128 (~100 palabras): el modelo no puede ver estructura de documento aunque el dato la tenga; por eso el empaquetado intra-doc bajó el CE 10 % pero no movió el drift.
+- 10 capas × 1024: ancho y chato, con ~13 % del presupuesto en el camino temporal.
+- Vocabulario BPE 10K entrenado en web: sobre TinyStories partía palabras comunes; el tokenizador propio de 4K dio palabras enteras (13 tokens para "Once upon a time, there was a little girl named Lily.").
+
+### 3.7 Lo que NO es culpa de la arquitectura
+Los cuatro bugs de §1.3 son de implementación. Corregidos, el modelo hace lo que la arquitectura permite a su escala: terminación aprendida, cuentos reconocibles en 37 minutos. La comparación justa no es "MDLM roto vs AR", es "MDLM correcto vs AR a 0,65B tokens": y ahí pierde 2,6× en ratio de jueces.
+
+### 3.8 Si se insistiera con el MDLM, qué haría (en orden)
+1. **Escala primero**: ≥10B tokens con 183M+ (el paper necesita 33-262B para su +14-32 %). En la 3090 son días por run; no hay atajo.
+2. **Quitar el AdaLN temporal** (MDLT) y reasignar a capas; medir el delta con el mismo test de §3.1.
+3. **Sampler con re-enmascarado** (estilo LLaDA) o first-hitting, en vez de commits irreversibles.
+4. **Contexto 512-1024** y tokenizador por corpus.
+5. Mantener los fixes de datos (EOS real, PAD como `<mask>`).
+
+Expectativa honesta: acercarse al +15-30 % de PPL del paper respecto del AR, **no** igualarlo a esta escala.
+
+### 3.9 Niveles de confianza
+- Altos: todas las cifras (recibos en el repo).
+- Medios: la lectura del test de `t` (§3.1) y la atribución del colapso del sampler a descalibración (§3.3).
+- La cita del paper de MDLM: tablas 1-2 del PDF de NeurIPS 2024 (PPL OWT 23,21 vs 17,54 con 262B tokens; AR con la mitad de pasos). La de Zheng et al.: arXiv 2409.02908 (ICLR 2025).
