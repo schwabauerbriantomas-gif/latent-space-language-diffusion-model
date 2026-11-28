@@ -1,0 +1,35 @@
+data torch.Size([20000, 519]) agent-cell entropy check: mean frames with agent 8.0
+training mdlm...
+  mdlm step 250 loss 0.1968
+  mdlm step 500 loss 0.1443
+  mdlm step 750 loss 0.1149
+  mdlm step 1000 loss 0.1038
+  mdlm step 1250 loss 0.0907
+  mdlm step 1500 loss 0.0864
+  mdlm step 1750 loss 0.1033
+  mdlm step 2000 loss 0.0994
+  mdlm step 2250 loss 0.1175
+  mdlm step 2500 loss 0.0871
+  mdlm step 2750 loss 0.0999
+  mdlm step 3000 loss 0.0922
+  diag: 1-step-ahead agent cell: P(true cell=AGENT)=0.826  argmax-cell hit=0.791  (copy-previous baseline 0.395)
+  diag: 3-step-ahead agent cell: P(true cell=AGENT)=0.436  argmax-cell hit=0.344  (copy-previous baseline 0.221)
+training jepa...
+  jepa step 250 loss 0.1265 mse 0.0113
+  jepa step 500 loss 0.0584 mse 0.0113
+  jepa step 750 loss 0.0364 mse 0.0109
+  jepa step 1000 loss 0.0270 mse 0.0098
+  jepa step 1250 loss 0.0296 mse 0.0060
+  jepa step 1500 loss 0.0247 mse 0.0056
+  jepa step 1750 loss 0.0152 mse 0.0050
+  jepa step 2000 loss 0.0348 mse 0.0038
+  jepa step 2250 loss 0.0217 mse 0.0037
+  jepa step 2500 loss 0.0144 mse 0.0031
+  jepa step 2750 loss 0.0120 mse 0.0031
+  jepa step 3000 loss 0.0094 mse 0.0025
+random {'success': 0.13, 'mean_steps': 23.3, 'fwd_per_step': 0.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '6/60', 'short(<=4)': '7/27'}, 'eval_s': 0}
+jepa_latent {'success': 0.03, 'mean_steps': 24.6, 'fwd_per_step': 1.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '0/60', 'short(<=4)': '3/27'}, 'eval_s': 70}
+mdlm_latent {'success': 0.08, 'mean_steps': 23.6, 'fwd_per_step': 1.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '1/60', 'short(<=4)': '7/27'}, 'eval_s': 74}
+mdlm_token {'success': 0.24, 'mean_steps': 20.6, 'fwd_per_step': 1.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '5/60', 'short(<=4)': '19/27'}, 'eval_s': 37}
+mdlm_decoded_ar {'success': 0.36, 'mean_steps': 18.7, 'fwd_per_step': 15.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '19/60', 'short(<=4)': '17/27'}, 'eval_s': 493}
+saved results/gridworld_wm.json

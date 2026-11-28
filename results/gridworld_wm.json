@@ -1,0 +1,104 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 100,
+  "budget": 25,
+  "H": 3,
+  "rounds": 8,
+  "rounds_ar": 4,
+  "seed": 0,
+  "variants": "random,jepa_latent,mdlm_latent,mdlm_token,mdlm_decoded_ar",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gw_models.pt",
+  "out": "results/gridworld_wm.json"
+ },
+ "mdlm_loss": [
+  0.1968,
+  0.1443,
+  0.1149,
+  0.1038,
+  0.0907,
+  0.0864,
+  0.1033,
+  0.0994,
+  0.1175,
+  0.0871,
+  0.0999,
+  0.0922,
+  "diag1step_hit=0.791",
+  "diag3step_hit=0.344"
+ ],
+ "mdlm_train_s": 131,
+ "jepa_loss": [
+  0.1265,
+  0.0584,
+  0.0364,
+  0.027,
+  0.0296,
+  0.0247,
+  0.0152,
+  0.0348,
+  0.0217,
+  0.0144,
+  0.012,
+  0.0094
+ ],
+ "jepa_train_s": 170,
+ "bfs_oracle_mean_steps": 6.4,
+ "random": {
+  "success": 0.13,
+  "mean_steps": 23.3,
+  "fwd_per_step": 0.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "6/60",
+   "short(<=4)": "7/27"
+  },
+  "eval_s": 0
+ },
+ "jepa_latent": {
+  "success": 0.03,
+  "mean_steps": 24.6,
+  "fwd_per_step": 1.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "0/60",
+   "short(<=4)": "3/27"
+  },
+  "eval_s": 70
+ },
+ "mdlm_latent": {
+  "success": 0.08,
+  "mean_steps": 23.6,
+  "fwd_per_step": 1.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "1/60",
+   "short(<=4)": "7/27"
+  },
+  "eval_s": 74
+ },
+ "mdlm_token": {
+  "success": 0.24,
+  "mean_steps": 20.6,
+  "fwd_per_step": 1.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "5/60",
+   "short(<=4)": "19/27"
+  },
+  "eval_s": 37
+ },
+ "mdlm_decoded_ar": {
+  "success": 0.36,
+  "mean_steps": 18.7,
+  "fwd_per_step": 15.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "19/60",
+   "short(<=4)": "17/27"
+  },
+  "eval_s": 493
+ }
+}
