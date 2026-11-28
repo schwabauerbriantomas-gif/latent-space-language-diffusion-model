@@ -114,3 +114,20 @@ Expectativa honesta: acercarse al +15-30 % de PPL del paper respecto del AR, **n
 - Altos: todas las cifras (recibos en el repo).
 - Medios: la lectura del test de `t` (§3.1) y la atribución del colapso del sampler a descalibración (§3.3).
 - La cita del paper de MDLM: tablas 1-2 del PDF de NeurIPS 2024 (PPL OWT 23,21 vs 17,54 con 262B tokens; AR con la mitad de pasos). La de Zheng et al.: arXiv 2409.02908 (ICLR 2025).
+
+---
+
+## 4. Dónde sí destaca la difusión enmascarada (con referencias verificadas 28-nov-2026)
+
+| Aplicación | Evidencia | Por qué le sirve el paradigma |
+|---|---|---|
+| **Planificación / satisfacción de restricciones** | Dream 7B (arXiv 2508.15487, 0,6T tokens): Sudoku **81,0 vs 21,0** de Qwen2.5-7B (18T tokens), Countdown 16,0 vs 6,2, trip planning 17,8 vs 3,6 | generar en cualquier orden permite llenar primero las casillas fáciles y usarlas para acotar las difíciles; el AR se compromete de izquierda a derecha |
+| **Infilling / edición con contexto bilateral** | EvoDiff (proteínas: IDR inpainting, motif scaffolding); Muse (imagen, ICML 2023); fill-in-the-middle en código | las posiciones fijas se dejan desenmascaradas y el modelo completa el resto con ambos lados a la vista |
+| **Control con restricciones duras sin reentrenar** | línea "plug-and-play controllable generation for discrete masked models" | las restricciones se imponen manteniendo tokens fijos; sin logit-bias ni heads nuevos |
+| **Acelerador *lossless* de LLMs autoregresivos (borrador)** | SpecDiff (2408.05636) hasta 7,2×; FailFast (2512.20573) 1,9-4,9× sobre vanilla y 1,7× sobre EAGLE-3; Uno (2609.04010, Harvard): 1,6× a batch alto, 2,5× a batch 1, más rápido que el speculative decoding estándar en todo rango | el modelo de difusión propone un bloque en paralelo; el AR verifica en una pasada y conserva su distribución exacta |
+| **Throughput a escala 7-8B** | D2F-Dream-Base-7B (ICLR 2026) hasta 2,5× más rápido que LLaMA3-8B-Instruct en GSM8K con score igual o mejor | a ese tamaño el AR está limitado por ancho de banda de pesos; el dLLM produce ~n/2 tokens por pasada |
+| **Proteínas y moléculas** | EvoDiff (OADM enmascarado + D3PM; incondicional, scaffolding de motivos, condicionado a MSA, inpainting de IDR); GenMol (2025): difusión enmascarada sobre secuencias SAFE con re-enmascarado de fragmentos para optimización molecular; DiGress (2023) sobre grafos | son secuencias/grafos discretos con restricciones; el orden no es natural y las condiciones son posiciones fijas |
+
+Lo que la tabla dice del **repo**: ninguna de esas ventajas sale con el sampler actual (commits irreversibles, sin re-enmascarado, sin bloques semi-autoregresivos) ni a 0,3-0,7B tokens. Dream y LLaDA las obtienen con 0,6-2,3T tokens y samplers tipo LLaDA. Es decir: la arquitectura tiene nichos reales; este proyecto no está en ninguno de ellos todavía.
+
+Lo que **no** es su terreno: prosa abierta (§1.2), PPL como modelo del lenguaje (paper: +14-32 % con 33-262B tokens), MMLU/conocimiento (Dream 69,5 vs Qwen2.5 71,9 con 30× menos tokens — meritorio, pero no ventaja), y cualquier régimen de pocos tokens.
