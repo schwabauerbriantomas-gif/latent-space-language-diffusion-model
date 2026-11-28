@@ -123,18 +123,23 @@ def train(args):
 
     tokens16, n_seqs = load_windows(args.data, args.seq_len)
     print(f"  Data: {args.data} -> {n_seqs:,} windows x {args.seq_len}")
-    n_val = max(1, int(n_seqs * args.val_frac))
-    val_t = torch.from_numpy(tokens16[:n_val]); train_t = torch.from_numpy(tokens16[n_val:])
+    if args.val_data:
+        val16, n_val = load_windows(args.val_data, args.seq_len)
+        val_t = torch.from_numpy(val16); train_t = torch.from_numpy(tokens16)
+        print(f"  Held-out: {args.val_data} ({n_val:,} windows, disjoint file)")
+    else:
+        n_val = max(1, int(n_seqs * args.val_frac))
+        val_t = torch.from_numpy(tokens16[:n_val]); train_t = torch.from_numpy(tokens16[n_val:])
+        print(f"  Held-out: {n_val:,} windows (first {args.val_frac:.0%}, contiguous)")
     # num_workers=0: the int16 tensor is already in this process; forked workers kept COW copies
     # (~660 MB each on a 9.9 GB WSL box). The per-batch cast is microseconds.
     loader = DataLoader(TensorDataset(train_t), batch_size=args.batch_size, shuffle=True, drop_last=True,
                         num_workers=0)
     val_loader = DataLoader(TensorDataset(val_t), batch_size=args.batch_size, shuffle=False, drop_last=False)
-    print(f"  Held-out: {n_val:,} windows (first {args.val_frac:.0%}, contiguous)")
 
-    tokenizer = BPETokenizer()
-    config = MDLMConfigV4(vocab_size=tokenizer.vocab_size, d_model=1024, n_heads=16, n_layers=10,
-                          max_seq_len=256, dropout=args.dropout,
+    tokenizer = BPETokenizer(args.tokenizer) if args.tokenizer else BPETokenizer()
+    config = MDLMConfigV4(vocab_size=tokenizer.vocab_size, d_model=args.d_model, n_heads=args.n_heads, n_layers=args.n_layers,
+                          max_seq_len=args.max_seq_len, d_ff=args.d_ff, dropout=args.dropout,
                           use_checkpointing=args.checkpointing)
     model = MDLMBPEV4(config, pad_id=tokenizer.pad_id, mask_id=tokenizer.mask_id).to(DEVICE)
     n_params = sum(p.numel() for p in model.parameters())
@@ -263,6 +268,13 @@ if __name__ == "__main__":
     ap.add_argument("--eval-every", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--data", default=str(REPO / "data" / "train_tokens_v4_128.npy"))
+    ap.add_argument("--val-data", default=None, help="explicit held-out .npy (else first --val-frac of --data)")
+    ap.add_argument("--tokenizer", default=None, help="tokenizer json (else tokenizer/bpe_tokenizer.json)")
+    ap.add_argument("--d-model", type=int, default=1024)
+    ap.add_argument("--n-layers", type=int, default=10)
+    ap.add_argument("--n-heads", type=int, default=16)
+    ap.add_argument("--d-ff", type=int, default=None, help="SwiGLU hidden size (default 4*d_model rounded)")
+    ap.add_argument("--max-seq-len", type=int, default=256, help="RoPE/context budget (>= --seq-len)")
     ap.add_argument("--tag", default="mdlm_v5")
     args = ap.parse_args()
 

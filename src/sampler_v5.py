@@ -24,7 +24,7 @@ Schedule, timestep convention (t = fraction still masked) and the cosine
 unmasking curve are identical to v4 so only the above differ.
 """
 import math
-from typing import List, Optional, Union
+from typing import List, Optional, Tuple, Union
 import torch
 import torch.nn.functional as F
 
@@ -42,7 +42,10 @@ def sample_full_parallel_v5(
     sampled_confidence: bool = False,
     ban_specials: bool = True,
     return_ids: bool = False,
-):
+    return_full: bool = False,
+) -> Union[List[str], List[Tuple[str, List[int]]], Tuple[List, "torch.Tensor"]]:
+    """return_full=True -> (results, full) where full is the raw [n_samples, seq_len] tensor BEFORE the
+    <eos> truncation, so callers can count samples that produced <eos> (the text/ids are cut at <eos>)."""
     if device is None:
         device = next(model.parameters()).device
     model.eval()
@@ -104,4 +107,4 @@ def sample_full_parallel_v5(
             tail = tail[: tail.index(tokenizer.eos_id)]
         text = tokenizer.decode(ids[:prompt_len] + tail)
         results.append(text if not return_ids else (text, ids[:prompt_len] + tail))
-    return results
+    return (results, full) if return_full else results
