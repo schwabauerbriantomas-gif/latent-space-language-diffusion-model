@@ -31,6 +31,7 @@ ap.add_argument("--tag", default="v4t"); ap.add_argument("--out", default="")
 ap.add_argument("--save", default=""); ap.add_argument("--load", default="")
 ap.add_argument("--verbose", action="store_true")
 ap.add_argument("--chunk", type=int, default=125)
+ap.add_argument("--path-w", type=float, default=0.0, help="weight of the summed per-frame cost along the chunk: tie-breaker that prefers arriving early and not detouring (0 = off, the original planner)")
 ap.add_argument("--score", default="argmax", choices=["argmax", "exp"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
 ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
@@ -216,7 +217,7 @@ def decode_ar(m, seq, lay, h0=0):
     EXP = args.score == "exp"
     if seq.shape[0] > args.chunk:
         parts = [decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
-        return (torch.cat([q[0] for q in parts]), torch.cat([q[1] for q in parts])) if EXP else torch.cat(parts)
+        return (torch.cat([q[0] for q in parts]), torch.cat([q[1] for q in parts]), torch.cat([q[2] for q in parts])) if EXP else torch.cat(parts)
     seq = seq.clone(); p_last = None
     for h in range(h0, lay.H):
         mp = (lay.fidx == lay.ctx_f + h)[None, :].expand_as(seq).clone()
@@ -239,9 +240,12 @@ def decode_ar(m, seq, lay, h0=0):
         logits = F.linear(hh.float(), m.token_emb.weight.float())
         for tok in BAN: logits[..., tok] = float("-inf")
         seq = torch.where(mp, logits.argmax(-1), seq)
-        if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of the scored frame
-            pr = logits[:, lay.frame_slice(h)].float().softmax(-1)[..., AGENT]; p_last = pr / pr.sum(-1, keepdim=True).clamp_min(1e-9)
-    return (seq, p_last) if EXP else seq
+        if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of every decoded frame
+            p_frames = []
+            for kk in range(h0, lay.H):
+                pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]; p_frames.append(pr / pr.sum(-1, keepdim=True).clamp_min(1e-9))
+            p_frames = torch.stack(p_frames, 1); p_last = p_frames[:, -1]
+    return (seq, p_last, p_frames) if EXP else seq
 
 def frame_cost_exp(p_agent, dist_goal):
     """Expected BFS-to-goal over the model's distribution of the agent cell (p_agent: [n, 64], rows sum to 1)."""
@@ -261,12 +265,12 @@ def time_one(m):
     def tm(label, fn):
         torch.cuda.synchronize(); t0 = time.time(); out = fn(); torch.cuda.synchronize(); print(f"  {label}: {time.time()-t0:.2f}s", flush=True); return out
     seq1 = tm("build1", lambda: build_batch(ctx, CANDS, lay1))
-    dec1 = tm("decode1 (125 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq1, lay1))
+    dec1 = tm("decode1 (125 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq1, lay1)); dec1 = dec1[0] if isinstance(dec1, tuple) else dec1
     cost1 = tm("cost1", lambda: frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal))
     top = cost1.topk(args.k_top, largest=False)
     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)
     seq2 = tm("build2", lambda: build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref))
-    dec2 = tm("decode2 (375 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq2, lay2, h0=args.H))
+    dec2 = tm("decode2 (375 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq2, lay2, h0=args.H)); dec2 = dec2[0] if isinstance(dec2, tuple) else dec2
     tm("cost2", lambda: frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0))
 
 def run_policy(variant, m, cfgs):
@@ -287,8 +291,10 @@ def run_policy(variant, m, cfgs):
             ctx = seq_from(ctx_frames, ctx_acts)
             seq1 = build_batch(ctx, CANDS, lay1)
             dec1 = decode_ar(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * (args.rounds_ar + 1)
-            if args.score == "exp": dec1, p1 = dec1
+            if args.score == "exp": dec1, p1, pf1 = dec1
             cost1 = frame_cost_exp(p1, dist_goal) if args.score == "exp" else frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
+            if args.path_w > 0:   # summed cost along the chunk: prefers trajectories that get close early and stay (breaks the detour ties)
+                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if args.score == "exp" else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(args.H)))
             if variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
@@ -299,8 +305,11 @@ def run_policy(variant, m, cfgs):
                     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
                 seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
                 dec2 = decode_ar(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * (args.rounds_ar + 1)
-                if args.score == "exp": dec2, p2 = dec2
-                cost2 = (frame_cost_exp(p2, dist_goal) if args.score == "exp" else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
+                if args.score == "exp": dec2, p2, pf2 = dec2
+                base2 = frame_cost_exp(p2, dist_goal) if args.score == "exp" else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)
+                if args.path_w > 0:
+                    base2 = base2 + args.path_w * (sum(frame_cost_exp(pf2[:, k], dist_goal) for k in range(pf2.shape[1])) if args.score == "exp" else sum(frame_cost(dec2[:, lay2.frame_slice(k)], dist_goal) for k in range(lay2.H - H2, lay2.H)))
+                cost2 = base2 + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // CANDS.shape[0]]); i2 = best % CANDS.shape[0]
                 a = int(CANDS[i1, 0].item())                       # execute the FIRST action of the level-1 chunk (t+1), not of the t+4 chunk
                 subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))  # BFS(current) - BFS(imagined t+H): gain the planner EXPECTS in H steps (> H = over-optimistic imagination)
@@ -317,7 +326,7 @@ def run_policy(variant, m, cfgs):
             print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
         b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)")
         per_bucket.setdefault(b, []).append(reached)
-    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score,
+    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score, "path_w": args.path_w,
            "success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
            "fwd_per_step": round(n_fwd / sum(steps_used), 1),
            "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}

@@ -1,0 +1,134 @@
+{
+ "args": {
+  "variants": "jepa_hier_latent,jepa_hier2_latent,jepa_hier_sym,jepa_hier_sym_exp,jepa_hier2_sym_exp,jepa_flat_sym_exp,jepa_flat_latent",
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "tag": "jepa_hier2",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_hier.pt",
+  "load": "",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "anneal_frac": 0.3
+ },
+ "loss_L1": [
+  2.6792,
+  1.0695,
+  0.6338,
+  0.5394,
+  0.4646,
+  0.4661
+ ],
+ "loss_L2": [
+  5.3644,
+  4.8677,
+  4.6918,
+  4.325,
+  4.6473,
+  4.7812
+ ],
+ "params": {
+  "E": 955648,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "heldout_imagination_L2": [
+  0.365,
+  0.275
+ ],
+ "jepa_hier_latent": {
+  "variant": "jepa_hier_latent",
+  "success": 0.08,
+  "mean_steps": 23.2,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 37.7,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "1/60",
+   "short(<=4)": "7/27"
+  }
+ },
+ "jepa_hier2_latent": {
+  "variant": "jepa_hier2_latent",
+  "success": 0.18,
+  "mean_steps": 21.2,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 37.8,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "7/60",
+   "short(<=4)": "11/27"
+  }
+ },
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.44,
+  "mean_steps": 16.6,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 18.5,
+  "by_bucket": {
+   "long(>=10)": "6/13",
+   "mid(5-9)": "22/60",
+   "short(<=4)": "16/27"
+  },
+  "mean_subgoal_gain_bfs": 1.899
+ },
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.3,
+  "mean_steps": 19.1,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 19.5,
+  "by_bucket": {
+   "long(>=10)": "3/13",
+   "mid(5-9)": "15/60",
+   "short(<=4)": "12/27"
+  },
+  "mean_subgoal_gain_bfs": 1.952
+ },
+ "jepa_hier2_sym_exp": {
+  "variant": "jepa_hier2_sym_exp",
+  "success": 0.41,
+  "mean_steps": 17.3,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 16.9,
+  "by_bucket": {
+   "long(>=10)": "4/13",
+   "mid(5-9)": "25/60",
+   "short(<=4)": "12/27"
+  },
+  "mean_subgoal_gain_bfs": 1.996
+ },
+ "jepa_flat_sym_exp": {
+  "variant": "jepa_flat_sym_exp",
+  "success": 0.43,
+  "mean_steps": 16.9,
+  "fwd_per_step": 4.0,
+  "ms_per_step": 14.9,
+  "by_bucket": {
+   "long(>=10)": "5/13",
+   "mid(5-9)": "25/60",
+   "short(<=4)": "13/27"
+  },
+  "mean_subgoal_gain_bfs": 2.008
+ },
+ "jepa_flat_latent": {
+  "variant": "jepa_flat_latent",
+  "success": 0.14,
+  "mean_steps": 22.0,
+  "fwd_per_step": 4.0,
+  "ms_per_step": 23.5,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "4/60",
+   "short(<=4)": "10/27"
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "args": {
+  "variants": "jepa_hier_latent,jepa_hier2_latent,jepa_hier_sym,jepa_hier_sym_exp,jepa_hier2_sym_exp,jepa_flat_latent",
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "tag": "jepa_hier",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj_hier.pt",
+  "load": "",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "anneal": 0.3
+ },
+ "params": 955648,
+ "loss_s1": [
+  4.1406,
+  2.5355,
+  2.0647,
+  1.7822,
+  0.8294,
+  0.7883
+ ],
+ "loss_s2": [
+  4.2893,
+  3.1325,
+  2.1323,
+  1.4612,
+  1.1619,
+  0.6671
+ ],
+ "jepa_hier_latent": {
+  "variant": "jepa_hier_latent",
+  "success": 0.02,
+  "mean_steps": 24.6,
+  "fwd_per_step": 2.0,
+  "ms_per_step": 84.3,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "1/60",
+   "short(<=4)": "1/27"
+  }
+ },
+ "jepa_hier2_latent": {
+  "variant": "jepa_hier2_latent",
+  "success": 0.02,
+  "mean_steps": 24.6,
+  "fwd_per_step": 2.0,
+  "ms_per_step": 83.4,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "1/60",
+   "short(<=4)": "1/27"
+  }
+ },
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.02,
+  "mean_steps": 24.6,
+  "fwd_per_step": 2.0,
+  "ms_per_step": 62.5,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "0/60",
+   "short(<=4)": "2/27"
+  }
+ },
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.03,
+  "mean_steps": 24.3,
+  "fwd_per_step": 2.0,
+  "ms_per_step": 61.6,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "0/60",
+   "short(<=4)": "3/27"
+  }
+ },
+ "jepa_hier2_sym_exp": {
+  "variant": "jepa_hier2_sym_exp",
+  "success": 0.04,
+  "mean_steps": 24.1,
+  "fwd_per_step": 2.0,
+  "ms_per_step": 61.7,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "0/60",
+   "short(<=4)": "4/27"
+  }
+ },
+ "jepa_flat_latent": {
+  "variant": "jepa_flat_latent",
+  "success": 0.02,
+  "mean_steps": 24.6,
+  "fwd_per_step": 1.0,
+  "ms_per_step": 24.7,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "1/60",
+   "short(<=4)": "1/27"
+  }
+ }
+}

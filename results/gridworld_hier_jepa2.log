@@ -1,0 +1,27 @@
+training JEPA level 1 (stride 1, 3000 steps)...
+  jepa2(s1) step 500 loss 2.6792 probe-acc@1 0.797
+  jepa2(s1) step 1000 loss 1.0695 probe-acc@1 1.000
+  jepa2(s1) step 1500 loss 0.6338 probe-acc@1 1.000
+  jepa2(s1) step 2000 loss 0.5394 probe-acc@1 1.000
+  jepa2(s1) step 2500 loss 0.4646 probe-acc@1 1.000
+  jepa2(s1) step 3000 loss 0.4661 probe-acc@1 1.000
+  done in 197s
+training JEPA level 2 (stride 2, 3000 steps)...
+  jepa2(s2) step 500 loss 5.3644 probe-acc@1 0.266
+  jepa2(s2) step 1000 loss 4.8677 probe-acc@1 0.406
+  jepa2(s2) step 1500 loss 4.6918 probe-acc@1 0.438
+  jepa2(s2) step 2000 loss 4.3250 probe-acc@1 0.391
+  jepa2(s2) step 2500 loss 4.6473 probe-acc@1 0.375
+  jepa2(s2) step 3000 loss 4.7812 probe-acc@1 0.391
+  done in 200s
+saved /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_hier.pt
+held-out imagination (stride 1, t+1..t+4, agent cell): [1.0, 1.0, 1.0, 1.0]
+held-out imagination (stride 2, t+2..t+4): [0.365, 0.275]
+jepa_hier_latent {"variant": "jepa_hier_latent", "success": 0.08, "mean_steps": 23.2, "fwd_per_step": 10.0, "ms_per_step": 37.7, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "1/60", "short(<=4)": "7/27"}}
+jepa_hier2_latent {"variant": "jepa_hier2_latent", "success": 0.18, "mean_steps": 21.2, "fwd_per_step": 10.0, "ms_per_step": 37.8, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "7/60", "short(<=4)": "11/27"}}
+jepa_hier_sym {"variant": "jepa_hier_sym", "success": 0.44, "mean_steps": 16.6, "fwd_per_step": 10.0, "ms_per_step": 18.5, "by_bucket": {"long(>=10)": "6/13", "mid(5-9)": "22/60", "short(<=4)": "16/27"}, "mean_subgoal_gain_bfs": 1.899}
+jepa_hier_sym_exp {"variant": "jepa_hier_sym_exp", "success": 0.3, "mean_steps": 19.1, "fwd_per_step": 10.0, "ms_per_step": 19.5, "by_bucket": {"long(>=10)": "3/13", "mid(5-9)": "15/60", "short(<=4)": "12/27"}, "mean_subgoal_gain_bfs": 1.952}
+jepa_hier2_sym_exp {"variant": "jepa_hier2_sym_exp", "success": 0.41, "mean_steps": 17.3, "fwd_per_step": 10.0, "ms_per_step": 16.9, "by_bucket": {"long(>=10)": "4/13", "mid(5-9)": "25/60", "short(<=4)": "12/27"}, "mean_subgoal_gain_bfs": 1.996}
+jepa_flat_sym_exp {"variant": "jepa_flat_sym_exp", "success": 0.43, "mean_steps": 16.9, "fwd_per_step": 4.0, "ms_per_step": 14.9, "by_bucket": {"long(>=10)": "5/13", "mid(5-9)": "25/60", "short(<=4)": "13/27"}, "mean_subgoal_gain_bfs": 2.008}
+jepa_flat_latent {"variant": "jepa_flat_latent", "success": 0.14, "mean_steps": 22.0, "fwd_per_step": 4.0, "ms_per_step": 23.5, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "4/60", "short(<=4)": "10/27"}}
+wrote /mnt/d/latent-space-language-diffusion-model/results/gridworld_hier_jepa_hier2.json

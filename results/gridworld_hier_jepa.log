@@ -1,0 +1,24 @@
+training jepa stride 1 (3000 steps)...
+  jepa(s1) step 500 loss 4.1406 mse 0.0161 probe-acc 0.047
+  jepa(s1) step 1000 loss 2.5355 mse 0.1509 probe-acc 0.203
+  jepa(s1) step 1500 loss 2.0647 mse 0.1583 probe-acc 0.281
+  jepa(s1) step 2000 loss 1.7822 mse 0.1379 probe-acc 0.438
+  jepa(s1) step 2500 loss 0.8294 mse 0.2278 probe-acc 0.875
+  jepa(s1) step 3000 loss 0.7883 mse 0.2642 probe-acc 0.828
+  done in 174s
+training jepa stride 2 (3000 steps)...
+  jepa(s2) step 500 loss 4.2893 mse 0.0108 probe-acc 0.000
+  jepa(s2) step 1000 loss 3.1325 mse 0.1317 probe-acc 0.156
+  jepa(s2) step 1500 loss 2.1323 mse 0.1986 probe-acc 0.391
+  jepa(s2) step 2000 loss 1.4612 mse 0.2178 probe-acc 0.609
+  jepa(s2) step 2500 loss 1.1619 mse 0.1948 probe-acc 0.719
+  jepa(s2) step 3000 loss 0.6671 mse 0.2817 probe-acc 0.969
+  done in 168s
+saved /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj_hier.pt
+jepa_hier_latent {"variant": "jepa_hier_latent", "success": 0.02, "mean_steps": 24.6, "fwd_per_step": 2.0, "ms_per_step": 84.3, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "1/60", "short(<=4)": "1/27"}}
+jepa_hier2_latent {"variant": "jepa_hier2_latent", "success": 0.02, "mean_steps": 24.6, "fwd_per_step": 2.0, "ms_per_step": 83.4, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "1/60", "short(<=4)": "1/27"}}
+jepa_hier_sym {"variant": "jepa_hier_sym", "success": 0.02, "mean_steps": 24.6, "fwd_per_step": 2.0, "ms_per_step": 62.5, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "0/60", "short(<=4)": "2/27"}}
+jepa_hier_sym_exp {"variant": "jepa_hier_sym_exp", "success": 0.03, "mean_steps": 24.3, "fwd_per_step": 2.0, "ms_per_step": 61.6, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "0/60", "short(<=4)": "3/27"}}
+jepa_hier2_sym_exp {"variant": "jepa_hier2_sym_exp", "success": 0.04, "mean_steps": 24.1, "fwd_per_step": 2.0, "ms_per_step": 61.7, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "0/60", "short(<=4)": "4/27"}}
+jepa_flat_latent {"variant": "jepa_flat_latent", "success": 0.02, "mean_steps": 24.6, "fwd_per_step": 1.0, "ms_per_step": 24.7, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "1/60", "short(<=4)": "1/27"}}
+wrote /mnt/d/latent-space-language-diffusion-model/results/gridworld_hier_jepa_hier.json
