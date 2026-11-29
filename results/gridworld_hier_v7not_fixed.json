@@ -1,0 +1,36 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 100,
+  "budget": 25,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": true,
+  "tag": "v7not_fixed",
+  "out": "",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_v7not.pt",
+  "verbose": false,
+  "chunk": 125,
+  "time_one": false
+ },
+ "bfs_oracle_mean_steps": 6.4,
+ "hier": {
+  "success": 0.06,
+  "mean_steps": 24.1,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "2/60",
+   "short(<=4)": "4/27"
+  },
+  "mean_subgoal_gain_bfs": 0.424,
+  "eval_s": 4236
+ }
+}

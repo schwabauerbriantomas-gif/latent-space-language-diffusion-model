@@ -1,0 +1,23 @@
+{
+ "ts_train_mdlm": {
+  "final_step": 20000,
+  "final_ce": 1.5312,
+  "best_ce": 1.4705,
+  "best_step": 17000,
+  "delta_vs_v4_final": 0.0
+ },
+ "ts_v7_notT": {
+  "final_step": 20000,
+  "final_ce": 1.5827,
+  "best_ce": 1.5411,
+  "best_step": 15000,
+  "delta_vs_v4_final": 0.0515000000000001
+ },
+ "ts_v7_elbo": {
+  "final_step": 20000,
+  "final_ce": 1.9603,
+  "best_ce": 1.6728,
+  "best_step": 9000,
+  "delta_vs_v4_final": 0.42910000000000004
+ }
+}

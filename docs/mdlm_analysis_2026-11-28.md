@@ -231,3 +231,35 @@ forma estable, y `ELBO_hat` con grilla/trapezoide recorta la cola. La ley dice p
 
 Qué NO prueba esto: que el modelo entrenado alcance el óptimo (Law A es sobre el denoiser óptimo; el 29M usa t como knob de
 entropía porque está subentrenado/parametrizado para eso), ni la equivalencia ELBO_hat ≈ NELBO (sigue sin verificarse).
+
+## 9. Leyes aplicadas: modelo v7 sin t, kernels Triton del ELBO exacto, y world model jerárquico (29-nov)
+
+### 9.1 Ley A como arquitectura, Ley B como kernel (TinyStories, recipe de §3, 20K pasos, 655M tokens, 28.8M, seed 42)
+
+- `src/mdlm_v7.py`: v4 sin el camino t→AdaLN (recibe t y lo ignora); presupuesto liberado → 12 capas en vez de 8 (28.85M vs 28.86M).
+- `src/loss_kernels.py`: kernels Triton `mask_and_weight` (máscara k/T + peso T/k en una pasada) y `weighted_ce` (CE ponderada con log-sum-exp online; backward fusionado). Validación vs eager: error forward ≤ 6e-6, backward ≤ 6e-11; 1.38× en la op. Sobre un batch real: E[w·1{mask}] = 1.028 ± 0.016 (Lean: 1), E[w²·1{mask}] = 6.18 ± 1.10 (Lean: H_T = 7.485, T = 1000).
+- `scripts/train_v7.py` (`--loss mean|elbo --kernel triton|torch`); `scripts/eval_stories.py` carga v7.
+
+| run | objetivo | best val CE@0.5 | final | PPL (best) |
+|---|---|---|---|---|
+| v4 (8L, con t) | CE media (surrogate) | **1.4705** | 1.5312 | 4.4 |
+| v7 sin t (12L) | CE media | 1.5411 | 1.5827 | 4.7 |
+| v7 sin t (12L) | ELBO exacto (Ley B, Triton) | 1.6728 | 1.9603 | 5.3 |
+
+Lectura: a este presupuesto la Ley A no es receta de mejora (−0.05/−0.07 nats) y el estimador exacto del ELBO arranca más lento (Var = H_T − 1 ≈ 6.5 por token, §8): −0.13 nats vs la misma arquitectura con CE media. Las leyes describen el óptimo; no lo alcanzan 29M parámetros en 655M tokens. Curvas: `docs/laws_v7_curves.png` (`scripts/plot_laws_curves.py`). Video: `scripts/laws_video.py`.
+
+### 9.2 Objetivo "lo mismo que H-JEPA pero con MDLM": planificador jerárquico en FourRoom (`scripts/gridworld_hier.py`)
+
+World model de §7 (MDLM 0.9M, vocab 15, 3.000 pasos; secuencia = frames de 64 tokens precedidos por su acción). Nivel 1 = 125 chunks de 3 acciones decodificados frame a frame (ctx 3 frames), costo = BFS al goal del frame t+3; nivel 2 = los k=3 mejores se extienden con 125 chunks más, con los frames decodificados de t+1..t+3 commiteados como contexto; score = BFS(t+6) + 0.3·BFS(t+3); se ejecuta la 1ª acción del chunk de nivel 1 y se replanifica. 100 configs seed 123, budget 25, distractor que se teletransporta.
+
+| variante (mismo world model con t) | éxito | corto ≤4 | medio 5-9 | largo ≥10 | pasos | forwards/decisión |
+|---|---|---|---|---|---|---|
+| plano ctx5 (protocolo §7) | 30 % | 13/27 | 16/60 | 1/13 | 19.7 | 1.875 |
+| plano ctx3 | 30 % | 14/27 | 14/60 | 2/13 | 20.3 | 1.875 |
+| **jerárquico ctx3 + t+6** | **57 %** | **23/27** | **30/60** | **4/13** | 15.1 | 7.500 |
+
+- Jerárquico con el world model **sin t** (Ley A): 6 % (plano sin t 4 %; imaginación a 3 pasos 11.5 % vs 32.6 % con t) → la Ley A no transfiere a este world model a 3.000 pasos.
+- Ganancia imaginada promedio = 4.2 BFS en 3 pasos (imposible: máx. 3) → el nivel 1 es sobre-optimista; el planner gana comparando 375 trayectorias entre sí, no por precisión absoluta.
+- Error corregido durante la medición: la primera versión de `run_policy` ejecutaba la 1ª acción del chunk de nivel 2 (t+4) → 4 %; el video (`scripts/gridworld_hier_video.py`) usaba la rama correcta. Registro el 4 % como bug, no como resultado.
+- Patrón consistente con H-JEPA (AntMaze plano 18 % → jerárquico 73 %) con el MDLM como simulador; el cuello sigue siendo la imaginación (33 % a 3 pasos), que el nivel 2 hereda.
+- Optimización de las ventanas de contexto imaginarias (k, peso del subgoal, ctx, largo de la extensión H2, commitear solo el subgoal, rounds): `scripts/gwh_sweep.sh` → `results/gridworld_hier_s*.json`.

@@ -1,0 +1,256 @@
+======================================================================
+TRAINING MDLM (train_v7) — recipe ts_v7_elbo
+======================================================================
+{'epochs': 3, 'max_steps': 20000, 'batch_size': 128, 'accum': 1, 'lr': 0.0003, 'seq_len': 256, 'dropout': 0.0, 't_dist': 'uniform', 'mask_specials': True, 'mask_pad_input': True, 'no_wd_1d': True, 'no_compile': False, 'compile_mode': 'default', 'checkpointing': False, 'val_frac': 0.05, 'eval_t': 0.5, 'eval_every': 1000, 'seed': 42, 'data': '/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_train_256.npy', 'val_data': '/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_valid_256.npy', 'tokenizer': 'tokenizer/bpe_tokenizer_stories_4096.json', 'd_model': 512, 'n_layers': 12, 'n_heads': 8, 'd_ff': 768, 'arch': 'v7', 'time_cond': False, 'loss': 'elbo', 'kernel': 'triton', 'T': 1000, 'max_seq_len': 256, 'tag': 'ts_v7_elbo'}
+  Data: /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_train_256.npy -> 2,998,743 windows x 256
+  Held-out: /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ts_valid_256.npy (30,363 windows, disjoint file)
+  arch=v7 time_cond=False loss=elbo kernel=triton T=1000
+  Model: 28,848,640 (28.8M) dropout=0.0
+  Epochs: 3, micro-batch: 128, accum: 1 -> opt steps: 20,000 (epoch = 23,427)
+  torch.compile (default) ...
+    compiled in 31s
+  AdamW groups: decay=28,835,840 nodecay=12,800
+  protect_ids (train) = [0]  t-dist = uniform
+  [04:21:04 E1 O100] loss=4.8900 avg=5.0859 lr=1.91e-05 0.49 opt/s 16,196 tok/s VRAM=6.5GB
+  [04:21:29 E1 O200] loss=4.4269 avg=4.7697 lr=3.96e-05 0.88 opt/s 28,813 tok/s VRAM=6.5GB
+  [04:21:53 E1 O300] loss=4.0419 avg=4.5550 lr=7.15e-05 1.19 opt/s 39,074 tok/s VRAM=6.5GB
+  [04:22:17 E1 O400] loss=3.7686 avg=4.4016 lr=1.12e-04 1.45 opt/s 47,602 tok/s VRAM=6.6GB
+  [04:22:41 E1 O500] loss=3.2168 avg=4.2282 lr=1.56e-04 1.67 opt/s 54,814 tok/s VRAM=6.6GB
+  [04:23:04 E1 O600] loss=2.9855 avg=4.0466 lr=2.01e-04 1.86 opt/s 60,945 tok/s VRAM=6.6GB
+  [04:23:30 E1 O700] loss=2.6365 avg=3.8703 lr=2.41e-04 2.01 opt/s 65,939 tok/s VRAM=6.6GB
+  [04:23:53 E1 O800] loss=2.5514 avg=3.7139 lr=2.73e-04 2.15 opt/s 70,565 tok/s VRAM=6.6GB
+  [04:24:17 E1 O900] loss=2.3968 avg=3.5771 lr=2.93e-04 2.28 opt/s 74,668 tok/s VRAM=6.6GB
+  [04:24:40 E1 O1,000] loss=2.3552 avg=3.4561 lr=3.00e-04 2.39 opt/s 78,300 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=3.6255 PPL=37.5 (step 1,000)
+      [0] ". You we are good?" their mom and play with their toys.
+      [1] . Once upon, time, there was a big flower. The ball had a big noise and could not play. was.. The ball wanted to play the ball with the ball
+  [04:25:27 E1 O1,100] loss=2.2683 avg=3.3524 lr=3.00e-04 2.36 opt/s 77,455 tok/s VRAM=6.6GB
+  [04:25:51 E1 O1,200] loss=2.2690 avg=3.2595 lr=3.00e-04 2.45 opt/s 80,409 tok/s VRAM=6.6GB
+  [04:26:14 E1 O1,300] loss=2.1853 avg=3.1751 lr=3.00e-04 2.54 opt/s 83,105 tok/s VRAM=6.6GB
+  [04:26:38 E1 O1,400] loss=2.1410 avg=3.1009 lr=3.00e-04 2.61 opt/s 85,543 tok/s VRAM=6.6GB
+  [04:27:03 E1 O1,500] loss=2.1145 avg=3.0348 lr=2.99e-04 2.67 opt/s 87,535 tok/s VRAM=6.6GB
+  [04:27:27 E1 O1,600] loss=2.0522 avg=2.9735 lr=2.99e-04 2.73 opt/s 89,599 tok/s VRAM=6.6GB
+  [04:27:50 E1 O1,700] loss=2.0897 avg=2.9174 lr=2.99e-04 2.79 opt/s 91,531 tok/s VRAM=6.6GB
+  [04:28:14 E1 O1,800] loss=1.8247 avg=2.8667 lr=2.99e-04 2.85 opt/s 93,289 tok/s VRAM=6.6GB
+  [04:28:39 E1 O1,900] loss=1.8938 avg=2.8187 lr=2.98e-04 2.89 opt/s 94,698 tok/s VRAM=6.6GB
+  [04:29:03 E1 O2,000] loss=2.0326 avg=2.7740 lr=2.98e-04 2.94 opt/s 96,229 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=2.6177 PPL=13.7 (step 2,000)
+      [0] , One. day a little girl named Tim saw a big play in a park. They had a great time a fun. They had to play with the with park. Tim had a gre
+      [1] the Once day, a, there was a little cat in a cat. The cat had a friend. The cat was and. and the cat was every day They.
+  [04:29:31 E1 O2,100] loss=1.8416 avg=2.7325 lr=2.98e-04 2.96 opt/s 97,035 tok/s VRAM=6.6GB
+  [04:29:54 E1 O2,200] loss=1.7763 avg=2.6931 lr=2.97e-04 3.00 opt/s 98,387 tok/s VRAM=6.6GB
+  [04:30:18 E1 O2,300] loss=1.7946 avg=2.6565 lr=2.97e-04 3.04 opt/s 99,655 tok/s VRAM=6.6GB
+  [04:30:43 E1 O2,400] loss=1.7253 avg=2.6226 lr=2.96e-04 3.07 opt/s 100,614 tok/s VRAM=6.6GB
+  [04:31:07 E1 O2,500] loss=1.8507 avg=2.5901 lr=2.95e-04 3.10 opt/s 101,739 tok/s VRAM=6.6GB
+  [04:31:30 E1 O2,600] loss=1.8948 avg=2.5598 lr=2.95e-04 3.14 opt/s 102,799 tok/s VRAM=6.6GB
+  [04:31:54 E1 O2,700] loss=1.8278 avg=2.5309 lr=2.94e-04 3.17 opt/s 103,800 tok/s VRAM=6.6GB
+  [04:32:18 E1 O2,800] loss=1.8426 avg=2.5042 lr=2.93e-04 3.20 opt/s 104,745 tok/s VRAM=6.6GB
+  [04:32:43 E1 O2,900] loss=1.8485 avg=2.4779 lr=2.93e-04 3.22 opt/s 105,436 tok/s VRAM=6.6GB
+  [04:33:06 E1 O3,000] loss=1.9094 avg=2.4526 lr=2.92e-04 3.24 opt/s 106,297 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=2.2844 PPL=9.8 (step 3,000)
+      [0] a Once upon a time, there was a big dog named Max. He lived a big dog with his mom..
+      [1] and looked up at their friends.
+  [04:33:35 E1 O3,100] loss=1.5594 avg=2.4290 lr=2.91e-04 3.25 opt/s 106,587 tok/s VRAM=6.6GB
+  [04:33:58 E1 O3,200] loss=1.6319 avg=2.4061 lr=2.90e-04 3.28 opt/s 107,375 tok/s VRAM=6.6GB
+  [04:34:22 E1 O3,300] loss=1.6452 avg=2.3842 lr=2.89e-04 3.30 opt/s 108,107 tok/s VRAM=6.6GB
+  [04:34:47 E1 O3,400] loss=1.6934 avg=2.3636 lr=2.88e-04 3.32 opt/s 108,647 tok/s VRAM=6.6GB
+  [04:35:11 E1 O3,500] loss=1.4533 avg=2.3438 lr=2.87e-04 3.34 opt/s 109,321 tok/s VRAM=6.6GB
+  [04:35:34 E1 O3,600] loss=1.6084 avg=2.3246 lr=2.86e-04 3.36 opt/s 109,961 tok/s VRAM=6.6GB
+  [04:35:58 E1 O3,700] loss=1.6485 avg=2.3066 lr=2.85e-04 3.37 opt/s 110,574 tok/s VRAM=6.6GB
+  [04:36:22 E1 O3,800] loss=1.4719 avg=2.2891 lr=2.84e-04 3.39 opt/s 111,168 tok/s VRAM=6.6GB
+  [04:36:47 E1 O3,900] loss=1.5972 avg=2.2725 lr=2.83e-04 3.40 opt/s 111,559 tok/s VRAM=6.6GB
+  [04:37:11 E1 O4,000] loss=1.4980 avg=2.2560 lr=2.82e-04 3.42 opt/s 112,116 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.9979 PPL=7.4 (step 4,000)
+      [0] and dream. They forgot about the dream and the dream and many. They dream of dream of dream. Buts a good dream. They learned a lesson.
+      [1] Can I play with?". They say. "Yes, we can play together." They plays and laugh. They have fun. They roll happy.. They roll them again. They 
+  [04:37:39 E1 O4,100] loss=1.4003 avg=2.2404 lr=2.81e-04 3.42 opt/s 112,175 tok/s VRAM=6.6GB
+  [04:38:03 E1 O4,200] loss=1.7402 avg=2.2249 lr=2.79e-04 3.44 opt/s 112,691 tok/s VRAM=6.6GB
+  [04:38:27 E1 O4,300] loss=1.4587 avg=2.2102 lr=2.78e-04 3.45 opt/s 113,176 tok/s VRAM=6.6GB
+  [04:38:52 E1 O4,400] loss=1.4729 avg=2.1962 lr=2.77e-04 3.46 opt/s 113,505 tok/s VRAM=6.6GB
+  [04:39:15 E1 O4,500] loss=1.6562 avg=2.1828 lr=2.76e-04 3.48 opt/s 113,974 tok/s VRAM=6.6GB
+  [04:39:39 E1 O4,600] loss=1.3261 avg=2.1695 lr=2.74e-04 3.49 opt/s 114,420 tok/s VRAM=6.6GB
+  [04:40:03 E1 O4,700] loss=1.6952 avg=2.1566 lr=2.73e-04 3.50 opt/s 114,842 tok/s VRAM=6.6GB
+  [04:40:28 E1 O4,800] loss=1.6132 avg=2.1444 lr=2.71e-04 3.51 opt/s 115,109 tok/s VRAM=6.6GB
+  [04:40:52 E1 O4,900] loss=1.5576 avg=2.1323 lr=2.70e-04 3.53 opt/s 115,512 tok/s VRAM=6.6GB
+  [04:41:15 E1 O5,000] loss=1.7328 avg=2.1204 lr=2.68e-04 3.54 opt/s 115,896 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.8509 PPL=6.4 (step 5,000)
+      [0] girl. The girl was very and proud. She was glad she could have her. She wished she would stay and wait for her.
+      [1] . "Thank's welcome," Tom. "You are very kind and kind," Tom said. They smiled and kissed each They had a good day.
+  [04:41:43 E1 O5,100] loss=1.4137 avg=2.1089 lr=2.67e-04 3.54 opt/s 115,910 tok/s VRAM=6.6GB
+  [04:42:07 E1 O5,200] loss=1.6652 avg=2.0981 lr=2.65e-04 3.55 opt/s 116,287 tok/s VRAM=6.6GB
+  [04:42:30 E1 O5,300] loss=1.2698 avg=2.0875 lr=2.64e-04 3.56 opt/s 116,654 tok/s VRAM=6.6GB
+  [04:42:56 E1 O5,400] loss=1.5841 avg=2.0773 lr=2.62e-04 3.57 opt/s 116,864 tok/s VRAM=6.6GB
+  [04:43:19 E1 O5,500] loss=1.5843 avg=2.0672 lr=2.60e-04 3.58 opt/s 117,222 tok/s VRAM=6.6GB
+  [04:43:43 E1 O5,600] loss=1.5313 avg=2.0575 lr=2.59e-04 3.59 opt/s 117,548 tok/s VRAM=6.6GB
+  [04:44:06 E1 O5,700] loss=1.5760 avg=2.0480 lr=2.57e-04 3.60 opt/s 117,867 tok/s VRAM=6.6GB
+  [04:44:32 E1 O5,800] loss=1.7844 avg=2.0386 lr=2.55e-04 3.60 opt/s 118,054 tok/s VRAM=6.6GB
+  [04:44:55 E1 O5,900] loss=1.5318 avg=2.0296 lr=2.53e-04 3.61 opt/s 118,359 tok/s VRAM=6.6GB
+  [04:45:19 E1 O6,000] loss=1.4809 avg=2.0208 lr=2.52e-04 3.62 opt/s 118,651 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.7643 PPL=5.8 (step 6,000)
+      [0] and she to play too.." They grown-up over and smiled. They were happy and.. the town was the best to have a friend day.
+      [1] was curious and curious.
+  [04:45:47 E1 O6,100] loss=1.3927 avg=2.0121 lr=2.50e-04 3.62 opt/s 118,597 tok/s VRAM=6.6GB
+  [04:46:11 E1 O6,200] loss=1.2610 avg=2.0034 lr=2.48e-04 3.63 opt/s 118,883 tok/s VRAM=6.6GB
+  [04:46:36 E1 O6,300] loss=1.5211 avg=1.9955 lr=2.46e-04 3.63 opt/s 119,048 tok/s VRAM=6.6GB
+  [04:46:59 E1 O6,400] loss=1.5658 avg=1.9876 lr=2.44e-04 3.64 opt/s 119,318 tok/s VRAM=6.6GB
+  [04:47:23 E1 O6,500] loss=1.6577 avg=1.9799 lr=2.42e-04 3.65 opt/s 119,580 tok/s VRAM=6.6GB
+  [04:47:46 E1 O6,600] loss=1.7440 avg=1.9721 lr=2.40e-04 3.66 opt/s 119,833 tok/s VRAM=6.6GB
+  [04:48:10 E1 O6,700] loss=1.5248 avg=1.9647 lr=2.38e-04 3.66 opt/s 120,076 tok/s VRAM=6.6GB
+  [04:48:35 E1 O6,800] loss=1.3754 avg=1.9572 lr=2.36e-04 3.67 opt/s 120,198 tok/s VRAM=6.6GB
+  [04:48:59 E1 O6,900] loss=1.6041 avg=1.9503 lr=2.34e-04 3.68 opt/s 120,443 tok/s VRAM=6.6GB
+  [04:49:22 E1 O7,000] loss=1.3520 avg=1.9432 lr=2.32e-04 3.68 opt/s 120,673 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.6948 PPL=5.4 (step 7,000)
+      [0] . They say sorry. They say sorry. They say sorry to Mom.. They decide to play with the toys.
+      [1] , after day and They were best friends.
+  [04:49:51 E1 O7,100] loss=1.5328 avg=1.9364 lr=2.30e-04 3.68 opt/s 120,615 tok/s VRAM=6.6GB
+  [04:50:14 E1 O7,200] loss=1.2098 avg=1.9295 lr=2.28e-04 3.69 opt/s 120,832 tok/s VRAM=6.6GB
+  [04:50:39 E1 O7,300] loss=1.4054 avg=1.9230 lr=2.26e-04 3.69 opt/s 120,948 tok/s VRAM=6.6GB
+  [04:51:03 E1 O7,400] loss=1.4486 avg=1.9161 lr=2.24e-04 3.70 opt/s 121,156 tok/s VRAM=6.6GB
+  [04:51:27 E1 O7,500] loss=1.4473 avg=1.9096 lr=2.21e-04 3.70 opt/s 121,359 tok/s VRAM=6.6GB
+  [04:51:50 E1 O7,600] loss=1.3745 avg=1.9036 lr=2.19e-04 3.71 opt/s 121,561 tok/s VRAM=6.6GB
+  [04:52:16 E1 O7,700] loss=1.3052 avg=1.8974 lr=2.17e-04 3.71 opt/s 121,639 tok/s VRAM=6.6GB
+  [04:52:40 E1 O7,800] loss=1.3354 avg=1.8914 lr=2.15e-04 3.72 opt/s 121,833 tok/s VRAM=6.6GB
+  [04:53:03 E1 O7,900] loss=1.4260 avg=1.8856 lr=2.12e-04 3.72 opt/s 122,021 tok/s VRAM=6.6GB
+  [04:53:27 E1 O8,000] loss=1.5697 avg=1.8799 lr=2.10e-04 3.73 opt/s 122,215 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.6911 PPL=5.4 (step 8,000)
+      [0] . The story is that being kind to others can make things come into
+      [1] the cat. They cried.
+  [04:53:55 E1 O8,100] loss=1.4073 avg=1.8740 lr=2.08e-04 3.73 opt/s 122,136 tok/s VRAM=6.6GB
+  [04:54:18 E1 O8,200] loss=1.4980 avg=1.8686 lr=2.06e-04 3.73 opt/s 122,313 tok/s VRAM=6.6GB
+  [04:54:44 E1 O8,300] loss=1.2846 avg=1.8630 lr=2.03e-04 3.74 opt/s 122,394 tok/s VRAM=6.6GB
+  [04:55:07 E1 O8,400] loss=1.4074 avg=1.8576 lr=2.01e-04 3.74 opt/s 122,575 tok/s VRAM=6.6GB
+  [04:55:31 E1 O8,500] loss=1.4479 avg=1.8524 lr=1.99e-04 3.75 opt/s 122,747 tok/s VRAM=6.6GB
+  [04:55:55 E1 O8,600] loss=1.4769 avg=1.8471 lr=1.96e-04 3.75 opt/s 122,905 tok/s VRAM=6.6GB
+  [04:56:20 E1 O8,700] loss=1.2996 avg=1.8422 lr=1.94e-04 3.75 opt/s 122,978 tok/s VRAM=6.6GB
+  [04:56:44 E1 O8,800] loss=1.4205 avg=1.8371 lr=1.92e-04 3.76 opt/s 123,131 tok/s VRAM=6.6GB
+  [04:57:07 E1 O8,900] loss=1.2969 avg=1.8321 lr=1.89e-04 3.76 opt/s 123,289 tok/s VRAM=6.6GB
+  [04:57:31 E1 O9,000] loss=1.3671 avg=1.8272 lr=1.87e-04 3.77 opt/s 123,449 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.6728 PPL=5.3 (step 9,000)
+      [0] and hug.. They tell not Mom about the. They are ours..
+      [1] like a super,oo. They are was brave... They are brave and brave. They have each other.
+  [04:57:59 E1 O9,100] loss=1.4023 avg=1.8224 lr=1.84e-04 3.76 opt/s 123,358 tok/s VRAM=6.6GB
+  [04:58:24 E1 O9,200] loss=1.2530 avg=1.8176 lr=1.82e-04 3.77 opt/s 123,418 tok/s VRAM=6.6GB
+  [04:58:48 E1 O9,300] loss=1.3611 avg=1.8131 lr=1.80e-04 3.77 opt/s 123,568 tok/s VRAM=6.6GB
+  [04:59:11 E1 O9,400] loss=1.3944 avg=1.8085 lr=1.77e-04 3.78 opt/s 123,714 tok/s VRAM=6.6GB
+  [04:59:35 E1 O9,500] loss=1.2364 avg=1.8040 lr=1.75e-04 3.78 opt/s 123,856 tok/s VRAM=6.6GB
+  [04:59:59 E1 O9,600] loss=1.4693 avg=1.7993 lr=1.72e-04 3.78 opt/s 123,995 tok/s VRAM=6.6GB
+  [05:00:24 E1 O9,700] loss=1.4639 avg=1.7951 lr=1.70e-04 3.79 opt/s 124,043 tok/s VRAM=6.6GB
+  [05:00:48 E1 O9,800] loss=1.3657 avg=1.7910 lr=1.67e-04 3.79 opt/s 124,172 tok/s VRAM=6.6GB
+  [05:01:11 E1 O9,900] loss=1.5426 avg=1.7868 lr=1.65e-04 3.79 opt/s 124,310 tok/s VRAM=6.6GB
+  [05:01:35 E1 O10,000] loss=1.3426 avg=1.7826 lr=1.62e-04 3.80 opt/s 124,440 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.6991 PPL=5.5 (step 10,000)
+  [05:02:00 E1 O10,100] loss=1.3348 avg=1.7784 lr=1.60e-04 3.80 opt/s 124,482 tok/s VRAM=6.6GB
+  [05:02:26 E1 O10,200] loss=1.2617 avg=1.7742 lr=1.57e-04 3.80 opt/s 124,529 tok/s VRAM=6.6GB
+  [05:02:49 E1 O10,300] loss=1.3391 avg=1.7704 lr=1.55e-04 3.80 opt/s 124,644 tok/s VRAM=6.6GB
+  [05:03:13 E1 O10,400] loss=1.3684 avg=1.7664 lr=1.52e-04 3.81 opt/s 124,759 tok/s VRAM=6.6GB
+  [05:03:37 E1 O10,500] loss=1.0905 avg=1.7627 lr=1.50e-04 3.81 opt/s 124,874 tok/s VRAM=6.6GB
+  [05:04:02 E1 O10,600] loss=1.2654 avg=1.7590 lr=1.47e-04 3.81 opt/s 124,914 tok/s VRAM=6.6GB
+  [05:04:26 E1 O10,700] loss=1.3696 avg=1.7551 lr=1.45e-04 3.82 opt/s 125,029 tok/s VRAM=6.6GB
+  [05:04:50 E1 O10,800] loss=1.2613 avg=1.7514 lr=1.43e-04 3.82 opt/s 125,137 tok/s VRAM=6.6GB
+  [05:05:13 E1 O10,900] loss=1.3889 avg=1.7477 lr=1.40e-04 3.82 opt/s 125,248 tok/s VRAM=6.6GB
+  [05:05:34 E1 O11,000] loss=1.1982 avg=1.7441 lr=1.38e-04 3.83 opt/s 125,496 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.7226 PPL=5.6 (step 11,000)
+  [05:05:49 E1 O11,100] loss=1.2036 avg=1.7404 lr=1.35e-04 3.84 opt/s 125,969 tok/s VRAM=6.6GB
+  [05:06:05 E1 O11,200] loss=1.3671 avg=1.7368 lr=1.33e-04 3.86 opt/s 126,406 tok/s VRAM=6.6GB
+  [05:06:19 E1 O11,300] loss=1.4998 avg=1.7333 lr=1.30e-04 3.87 opt/s 126,913 tok/s VRAM=6.6GB
+  [05:06:35 E1 O11,400] loss=1.3596 avg=1.7300 lr=1.28e-04 3.89 opt/s 127,341 tok/s VRAM=6.6GB
+  [05:06:55 E1 O11,500] loss=1.3314 avg=1.7266 lr=1.25e-04 3.89 opt/s 127,583 tok/s VRAM=6.6GB
+  [05:07:19 E1 O11,600] loss=1.2588 avg=1.7231 lr=1.23e-04 3.90 opt/s 127,675 tok/s VRAM=6.6GB
+  [05:07:42 E1 O11,700] loss=1.2396 avg=1.7197 lr=1.20e-04 3.90 opt/s 127,765 tok/s VRAM=6.6GB
+  [05:08:08 E1 O11,800] loss=1.3149 avg=1.7166 lr=1.18e-04 3.90 opt/s 127,777 tok/s VRAM=6.6GB
+  [05:08:31 E1 O11,900] loss=1.4181 avg=1.7134 lr=1.16e-04 3.90 opt/s 127,868 tok/s VRAM=6.6GB
+  [05:08:55 E1 O12,000] loss=1.2196 avg=1.7103 lr=1.13e-04 3.90 opt/s 127,959 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.7553 PPL=5.8 (step 12,000)
+  [05:09:20 E1 O12,100] loss=1.3879 avg=1.7072 lr=1.11e-04 3.91 opt/s 127,980 tok/s VRAM=6.6GB
+  [05:09:43 E1 O12,200] loss=1.2042 avg=1.7040 lr=1.08e-04 3.91 opt/s 128,060 tok/s VRAM=6.6GB
+  [05:10:09 E1 O12,300] loss=1.3140 avg=1.7010 lr=1.06e-04 3.91 opt/s 128,073 tok/s VRAM=6.6GB
+  [05:10:32 E1 O12,400] loss=1.2712 avg=1.6979 lr=1.04e-04 3.91 opt/s 128,148 tok/s VRAM=6.6GB
+  [05:10:56 E1 O12,500] loss=1.1552 avg=1.6948 lr=1.01e-04 3.91 opt/s 128,225 tok/s VRAM=6.6GB
+  [05:11:20 E1 O12,600] loss=1.4008 avg=1.6920 lr=9.89e-05 3.92 opt/s 128,304 tok/s VRAM=6.6GB
+  [05:11:43 E1 O12,700] loss=1.3218 avg=1.6891 lr=9.66e-05 3.92 opt/s 128,386 tok/s VRAM=6.6GB
+  [05:12:08 E1 O12,800] loss=1.3085 avg=1.6862 lr=9.43e-05 3.92 opt/s 128,393 tok/s VRAM=6.6GB
+  [05:12:32 E1 O12,900] loss=1.2146 avg=1.6833 lr=9.20e-05 3.92 opt/s 128,478 tok/s VRAM=6.6GB
+  [05:12:55 E1 O13,000] loss=1.5127 avg=1.6804 lr=8.97e-05 3.92 opt/s 128,559 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.8884 PPL=6.6 (step 13,000)
+  [05:13:20 E1 O13,100] loss=1.2968 avg=1.6777 lr=8.75e-05 3.92 opt/s 128,567 tok/s VRAM=6.6GB
+  [05:13:46 E1 O13,200] loss=1.3857 avg=1.6750 lr=8.52e-05 3.92 opt/s 128,577 tok/s VRAM=6.6GB
+  [05:14:09 E1 O13,300] loss=1.2445 avg=1.6723 lr=8.30e-05 3.93 opt/s 128,647 tok/s VRAM=6.6GB
+  [05:14:33 E1 O13,400] loss=1.2297 avg=1.6695 lr=8.08e-05 3.93 opt/s 128,713 tok/s VRAM=6.6GB
+  [05:14:57 E1 O13,500] loss=1.5004 avg=1.6668 lr=7.86e-05 3.93 opt/s 128,787 tok/s VRAM=6.6GB
+  [05:15:20 E1 O13,600] loss=1.2191 avg=1.6641 lr=7.64e-05 3.93 opt/s 128,858 tok/s VRAM=6.6GB
+  [05:15:45 E1 O13,700] loss=1.2173 avg=1.6615 lr=7.43e-05 3.93 opt/s 128,864 tok/s VRAM=6.6GB
+  [05:16:09 E1 O13,800] loss=1.5410 avg=1.6590 lr=7.21e-05 3.93 opt/s 128,931 tok/s VRAM=6.6GB
+  [05:16:32 E1 O13,900] loss=1.2955 avg=1.6562 lr=7.00e-05 3.94 opt/s 129,003 tok/s VRAM=6.6GB
+  [05:16:56 E1 O14,000] loss=1.3063 avg=1.6535 lr=6.79e-05 3.94 opt/s 129,072 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.8456 PPL=6.3 (step 14,000)
+  [05:17:21 E1 O14,100] loss=1.2923 avg=1.6511 lr=6.59e-05 3.94 opt/s 129,073 tok/s VRAM=6.6GB
+  [05:17:47 E1 O14,200] loss=1.3101 avg=1.6486 lr=6.38e-05 3.94 opt/s 129,077 tok/s VRAM=6.6GB
+  [05:18:10 E1 O14,300] loss=1.3116 avg=1.6463 lr=6.18e-05 3.94 opt/s 129,141 tok/s VRAM=6.6GB
+  [05:18:34 E1 O14,400] loss=1.2008 avg=1.6438 lr=5.98e-05 3.94 opt/s 129,209 tok/s VRAM=6.6GB
+  [05:18:57 E1 O14,500] loss=1.2116 avg=1.6414 lr=5.78e-05 3.95 opt/s 129,276 tok/s VRAM=6.6GB
+  [05:19:22 E1 O14,600] loss=1.1517 avg=1.6389 lr=5.59e-05 3.95 opt/s 129,278 tok/s VRAM=6.6GB
+  [05:19:46 E1 O14,700] loss=1.1520 avg=1.6366 lr=5.40e-05 3.95 opt/s 129,340 tok/s VRAM=6.6GB
+  [05:20:10 E1 O14,800] loss=1.3273 avg=1.6343 lr=5.21e-05 3.95 opt/s 129,397 tok/s VRAM=6.6GB
+  [05:20:33 E1 O14,900] loss=1.2369 avg=1.6320 lr=5.02e-05 3.95 opt/s 129,463 tok/s VRAM=6.6GB
+  [05:20:56 E1 O15,000] loss=1.2944 avg=1.6296 lr=4.84e-05 3.95 opt/s 129,526 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.8941 PPL=6.6 (step 15,000)
+  [05:21:24 E1 O15,100] loss=1.2019 avg=1.6274 lr=4.66e-05 3.95 opt/s 129,465 tok/s VRAM=6.6GB
+  [05:21:47 E1 O15,200] loss=1.3086 avg=1.6251 lr=4.48e-05 3.95 opt/s 129,524 tok/s VRAM=6.6GB
+  [05:22:10 E1 O15,300] loss=1.2332 avg=1.6228 lr=4.30e-05 3.95 opt/s 129,587 tok/s VRAM=6.6GB
+  [05:22:34 E1 O15,400] loss=1.1985 avg=1.6206 lr=4.13e-05 3.96 opt/s 129,651 tok/s VRAM=6.6GB
+  [05:22:57 E1 O15,500] loss=1.2879 avg=1.6186 lr=3.96e-05 3.96 opt/s 129,709 tok/s VRAM=6.6GB
+  [05:23:23 E1 O15,600] loss=1.2193 avg=1.6164 lr=3.80e-05 3.96 opt/s 129,703 tok/s VRAM=6.6GB
+  [05:23:46 E1 O15,700] loss=1.0805 avg=1.6143 lr=3.63e-05 3.96 opt/s 129,758 tok/s VRAM=6.6GB
+  [05:24:10 E1 O15,800] loss=1.3522 avg=1.6122 lr=3.47e-05 3.96 opt/s 129,814 tok/s VRAM=6.6GB
+  [05:24:33 E1 O15,900] loss=1.1061 avg=1.6101 lr=3.32e-05 3.96 opt/s 129,868 tok/s VRAM=6.6GB
+  [05:24:59 E1 O16,000] loss=1.4584 avg=1.6080 lr=3.16e-05 3.96 opt/s 129,863 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.9810 PPL=7.2 (step 16,000)
+  [05:25:24 E1 O16,100] loss=1.1777 avg=1.6059 lr=3.01e-05 3.96 opt/s 129,860 tok/s VRAM=6.6GB
+  [05:25:48 E1 O16,200] loss=1.2197 avg=1.6039 lr=2.86e-05 3.96 opt/s 129,912 tok/s VRAM=6.6GB
+  [05:26:11 E1 O16,300] loss=1.0782 avg=1.6019 lr=2.72e-05 3.97 opt/s 129,970 tok/s VRAM=6.6GB
+  [05:26:35 E1 O16,400] loss=1.3159 avg=1.5998 lr=2.58e-05 3.97 opt/s 130,028 tok/s VRAM=6.6GB
+  [05:27:00 E1 O16,500] loss=1.1262 avg=1.5978 lr=2.44e-05 3.97 opt/s 130,023 tok/s VRAM=6.6GB
+  [05:27:23 E1 O16,600] loss=1.3598 avg=1.5958 lr=2.31e-05 3.97 opt/s 130,076 tok/s VRAM=6.6GB
+  [05:27:47 E1 O16,700] loss=1.2916 avg=1.5938 lr=2.18e-05 3.97 opt/s 130,129 tok/s VRAM=6.6GB
+  [05:28:10 E1 O16,800] loss=1.1612 avg=1.5919 lr=2.05e-05 3.97 opt/s 130,183 tok/s VRAM=6.6GB
+  [05:28:36 E1 O16,900] loss=1.2559 avg=1.5900 lr=1.93e-05 3.97 opt/s 130,176 tok/s VRAM=6.6GB
+  [05:28:59 E1 O17,000] loss=1.1994 avg=1.5882 lr=1.81e-05 3.97 opt/s 130,228 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.9581 PPL=7.1 (step 17,000)
+  [05:29:24 E1 O17,100] loss=1.2646 avg=1.5863 lr=1.69e-05 3.97 opt/s 130,229 tok/s VRAM=6.6GB
+  [05:29:48 E1 O17,200] loss=1.2030 avg=1.5844 lr=1.58e-05 3.98 opt/s 130,278 tok/s VRAM=6.6GB
+  [05:30:11 E1 O17,300] loss=1.3070 avg=1.5826 lr=1.47e-05 3.98 opt/s 130,328 tok/s VRAM=6.6GB
+  [05:30:37 E1 O17,400] loss=1.2523 avg=1.5807 lr=1.36e-05 3.98 opt/s 130,323 tok/s VRAM=6.6GB
+  [05:31:00 E1 O17,500] loss=1.2400 avg=1.5790 lr=1.26e-05 3.98 opt/s 130,371 tok/s VRAM=6.6GB
+  [05:31:24 E1 O17,600] loss=1.1311 avg=1.5773 lr=1.16e-05 3.98 opt/s 130,420 tok/s VRAM=6.6GB
+  [05:31:47 E1 O17,700] loss=1.1451 avg=1.5754 lr=1.07e-05 3.98 opt/s 130,466 tok/s VRAM=6.6GB
+  [05:32:11 E1 O17,800] loss=1.1651 avg=1.5738 lr=9.81e-06 3.98 opt/s 130,515 tok/s VRAM=6.6GB
+  [05:32:36 E1 O17,900] loss=1.4130 avg=1.5721 lr=8.94e-06 3.98 opt/s 130,513 tok/s VRAM=6.6GB
+  [05:32:59 E1 O18,000] loss=1.1739 avg=1.5704 lr=8.12e-06 3.98 opt/s 130,559 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.9627 PPL=7.1 (step 18,000)
+  [05:33:24 E1 O18,100] loss=1.4474 avg=1.5687 lr=7.34e-06 3.98 opt/s 130,558 tok/s VRAM=6.6GB
+  [05:33:48 E1 O18,200] loss=1.3479 avg=1.5671 lr=6.59e-06 3.99 opt/s 130,606 tok/s VRAM=6.6GB
+  [05:34:11 E1 O18,300] loss=1.2005 avg=1.5655 lr=5.88e-06 3.99 opt/s 130,656 tok/s VRAM=6.6GB
+  [05:34:36 E1 O18,400] loss=1.3888 avg=1.5637 lr=5.21e-06 3.99 opt/s 130,650 tok/s VRAM=6.6GB
+  [05:35:00 E1 O18,500] loss=1.1327 avg=1.5621 lr=4.59e-06 3.99 opt/s 130,699 tok/s VRAM=6.6GB
+  [05:35:23 E1 O18,600] loss=1.0913 avg=1.5605 lr=4.00e-06 3.99 opt/s 130,745 tok/s VRAM=6.6GB
+  [05:35:47 E1 O18,700] loss=1.0434 avg=1.5588 lr=3.45e-06 3.99 opt/s 130,787 tok/s VRAM=6.6GB
+  [05:36:12 E1 O18,800] loss=1.3341 avg=1.5573 lr=2.94e-06 3.99 opt/s 130,774 tok/s VRAM=6.6GB
+  [05:36:36 E1 O18,900] loss=1.2716 avg=1.5558 lr=2.47e-06 3.99 opt/s 130,817 tok/s VRAM=6.6GB
+  [05:45:00 E1 O19,000] loss=1.3209 avg=1.5542 lr=2.04e-06 3.63 opt/s 118,857 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.9569 PPL=7.1 (step 19,000)
+  [05:48:42 E1 O19,100] loss=1.2617 avg=1.5528 lr=1.66e-06 3.50 opt/s 114,619 tok/s VRAM=6.6GB
+  [05:52:25 E1 O19,200] loss=1.2392 avg=1.5513 lr=1.31e-06 3.38 opt/s 110,696 tok/s VRAM=6.6GB
+  [05:55:18 E1 O19,300] loss=1.4528 avg=1.5498 lr=1.00e-06 3.30 opt/s 107,998 tok/s VRAM=6.6GB
+  [05:56:50 E1 O19,400] loss=1.0325 avg=1.5482 lr=7.36e-07 3.26 opt/s 106,862 tok/s VRAM=6.6GB
+  [05:58:22 E1 O19,500] loss=1.1325 avg=1.5468 lr=5.11e-07 3.23 opt/s 105,787 tok/s VRAM=6.6GB
+  [05:59:43 E1 O19,600] loss=1.1654 avg=1.5454 lr=3.28e-07 3.20 opt/s 104,928 tok/s VRAM=6.6GB
+  [06:01:15 E1 O19,700] loss=1.1006 avg=1.5440 lr=1.84e-07 3.17 opt/s 103,897 tok/s VRAM=6.6GB
+  [06:02:48 E1 O19,800] loss=1.4383 avg=1.5427 lr=8.24e-08 3.14 opt/s 102,879 tok/s VRAM=6.6GB
+  [06:04:48 E1 O19,900] loss=1.2621 avg=1.5413 lr=2.13e-08 3.10 opt/s 101,475 tok/s VRAM=6.6GB
+  [06:13:34 E1 O20,000] loss=1.2890 avg=1.5399 lr=1.20e-09 2.88 opt/s 94,259 tok/s VRAM=6.6GB
+    -> val CE@t=0.5=1.9603 PPL=7.1 (step 20,000)
+
+======================================================================
+DONE ts_v7_elbo: 116.4 min, 20,000 opt steps, best val CE 1.6728 (PPL 5.3), peak VRAM 6.6 GB
+/home/schwabauer/.hermes/tools/python-3.14.7+20260901-linux-x64/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-01ma89iw'}
+  warnings.warn(

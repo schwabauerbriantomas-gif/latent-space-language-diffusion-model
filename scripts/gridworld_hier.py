@@ -31,6 +31,9 @@ ap.add_argument("--tag", default="v4t"); ap.add_argument("--out", default="")
 ap.add_argument("--save", default=""); ap.add_argument("--load", default="")
 ap.add_argument("--verbose", action="store_true")
 ap.add_argument("--chunk", type=int, default=125)
+ap.add_argument("--ctx-f", type=int, default=3, help="real frames of context (2..5)")
+ap.add_argument("--H2", type=int, default=0, help="level-2 extension length in frames (0 = same as --H)")
+ap.add_argument("--commit", default="all", choices=["all", "final"], help="what level 2 sees of the level-1 chunk: all decoded frames or only the subgoal (t+H) frame")
 ap.add_argument("--time-one", action="store_true", help="time one hierarchical decision stage by stage and exit")
 args = ap.parse_args()
 torch.manual_seed(args.seed)
@@ -226,8 +229,9 @@ def time_one(m):
     tm("cost2", lambda: frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0))
 
 def run_policy(variant, m, cfgs):
-    ctx_f = 5 if variant == "flat_c5" else 3
-    lay1 = Layout(ctx_f, args.H); lay2 = Layout(ctx_f, 2 * args.H)
+    ctx_f = 5 if variant == "flat_c5" else args.ctx_f
+    H2 = args.H2 or args.H
+    lay1 = Layout(ctx_f, args.H); lay2 = Layout(ctx_f + (args.commit == "final"), args.H + H2 - (args.H if args.commit == "final" else 0))
     n_fwd = 0; succ = 0; steps_used = []; per_bucket = {}; subgoal_gain = []
     for (start, goal) in cfgs:
         tc = time.time()
@@ -246,12 +250,17 @@ def run_policy(variant, m, cfgs):
             if variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
-                pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
+                if args.commit == "final":   # keep ctx + [action, subgoal frame t+H]; the intermediate imagined frames are dropped
+                    sl = slice(lay1.ctx_len + (args.H - 1) * 65, lay1.ctx_len + args.H * 65)
+                    pref = torch.cat([dec1[:, :lay1.ctx_len], dec1[:, sl]], 1)[top.indices].repeat_interleave(CANDS.shape[0], 0)
+                else:
+                    pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
                 seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
-                dec2 = decode_ar(m, seq2, lay2, h0=args.H); n_fwd += seq2.shape[0] * args.H * (args.rounds_ar + 1)
-                cost2 = frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
-                best = int(cost2.argmin().item()); a = int(CANDS[best % CANDS.shape[0], 0].item())
-                subgoal_gain.append(float(cost1.min() - cost2.view(args.k_top, -1)[:, 0].min()))
+                dec2 = decode_ar(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * (args.rounds_ar + 1)
+                cost2 = frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
+                best = int(cost2.argmin().item()); i1 = int(top.indices[best // CANDS.shape[0]]); i2 = best % CANDS.shape[0]
+                a = int(CANDS[i1, 0].item())                       # execute the FIRST action of the level-1 chunk (t+1), not of the t+4 chunk
+                subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))  # BFS(current) - BFS(imagined t+H): gain the planner EXPECTS in H steps (> H = over-optimistic imagination)
             else:
                 a = int(CANDS[cost1.argmin().item(), 0].item())
             acts.append(a); pos = move(pos, a)
@@ -265,7 +274,8 @@ def run_policy(variant, m, cfgs):
             print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
         b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)")
         per_bucket.setdefault(b, []).append(reached)
-    res = {"success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
+    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar,
+           "success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
            "fwd_per_step": round(n_fwd / sum(steps_used), 1),
            "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}
     if subgoal_gain:
