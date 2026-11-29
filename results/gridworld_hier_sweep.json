@@ -1,0 +1,182 @@
+[
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.5,
+  "mean_steps": 16.9,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "14/27",
+   "short(<=4)": "5/7"
+  },
+  "mean_subgoal_gain_bfs": 4.246,
+  "eval_s": 751,
+  "tag": "s0_base"
+ },
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 1,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.25,
+  "mean_steps": 22.0,
+  "fwd_per_step": 3750.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "8/27",
+   "short(<=4)": "1/7"
+  },
+  "mean_subgoal_gain_bfs": 4.24,
+  "eval_s": 474,
+  "tag": "s1_k1"
+ },
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 5,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.35,
+  "mean_steps": 19.9,
+  "fwd_per_step": 11250.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "8/27",
+   "short(<=4)": "5/7"
+  },
+  "mean_subgoal_gain_bfs": 3.996,
+  "eval_s": 1339,
+  "tag": "s2_k5"
+ },
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.0,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.5,
+  "mean_steps": 16.9,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "14/27",
+   "short(<=4)": "5/7"
+  },
+  "mean_subgoal_gain_bfs": 4.246,
+  "eval_s": 746,
+  "tag": "s3_w0"
+ },
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 1.0,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.5,
+  "mean_steps": 16.9,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "14/27",
+   "short(<=4)": "5/7"
+  },
+  "mean_subgoal_gain_bfs": 4.249,
+  "eval_s": 743,
+  "tag": "s4_w1"
+ },
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 5,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "final",
+  "rounds_ar": 4,
+  "success": 0.5,
+  "mean_steps": 16.9,
+  "fwd_per_step": 11250.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "15/27",
+   "short(<=4)": "4/7"
+  },
+  "mean_subgoal_gain_bfs": 4.176,
+  "eval_s": 1136,
+  "tag": "s5_final5"
+ },
+ {
+  "ctx_f": 2,
+  "H": 3,
+  "H2": 6,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "final",
+  "rounds_ar": 4,
+  "success": 0.4,
+  "mean_steps": 18.6,
+  "fwd_per_step": 13125.0,
+  "by_bucket": {
+   "long(>=10)": "0/6",
+   "mid(5-9)": "12/27",
+   "short(<=4)": "4/7"
+  },
+  "mean_subgoal_gain_bfs": 3.876,
+  "eval_s": 1459,
+  "tag": "s6_ctx2_final6"
+ },
+ {
+  "ctx_f": 2,
+  "H": 3,
+  "H2": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.375,
+  "mean_steps": 18.7,
+  "fwd_per_step": 9375.0,
+  "by_bucket": {
+   "long(>=10)": "0/6",
+   "mid(5-9)": "11/27",
+   "short(<=4)": "4/7"
+  },
+  "mean_subgoal_gain_bfs": 4.188,
+  "eval_s": 1032,
+  "tag": "s7_ctx2_h4"
+ },
+ {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 2,
+  "success": 0.4,
+  "mean_steps": 18.1,
+  "fwd_per_step": 4500.0,
+  "by_bucket": {
+   "long(>=10)": "0/6",
+   "mid(5-9)": "14/27",
+   "short(<=4)": "2/7"
+  },
+  "mean_subgoal_gain_bfs": 4.37,
+  "eval_s": 487,
+  "tag": "s8_r2"
+ }
+]

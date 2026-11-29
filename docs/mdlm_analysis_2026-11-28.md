@@ -263,3 +263,26 @@ World model de §7 (MDLM 0.9M, vocab 15, 3.000 pasos; secuencia = frames de 64 t
 - Error corregido durante la medición: la primera versión de `run_policy` ejecutaba la 1ª acción del chunk de nivel 2 (t+4) → 4 %; el video (`scripts/gridworld_hier_video.py`) usaba la rama correcta. Registro el 4 % como bug, no como resultado.
 - Patrón consistente con H-JEPA (AntMaze plano 18 % → jerárquico 73 %) con el MDLM como simulador; el cuello sigue siendo la imaginación (33 % a 3 pasos), que el nivel 2 hereda.
 - Optimización de las ventanas de contexto imaginarias (k, peso del subgoal, ctx, largo de la extensión H2, commitear solo el subgoal, rounds): `scripts/gwh_sweep.sh` → `results/gridworld_hier_s*.json`.
+
+### 9.3 Barrido de las ventanas de contexto imaginarias (`scripts/gwh_sweep.sh`, `results/gridworld_hier_sweep.json`)
+
+Mismo world model (v4 con t, 3.000 pasos), 40 configs (seed 123: 7 cortas / 27 medias / 6 largas), budget 25, sin reentrenar. n = 40 → sd binomial ≈ 8 puntos: solo k=1 (25 %) y k=5 (35 %) se separan de la base más allá del ruido.
+
+| setting | k | w | commit / H2 | ctx | rounds | éxito | corto | medio | largo | pasos | fwd/decisión |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 3 | 0.3 | all / 3 | 3 | 4 | **50 %** | 5/7 | 14/27 | 1/6 | 16.9 | 7.500 |
+| k=1 | 1 | 0.3 | all / 3 | 3 | 4 | 25 % | 1/7 | 8/27 | 1/6 | 22.0 | 3.750 |
+| k=5 | 5 | 0.3 | all / 3 | 3 | 4 | 35 % | 5/7 | 8/27 | 1/6 | 19.9 | 11.250 |
+| w=0 | 3 | 0 | all / 3 | 3 | 4 | 50 % | 5/7 | 14/27 | 1/6 | 16.9 | 7.500 |
+| w=1 | 3 | 1.0 | all / 3 | 3 | 4 | 50 % | 5/7 | 14/27 | 1/6 | 16.9 | 7.500 |
+| solo subgoal, horizonte 8 | 3 | 0.3 | final / 5 | 3 | 4 | 50 % | 4/7 | 15/27 | 1/6 | 16.9 | 11.250 |
+| ctx 2, todo, horizonte 7 | 3 | 0.3 | all / 4 | 2 | 4 | 37.5 % | 4/7 | 11/27 | 0/6 | 18.7 | 9.375 |
+| ctx 2, solo subgoal, horizonte 9 | 3 | 0.3 | final / 6 | 2 | 4 | 40 % | 4/7 | 12/27 | 0/6 | 18.6 | 13.125 |
+| rounds 2 | 3 | 0.3 | all / 3 | 3 | 2 | 40 % | 2/7 | 14/27 | 0/6 | 18.1 | 4.500 |
+
+Lectura:
+1. **La ganancia está en k=3 y nowhere else**: extender 1 solo candidato (k=1) cae a la mitad (la extensión a t+6 no corrige al nivel 1 si no hay con qué comparar); extender 5 empeora (35 %) — con un simulador que acierta 33 %, más candidatos = más chances de que una alucinación con BFS(t+6) bajo gane el argmin (sesgo del máximo de estimadores ruidosos). El óptimo es angosto y está en la base.
+2. El peso del subgoal es **irrelevante** (w = 0, 0.3 y 1.0 dan decisiones idénticas): el mejor t+6 casi siempre cuelga del mejor t+3.
+3. Mirar más lejos no ayuda: horizonte 8 (solo subgoal) empata la base con 1.5× el costo; ctx 2 + horizonte 7/9 pierde (37-40 %) — bajar el contexto real a 2 frames daña más de lo que gana la extensión.
+4. Rounds de unmasking 2 → 40 % (los frames imaginados pierden calidad); el costo de 4 rounds se paga.
+5. La ganancia imaginada sigue en 4-4.4 BFS por 3 pasos (imposible): el techo es la precisión del simulador, no la ventana. Siguiente palanca: reducir el sesgo optimista del argmin (varias imaginaciones estocásticas por chunk y promediar el BFS = costo esperado en vez de mínimo), o mejorar el world model.

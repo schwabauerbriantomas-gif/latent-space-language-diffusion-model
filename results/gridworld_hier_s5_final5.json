@@ -1,0 +1,46 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 40,
+  "budget": 25,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "s5_final5",
+  "out": "",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_v4t.pt",
+  "verbose": false,
+  "chunk": 125,
+  "ctx_f": 3,
+  "H2": 5,
+  "commit": "final",
+  "time_one": false
+ },
+ "bfs_oracle_mean_steps": 6.9,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 5,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "final",
+  "rounds_ar": 4,
+  "success": 0.5,
+  "mean_steps": 16.9,
+  "fwd_per_step": 11250.0,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "15/27",
+   "short(<=4)": "4/7"
+  },
+  "mean_subgoal_gain_bfs": 4.176,
+  "eval_s": 1136
+ }
+}

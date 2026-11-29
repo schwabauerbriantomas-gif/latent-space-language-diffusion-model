@@ -13,7 +13,7 @@ while IFS='|' read -r tag opts; do
   $PY -u scripts/gridworld_hier.py --load "$MODEL" --configs $N --budget 25 --variants hier --tag "$tag" $opts > results/gridworld_hier_$tag.log 2>&1
   echo "exit $? $(grep -E 'hier \{' results/gridworld_hier_$tag.log | tail -1 | cut -c1-240)"
 done <<EOF
-s0_base|--
+s0_base|
 s1_k1|--k-top 1
 s8_r2|--rounds-ar 2
 s3_w0|--subgoal-w 0
