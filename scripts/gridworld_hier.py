@@ -31,6 +31,11 @@ ap.add_argument("--tag", default="v4t"); ap.add_argument("--out", default="")
 ap.add_argument("--save", default=""); ap.add_argument("--load", default="")
 ap.add_argument("--verbose", action="store_true")
 ap.add_argument("--chunk", type=int, default=125)
+ap.add_argument("--score", default="argmax", choices=["argmax", "exp"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
+ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
+ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
+ap.add_argument("--anneal", type=float, default=0.0, help="linear LR decay to 0 over the last fraction of steps (0 = constant LR, original)")
+ap.add_argument("--dyn-w", type=float, default=1.0, help="loss weight of the AGENT cell relative to the other cells (the distractor is partly random: weighting it x10 hurt, see C_dynw10)")
 ap.add_argument("--ctx-f", type=int, default=3, help="real frames of context (2..5)")
 ap.add_argument("--H2", type=int, default=0, help="level-2 extension length in frames (0 = same as --H)")
 ap.add_argument("--commit", default="all", choices=["all", "final"], help="what level 2 sees of the level-1 chunk: all decoded frames or only the subgoal (t+H) frame")
@@ -94,7 +99,7 @@ def seq_from(frames, acts):
     return out
 
 # ---------------------------------------------------------------- data (8-frame trajectories -> 519 tokens)
-T = 8; LEN = T * G * G + (T - 1)
+T = args.T; LEN = T * G * G + (T - 1)
 fidx = np.full(LEN, -1)
 for i in range(T):
     fidx[i * 65:i * 65 + 64] = i
@@ -120,17 +125,34 @@ def optimizer(m):
     return torch.optim.AdamW([{"params": dec, "weight_decay": 0.01}, {"params": nodec, "weight_decay": 0.0}], lr=3e-4)
 
 def train_mdlm(m, steps):
-    opt = optimizer(m); g = torch.Generator(device=DEV).manual_seed(1); hist = []
+    opt = optimizer(m); g = torch.Generator(device=DEV).manual_seed(1); hist = []; base_lr = 3e-4
+    fr = (FIDX_T[None, :] - 4)
     for step in range(1, steps + 1):
         idx = torch.randint(0, X.shape[0], (args.bs,), device=DEV, generator=g); x = X[idx]
-        t = torch.rand(args.bs, 1, device=DEV, generator=g)
-        mp = (torch.rand(x.shape, device=DEV, generator=g) < t) & FRAME_MASK_T
+        if args.mask_mode == "planner":                       # context intact, mask the last k future frames, k ~ U{1..4}
+            kf = torch.randint(1, 5, (args.bs, 1), device=DEV, generator=g)
+            mp = ((fr >= 0) & (fr < kf)) & FRAME_MASK_T[None, :]
+        elif args.mask_mode == "planner2":                    # what the planner's decode shows: a context of c ~ U{2..5} real frames, then v visible
+            c = torch.randint(2, 6, (args.bs, 1), device=DEV, generator=g)   # (committed) future frames, then the last frames masked cell-wise (u ~ U(0,1)).
+            v = (torch.rand(args.bs, 1, device=DEV, generator=g) * (T - 1 - c)).long()   # c varies (planner ctx 3, diag ctx 4); v covers level 1 (v=0) and level 2 (v=3)
+            u = torch.rand(args.bs, 1, device=DEV, generator=g)
+            mp = (FIDX_T[None, :] >= c + v) & (torch.rand(x.shape, device=DEV, generator=g) < u) & FRAME_MASK_T[None, :]   # FIDX_T is not offset by 4 (fr is)
+        else:
+            t = torch.rand(args.bs, 1, device=DEV, generator=g)
+            mp = (torch.rand(x.shape, device=DEV, generator=g) < t) & FRAME_MASK_T
         t_in = mp.sum(1).float() / (T * G * G)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             h = m(torch.where(mp, MASK, x), t_in, return_pre_proj=True)
         logits = F.linear(h[mp].float(), m.token_emb.weight.float())
-        loss = F.cross_entropy(logits, x[mp])
+        if args.dyn_w != 1.0:
+            w = torch.where(x[mp] == AGENT, args.dyn_w, 1.0)
+            loss = (F.cross_entropy(logits, x[mp], reduction="none") * w).sum() / w.sum()
+        else:
+            loss = F.cross_entropy(logits, x[mp])
         opt.zero_grad(); loss.backward(); opt.step()
+        if args.anneal > 0 and step > steps * (1 - args.anneal):
+            frac = (steps - step) / (steps * args.anneal)
+            for pg in opt.param_groups: pg["lr"] = base_lr * frac
         if step % 500 == 0: hist.append(round(loss.item(), 4)); print(f"  mdlm step {step} loss {loss.item():.4f}", flush=True)
     m.eval(); g = torch.Generator(device=DEV).manual_seed(7)
     with torch.no_grad():
@@ -146,6 +168,16 @@ def train_mdlm(m, steps):
             agent_pred = (pred == AGENT).float().argmax(-1); hit = (agent_pred == true_cell).float().mean().item()
             print(f"  diag: {k}-step-ahead agent cell argmax hit={hit:.3f}", flush=True)
             hist.append(f"diag{k}step_hit={hit:.3f}")
+    # held-out proxy (what the planner actually consumes): sequential decode of the 4 future frames, agent-cell hit per depth
+    rng_h = np.random.default_rng(999)
+    Xh = torch.tensor(np.array([seq_from(*episode(rng_h, T)[:2]) for _ in range(512)], dtype=np.int64), device=DEV)
+    for c_ctx in (4, 3):                                      # ctx 4 = diag protocol; ctx 3 = exactly what the planner feeds (level 1 and 2)
+        dec = decode_ar(m, Xh.clone(), Layout(c_ctx, T - c_ctx)); hits = []
+        for k in range(T - c_ctx):
+            s_ = (c_ctx + k) * 65; pred = dec[:, s_:s_ + 64]; tc = (Xh[:, s_:s_ + 64] == AGENT).float().argmax(-1)
+            hits.append(((pred == AGENT).float().argmax(-1) == tc).float().mean().item())
+        print(f"  held-out pipeline agent-cell hit (ctx {c_ctx}) t+1..t+{T - c_ctx}: " + " ".join(f"{x:.3f}" for x in hits) + f"  (mean {np.mean(hits):.3f})", flush=True)
+        hist.append(f"heldout_pipeline_hit_ctx{c_ctx}=" + "/".join(f"{x:.3f}" for x in hits))
     m.train()
     return hist
 
@@ -181,9 +213,11 @@ def decode_ar(m, seq, lay, h0=0):
     decoded sequence [n, L] with the frames h0.. filled (greedy argmax after rounds of confidence unmasking).
     Rows are processed in chunks of --chunk: on this WSL box a [375, 584] batch made the host-side VRAM allocator thrash
     (dxg -12, 126 s vs 0.5 s for [125, 389]); same work in chunks of 125 runs at full speed."""
+    EXP = args.score == "exp"
     if seq.shape[0] > args.chunk:
-        return torch.cat([decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)])
-    seq = seq.clone()
+        parts = [decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
+        return (torch.cat([q[0] for q in parts]), torch.cat([q[1] for q in parts])) if EXP else torch.cat(parts)
+    seq = seq.clone(); p_last = None
     for h in range(h0, lay.H):
         mp = (lay.fidx == lay.ctx_f + h)[None, :].expand_as(seq).clone()
         later = ((lay.fidx >= lay.ctx_f + h + 1) & (lay.fidx >= lay.ctx_f))[None, :].expand_as(seq)
@@ -205,7 +239,14 @@ def decode_ar(m, seq, lay, h0=0):
         logits = F.linear(hh.float(), m.token_emb.weight.float())
         for tok in BAN: logits[..., tok] = float("-inf")
         seq = torch.where(mp, logits.argmax(-1), seq)
-    return seq
+        if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of the scored frame
+            pr = logits[:, lay.frame_slice(h)].float().softmax(-1)[..., AGENT]; p_last = pr / pr.sum(-1, keepdim=True).clamp_min(1e-9)
+    return (seq, p_last) if EXP else seq
+
+def frame_cost_exp(p_agent, dist_goal):
+    """Expected BFS-to-goal over the model's distribution of the agent cell (p_agent: [n, 64], rows sum to 1)."""
+    D = torch.tensor([dist_goal.get((c // G, c % G), 99) for c in range(G * G)], device=DEV, dtype=torch.float32)
+    return (p_agent.float() * D[None, :]).sum(-1)
 
 def frame_cost(frame_tokens, dist_goal):
     cells = (frame_tokens == AGENT).float().argmax(-1)
@@ -246,7 +287,8 @@ def run_policy(variant, m, cfgs):
             ctx = seq_from(ctx_frames, ctx_acts)
             seq1 = build_batch(ctx, CANDS, lay1)
             dec1 = decode_ar(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * (args.rounds_ar + 1)
-            cost1 = frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
+            if args.score == "exp": dec1, p1 = dec1
+            cost1 = frame_cost_exp(p1, dist_goal) if args.score == "exp" else frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
             if variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
@@ -257,7 +299,8 @@ def run_policy(variant, m, cfgs):
                     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
                 seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
                 dec2 = decode_ar(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * (args.rounds_ar + 1)
-                cost2 = frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
+                if args.score == "exp": dec2, p2 = dec2
+                cost2 = (frame_cost_exp(p2, dist_goal) if args.score == "exp" else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // CANDS.shape[0]]); i2 = best % CANDS.shape[0]
                 a = int(CANDS[i1, 0].item())                       # execute the FIRST action of the level-1 chunk (t+1), not of the t+4 chunk
                 subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))  # BFS(current) - BFS(imagined t+H): gain the planner EXPECTS in H steps (> H = over-optimistic imagination)
@@ -274,7 +317,7 @@ def run_policy(variant, m, cfgs):
             print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
         b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)")
         per_bucket.setdefault(b, []).append(reached)
-    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar,
+    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score,
            "success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
            "fwd_per_step": round(n_fwd / sum(steps_used), 1),
            "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}

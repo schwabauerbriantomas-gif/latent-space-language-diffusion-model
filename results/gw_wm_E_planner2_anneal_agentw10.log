@@ -1,0 +1,12 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.1518
+  mdlm step 1000 loss 0.1136
+  mdlm step 1500 loss 0.1043
+  mdlm step 2000 loss 0.0645
+  mdlm step 2500 loss 0.0444
+  mdlm step 3000 loss 0.0416
+  diag: 1-step-ahead agent cell argmax hit=1.000
+  diag: 3-step-ahead agent cell argmax hit=0.871
+  held-out pipeline agent-cell hit t+1..t+4: 0.992 0.965 0.949 0.932  (mean 0.959)
+E_planner2_anneal_agentw10 hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'success': 0.0, 'mean_steps': 1.0, 'fwd_per_step': 7500.0, 'by_bucket': {'long(>=10)': '0/1'}, 'mean_subgoal_gain_bfs': 6.0, 'eval_s': 1}
+saved results/gridworld_hier_E_planner2_anneal_agentw10.json

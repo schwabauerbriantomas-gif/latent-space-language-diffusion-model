@@ -286,3 +286,26 @@ Lectura:
 3. Mirar más lejos no ayuda: horizonte 8 (solo subgoal) empata la base con 1.5× el costo; ctx 2 + horizonte 7/9 pierde (37-40 %) — bajar el contexto real a 2 frames daña más de lo que gana la extensión.
 4. Rounds de unmasking 2 → 40 % (los frames imaginados pierden calidad); el costo de 4 rounds se paga.
 5. La ganancia imaginada sigue en 4-4.4 BFS por 3 pasos (imposible): el techo es la precisión del simulador, no la ventana. Siguiente palanca: reducir el sesgo optimista del argmin (varias imaginaciones estocásticas por chunk y promediar el BFS = costo esperado en vez de mínimo), o mejorar el world model.
+
+## 9.4 World model del planner: qué transferió de las curvas de texto (commit siguiente)
+
+Mismo planner jerárquico (k=3, H=3+3, 4 rounds, 7500 fwd/decisión), 100 configs, presupuesto 25, seed 123. Cambian (a) el entrenamiento del simulador y (b) la lectura de su salida.
+
+| variante (máscara · LR · peso · puntuación) | imaginación t+3 held-out | éxito | corto | medio | largo | pasos |
+|---|---|---|---|---|---|---|
+| base: LR cte, máscara random, argmax | 0.72 | 57 % | 23/27 | 30/60 | 4/13 | 15.1 |
+| B: anneal 30 % | 0.83 | 46 % | 20/27 | 23/60 | 3/13 | 17.0 |
+| A: máscara planner, frames enteros | 0.08 | 5 % | 4/27 | 1/60 | 0/13 | 24.0 |
+| F: anneal + peso agente ×10 (`--dyn-w 10`) | 0.95 | 70 % | 21/27 | 42/60 | 7/13 | 14.0 |
+| **F + puntuación esperada (`--score exp`)** | 0.95 | **88 %** | 27/27 | 53/60 | 8/13 | 11.5 |
+| F3: planner2 + anneal, sin peso | 0.54 | 51 % | 20/27 | 29/60 | 2/13 | 17.5 |
+| E3: planner2 + anneal + peso agente | 0.98 | 51 % | 19/27 | 26/60 | 6/13 | 16.1 |
+| **E3 + puntuación esperada** | 0.98 | **88 %** | 27/27 | 53/60 | 8/13 | **9.1** |
+
+- *Imaginación* = acierto de la celda del agente en el pipeline real (decode secuencial, held-out, 512 episodios). El "33 %" anterior era a un forward tapando 3 frames: el pipeline real del base da 72 %.
+- Train = held-out en todos los regímenes (±0,01): el simulador de 0,9 M está subentrenado, no sobreentrenado (la lección "guardar el best" no aplica).
+- **Peso del agente ×10** es el palanco grande (72 → 95 %); ponderar también el distractor daña (45 %: target parcialmente aleatorio). El anneal da +10 puntos gratis. planner2 (máscara alineada al régimen del planner: ctx 2-5 real + v frames comprometidos visibles + cola tapada celda a celda, `--mask-mode planner2`) solo daña (54 %); con el peso, 98 %.
+- **Puntuación esperada** (`--score exp`: E[BFS] bajo la softmax del propio modelo sobre las 64 celdas del frame puntuado, renormalizada) es la segunda palanca: 70 → 88 % y 51 → 88 % con los mismos forwards. El argmax explota el 2 % de errores, concentrados en chunks que cruzan muros.
+- Negativos: A (frames enteros → el unmasking muestra frames parciales → OOD, 5 %); B (mejor simulador sin mejor selección no planifica mejor).
+- Proxy del simulador: `scripts/gridworld_wm_diag.py`; tabla: `scripts/wm_variants_table.py`; PDF: `scripts/wm_variants_pdf.py` → `docs/wm_variantes.pdf`.
+- Video con E3 (argmax): corto ✓ 4 pasos, largo ✓ 11 pasos (óptimo), medio ✗ (alucinación de cruce de muro elegida por argmax). Con `--score exp` queda pendiente un video nuevo.

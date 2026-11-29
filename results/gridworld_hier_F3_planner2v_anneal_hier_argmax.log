@@ -1,0 +1,3 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_F3_planner2v_anneal.pt
+F3_planner2v_anneal_hier_argmax hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'argmax', 'success': 0.51, 'mean_steps': 17.5, 'fwd_per_step': 7500.0, 'by_bucket': {'long(>=10)': '2/13', 'mid(5-9)': '29/60', 'short(<=4)': '20/27'}, 'mean_subgoal_gain_bfs': 3.53, 'eval_s': 1814}
+saved results/gridworld_hier_F3_planner2v_anneal_hier_argmax.json

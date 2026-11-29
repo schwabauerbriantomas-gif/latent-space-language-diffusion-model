@@ -1,0 +1,3 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_B_anneal.pt
+B_anneal_hier hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'success': 0.46, 'mean_steps': 17.0, 'fwd_per_step': 7500.0, 'by_bucket': {'long(>=10)': '3/13', 'mid(5-9)': '23/60', 'short(<=4)': '20/27'}, 'mean_subgoal_gain_bfs': 3.981, 'eval_s': 1768}
+saved results/gridworld_hier_B_anneal_hier.json
