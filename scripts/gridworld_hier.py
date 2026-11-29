@@ -13,7 +13,7 @@ Controls: `flat_c5` (= §7 mdlm_decoded_ar, 5-frame context), `flat` (3-frame co
 Law A control: --no-t trains the world model as MDLMV7 without the t->AdaLN path (time_cond=False).
 Run: python scripts/gridworld_hier.py --steps 3000 --configs 100 --variants flat_c5,flat,hier
 """
-import argparse, json, sys, time
+import argparse, json, os, sys, time
 from collections import deque
 import numpy as np, torch, torch.nn.functional as F
 sys.path.insert(0, "src")
@@ -32,7 +32,8 @@ ap.add_argument("--save", default=""); ap.add_argument("--load", default="")
 ap.add_argument("--verbose", action="store_true")
 ap.add_argument("--chunk", type=int, default=125)
 ap.add_argument("--path-w", type=float, default=0.0, help="weight of the summed per-frame cost along the chunk: tie-breaker that prefers arriving early and not detouring (0 = off, the original planner)")
-ap.add_argument("--score", default="argmax", choices=["argmax", "exp"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
+ap.add_argument("--dyn-head", action="store_true", help="train a dynamics head: pooled hidden state of frame t + action token -> agent cell of frame t+1 (the JEPA-style rollable predictor, on the MDLM backbone)")
+ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
 ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
 ap.add_argument("--anneal", type=float, default=0.0, help="linear LR decay to 0 over the last fraction of steps (0 = constant LR, original)")
@@ -119,6 +120,18 @@ def make_model():
     return MDLMBPEV4(MDLMConfig(vocab_size=V, d_model=128, n_heads=4, n_layers=4, max_seq_len=640, d_ff=256, dropout=0.0),
                      pad_id=PAD, mask_id=MASK).to(DEV)
 
+class DynHead(torch.nn.Module):
+    """Dynamics head (Ley C, formal/PlannerLaws.lean): z_t = mean hidden state over the 64 cells of frame t (from the planner-regime
+    forward: frames <= t visible, later frames masked) + action token a_t -> logits over the 64 cells of frame t+1."""
+    def __init__(self, d):
+        super().__init__()
+        self.act_emb = torch.nn.Embedding(V, 16)
+        self.net = torch.nn.Sequential(torch.nn.Linear(d + 16, 256), torch.nn.GELU(), torch.nn.Linear(256, G * G))
+    def forward(self, z, a):
+        return self.net(torch.cat([z.float(), self.act_emb(a)], -1))
+
+DYN = DynHead(128).to(DEV) if (args.dyn_head or args.score == "dyn") else None
+
 def optimizer(m):
     dec, nodec = [], []
     for n, p in m.named_parameters():
@@ -127,6 +140,7 @@ def optimizer(m):
 
 def train_mdlm(m, steps):
     opt = optimizer(m); g = torch.Generator(device=DEV).manual_seed(1); hist = []; base_lr = 3e-4
+    hopt = torch.optim.AdamW(DYN.parameters(), lr=3e-4) if DYN is not None else None; head_acc = []
     fr = (FIDX_T[None, :] - 4)
     for step in range(1, steps + 1):
         idx = torch.randint(0, X.shape[0], (args.bs,), device=DEV, generator=g); x = X[idx]
@@ -142,6 +156,7 @@ def train_mdlm(m, steps):
             t = torch.rand(args.bs, 1, device=DEV, generator=g)
             mp = (torch.rand(x.shape, device=DEV, generator=g) < t) & FRAME_MASK_T
         t_in = mp.sum(1).float() / (T * G * G)
+        if step == 1 and os.environ.get("GWH_MEMDEBUG"): print("  mem before fwd: free/total MB", [q // 2**20 for q in torch.cuda.mem_get_info()], "reserved", torch.cuda.memory_reserved() // 2**20, flush=True)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             h = m(torch.where(mp, MASK, x), t_in, return_pre_proj=True)
         logits = F.linear(h[mp].float(), m.token_emb.weight.float())
@@ -150,11 +165,26 @@ def train_mdlm(m, steps):
             loss = (F.cross_entropy(logits, x[mp], reduction="none") * w).sum() / w.sum()
         else:
             loss = F.cross_entropy(logits, x[mp])
-        opt.zero_grad(); loss.backward(); opt.step()
+        if DYN is not None and args.mask_mode == "planner2":
+            j = c + v - 1                                           # last visible frame; its pooled hidden state + action j -> agent cell of frame j+1
+            selj = (FIDX_T[None, :] == j)
+            tgt_pos = ((x == AGENT) & (FIDX_T[None, :] == c + v)).float().argmax(-1)   # position of the agent cell in frame j+1
+            rows = mp.gather(1, tgt_pos[:, None])[:, 0]             # train the head only where that cell is MASKED: no "copy the visible next frame" shortcut
+            if rows.any():
+                z = ((h.float() * selj[..., None]).sum(1)[rows] / (G * G)).detach()   # read-only head: joint backprop into the backbone wrecked the decode (held-out 0.45 at t+1)
+                a_tok = torch.gather(x, 1, j * 65 + 64)[:, 0][rows]
+                cell = (tgt_pos - (c + v)[:, 0] * 65).clamp(0, G * G - 1)[rows]
+                hlog = DYN(z, a_tok); hloss = F.cross_entropy(hlog, cell); loss = loss + hloss
+                head_acc.append(float((hlog.argmax(-1) == cell).float().mean().item()))
+        opt.zero_grad(); (hopt.zero_grad() if hopt is not None else None); loss.backward(); opt.step(); (hopt.step() if hopt is not None else None)
         if args.anneal > 0 and step > steps * (1 - args.anneal):
             frac = (steps - step) / (steps * args.anneal)
             for pg in opt.param_groups: pg["lr"] = base_lr * frac
-        if step % 500 == 0: hist.append(round(loss.item(), 4)); print(f"  mdlm step {step} loss {loss.item():.4f}", flush=True)
+            if hopt is not None:
+                for pg in hopt.param_groups: pg["lr"] = base_lr * frac
+        if step % 500 == 0:
+            hist.append(round(loss.item(), 4)); print(f"  mdlm step {step} loss {loss.item():.4f}" + (f"  head-acc {np.mean(head_acc[-500:]):.4f}" if head_acc else ""), flush=True)
+            if head_acc: hist.append(f"head_acc={np.mean(head_acc[-500:]):.4f}")
     m.eval(); g = torch.Generator(device=DEV).manual_seed(7)
     with torch.no_grad():
         idx = torch.randint(0, X.shape[0], (512,), device=DEV, generator=g); x = X[idx]
@@ -173,7 +203,7 @@ def train_mdlm(m, steps):
     rng_h = np.random.default_rng(999)
     Xh = torch.tensor(np.array([seq_from(*episode(rng_h, T)[:2]) for _ in range(512)], dtype=np.int64), device=DEV)
     for c_ctx in (4, 3):                                      # ctx 4 = diag protocol; ctx 3 = exactly what the planner feeds (level 1 and 2)
-        dec = decode_ar(m, Xh.clone(), Layout(c_ctx, T - c_ctx)); hits = []
+        dec = decode_ar(m, Xh.clone(), Layout(c_ctx, T - c_ctx)); dec = dec[0] if isinstance(dec, tuple) else dec; hits = []
         for k in range(T - c_ctx):
             s_ = (c_ctx + k) * 65; pred = dec[:, s_:s_ + 64]; tc = (Xh[:, s_:s_ + 64] == AGENT).float().argmax(-1)
             hits.append(((pred == AGENT).float().argmax(-1) == tc).float().mean().item())
@@ -210,21 +240,27 @@ def build_batch(ctx, cands, lay, prefix=None):
     return seq
 
 def decode_ar(m, seq, lay, h0=0):
+    """Inference only: no graph is kept (the returned distributions used to retain every forward's activations)."""
+    with torch.no_grad():
+        return _decode_ar(m, seq, lay, h0)
+
+def _decode_ar(m, seq, lay, h0=0):
     """Decode future frames h0..H-1 one by one (each with the committed earlier frames as context); returns the full
     decoded sequence [n, L] with the frames h0.. filled (greedy argmax after rounds of confidence unmasking).
     Rows are processed in chunks of --chunk: on this WSL box a [375, 584] batch made the host-side VRAM allocator thrash
     (dxg -12, 126 s vs 0.5 s for [125, 389]); same work in chunks of 125 runs at full speed."""
-    EXP = args.score == "exp"
+    EXP = args.score in ("exp", "dyn")
     if seq.shape[0] > args.chunk:
-        parts = [decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
+        parts = [_decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
         return (torch.cat([q[0] for q in parts]), torch.cat([q[1] for q in parts]), torch.cat([q[2] for q in parts])) if EXP else torch.cat(parts)
-    seq = seq.clone(); p_last = None
+    seq = seq.clone(); p_last = None; p_dyn = []
     for h in range(h0, lay.H):
         mp = (lay.fidx == lay.ctx_f + h)[None, :].expand_as(seq).clone()
         later = ((lay.fidx >= lay.ctx_f + h + 1) & (lay.fidx >= lay.ctx_f))[None, :].expand_as(seq)
         t_in = torch.full((seq.shape[0],), float((lay.H - h) * 64) / (T * 64), device=DEV)
         for r in range(args.rounds_ar):
             if args.time_one: torch.cuda.synchronize(); t_ = time.time()
+            if os.environ.get("GWH_MEMDEBUG"): print(f"  mem before decode fwd h={h} n={seq.shape[0]}: free", torch.cuda.mem_get_info()[0] // 2**20, "reserved", torch.cuda.memory_reserved() // 2**20, flush=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 hh = m(torch.where(mp | later, MASK, seq), t_in, return_pre_proj=True)
             if args.time_one: torch.cuda.synchronize(); print(f"    fwd h={h} r={r} n={seq.shape[0]} L={seq.shape[1]}: {time.time()-t_:.2f}s", flush=True)
@@ -240,10 +276,15 @@ def decode_ar(m, seq, lay, h0=0):
         logits = F.linear(hh.float(), m.token_emb.weight.float())
         for tok in BAN: logits[..., tok] = float("-inf")
         seq = torch.where(mp, logits.argmax(-1), seq)
+        if args.score == "dyn":                                # dynamics head: pooled hidden state of frame h-1 + action token -> agent cell of frame h
+            sl = slice((lay.ctx_f + h - 1) * 65, (lay.ctx_f + h - 1) * 65 + 64); a_tok = seq[:, lay.ctx_len + h * 65]
+            pr = DYN(hh[:, sl].float().mean(1), a_tok).float().softmax(-1); p_dyn.append(pr)
         if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of every decoded frame
             p_frames = []
             for kk in range(h0, lay.H):
-                pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]; p_frames.append(pr / pr.sum(-1, keepdim=True).clamp_min(1e-9))
+                if args.score == "dyn": p_frames.append(p_dyn[kk - h0])
+                else:
+                    pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]; p_frames.append(pr / pr.sum(-1, keepdim=True).clamp_min(1e-9))
             p_frames = torch.stack(p_frames, 1); p_last = p_frames[:, -1]
     return (seq, p_last, p_frames) if EXP else seq
 
@@ -291,10 +332,10 @@ def run_policy(variant, m, cfgs):
             ctx = seq_from(ctx_frames, ctx_acts)
             seq1 = build_batch(ctx, CANDS, lay1)
             dec1 = decode_ar(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * (args.rounds_ar + 1)
-            if args.score == "exp": dec1, p1, pf1 = dec1
-            cost1 = frame_cost_exp(p1, dist_goal) if args.score == "exp" else frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
+            if args.score in ("exp", "dyn"): dec1, p1, pf1 = dec1
+            cost1 = frame_cost_exp(p1, dist_goal) if args.score in ("exp", "dyn") else frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
             if args.path_w > 0:   # summed cost along the chunk: prefers trajectories that get close early and stay (breaks the detour ties)
-                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if args.score == "exp" else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(args.H)))
+                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(args.H)))
             if variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
@@ -305,10 +346,10 @@ def run_policy(variant, m, cfgs):
                     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
                 seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
                 dec2 = decode_ar(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * (args.rounds_ar + 1)
-                if args.score == "exp": dec2, p2, pf2 = dec2
-                base2 = frame_cost_exp(p2, dist_goal) if args.score == "exp" else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)
+                if args.score in ("exp", "dyn"): dec2, p2, pf2 = dec2
+                base2 = frame_cost_exp(p2, dist_goal) if args.score in ("exp", "dyn") else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)
                 if args.path_w > 0:
-                    base2 = base2 + args.path_w * (sum(frame_cost_exp(pf2[:, k], dist_goal) for k in range(pf2.shape[1])) if args.score == "exp" else sum(frame_cost(dec2[:, lay2.frame_slice(k)], dist_goal) for k in range(lay2.H - H2, lay2.H)))
+                    base2 = base2 + args.path_w * (sum(frame_cost_exp(pf2[:, k], dist_goal) for k in range(pf2.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(dec2[:, lay2.frame_slice(k)], dist_goal) for k in range(lay2.H - H2, lay2.H)))
                 cost2 = base2 + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // CANDS.shape[0]]); i2 = best % CANDS.shape[0]
                 a = int(CANDS[i1, 0].item())                       # execute the FIRST action of the level-1 chunk (t+1), not of the t+4 chunk
@@ -339,12 +380,14 @@ report = {"args": vars(args)}
 if args.load:
     ck = torch.load(args.load, map_location=DEV, weights_only=False)
     mdlm = make_model(); mdlm.load_state_dict(ck["mdlm"] if args.no_t == ("no_t" in ck) else ck["mdlm"]); print("loaded", args.load)
+    if DYN is not None and ck.get("head"): DYN.load_state_dict(ck["head"]); print("loaded dynamics head")
+    if args.score == "dyn" and not ck.get("head"): raise SystemExit("--score dyn needs a checkpoint trained with --dyn-head")
 else:
     print(f"training mdlm ({'v7 no-t' if args.no_t else 'v4 with t'})...", flush=True); t0 = time.time(); mdlm = make_model()
     report["params"] = sum(p.numel() for p in mdlm.parameters())
     report["mdlm_loss"] = train_mdlm(mdlm, args.steps); report["mdlm_train_s"] = round(time.time() - t0)
 if args.save:
-    torch.save({"mdlm": mdlm.state_dict(), "no_t": args.no_t}, args.save)
+    torch.save({"mdlm": mdlm.state_dict(), "no_t": args.no_t, "head": (DYN.state_dict() if DYN is not None else None)}, args.save)
 if args.time_one:
     time_one(mdlm); sys.exit(0)
 rng_c = np.random.default_rng(123)
