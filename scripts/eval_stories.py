@@ -99,7 +99,11 @@ def main():
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
     tok = BPETokenizer(args.tokenizer)
     if args.kind == "mdlm":
-        model = MDLMBPEV4(MDLMConfig.from_dict(ck["config"])).to(DEV).eval()
+        if ck.get("version") == "v7" or "time_cond" in ck.get("config", {}):
+            from mdlm_v7 import MDLMConfigV7, MDLMV7
+            model = MDLMV7(MDLMConfigV7.from_dict(ck["config"])).to(DEV).eval()
+        else:
+            model = MDLMBPEV4(MDLMConfig.from_dict(ck["config"])).to(DEV).eval()
         model.load_state_dict(ck["model_state"], strict=True)
     else:
         cfg = ARConfig(vocab_size=ck["config"]["vocab_size"], d_model=ck["config"]["d_model"], n_heads=ck["config"]["n_heads"],

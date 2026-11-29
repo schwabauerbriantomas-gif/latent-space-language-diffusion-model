@@ -1,0 +1,299 @@
+"""Token gridworld (FourRoom + distractor): H-JEPA's HIERARCHY with the MDLM as the simulator (+ Law A control).
+
+§7 (gridworld_wm.py) showed: every flat planner fails at BFS >= 10 (0/13); the best MDLM planner is the generative one
+(imagine with decoded rollouts -> score with the maze's own metric, 36 %). H-JEPA fixes its flat planner (18 % AntMaze)
+with a two-level scheme: a high level that picks a temporally-extended subgoal and a low level that reaches it.
+Token analogue implemented here (`hier`):
+  level 1 (high) : 125 candidate 3-action chunks, decoded frame-by-frame with the MDLM (ctx = 3 frames, 6 imagined frames
+                   fit in the model's 640 positions); keep the k chunks whose final decoded frame is closest to the goal (BFS).
+  level 2 (low)  : extend each kept chunk with 125 more 3-action chunks (the decoded chunk-1 frames are committed as context),
+                   decode, and choose the 6-step trajectory minimising BFS(final) + 0.3 * BFS(subgoal frame). Execute its
+                   first action, replan (receding horizon, like the flat planner, but with a 6-step effective horizon).
+Controls: `flat_c5` (= §7 mdlm_decoded_ar, 5-frame context), `flat` (3-frame context, same as level 1 alone).
+Law A control: --no-t trains the world model as MDLMV7 without the t->AdaLN path (time_cond=False).
+Run: python scripts/gridworld_hier.py --steps 3000 --configs 100 --variants flat_c5,flat,hier
+"""
+import argparse, json, sys, time
+from collections import deque
+import numpy as np, torch, torch.nn.functional as F
+sys.path.insert(0, "src")
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--steps", type=int, default=3000); ap.add_argument("--bs", type=int, default=64)
+ap.add_argument("--n-traj", type=int, default=20000); ap.add_argument("--configs", type=int, default=100)
+ap.add_argument("--budget", type=int, default=25); ap.add_argument("--H", type=int, default=3)
+ap.add_argument("--rounds-ar", type=int, default=4); ap.add_argument("--k-top", type=int, default=3)
+ap.add_argument("--subgoal-w", type=float, default=0.3)
+ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--variants", default="flat_c5,flat,hier")
+ap.add_argument("--no-t", action="store_true", help="train the world model without the time path (Law A)")
+ap.add_argument("--tag", default="v4t"); ap.add_argument("--out", default="")
+ap.add_argument("--save", default=""); ap.add_argument("--load", default="")
+ap.add_argument("--verbose", action="store_true")
+ap.add_argument("--chunk", type=int, default=125)
+ap.add_argument("--time-one", action="store_true", help="time one hierarchical decision stage by stage and exit")
+args = ap.parse_args()
+torch.manual_seed(args.seed)
+DEV = "cuda"
+
+# ---------------------------------------------------------------- environment (identical to gridworld_wm.py)
+G = 8
+PAD, MASK, BOS, EOS, UNK, EMPTY, WALL, AGENT, GOAL, DIST = range(10)
+ACT = {10: (-1, 0), 11: (1, 0), 12: (0, -1), 13: (0, 1), 14: (0, 0)}
+ACTS = list(ACT); V = 15
+WALLS = np.zeros((G, G), bool); WALLS[4, :] = True; WALLS[:, 4] = True
+for (r, c) in [(4, 2), (4, 6), (2, 4), (6, 4)]:
+    WALLS[r, c] = False
+FREE = [(r, c) for r in range(G) for c in range(G) if not WALLS[r, c]]
+
+def move(pos, a):
+    dr, dc = ACT[a]; r, c = pos[0] + dr, pos[1] + dc
+    return (r, c) if (0 <= r < G and 0 <= c < G and not WALLS[r, c]) else pos
+
+def render(agent, goal, distr):
+    f = np.full((G, G), EMPTY); f[WALLS] = WALL; f[goal] = GOAL
+    if distr is not None: f[distr] = DIST
+    f[agent] = AGENT
+    return f.flatten()
+
+def bfs(src):
+    d = {src: 0}; q = deque([src])
+    while q:
+        p = q.popleft()
+        for a in ACTS[:4]:
+            n = move(p, a)
+            if n not in d:
+                d[n] = d[p] + 1; q.append(n)
+    return d
+
+def episode(rng, T, start=None, goal=None):
+    start = start or FREE[rng.integers(len(FREE))]
+    goal = goal or FREE[rng.integers(len(FREE))]
+    while goal == start:
+        goal = FREE[rng.integers(len(FREE))]
+    distr = FREE[rng.integers(len(FREE))]
+    frames, acts, pos = [], [], start
+    for t in range(T):
+        frames.append(render(pos, goal, distr))
+        if t == T - 1:
+            break
+        a = int(ACTS[rng.integers(5)]); acts.append(a); pos = move(pos, a)
+        if rng.random() < 0.05: distr = FREE[rng.integers(len(FREE))]
+        elif rng.random() < 0.7: distr = move(distr, ACTS[rng.integers(4)])
+    return np.array(frames), np.array(acts), start, goal
+
+def seq_from(frames, acts):
+    out = []
+    for i, f in enumerate(frames):
+        out.extend(f.tolist())
+        if i < len(acts):
+            out.append(int(acts[i]))
+    return out
+
+# ---------------------------------------------------------------- data (8-frame trajectories -> 519 tokens)
+T = 8; LEN = T * G * G + (T - 1)
+fidx = np.full(LEN, -1)
+for i in range(T):
+    fidx[i * 65:i * 65 + 64] = i
+FRAME_MASK_T = torch.tensor(fidx >= 0, device=DEV)
+FIDX_T = torch.tensor(fidx, device=DEV)
+rng = np.random.default_rng(args.seed)
+X = torch.tensor(np.array([seq_from(*episode(rng, T)[:2]) for _ in range(args.n_traj)], dtype=np.int64), device=DEV)
+
+# ---------------------------------------------------------------- model: v4 (with t path) or v7 without it (Law A)
+def make_model():
+    if args.no_t:
+        from mdlm_v7 import MDLMConfigV7, MDLMV7
+        return MDLMV7(MDLMConfigV7(vocab_size=V, d_model=128, n_heads=4, n_layers=4, max_seq_len=640, d_ff=256, dropout=0.0,
+                                   time_cond=False), pad_id=PAD, mask_id=MASK).to(DEV)
+    from mdlm_v4_optimized import MDLMBPEV4, MDLMConfig
+    return MDLMBPEV4(MDLMConfig(vocab_size=V, d_model=128, n_heads=4, n_layers=4, max_seq_len=640, d_ff=256, dropout=0.0),
+                     pad_id=PAD, mask_id=MASK).to(DEV)
+
+def optimizer(m):
+    dec, nodec = [], []
+    for n, p in m.named_parameters():
+        (nodec if p.ndim < 2 or "ada_ln" in n else dec).append(p)
+    return torch.optim.AdamW([{"params": dec, "weight_decay": 0.01}, {"params": nodec, "weight_decay": 0.0}], lr=3e-4)
+
+def train_mdlm(m, steps):
+    opt = optimizer(m); g = torch.Generator(device=DEV).manual_seed(1); hist = []
+    for step in range(1, steps + 1):
+        idx = torch.randint(0, X.shape[0], (args.bs,), device=DEV, generator=g); x = X[idx]
+        t = torch.rand(args.bs, 1, device=DEV, generator=g)
+        mp = (torch.rand(x.shape, device=DEV, generator=g) < t) & FRAME_MASK_T
+        t_in = mp.sum(1).float() / (T * G * G)
+        with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+            h = m(torch.where(mp, MASK, x), t_in, return_pre_proj=True)
+        logits = F.linear(h[mp].float(), m.token_emb.weight.float())
+        loss = F.cross_entropy(logits, x[mp])
+        opt.zero_grad(); loss.backward(); opt.step()
+        if step % 500 == 0: hist.append(round(loss.item(), 4)); print(f"  mdlm step {step} loss {loss.item():.4f}", flush=True)
+    m.eval(); g = torch.Generator(device=DEV).manual_seed(7)
+    with torch.no_grad():
+        idx = torch.randint(0, X.shape[0], (512,), device=DEV, generator=g); x = X[idx]
+        for k in (1, 3):
+            mp = ((FIDX_T[None, :] >= 4) & (FIDX_T[None, :] <= 4 + k - 1)) & FRAME_MASK_T[None, :]
+            mp = mp.expand_as(x)
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                h = m(torch.where(mp, MASK, x), torch.full((x.shape[0],), float(k) / T, device=DEV), return_pre_proj=True)
+            logits = F.linear(h[:, (4 + k - 1) * 65:(4 + k - 1) * 65 + 64].float(), m.token_emb.weight.float())
+            pred = logits.argmax(-1)
+            true_cell = (x[:, (4 + k - 1) * 65:(4 + k - 1) * 65 + 64] == AGENT).float().argmax(-1)
+            agent_pred = (pred == AGENT).float().argmax(-1); hit = (agent_pred == true_cell).float().mean().item()
+            print(f"  diag: {k}-step-ahead agent cell argmax hit={hit:.3f}", flush=True)
+            hist.append(f"diag{k}step_hit={hit:.3f}")
+    m.train()
+    return hist
+
+# ---------------------------------------------------------------- planning layouts
+class Layout:
+    def __init__(self, ctx_f, H):
+        self.ctx_f, self.H = ctx_f, H
+        self.ctx_len = ctx_f * 65 - 1; self.L = self.ctx_len + H * 65
+        fi = np.full(self.L, -1)
+        for i in range(ctx_f): fi[i * 65:i * 65 + 64] = i
+        for h in range(H): fi[self.ctx_len + h * 65 + 1: self.ctx_len + h * 65 + 65] = ctx_f + h
+        self.fidx = torch.tensor(fi, device=DEV)
+    def frame_slice(self, h):                       # cells of future frame h (0-based)
+        s = self.ctx_len + h * 65 + 1; return slice(s, s + 64)
+
+CANDS = torch.tensor([[a, b, c] for a in ACTS for b in ACTS for c in ACTS], device=DEV)   # [125, 3]
+BAN = (PAD, MASK, BOS, EOS, UNK) + tuple(ACT)
+
+def build_batch(ctx, cands, lay, prefix=None):
+    """prefix: [n_prefix, ctx_len + 3*65] already-decoded level-1 sequences (level 2), else None."""
+    n = cands.shape[0]
+    seq = torch.full((n, lay.L), MASK, dtype=torch.long, device=DEV)
+    if prefix is None:
+        seq[:, :lay.ctx_len] = torch.tensor(ctx, device=DEV); h0 = 0
+    else:
+        seq[:, :prefix.shape[1]] = prefix; h0 = lay.H - 3
+    for h in range(h0, lay.H):
+        seq[:, lay.ctx_len + h * 65] = cands[:, h - h0]
+    return seq
+
+def decode_ar(m, seq, lay, h0=0):
+    """Decode future frames h0..H-1 one by one (each with the committed earlier frames as context); returns the full
+    decoded sequence [n, L] with the frames h0.. filled (greedy argmax after rounds of confidence unmasking).
+    Rows are processed in chunks of --chunk: on this WSL box a [375, 584] batch made the host-side VRAM allocator thrash
+    (dxg -12, 126 s vs 0.5 s for [125, 389]); same work in chunks of 125 runs at full speed."""
+    if seq.shape[0] > args.chunk:
+        return torch.cat([decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)])
+    seq = seq.clone()
+    for h in range(h0, lay.H):
+        mp = (lay.fidx == lay.ctx_f + h)[None, :].expand_as(seq).clone()
+        later = ((lay.fidx >= lay.ctx_f + h + 1) & (lay.fidx >= lay.ctx_f))[None, :].expand_as(seq)
+        t_in = torch.full((seq.shape[0],), float((lay.H - h) * 64) / (T * 64), device=DEV)
+        for r in range(args.rounds_ar):
+            if args.time_one: torch.cuda.synchronize(); t_ = time.time()
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                hh = m(torch.where(mp | later, MASK, seq), t_in, return_pre_proj=True)
+            if args.time_one: torch.cuda.synchronize(); print(f"    fwd h={h} r={r} n={seq.shape[0]} L={seq.shape[1]}: {time.time()-t_:.2f}s", flush=True)
+            logits = F.linear(hh.float(), m.token_emb.weight.float())
+            probs = logits.softmax(-1)
+            for tok in BAN: probs[..., tok] = 0.0
+            conf, arg = probs.max(-1); conf = conf.masked_fill(~mp, -1.0)
+            seq = torch.where(mp, arg, seq)
+            k = max(int(mp.sum(1).float().mean().item() / (args.rounds_ar - r)), 1)
+            mp.scatter_(1, conf.topk(k, dim=1).indices, False)
+        with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+            hh = m(torch.where(mp | later, MASK, seq), t_in, return_pre_proj=True)
+        logits = F.linear(hh.float(), m.token_emb.weight.float())
+        for tok in BAN: logits[..., tok] = float("-inf")
+        seq = torch.where(mp, logits.argmax(-1), seq)
+    return seq
+
+def frame_cost(frame_tokens, dist_goal):
+    cells = (frame_tokens == AGENT).float().argmax(-1)
+    has = (frame_tokens == AGENT).any(-1)
+    cost = torch.tensor([dist_goal.get((int(c // G), int(c % G)), 99) for c in cells.tolist()], device=DEV, dtype=torch.float32)
+    return torch.where(has, cost, torch.full_like(cost, 99.0))
+
+# ---------------------------------------------------------------- closed-loop evaluation
+def time_one(m):
+    lay1 = Layout(3, args.H); lay2 = Layout(3, 2 * args.H)
+    ctx = seq_from([render((0, 0), (7, 7), (1, 1))] * 3, [14, 14]); dist_goal = bfs((7, 7))
+    def tm(label, fn):
+        torch.cuda.synchronize(); t0 = time.time(); out = fn(); torch.cuda.synchronize(); print(f"  {label}: {time.time()-t0:.2f}s", flush=True); return out
+    seq1 = tm("build1", lambda: build_batch(ctx, CANDS, lay1))
+    dec1 = tm("decode1 (125 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq1, lay1))
+    cost1 = tm("cost1", lambda: frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal))
+    top = cost1.topk(args.k_top, largest=False)
+    pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)
+    seq2 = tm("build2", lambda: build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref))
+    dec2 = tm("decode2 (375 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq2, lay2, h0=args.H))
+    tm("cost2", lambda: frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0))
+
+def run_policy(variant, m, cfgs):
+    ctx_f = 5 if variant == "flat_c5" else 3
+    lay1 = Layout(ctx_f, args.H); lay2 = Layout(ctx_f, 2 * args.H)
+    n_fwd = 0; succ = 0; steps_used = []; per_bucket = {}; subgoal_gain = []
+    for (start, goal) in cfgs:
+        tc = time.time()
+        rng_e = np.random.default_rng(hash((start, goal)) % (2 ** 32))
+        frames, acts, pos = [render(start, goal, None)], [], start
+        distr = FREE[rng_e.integers(len(FREE))]; frames[0] = render(start, goal, distr)
+        dist_goal = bfs(goal); d0 = dist_goal[start]; reached = False
+        for s in range(args.budget):
+            pad = max(0, ctx_f - len(frames))
+            ctx_frames = ([frames[0]] * pad + frames)[-ctx_f:]
+            ctx_acts = acts[-(ctx_f - 1):] if len(acts) >= ctx_f - 1 else ([14] * (ctx_f - 1 - len(acts)) + acts)
+            ctx = seq_from(ctx_frames, ctx_acts)
+            seq1 = build_batch(ctx, CANDS, lay1)
+            dec1 = decode_ar(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * (args.rounds_ar + 1)
+            cost1 = frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
+            if variant == "hier":
+                top = cost1.topk(args.k_top, largest=False)
+                # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
+                pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
+                seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
+                dec2 = decode_ar(m, seq2, lay2, h0=args.H); n_fwd += seq2.shape[0] * args.H * (args.rounds_ar + 1)
+                cost2 = frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
+                best = int(cost2.argmin().item()); a = int(CANDS[best % CANDS.shape[0], 0].item())
+                subgoal_gain.append(float(cost1.min() - cost2.view(args.k_top, -1)[:, 0].min()))
+            else:
+                a = int(CANDS[cost1.argmin().item(), 0].item())
+            acts.append(a); pos = move(pos, a)
+            if rng_e.random() < 0.05: distr = FREE[rng_e.integers(len(FREE))]
+            elif rng_e.random() < 0.7: distr = move(distr, ACTS[rng_e.integers(4)])
+            frames.append(render(pos, goal, distr))
+            if pos == goal:
+                reached = True; break
+        succ += reached; steps_used.append(len(acts))
+        if args.verbose:
+            print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
+        b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)")
+        per_bucket.setdefault(b, []).append(reached)
+    res = {"success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
+           "fwd_per_step": round(n_fwd / sum(steps_used), 1),
+           "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}
+    if subgoal_gain:
+        res["mean_subgoal_gain_bfs"] = round(float(np.mean(subgoal_gain)), 3)
+    return res
+
+# ---------------------------------------------------------------- main
+report = {"args": vars(args)}
+if args.load:
+    ck = torch.load(args.load, map_location=DEV, weights_only=False)
+    mdlm = make_model(); mdlm.load_state_dict(ck["mdlm"] if args.no_t == ("no_t" in ck) else ck["mdlm"]); print("loaded", args.load)
+else:
+    print(f"training mdlm ({'v7 no-t' if args.no_t else 'v4 with t'})...", flush=True); t0 = time.time(); mdlm = make_model()
+    report["params"] = sum(p.numel() for p in mdlm.parameters())
+    report["mdlm_loss"] = train_mdlm(mdlm, args.steps); report["mdlm_train_s"] = round(time.time() - t0)
+if args.save:
+    torch.save({"mdlm": mdlm.state_dict(), "no_t": args.no_t}, args.save)
+if args.time_one:
+    time_one(mdlm); sys.exit(0)
+rng_c = np.random.default_rng(123)
+cfgs = []
+while len(cfgs) < args.configs:
+    s_, g_ = FREE[rng_c.integers(len(FREE))], FREE[rng_c.integers(len(FREE))]
+    if s_ != g_: cfgs.append(((int(s_[0]), int(s_[1])), (int(g_[0]), int(g_[1]))))
+report["bfs_oracle_mean_steps"] = round(float(np.mean([bfs(g_)[s_] for s_, g_ in cfgs])), 1)
+for variant in args.variants.split(","):
+    t0 = time.time(); report[variant] = run_policy(variant, mdlm, cfgs); report[variant]["eval_s"] = round(time.time() - t0)
+    print(args.tag, variant, report[variant], flush=True)
+out = args.out or f"results/gridworld_hier_{args.tag}.json"
+json.dump(report, open(out, "w"), indent=1)
+print("saved", out)
