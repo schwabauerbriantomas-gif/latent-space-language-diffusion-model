@@ -1,13 +1,13 @@
 {
- "main_words": 6189,
- "prose_words": 5785,
+ "main_words": 6174,
+ "prose_words": 5770,
  "sections": [
   [
    39,
    "# Reading a Masked Diffusion Language Model as a"
   ],
   [
-   286,
+   259,
    "## Abstract"
   ],
   [
@@ -19,7 +19,7 @@
    "## 2 Related work"
   ],
   [
-   780,
+   765,
    "## 3 Setting"
   ],
   [
