@@ -17,7 +17,7 @@ _own.add_argument("--load", required=True, help="gridworld_hier checkpoint (.pt)
 _own.add_argument("--env", default="fourroom", choices=["fourroom", "push", "door"]); _own.add_argument("--distractor-tp", type=float, default=0.05)
 _own.add_argument("--steps", type=int, default=3000); _own.add_argument("--configs", type=int, default=100); _own.add_argument("--budget", type=int, default=25)
 _own.add_argument("--path-w", type=float, default=0.3); _own.add_argument("--variants", default="jepa_hier_sym_exp,jepa_hier_sym")
-_own.add_argument("--tag", default="mdlm_pred"); _own.add_argument("--seed", type=int, default=0); _own.add_argument("--diag", action="store_true")
+_own.add_argument("--load-p", default="", help="eval only: .pt saved by this script (P + probe); use with --steps 0"); _own.add_argument("--tag", default="mdlm_pred"); _own.add_argument("--seed", type=int, default=0); _own.add_argument("--diag", action="store_true")
 _own.add_argument("--ctx", type=int, default=1, choices=[1, 3], help="encoder regime: 1 = JEPA's (single frame, t=0); 3 = the MDLM head's roll regime (3 history frames visible, 3 fully masked frames after, t_in=192/576, pooled hidden of the 3rd frame, neutral action token)")
 args = _own.parse_args()
 sys.argv = ["gridworld_hier_jepa2.py", "--env", args.env, "--distractor-tp", str(args.distractor_tp), "--configs", str(args.configs), "--budget", str(args.budget), "--path-w", str(args.path_w), "--variants", args.variants] + (["--diag"] if args.diag else [])
@@ -67,7 +67,9 @@ def probe_loss(z, j, idx):
     c, b = cells_of(j, idx); l = F.cross_entropy(pA(probe(z)), c)
     if ENV == "push": l = l + F.cross_entropy(probe(z)[:, G * G:], b)
     return l, c, b
-for step in range(1, args.steps + 1):
+if args.load_p:   # eval only: restore the trained predictor + probe, skip training
+    ckp = torch.load(args.load_p, map_location=DEV, weights_only=False); P.load_state_dict(ckp["P"]); probe.load_state_dict(ckp["probe"]); print("loaded P/probe from", args.load_p)
+for step in range(1, (0 if args.load_p else args.steps) + 1):
     idx = torch.randint(0, N, (bs,), device=DEV, generator=g); j = torch.randint(2 if args.ctx == 3 else 0, T - RT, (bs,), device=DEV, generator=g); jo = j - (2 if args.ctx == 3 else 0)   # jo: Z index
     z0 = Z[jo, idx]; zt = Z[jo + 1, idx]
     z1 = P(z0, acts_between(X[idx], j, 1))
@@ -84,7 +86,8 @@ for step in range(1, args.steps + 1):
             z0h = Z[j, idx]; acc_z0 = (pA(probe(z0h)).argmax(-1) == cells_of(j, idx)[0]).float().mean().item()
         hist.append(round(loss.item(), 4)); print(f"  step {step} loss {loss.item():.4f}  probe-acc@1 {acc1:.3f}  @3(unrolled) {accr:.3f}  probe on z_t itself {acc_z0:.3f}", flush=True)
 report["loss"] = hist
-torch.save({"mdlm": args.load, "P": P.state_dict(), "probe": probe.state_dict()}, os.path.join(_repo, "results", f"gridworld_hier_{args.tag}.pt"))
+if not args.load_p:
+    torch.save({"mdlm": args.load, "P": P.state_dict(), "probe": probe.state_dict()}, os.path.join(_repo, "results", f"gridworld_hier_{args.tag}.pt"))
 L1 = (M, M, P, probe)
 rng_c = np.random.default_rng(123); cfgs = []
 while len(cfgs) < args.configs:
@@ -95,5 +98,7 @@ while len(cfgs) < args.configs:
         if ENV == "push" and J["_ex"]["push_dist"]((int(g_[0]), int(g_[1]))).get(((int(s_[0]), int(s_[1])), aux0["block"]), 99) >= 99: continue
         if ENV != "push" or aux0["block"] not in (s_, g_): cfgs.append(((int(s_[0]), int(s_[1])), (int(g_[0]), int(g_[1])), aux0))
 report["heldout_imagination_L1"] = heldout(M, P, probe, 1, cfgs); print("held-out imagination (stride 1, t+1..t+4, agent cell):", report["heldout_imagination_L1"], flush=True)
-for v in args.variants.split(","): report[v] = run_policy(v, L1, L1, cfgs)
+for v in args.variants.split(","):
+    J["TRACE"].update(n=0, agent_ok=0, block_ok=0, p_agent_true=0.0, p_block_true=0.0); report[v] = run_policy(v, L1, L1, cfgs)
+    if J["TRACE"]["n"]: report[v]["gwh_trace"] = {**J["TRACE"], "agent_acc": round(J["TRACE"]["agent_ok"] / J["TRACE"]["n"], 4), "block_acc": round(J["TRACE"]["block_ok"] / max(1, J["TRACE"]["n"]), 4), "p_agent_true_mean": round(J["TRACE"]["p_agent_true"] / J["TRACE"]["n"], 4), "p_block_true_mean": round(J["TRACE"]["p_block_true"] / max(1, J["TRACE"]["n"]), 4)}
 out = os.path.join(_repo, "results", f"gridworld_hier_{args.tag}.json"); json.dump(report, open(out, "w"), indent=1); print("wrote", out)

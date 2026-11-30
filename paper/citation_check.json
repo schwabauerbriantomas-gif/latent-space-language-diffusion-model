@@ -1,6 +1,6 @@
 {
- "main_words": 6174,
- "prose_words": 5770,
+ "main_words": 6384,
+ "prose_words": 5955,
  "sections": [
   [
    39,
@@ -11,7 +11,7 @@
    "## Abstract"
   ],
   [
-   710,
+   713,
    "## 1 Introduction"
   ],
   [
@@ -19,19 +19,19 @@
    "## 2 Related work"
   ],
   [
-   765,
+   811,
    "## 3 Setting"
   ],
   [
-   1142,
+   1150,
    "## 4 What makes the hidden state a state"
   ],
   [
-   1069,
+   1151,
    "## 5 Planning from the latent"
   ],
   [
-   575,
+   630,
    "## 6 Why Push fails and what fixes it"
   ],
   [
@@ -39,7 +39,7 @@
    "## 7 Limitations and threats to validity"
   ],
   [
-   289,
+   305,
    "## 8 Conclusion"
   ],
   [

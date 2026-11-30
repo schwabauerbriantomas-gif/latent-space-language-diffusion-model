@@ -20,7 +20,8 @@
      67.0,
      83.0
     ],
-    "steps_other_set": 11.25
+    "steps_other_set": 11.25,
+    "seeds_set": "earlier tp05 set (oracle 6.4); seeds = [seed0, seed1, seed2] of the E3 recipe, all on that set"
    },
    "tp35": {
     "succ": 60.0,
@@ -316,6 +317,33 @@
      "steps": 12.2
     }
    }
+  },
+  "tokens_only_1frame": {
+   "fourroom": {
+    "succ": 38.0,
+    "steps": 18.6,
+    "fwd": 10.0,
+    "imag": [
+     0.496,
+     0.449,
+     0.486,
+     0.314
+    ],
+    "imag2": null,
+    "bucket": {
+     "long(>=10)": "3/10",
+     "mid(5-9)": "14/52",
+     "short(<=4)": "21/38"
+    },
+    "argmax": {
+     "succ": 47.0,
+     "steps": 17.7
+    },
+    "e_cost": {
+     "succ": 38.0,
+     "steps": 18.6
+    }
+   }
   }
  },
  "probe": {
@@ -434,6 +462,47 @@
  },
  "acc": {},
  "oracle": {},
+ "trace_latent_pred_push_greedy": {
+  "n": 7131,
+  "agent_ok": 6840,
+  "block_ok": 6428,
+  "p_agent_true": 6512.029272373242,
+  "p_block_true": 5960.399266968481,
+  "agent_acc": 0.9592,
+  "block_acc": 0.9014,
+  "p_agent_true_mean": 0.9132,
+  "p_block_true_mean": 0.8358,
+  "per_horizon": {
+   "1": {
+    "block_wrong": 0.005,
+    "agent_wrong": 0.0,
+    "p_block_true": 0.94
+   },
+   "2": {
+    "block_wrong": 0.068,
+    "agent_wrong": 0.021,
+    "p_block_true": 0.854
+   },
+   "3": {
+    "block_wrong": 0.223,
+    "agent_wrong": 0.102,
+    "p_block_true": 0.713
+   }
+  }
+ },
+ "retrain_ledger_E3_recipe": {
+  "source": "results/gridworld_hier_E3_seed{0_A,0_B,1,2}.log, final 'held-out pipeline agent-cell hit (ctx 4)' means; six-retrain range from docs/mdlm_analysis_2026-11-28.md",
+  "ctx4_means": {
+   "seed0_A": 0.89,
+   "seed0_B": 0.849,
+   "seed1": 0.886,
+   "seed2": 0.887
+  },
+  "six_retrain_range_t1_t6": [
+   0.82,
+   0.997
+  ]
+ },
  "params": {
   "G8": {
    "E (frozen MDLM backbone)": 955648,

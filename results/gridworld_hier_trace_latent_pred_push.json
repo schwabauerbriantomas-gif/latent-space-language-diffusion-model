@@ -1,0 +1,51 @@
+{
+ "args": {
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_head_push2.pt",
+  "env": "push",
+  "distractor_tp": 0.05,
+  "steps": 0,
+  "configs": 100,
+  "budget": 30,
+  "path_w": 0.3,
+  "variants": "jepa_hier_sym",
+  "load_p": "results/gridworld_hier_mdlm_pred3_push2.pt",
+  "tag": "trace_latent_pred_push",
+  "seed": 0,
+  "diag": false,
+  "ctx": 3
+ },
+ "params": {
+  "E (frozen MDLM backbone)": 955648,
+  "P": 396928
+ },
+ "loss": [],
+ "heldout_imagination_L1": [
+  1.0,
+  0.992,
+  0.982,
+  0.979
+ ],
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.32,
+  "mean_steps": 23.8,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 83.3,
+  "by_bucket": {
+   "long(>=10)": "18/80",
+   "mid(5-9)": "13/18",
+   "short(<=4)": "1/2"
+  },
+  "gwh_trace": {
+   "n": 7131,
+   "agent_ok": 6840,
+   "block_ok": 6428,
+   "p_agent_true": 6512.029272373242,
+   "p_block_true": 5960.399266968481,
+   "agent_acc": 0.9592,
+   "block_acc": 0.9014,
+   "p_agent_true_mean": 0.9132,
+   "p_block_true_mean": 0.8358
+  }
+ }
+}

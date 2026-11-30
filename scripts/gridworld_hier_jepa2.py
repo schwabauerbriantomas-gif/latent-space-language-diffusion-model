@@ -132,6 +132,8 @@ def heldout(E, P, probe, stride, cfgs):
         z = P(z, acts_all[:, (k - 1) * stride:k * stride]); acc = (pA(probe(z)).argmax(-1) == frame_cell(frame(Xh, 4 + k * stride))).float().mean().item(); out.append(round(acc, 3))
     return out
 
+TRACE = {"n": 0, "agent_ok": 0, "block_ok": 0, "p_agent_true": 0.0, "p_block_true": 0.0}   # filled under GWH_TRACE
+
 def run_policy(variant, L1, L2, cfgs):
     hierarchical = variant.startswith("jepa_hier"); two = "hier2" in variant
     readout = "latent" if variant.endswith("latent") else ("exp" if variant.endswith("exp") else "sym")
@@ -198,6 +200,18 @@ def run_policy(variant, L1, L2, cfgs):
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // 125]); a = int(CANDS[i1, 0].item())
             else:
                 a = int(CANDS[cost1.argmin().item(), 0].item())
+            if __import__("os").environ.get("GWH_TRACE") and readout != "latent":   # per-step trace of the chosen chunk: imagined vs true agent/block cells (counts into TRACE)
+                p_, a_ = pos, dict(aux)
+                for k in range(len(zs)):
+                    pk = probe_dist(probe1(zs[k]))[i1]; ag_i = int(pA(pk[None]).argmax(-1).item())
+                    p_, a_ = step_env(p_, a_, int(CANDS[i1, k].item())); ag_t = true_cell(pos, CANDS[i1, :k + 1].tolist())
+                    TRACE["n"] += 1; TRACE["agent_ok"] += int(ag_i == ag_t); TRACE["p_agent_true"] += float(pk[ag_t].item())
+                    if ENV == "push":
+                        bl_i = int(pk[G * G:].argmax().item()); bl_t = a_["block"][0] * G + a_["block"][1]
+                        TRACE["block_ok"] += int(bl_i == bl_t); TRACE["p_block_true"] += float(pk[G * G + bl_t].item())
+                        print(f"      GWH_TRACE step {s} k {k}: agent imag {divmod(ag_i, G)} true {divmod(ag_t, G)} p_true {pk[ag_t].item():.3f} | block imag {divmod(bl_i, G)} true {a_['block']} p_true {pk[G * G + bl_t].item():.3f}")
+                    else:
+                        print(f"      GWH_TRACE step {s} k {k}: agent imag {divmod(ag_i, G)} true {divmod(ag_t, G)} p_true {pk[ag_t].item():.3f}")
             gains.append(float(dist_goal[pos] - (cost1[i1] if hierarchical else cost1.min()).item()) if (readout != "latent" and ENV != "push") else float("nan"))
             t_dec.append(time.time() - t0)
             if ci < A.trace: print(f"    cfg{ci} step{s}: pos={pos} bfs={dist_goal[pos]} chosen={a} chunk1={[int(x) for x in CANDS[i1].tolist()] if hierarchical else None} cost1={[round(float(x),2) for x in cost1[top.indices].tolist()] if hierarchical else None} best2={round(float(cost2[best].item()),2) if hierarchical else None}", flush=True)

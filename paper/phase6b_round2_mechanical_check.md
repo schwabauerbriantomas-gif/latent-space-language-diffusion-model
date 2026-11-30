@@ -16,27 +16,36 @@ The independent evaluator round 2 is a separate artifact (`paper/phase6b_review_
 | 8 | 8 Roll arm in Conclusion | ✓ |
 | 9 | 9 paragraph length | ✓ |
 | 10 | 10 dangling figure | ✓ |
-| 11 | 11 1.3 % source | ✓ |
-| 12 | 12 format nits | ✓ |
-| 13 | 13 APA overrides | ✓ |
-| 14 | 14 acronyms expanded | ✓ |
-| 15 | 15 'exactly' removed | ✓ |
-| 16 | 16 scoring rule / set identity in Abstract | ✓ |
-| 17 | 17 z_t range | ✓ |
-| 18 | a Abstract vs Table 1 | ✓ |
-| 19 | f tp05 decode cell same-set | ✓ |
-| 20 | g citations resolve | ✓ |
-| 21 | num decode tp35 | ✓ |
-| 22 | num decode push | ✓ |
-| 23 | num decode door | ✓ |
-| 24 | num head push | ✓ |
-| 25 | num head door | ✓ |
-| 26 | num head tp05 (same-set) | ✓ |
-| 27 | num jepa tp05 (same-set) | ✓ |
-| 28 | num jepa push argmax | ✓ |
-| 29 | num jepa door | ✓ |
-| 30 | num pred push argmax | ✓ |
-| 31 | num pred door greedy | ✓ |
-| 32 | num pred tp35 greedy | ✓ |
+| 11 | 11 block-misplacement sourced (trace file) | ✓ |
+| 12 | 18a tokens-only planning row in Table 2 | ✓ |
+| 13 | 18b retrain/sampler sources cited | ✓ |
+| 14 | 18c earlier-set JEPA/rolled-head files named | ✓ |
+| 15 | 19 forward-count wording | ✓ |
+| 16 | 20 direction slip | ✓ |
+| 17 | 21 Sec. 8 looseness | ✓ |
+| 18 | 22 terminology/precision | ✓ |
+| 19 | 23 JEPA encoder specified | ✓ |
+| 20 | 24 Sec. 5 lead sentence | ✓ |
+| 21 | 12 format nits | ✓ |
+| 22 | 13 APA overrides | ✓ |
+| 23 | 14 acronyms expanded | ✓ |
+| 24 | 15 'exactly' removed | ✓ |
+| 25 | 16 scoring rule / set identity in Abstract | ✓ |
+| 26 | 17 z_t range | ✓ |
+| 27 | a Abstract vs Table 1 | ✓ |
+| 28 | f tp05 decode cell same-set | ✓ |
+| 29 | g citations resolve | ✓ |
+| 30 | num decode tp35 | ✓ |
+| 31 | num decode push | ✓ |
+| 32 | num decode door | ✓ |
+| 33 | num head push | ✓ |
+| 34 | num head door | ✓ |
+| 35 | num head tp05 (same-set) | ✓ |
+| 36 | num jepa tp05 (same-set) | ✓ |
+| 37 | num jepa push argmax | ✓ |
+| 38 | num jepa door | ✓ |
+| 39 | num pred push argmax | ✓ |
+| 40 | num pred door greedy | ✓ |
+| 41 | num pred tp35 greedy | ✓ |
 
-Longest main-text paragraph: 238 words. Main-text words: prose 5770 (table rows excluded), 6174 with table rows. Failures: none.
+Longest main-text paragraph: 240 words. Main-text words: prose 5955 (table rows excluded), 6384 with table rows. Failures: none.

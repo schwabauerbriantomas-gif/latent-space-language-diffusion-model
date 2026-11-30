@@ -60,3 +60,18 @@ Objeto: `paper/main.md` (draft v1 + correcciones de esta auditoría). Método (s
 ## 4. Re-ejecución del decode tp05 en el set actual
 
 `results/gridworld_hier_E3_tp05_v2set_pw_exp.json` (checkpoint E3 semilla 0, planner decode, w = 0,3, 100 configs del set actual, 17:25–17:41 UTC, EXIT 0): **82 % · 9,0 pasos** (largos 3/10, medios 41/52, cortos 38/38), oráculo 6,0. En el set anterior la misma semilla daba 86 % · 8,8 (oráculo 6,4). Las semillas 1–2 sólo existen en el set anterior (67 % · 12,7 y 83 % · 9,8). Celda de la Tabla 2: `82 % · 9.0 [seeds 1–2, earlier set: 67–83 % · 11.3]`. Con esto las cuatro filas de la Tabla 2 son same-set en los cuatro entornos.
+
+## A8 (ronda 3, post-evaluador ronda 2): "1,3 % de pasos imaginados con el bloque en celda equivocada" era un número sin fuente — y estaba mal
+
+El evaluador ronda 2 (hallazgo 11/18) pidió la fuente de "1.3 % of imagined steps" y de "≈0.9 on the correct cell" (§6). No existía archivo: la cifra salió de una corrida con `GWH_TRACE=1` cuyo stdout no se guardó. Se instrumentó el harness JEPA (`GWH_TRACE` en `gridworld_hier_jepa2.py`, conteos en `TRACE`) y una ruta eval-only en `gridworld_hier_mdlm_pred.py` (`--load-p`, `--steps 0`), y se re-ejecutó el predictor latente en Push (greedy, w = 0,3, 100 configs del set actual) con traza completa → `results/trace_latent_pred_push.log` + `gridworld_hier_trace_latent_pred_push.json` (7.131 frames imaginados de los chunks elegidos).
+
+| horizonte | bloque en celda errónea | agente en celda errónea | p(celda verdadera bloque) | p(celda verdadera agente) |
+|---|---|---|---|---|
+| t+1 | 0,5 % | 0,0 % | 0,940 | 0,965 |
+| t+2 | 6,8 % | 2,1 % | 0,854 | 0,922 |
+| t+3 | 22,3 % | 10,2 % | 0,713 | 0,853 |
+| todos | **9,9 %** | 4,1 % | 0,836 | 0,913 |
+
+Veredicto: el "1,3 %" del draft era **incorrecto** (≈8× menor que el medido); el "≈0,9" sólo valía para el agente (0,91), no para el bloque (0,84 → 0,71 al final del chunk). El planning se reprodujo exacto en el set actual (32 % · 23,8; buckets 18/80, 13/18, 1/2), confirmando que la traza corre sobre la misma política. El paper ahora reporta la tabla por horizonte con el archivo como fuente. Lección: ningún número entra al paper sin archivo; `GWH_TRACE` ahora persiste.
+
+También en esta ronda: fila tokens-only (1-frame) del predictor latente re-ejecutada same-set (`gridworld_hier_E3s1_latent_v2set.json`: greedy 47 % · 17,7, E[cost] 38 % · 18,6 — idéntico al set anterior) y añadida a la Tabla 2; fuentes de los seis re-entrenos citadas por archivo (`gridworld_hier_E3_seed{0_A,0_B,1,2}.log`, medias ctx-4 0,890/0,849/0,886/0,887).

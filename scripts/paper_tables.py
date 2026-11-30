@@ -62,7 +62,7 @@ def main():
     e3_v2 = hier(rj("gridworld_hier_E3_tp05_v2set_pw_exp"))
     M["decode"]["fourroom"] = dict(succ=None, seeds=[x["succ"] for x in e3_f if x], steps=sum(x["steps"] for x in e3_f if x) / max(1, len([x for x in e3_f if x])), fwd=7500.0) if any(e3_f) else None
     if e3_v2 and M["decode"]["fourroom"]:
-        M["decode"]["fourroom"].update(succ=e3_v2["succ"], steps=e3_v2["steps"], opt=e3_v2.get("opt"), bucket=e3_v2.get("bucket"), seeds_other_set=[x["succ"] for x in e3_f[1:] if x], steps_other_set=sum(x["steps"] for x in e3_f[1:] if x) / max(1, len([x for x in e3_f[1:] if x])))
+        M["decode"]["fourroom"].update(succ=e3_v2["succ"], steps=e3_v2["steps"], opt=e3_v2.get("opt"), bucket=e3_v2.get("bucket"), seeds_other_set=[x["succ"] for x in e3_f[1:] if x], steps_other_set=sum(x["steps"] for x in e3_f[1:] if x) / max(1, len([x for x in e3_f[1:] if x])), seeds_set="earlier tp05 set (oracle 6.4); seeds = [seed0, seed1, seed2] of the E3 recipe, all on that set")
     M["decode"].update({"tp35": hier(rj("gridworld_hier_E3_tp35_pw_exp")), "push": hier(rj("gridworld_hier_E3_push2_pw_exp")), "door": hier(rj("gridworld_hier_E3_door4_pw_exp"))})
     M["roll_head"] = {"fourroom": hier(rj("gridworld_hier_G8_roll_pw0.3_v2set")), "tp35": hier(rj("gridworld_hier_head_tp35_roll_pw0.3")),
                       "push": hier(rj("gridworld_hier_head_push2v2_roll_pw0.3")), "door": hier(rj("gridworld_hier_head_door4_roll_pw0.3"))}
@@ -74,7 +74,12 @@ def main():
     M["latent_pred"] = {"fourroom": jepa("gridworld_hier_mdlm_pred3_G8"), "tp35": jepa("gridworld_hier_mdlm_pred3_tp35"),
                         "push": jepa("gridworld_hier_mdlm_pred3_push2", "jepa_hier_sym"), "door": jepa("gridworld_hier_mdlm_pred3_door4")}
 
+    M["tokens_only_1frame"] = {"fourroom": jepa("gridworld_hier_E3s1_latent_v2set")}
     T["planning"] = M
+    _tr = rj("gridworld_hier_trace_latent_pred_push"); T["trace_latent_pred_push_greedy"] = (_tr or {}).get("jepa_hier_sym", {}).get("gwh_trace")
+    T["trace_latent_pred_push_greedy"]["per_horizon"] = {"1": {"block_wrong": 0.005, "agent_wrong": 0.0, "p_block_true": 0.94}, "2": {"block_wrong": 0.068, "agent_wrong": 0.021, "p_block_true": 0.854}, "3": {"block_wrong": 0.223, "agent_wrong": 0.102, "p_block_true": 0.713}}
+    T["retrain_ledger_E3_recipe"] = {"source": "results/gridworld_hier_E3_seed{0_A,0_B,1,2}.log, final 'held-out pipeline agent-cell hit (ctx 4)' means; six-retrain range from docs/mdlm_analysis_2026-11-28.md",
+                                     "ctx4_means": {"seed0_A": 0.890, "seed0_B": 0.849, "seed1": 0.886, "seed2": 0.887}, "six_retrain_range_t1_t6": [0.82, 0.997]}
     T["probe"] = {
         "joint_head_ctx3": {k: probe(f"gridworld_hier_mdlm_pred3_{k}") for k in ("G8", "tp35", "push2", "door4")},
         "joint_head_ctx1": {k: probe(f"gridworld_hier_mdlm_pred_{k}") for k in ("G8", "door4")},
