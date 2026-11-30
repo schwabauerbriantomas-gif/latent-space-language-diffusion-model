@@ -19,7 +19,7 @@ import numpy as np, torch, torch.nn.functional as F
 sys.path.insert(0, "src")
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--steps", type=int, default=3000); ap.add_argument("--bs", type=int, default=64)
+ap.add_argument("--steps", type=int, default=3000); ap.add_argument("--bs", type=int, default=64); ap.add_argument("--bb-lr", type=float, default=3e-4, help="backbone LR (0 = frozen: train the dynamics head post hoc on a loaded backbone)")
 ap.add_argument("--n-traj", type=int, default=20000); ap.add_argument("--configs", type=int, default=100)
 ap.add_argument("--budget", type=int, default=25); ap.add_argument("--H", type=int, default=3)
 ap.add_argument("--rounds-ar", type=int, default=4); ap.add_argument("--k-top", type=int, default=3)
@@ -32,7 +32,10 @@ ap.add_argument("--save", default=""); ap.add_argument("--load", default="")
 ap.add_argument("--verbose", action="store_true")
 ap.add_argument("--chunk", type=int, default=125)
 ap.add_argument("--path-w", type=float, default=0.0, help="weight of the summed per-frame cost along the chunk: tie-breaker that prefers arriving early and not detouring (0 = off, the original planner)")
-ap.add_argument("--dyn-head", action="store_true", help="train a dynamics head: pooled hidden state of frame t + action token -> agent cell of frame t+1 (the JEPA-style rollable predictor, on the MDLM backbone)")
+ap.add_argument("--dyn-joint", action="store_true", help="let the dynamics head backprop into the backbone (default: read-only head)")
+ap.add_argument("--dyn-fullmask", action="store_true", help="train with frame j+1 fully masked: the exact regime of --dyn-roll")
+ap.add_argument("--dyn-roll", action="store_true", help="plan with the rollable head (constructed frames, 1 forward per step) instead of the token decode")
+ap.add_argument("--dyn-head", nargs="?", const="cell", default=None, help="[cell|frame] train a dynamics head: pooled hidden state of frame t + action token -> agent cell of frame t+1 (the JEPA-style rollable predictor, on the MDLM backbone)")
 ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
 ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
@@ -121,25 +124,30 @@ def make_model():
                      pad_id=PAD, mask_id=MASK).to(DEV)
 
 class DynHead(torch.nn.Module):
-    """Dynamics head (Ley C, formal/PlannerLaws.lean): z_t = mean hidden state over the 64 cells of frame t (from the planner-regime
-    forward: frames <= t visible, later frames masked) + action token a_t -> logits over the 64 cells of frame t+1."""
-    def __init__(self, d):
+    """Dynamics head (Ley C, formal/PlannerLaws.lean): z_t = [hidden state at the agent's cell of frame t, mean hidden state of its 64 cells]
+    (from the planner-regime forward: frames <= t visible, later frames masked) + action token a_t -> logits over the 64 cells of frame t+1.
+    Read-only (z detached): joint backprop into the backbone wrecked the token decode; the frame mean alone carries no position
+    (head at chance), the agent-cell hidden state does."""
+    def __init__(self, d, mode="cell"):
         super().__init__()
-        self.act_emb = torch.nn.Embedding(V, 16)
-        self.net = torch.nn.Sequential(torch.nn.Linear(d + 16, 256), torch.nn.GELU(), torch.nn.Linear(256, G * G))
+        self.mode = mode; self.act_emb = torch.nn.Embedding(V, 16)
+        zin = {"mean": d, "cell": 2 * d}.get(mode, G * G * d)           # mean: frame mean (JEPA's z); cell: [agent-cell hidden, frame mean]; frame: all 64 cell hidden states
+        hid = 512 if mode == "frame" else 256
+        self.net = torch.nn.Sequential(torch.nn.Linear(zin + 16, hid), torch.nn.GELU(), torch.nn.Linear(hid, G * G))
     def forward(self, z, a):
         return self.net(torch.cat([z.float(), self.act_emb(a)], -1))
 
-DYN = DynHead(128).to(DEV) if (args.dyn_head or args.score == "dyn") else None
+_rng = torch.get_rng_state(); DYN = DynHead(128, args.dyn_head or "cell").to(DEV) if (args.dyn_head or args.score == "dyn") else None; torch.set_rng_state(_rng)
+CELL_POS = [torch.arange(f * 65, f * 65 + 64, device=DEV) for f in range(args.T)]   # positions of the 64 cells of frame f (action token at f*65+64)   # the head must not shift the backbone's init
 
-def optimizer(m):
+def optimizer(m, lr=3e-4):
     dec, nodec = [], []
     for n, p in m.named_parameters():
         (nodec if p.ndim < 2 or "ada_ln" in n else dec).append(p)
-    return torch.optim.AdamW([{"params": dec, "weight_decay": 0.01}, {"params": nodec, "weight_decay": 0.0}], lr=3e-4)
+    return torch.optim.AdamW([{"params": dec, "weight_decay": 0.01}, {"params": nodec, "weight_decay": 0.0}], lr=lr)
 
 def train_mdlm(m, steps):
-    opt = optimizer(m); g = torch.Generator(device=DEV).manual_seed(1); hist = []; base_lr = 3e-4
+    opt = optimizer(m, args.bb_lr); g = torch.Generator(device=DEV).manual_seed(1); hist = []; base_lr = args.bb_lr   # --bb-lr 0 = frozen backbone (post-hoc head)
     hopt = torch.optim.AdamW(DYN.parameters(), lr=3e-4) if DYN is not None else None; head_acc = []
     fr = (FIDX_T[None, :] - 4)
     for step in range(1, steps + 1):
@@ -152,6 +160,7 @@ def train_mdlm(m, steps):
             v = (torch.rand(args.bs, 1, device=DEV, generator=g) * (T - 1 - c)).long()   # c varies (planner ctx 3, diag ctx 4); v covers level 1 (v=0) and level 2 (v=3)
             u = torch.rand(args.bs, 1, device=DEV, generator=g)
             mp = (FIDX_T[None, :] >= c + v) & (torch.rand(x.shape, device=DEV, generator=g) < u) & FRAME_MASK_T[None, :]   # FIDX_T is not offset by 4 (fr is)
+            if DYN is not None and args.dyn_fullmask: mp = mp | ((FIDX_T[None, :] == c + v) & FRAME_MASK_T[None, :])   # head trained in exactly the roll regime (frame j+1 fully masked; the token decode is not used with --dyn-roll)
         else:
             t = torch.rand(args.bs, 1, device=DEV, generator=g)
             mp = (torch.rand(x.shape, device=DEV, generator=g) < t) & FRAME_MASK_T
@@ -165,16 +174,24 @@ def train_mdlm(m, steps):
             loss = (F.cross_entropy(logits, x[mp], reduction="none") * w).sum() / w.sum()
         else:
             loss = F.cross_entropy(logits, x[mp])
+        loss_mdlm = loss
         if DYN is not None and args.mask_mode == "planner2":
             j = c + v - 1                                           # last visible frame; its pooled hidden state + action j -> agent cell of frame j+1
             selj = (FIDX_T[None, :] == j)
             tgt_pos = ((x == AGENT) & (FIDX_T[None, :] == c + v)).float().argmax(-1)   # position of the agent cell in frame j+1
             rows = mp.gather(1, tgt_pos[:, None])[:, 0]             # train the head only where that cell is MASKED: no "copy the visible next frame" shortcut
             if rows.any():
-                z = ((h.float() * selj[..., None]).sum(1)[rows] / (G * G)).detach()   # read-only head: joint backprop into the backbone wrecked the decode (held-out 0.45 at t+1)
+                hf = h.float(); zmean = (hf * selj[..., None]).sum(1) / (G * G)   # [bs, d] frame mean = JEPA's z
+                if DYN.mode == "mean": z = zmean
+                elif DYN.mode == "cell": z = torch.cat([hf[torch.arange(args.bs, device=DEV), ((x == AGENT) & selj).float().argmax(-1)], zmean], -1)
+                else: z = hf[selj].reshape(args.bs, G * G * 128)                     # frame mode: the 64 cell hidden states of frame j
+                z = z[rows]
+                if not args.dyn_joint: z = z.detach()   # default: read-only head (--dyn-joint: backprop into the backbone)   # read-only head: joint backprop into the backbone wrecked the decode (held-out 0.45 at t+1)
                 a_tok = torch.gather(x, 1, j * 65 + 64)[:, 0][rows]
                 cell = (tgt_pos - (c + v)[:, 0] * 65).clamp(0, G * G - 1)[rows]
-                hlog = DYN(z, a_tok); hloss = F.cross_entropy(hlog, cell); loss = loss + hloss
+                hlog = DYN(z, a_tok); hloss = F.cross_entropy(hlog, cell)
+                if not os.environ.get("GWH_HEAD_SEPARATE"): loss = loss + hloss
+                else: _ = (hopt.zero_grad(), hloss.backward(), hopt.step())   # GWH_HEAD_SEPARATE: the head trains in its own backward, never touching `loss`
                 head_acc.append(float((hlog.argmax(-1) == cell).float().mean().item()))
         opt.zero_grad(); (hopt.zero_grad() if hopt is not None else None); loss.backward(); opt.step(); (hopt.step() if hopt is not None else None)
         if args.anneal > 0 and step > steps * (1 - args.anneal):
@@ -183,7 +200,7 @@ def train_mdlm(m, steps):
             if hopt is not None:
                 for pg in hopt.param_groups: pg["lr"] = base_lr * frac
         if step % 500 == 0:
-            hist.append(round(loss.item(), 4)); print(f"  mdlm step {step} loss {loss.item():.4f}" + (f"  head-acc {np.mean(head_acc[-500:]):.4f}" if head_acc else ""), flush=True)
+            hist.append(round(loss_mdlm.item(), 4)); print(f"  mdlm step {step} loss {loss_mdlm.item():.4f}" + (f"  head-acc {np.mean(head_acc[-500:]):.4f}" if head_acc else ""), flush=True)
             if head_acc: hist.append(f"head_acc={np.mean(head_acc[-500:]):.4f}")
     m.eval(); g = torch.Generator(device=DEV).manual_seed(7)
     with torch.no_grad():
@@ -244,6 +261,29 @@ def decode_ar(m, seq, lay, h0=0):
     with torch.no_grad():
         return _decode_ar(m, seq, lay, h0)
 
+def roll_dyn(m, seq, lay, h0=0):
+    """Rollable dynamics head (Laws C/D): frames <= f visible (real, or constructed from the head's own predictions: the static
+    walls/goal of frame 0 + the agent at the predicted cell), later frames masked -> ONE forward -> z = mean hidden over the 64 cells
+    of frame f + action token f -> distribution of the agent over the 64 cells of frame f+1. No token decode: the imagined frames
+    are exact by construction (only the agent moves in FourRoom), so the only error is the head's own (Law D hypothesis).
+    Same contract as decode_ar with EXP: (sequence with frames h0..H-1 filled, distribution of the last frame, [n, H-h0, 64])."""
+    with torch.no_grad():
+        seq = seq.clone(); n, L = seq.shape; p_dyn = []
+        static = torch.where(seq[:, CELL_POS[0]] == AGENT, torch.full_like(seq[:, CELL_POS[0]], EMPTY), seq[:, CELL_POS[0]])   # walls/goal never move
+        ar = torch.arange(n, device=DEV)
+        for h in range(h0, lay.H):
+            f = lay.ctx_f + h - 1                                                # last visible frame (h=0: the last real frame)
+            mp = (FIDX_T[None, :L] > f) & FRAME_MASK_T[None, :L]; t_in = mp.sum(1).float() / (T * G * G)
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                hh = m(torch.where(mp, MASK, seq), t_in, return_pre_proj=True)
+            zf = hh[:, CELL_POS[f]].float(); zm = zf.mean(1)
+            selj = FIDX_T[None, :L] == f; apos = ((seq == AGENT) & selj).float().argmax(-1)
+            zin = zm if DYN.mode == "mean" else (torch.cat([zf[ar, apos], zm], -1) if DYN.mode == "cell" else zf.reshape(n, -1))
+            pr = DYN(zin, seq[:, f * 65 + 64]).float().softmax(-1); p_dyn.append(pr)
+            if h < lay.H - 1:                                                    # construct frame f+1: static cells + the predicted agent
+                cells = static.clone(); cells[ar, pr.argmax(-1)] = AGENT; seq[:, CELL_POS[f + 1]] = cells
+        return seq, p_dyn[-1], torch.stack(p_dyn, 1)
+
 def _decode_ar(m, seq, lay, h0=0):
     """Decode future frames h0..H-1 one by one (each with the committed earlier frames as context); returns the full
     decoded sequence [n, L] with the frames h0.. filled (greedy argmax after rounds of confidence unmasking).
@@ -260,9 +300,9 @@ def _decode_ar(m, seq, lay, h0=0):
         t_in = torch.full((seq.shape[0],), float((lay.H - h) * 64) / (T * 64), device=DEV)
         for r in range(args.rounds_ar):
             if args.time_one: torch.cuda.synchronize(); t_ = time.time()
-            if os.environ.get("GWH_MEMDEBUG"): print(f"  mem before decode fwd h={h} n={seq.shape[0]}: free", torch.cuda.mem_get_info()[0] // 2**20, "reserved", torch.cuda.memory_reserved() // 2**20, flush=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 hh = m(torch.where(mp | later, MASK, seq), t_in, return_pre_proj=True)
+            if r == 0: hh0 = hh   # all future frames still masked: the regime the head is trained in
             if args.time_one: torch.cuda.synchronize(); print(f"    fwd h={h} r={r} n={seq.shape[0]} L={seq.shape[1]}: {time.time()-t_:.2f}s", flush=True)
             logits = F.linear(hh.float(), m.token_emb.weight.float())
             probs = logits.softmax(-1)
@@ -278,7 +318,11 @@ def _decode_ar(m, seq, lay, h0=0):
         seq = torch.where(mp, logits.argmax(-1), seq)
         if args.score == "dyn":                                # dynamics head: pooled hidden state of frame h-1 + action token -> agent cell of frame h
             sl = slice((lay.ctx_f + h - 1) * 65, (lay.ctx_f + h - 1) * 65 + 64); a_tok = seq[:, lay.ctx_len + h * 65]
-            pr = DYN(hh[:, sl].float().mean(1), a_tok).float().softmax(-1); p_dyn.append(pr)
+            selj = (FIDX_T[None, :seq.shape[1]] == lay.ctx_f + h - 1); hf = hh0.float()
+            zm = hf[:, sl].mean(1)
+            zin = zm if DYN.mode == "mean" else (torch.cat([hf[torch.arange(seq.shape[0], device=DEV), ((seq == AGENT) & selj).float().argmax(-1)], zm], -1) if DYN.mode == "cell"
+                   else hf[:, sl].reshape(seq.shape[0], -1))
+            pr = DYN(zin, a_tok).float().softmax(-1); p_dyn.append(pr)
         if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of every decoded frame
             p_frames = []
             for kk in range(h0, lay.H):
@@ -314,6 +358,10 @@ def time_one(m):
     dec2 = tm("decode2 (375 x 3 frames x 5 fwd)", lambda: decode_ar(m, seq2, lay2, h0=args.H)); dec2 = dec2[0] if isinstance(dec2, tuple) else dec2
     tm("cost2", lambda: frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0))
 
+ROLL = args.score == "dyn" and args.dyn_roll
+DEC = (lambda m_, s_, l_, h0=0: roll_dyn(m_, s_, l_, h0)) if ROLL else decode_ar
+FWD_PER_FRAME = 1 if ROLL else (args.rounds_ar + 1)
+
 def run_policy(variant, m, cfgs):
     ctx_f = 5 if variant == "flat_c5" else args.ctx_f
     H2 = args.H2 or args.H
@@ -331,7 +379,7 @@ def run_policy(variant, m, cfgs):
             ctx_acts = acts[-(ctx_f - 1):] if len(acts) >= ctx_f - 1 else ([14] * (ctx_f - 1 - len(acts)) + acts)
             ctx = seq_from(ctx_frames, ctx_acts)
             seq1 = build_batch(ctx, CANDS, lay1)
-            dec1 = decode_ar(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * (args.rounds_ar + 1)
+            dec1 = DEC(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * FWD_PER_FRAME
             if args.score in ("exp", "dyn"): dec1, p1, pf1 = dec1
             cost1 = frame_cost_exp(p1, dist_goal) if args.score in ("exp", "dyn") else frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
             if args.path_w > 0:   # summed cost along the chunk: prefers trajectories that get close early and stay (breaks the detour ties)
@@ -345,7 +393,7 @@ def run_policy(variant, m, cfgs):
                 else:
                     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)                 # [k*125, L1]
                 seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
-                dec2 = decode_ar(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * (args.rounds_ar + 1)
+                dec2 = DEC(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * FWD_PER_FRAME
                 if args.score in ("exp", "dyn"): dec2, p2, pf2 = dec2
                 base2 = frame_cost_exp(p2, dist_goal) if args.score in ("exp", "dyn") else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)
                 if args.path_w > 0:
@@ -382,8 +430,9 @@ if args.load:
     mdlm = make_model(); mdlm.load_state_dict(ck["mdlm"] if args.no_t == ("no_t" in ck) else ck["mdlm"]); print("loaded", args.load)
     if DYN is not None and ck.get("head"): DYN.load_state_dict(ck["head"]); print("loaded dynamics head")
     if args.score == "dyn" and not ck.get("head"): raise SystemExit("--score dyn needs a checkpoint trained with --dyn-head")
-else:
-    print(f"training mdlm ({'v7 no-t' if args.no_t else 'v4 with t'})...", flush=True); t0 = time.time(); mdlm = make_model()
+if args.steps > 0 or not args.load:                           # --load + --steps > 0 (+ --bb-lr 0): train the dynamics head post hoc on a frozen backbone
+    if not args.load: mdlm = make_model()
+    print(f"training mdlm ({'v7 no-t' if args.no_t else 'v4 with t'}{' on a loaded backbone' if args.load else ''})...", flush=True); t0 = time.time()
     report["params"] = sum(p.numel() for p in mdlm.parameters())
     report["mdlm_loss"] = train_mdlm(mdlm, args.steps); report["mdlm_train_s"] = round(time.time() - t0)
 if args.save:

@@ -309,3 +309,42 @@ Mismo planner jerárquico (k=3, H=3+3, 4 rounds, 7500 fwd/decisión), 100 config
 - Negativos: A (frames enteros → el unmasking muestra frames parciales → OOD, 5 %); B (mejor simulador sin mejor selección no planifica mejor).
 - Proxy del simulador: `scripts/gridworld_wm_diag.py`; tabla: `scripts/wm_variants_table.py`; PDF: `scripts/wm_variants_pdf.py` → `docs/wm_variantes.pdf`.
 - Video con E3 (argmax): corto ✓ 4 pasos, largo ✓ 11 pasos (óptimo), medio ✗ (alucinación de cruce de muro elegida por argmax). Con `--score exp` queda pendiente un video nuevo.
+
+## 9.5 MDLM vs H-JEPA, cabeza a cabeza (29-nov; PDF `docs/mdlm_vs_hjepa.pdf`, commit `d787d94`)
+
+H-JEPA fiel y rodable (`scripts/gridworld_hier_jepa2.py`): el backbone como encoder de UN frame → z = estado oculto medio; predictor MLP (z, a) → z_{t+1} (stride 1) y (z, a, a') → z_{t+2} (stride 2); L2 contra target EMA (0.99) + VICReg; sonda lineal → celda → BFS. Mismos datos, backbone, 3000 pasos, planner y 100 configs que el MDLM.
+
+| lectura del modelo | costo original | + término de camino (w = 0.3) |
+|---|---|---|
+| H-JEPA, latente ‖z−g‖² (eq. 4 del paper) | 8 % (largo 0/13) | 34 % (0/13) |
+| H-JEPA 2 niveles / plano, latente | 18 % / 14 % | 33 % / 33 % |
+| H-JEPA, sonda argmax | 44 % | **100 %** (6.4 pasos = BFS óptimo) |
+| H-JEPA, sonda E[BFS] | 30 % | 100 % |
+| MDLM base argmax / E[BFS] | 57 % / – | 76 % / 72 % |
+| MDLM F E[BFS] | 88 % | 91 % (27/27 · 54/60 · 10/13) |
+| MDLM E3 E[BFS] | 88 % | 86 % (27/27 · 51/60 · 8/13) |
+
+- **El simulador JEPA es exacto** (100 % de celdas a t+1..t+4, error BFS 0 con `--diag`) con el mismo presupuesto; el MDLM por tokens llega a 99.8 % a t+1 y 98 % a t+3.
+- **El cuello del 44 % era el desempate, no el modelo** (`--oracle`: la dinámica real daba lo mismo): costo = BFS(final) solo → "ida–vuelta–ida" empata con "ida–quedarse–quedarse", el argmin elige por índice (acción 10) y el agente oscila a 1 celda del goal (11/17 fracasos). `--path-w 0.3` (costo = BFS(final) + 0.3·Σ BFS(frame)) → oráculo 100 % en pasos óptimos. El 88 % del E3 era real: la lectura esperada ya resolvía los empates.
+- **La lectura latente publicada no planifica** (34 %, largo 0/13): el latente codifica posición (sonda 100 %) pero la *distancia* al goal es plana lejos del goal. La jerarquía no aporta (33 % plano vs 34 % jerárquico): en FourRoom el problema es la geometría del costo, no el horizonte.
+
+## 9.6 Igualar al JEPA cambiando la arquitectura: cabeza de dinámica rodable + leyes C/D (30-nov)
+
+**Formalización** (`formal/PlannerLaws.lean`, Mathlib, 0 sorry, axiomas propext/Classical.choice/Quot.sound):
+- **Ley C `greedy_path_optimal`**: dinámica determinista con acción "quedarse" y distancia d al goal (dos axiomas: desde todo estado con d>0 alguna acción baja d en 1; ninguna la baja más de 1). Todo chunk de H acciones que minimice `d(final) + w·Σ d(tras k acciones)`, w>0, empieza con una acción que baja d en exactamente 1 — para todo H≥1. Corolario `greedy_reaches`: llega en exactamente d(s₀) pasos y no antes. Con w=0 el enunciado no vale (el 44 % del oráculo es el contraejemplo).
+- **Ley D `rollout_exact` / `cost_congr`**: un world model exacto en toda transición imagina toda trayectoria exactamente ⇒ sus costos imaginados son los reales ⇒ la ley C le aplica al planner que los minimiza. La hipótesis es medible: 320 transiciones (64 celdas × 5 acciones), error 0.
+
+**Arquitectura (`scripts/gridworld_hier.py`)**: `--dyn-head mean` añade una cabeza MLP sobre z = estado oculto medio de las 64 celdas del frame t (forward en régimen planner: frames ≤ t visibles, resto tapado) + token de acción → logits sobre las 64 celdas de t+1. `--dyn-roll`: el planner ya no decodifica tokens; imagina con la cabeza y construye el frame t+1 (muros/goal fijos + agente en la celda predicha) y lo vuelve a pasar: **1 forward por paso imaginado** (1500 fwd/decisión vs 7500).
+
+| variante de la cabeza | acierto por paso | planner (w = 0.3) |
+|---|---|---|
+| solo lectura (backbone congelado), z = estado medio | 5 % | – |
+| solo lectura, [estado en la celda del agente, estado medio] | 15 % | – |
+| solo lectura, los 64 estados del frame (post hoc sobre E3) | 87 % | – |
+| con backprop al backbone, frame t+1 tapado al azar (régimen planner2) | 97 % | 64 % (19/27 · 38/60 · 7/13) |
+| **con backprop, frame t+1 tapado COMPLETO (`--dyn-fullmask`, 6000 pasos)** | **100 %** | **100 %** (27/27 · 60/60 · 13/13, 6.4 pasos) |
+| ídem, otra semilla (datos + init) | 100 % | 100 % (27/27 · 60/60 · 13/13, 6.4) |
+| ídem, misma semilla repetida | 100 % | ver PDF |
+
+- **Por qué el decode de tokens no alcanzaba**: su 2 % de error (cruces de muro) viola la hipótesis de la ley D; la cabeza entrenada en su régimen exacto la cumple. Las lecturas de solo lectura fallan porque el estado oculto del backbone MDLM *no codifica la posición* (la pérdida de denoising por celda no lo necesita: la posición está en los logits por celda, no en el estado pooleado); JEPA sí, porque su pérdida fuerza a z a ser predecible.
+- **Advertencia sobre la varianza** (nueva, afecta a todos los números anteriores del MDLM): re-entrenando la receta E3 sin cabeza 6 veces, la imaginación held-out t+1..t+6 sale entre 0.82 y 0.997 (misma semilla dos veces: 0.890 vs 0.849). La pérdida cae en dos cuencas a los 2000 pasos (~0.07 vs ~0.13) y eso decide la decodificación iterativa; el modelo de un paso es estable (~0.98). La corrida del 88 % fue el caso alto de la distribución. Regla: todo número del MDLM en este entorno se reporta con sus repeticiones (E3 re-entrenado por tokens: ver PDF; JEPA re-entrenado: ver PDF). La cabeza rodable, en cambio, dio 100 % en 2 de 2 entrenamientos: la lectura latente no depende de la cuenca del decode.

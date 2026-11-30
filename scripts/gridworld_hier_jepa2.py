@@ -24,6 +24,7 @@ _own.add_argument("--roll-train", type=int, default=3, help="unrolled predictor 
 _own.add_argument("--diag", action="store_true", help="planning-time imagination check: predicted vs true agent cell per candidate chunk")
 _own.add_argument("--oracle", action="store_true", help="replace the model by the true dynamics (ceiling of this planner structure)")
 _own.add_argument("--trace", type=int, default=0, help="print the first N configs step by step")
+_own.add_argument("--seed", type=int, default=0, help="init seed of E/P/probe (run-to-run and seed robustness)")
 _own.add_argument("--path-w", type=float, default=0.0, help="weight of the summed per-step cost along the chunk (tie-breaker: arrive early, no detours)")
 A = _own.parse_args()
 src = open(os.path.join(_repo, "scripts", "gridworld_hier.py")).read().split("# ---------------------------------------------------------------- closed-loop evaluation")[0]
@@ -207,7 +208,7 @@ if A.load:
     L1 = restore("L1", 1); L2 = restore("L2", 2) if "L2" in ck else L1
 else:
     g = torch.Generator(device=DEV).manual_seed(1)
-    print(f"training JEPA level 1 (stride 1, {A.steps} steps)...", flush=True); t0 = time.time(); E = make_model()
+    print(f"training JEPA level 1 (stride 1, {A.steps} steps)...", flush=True); t0 = time.time(); torch.manual_seed(A.seed); E = make_model()
     report["loss_L1"], Ema1, P1, probe1 = train_level(E, 1, A.steps, g); L1 = (E, Ema1, P1, probe1); print(f"  done in {time.time() - t0:.0f}s", flush=True)
     print(f"training JEPA level 2 (stride 2, {A.steps} steps)...", flush=True); t0 = time.time(); E2 = make_model()
     report["loss_L2"], Ema2, P2, probe2 = train_level(E2, 2, A.steps, g); L2 = (E2, Ema2, P2, probe2); print(f"  done in {time.time() - t0:.0f}s", flush=True)
