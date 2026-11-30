@@ -58,11 +58,15 @@ def main():
     T = {"planning": {}, "probe": {}, "acc": {}, "oracle": {}}
     M = {"decode": {}, "roll_head": {}, "jepa": {}, "latent_pred": {}}
     e3_f = [hier(rj(n)) for n in ("gridworld_hier_E3_planner2v_anneal_agentw10_pw_exp", "gridworld_hier_E3_seed1_pw_exp", "gridworld_hier_E3_seed2_pw_exp")]
+    # audit 2026-11-30: same-set re-evaluation of the seed-0 E3 checkpoint on the current configuration generator (oracle 6.0)
+    e3_v2 = hier(rj("gridworld_hier_E3_tp05_v2set_pw_exp"))
     M["decode"]["fourroom"] = dict(succ=None, seeds=[x["succ"] for x in e3_f if x], steps=sum(x["steps"] for x in e3_f if x) / max(1, len([x for x in e3_f if x])), fwd=7500.0) if any(e3_f) else None
+    if e3_v2 and M["decode"]["fourroom"]:
+        M["decode"]["fourroom"].update(succ=e3_v2["succ"], steps=e3_v2["steps"], opt=e3_v2.get("opt"), bucket=e3_v2.get("bucket"), seeds_other_set=M["decode"]["fourroom"]["seeds"], steps_other_set=M["decode"]["fourroom"]["steps"])
     M["decode"].update({"tp35": hier(rj("gridworld_hier_E3_tp35_pw_exp")), "push": hier(rj("gridworld_hier_E3_push2_pw_exp")), "door": hier(rj("gridworld_hier_E3_door4_pw_exp"))})
-    M["roll_head"] = {"fourroom": hier(rj("gridworld_hier_G8v2_run0_roll_pw0.3")), "tp35": hier(rj("gridworld_hier_head_tp35_roll_pw0.3")),
+    M["roll_head"] = {"fourroom": hier(rj("gridworld_hier_G8_roll_pw0.3_v2set")), "tp35": hier(rj("gridworld_hier_head_tp35_roll_pw0.3")),
                       "push": hier(rj("gridworld_hier_head_push2v2_roll_pw0.3")), "door": hier(rj("gridworld_hier_head_door4_roll_pw0.3"))}
-    M["jepa"] = {"fourroom": jepa("gridworld_hier_jepa_hier2_seed1_pw"), "tp35": jepa("gridworld_hier_jepa_tp35_pw"),
+    M["jepa"] = {"fourroom": jepa("gridworld_hier_jepa_tp05_v2set_pw"), "tp35": jepa("gridworld_hier_jepa_tp35_pw"),
                  "push": jepa("gridworld_hier_jepa_push2v2_sym", "jepa_hier_sym"), "door": jepa("gridworld_hier_jepa_door4_pw")}
     if M["jepa"]["push"]:
         _e = jepa("gridworld_hier_jepa_push2v2_pw", "jepa_hier_sym_exp")
@@ -74,6 +78,7 @@ def main():
     T["probe"] = {
         "joint_head_ctx3": {k: probe(f"gridworld_hier_mdlm_pred3_{k}") for k in ("G8", "tp35", "push2", "door4")},
         "joint_head_ctx1": {k: probe(f"gridworld_hier_mdlm_pred_{k}") for k in ("G8", "door4")},
+        "tokens_only_ctx1": {"E3s1": probe("gridworld_hier_mdlm_pred_E3s1")},
         "tokens_only_ctx3": {"E3s1": probe("gridworld_hier_mdlm_pred3_E3s1")},
     }
     T["params"] = {k: (rj(f"gridworld_hier_mdlm_pred3_{k}") or {}).get("params") for k in ("G8", "door4")}
@@ -101,7 +106,9 @@ def main():
                 s = f"{d['argmax']['succ']:.0f} % · {d['argmax']['steps']:.1f} / {d['e_cost']['succ']:.0f} % · {d['e_cost']['steps']:.1f}"
                 cells.append(f"**{s}**" if m == "latent_pred" else s)
             else:
-                cells.append(f"**{d['succ']:.0f} % · {d['steps']:.1f}**" if m == "latent_pred" else f"{d['succ']:.0f} % · {d['steps']:.1f}")
+                c = f"**{d['succ']:.0f} % · {d['steps']:.1f}**" if m == "latent_pred" else f"{d['succ']:.0f} % · {d['steps']:.1f}"
+                if d.get("seeds_other_set"): c += f" [{min(d['seeds_other_set']):.0f}–{max(d['seeds_other_set']):.0f} % · {d['steps_other_set']:.1f}]"
+                cells.append(c)
         print(f"| {m} | {fwd if fwd else (7500 if m == 'decode' else '—')} | " + " | ".join(cells) + " |")
     opts = []
     for e, t in ENVS:
@@ -112,8 +119,8 @@ def main():
     print("| Backbone | Regime | probe on z_t itself | probe after P (1 step) | probe after P (3 steps) | held-out imagination (agent cell, t+1..t+4) |")
     print("|---|---|---|---|---|---|")
     names = {"G8": "FourRoom tp05", "tp35": "FourRoom tp35", "push2": "Push", "door4": "Door", "E3s1": "FourRoom tp05"}
-    for grp, label in (("tokens_only_ctx3", "tokens-only"), ("joint_head_ctx1", "joint head"), ("joint_head_ctx3", "joint head")):
-        reg = {"tokens_only_ctx3": "3-frame", "joint_head_ctx1": "1-frame", "joint_head_ctx3": "3-frame"}[grp]
+    for grp, label in (("tokens_only_ctx1", "tokens-only"), ("tokens_only_ctx3", "tokens-only"), ("joint_head_ctx1", "joint head"), ("joint_head_ctx3", "joint head")):
+        reg = {"tokens_only_ctx1": "1-frame", "tokens_only_ctx3": "3-frame", "joint_head_ctx1": "1-frame", "joint_head_ctx3": "3-frame"}[grp]
         for k, p in T["probe"][grp].items():
             if not p: continue
             im = p.get("heldout_imagination_agent_cell")

@@ -51,14 +51,14 @@
   "roll_head": {
    "fourroom": {
     "succ": 100.0,
-    "steps": 6.4,
-    "opt": 6.4,
+    "steps": 6.0,
+    "opt": 6.0,
     "fwd": 1500.0,
     "n": null,
     "bucket": {
-     "long(>=10)": "13/13",
-     "mid(5-9)": "60/60",
-     "short(<=4)": "27/27"
+     "long(>=10)": "10/10",
+     "mid(5-9)": "52/52",
+     "short(<=4)": "38/38"
     }
    },
    "tp35": {
@@ -101,7 +101,7 @@
   "jepa": {
    "fourroom": {
     "succ": 100.0,
-    "steps": 6.4,
+    "steps": 6.0,
     "fwd": 10.0,
     "imag": [
      1.0,
@@ -110,21 +110,21 @@
      1.0
     ],
     "imag2": [
-     0.363,
-     0.275
+     0.24,
+     0.209
     ],
     "bucket": {
-     "long(>=10)": "13/13",
-     "mid(5-9)": "60/60",
-     "short(<=4)": "27/27"
+     "long(>=10)": "10/10",
+     "mid(5-9)": "52/52",
+     "short(<=4)": "38/38"
     },
     "argmax": {
      "succ": 100.0,
-     "steps": 6.4
+     "steps": 6.0
     },
     "e_cost": {
      "succ": 100.0,
-     "steps": 6.4
+     "steps": 6.0
     }
    },
    "tp35": {
@@ -387,6 +387,21 @@
      0.104,
      0.145,
      0.139
+    ]
+   }
+  },
+  "tokens_only_ctx1": {
+   "E3s1": {
+    "step": 3000,
+    "loss": 2.9804,
+    "probe_acc_after_P_1step": 0.578,
+    "probe_acc_after_P_3steps": 0.594,
+    "probe_on_zt_itself": 0.062,
+    "heldout_imagination_agent_cell": [
+     0.496,
+     0.449,
+     0.486,
+     0.314
     ]
    }
   },
