@@ -59,4 +59,4 @@ Objeto: `paper/main.md` (draft v1 + correcciones de esta auditoría). Método (s
 
 ## 4. Re-ejecución del decode tp05 en el set actual
 
-DECODE_V2SET_PLACEHOLDER
+`results/gridworld_hier_E3_tp05_v2set_pw_exp.json` (checkpoint E3 semilla 0, planner decode, w = 0,3, 100 configs del set actual, 17:25–17:41 UTC, EXIT 0): **82 % · 9,0 pasos** (largos 3/10, medios 41/52, cortos 38/38), oráculo 6,0. En el set anterior la misma semilla daba 86 % · 8,8 (oráculo 6,4). Las semillas 1–2 sólo existen en el set anterior (67 % · 12,7 y 83 % · 9,8). Celda de la Tabla 2: `82 % · 9.0 [seeds 1–2, earlier set: 67–83 % · 11.3]`. Con esto las cuatro filas de la Tabla 2 son same-set en los cuatro entornos.
