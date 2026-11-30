@@ -1,0 +1,441 @@
+{
+ "planning": {
+  "decode": {
+   "fourroom": {
+    "succ": null,
+    "seeds": [
+     86.0,
+     67.0,
+     83.0
+    ],
+    "steps": 10.433333333333334,
+    "fwd": 7500.0
+   },
+   "tp35": {
+    "succ": 60.0,
+    "steps": 13.1,
+    "opt": 6.0,
+    "fwd": 7500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "2/10",
+     "mid(5-9)": "20/52",
+     "short(<=4)": "38/38"
+    }
+   },
+   "push": {
+    "succ": 37.0,
+    "steps": 24.7,
+    "opt": 15.2,
+    "fwd": 7500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "27/80",
+     "mid(5-9)": "9/18",
+     "short(<=4)": "1/2"
+    }
+   },
+   "door": {
+    "succ": 74.0,
+    "steps": 15.4,
+    "opt": 12.0,
+    "fwd": 7500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "51/76",
+     "mid(5-9)": "21/22",
+     "short(<=4)": "2/2"
+    }
+   }
+  },
+  "roll_head": {
+   "fourroom": {
+    "succ": 100.0,
+    "steps": 6.4,
+    "opt": 6.4,
+    "fwd": 1500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "13/13",
+     "mid(5-9)": "60/60",
+     "short(<=4)": "27/27"
+    }
+   },
+   "tp35": {
+    "succ": 100.0,
+    "steps": 6.0,
+    "opt": 6.0,
+    "fwd": 1500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "10/10",
+     "mid(5-9)": "52/52",
+     "short(<=4)": "38/38"
+    }
+   },
+   "push": {
+    "succ": 87.0,
+    "steps": 17.0,
+    "opt": 15.2,
+    "fwd": 1500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "69/80",
+     "mid(5-9)": "16/18",
+     "short(<=4)": "2/2"
+    }
+   },
+   "door": {
+    "succ": 100.0,
+    "steps": 14.0,
+    "opt": 12.0,
+    "fwd": 1500.0,
+    "n": null,
+    "bucket": {
+     "long(>=10)": "76/76",
+     "mid(5-9)": "22/22",
+     "short(<=4)": "2/2"
+    }
+   }
+  },
+  "jepa": {
+   "fourroom": {
+    "succ": 100.0,
+    "steps": 6.4,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "imag2": [
+     0.363,
+     0.275
+    ],
+    "bucket": {
+     "long(>=10)": "13/13",
+     "mid(5-9)": "60/60",
+     "short(<=4)": "27/27"
+    },
+    "argmax": {
+     "succ": 100.0,
+     "steps": 6.4
+    },
+    "e_cost": {
+     "succ": 100.0,
+     "steps": 6.4
+    }
+   },
+   "tp35": {
+    "succ": 100.0,
+    "steps": 6.0,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "imag2": [
+     0.314,
+     0.262
+    ],
+    "bucket": {
+     "long(>=10)": "10/10",
+     "mid(5-9)": "52/52",
+     "short(<=4)": "38/38"
+    },
+    "e_cost": {
+     "succ": 100.0,
+     "steps": 6.0
+    }
+   },
+   "push": {
+    "succ": 28.000000000000004,
+    "steps": 24.8,
+    "fwd": 10.0,
+    "imag": [
+     0.998,
+     0.99,
+     0.975,
+     0.961
+    ],
+    "imag2": [
+     0.518,
+     0.469
+    ],
+    "bucket": {
+     "long(>=10)": "16/80",
+     "mid(5-9)": "11/18",
+     "short(<=4)": "1/2"
+    },
+    "argmax": {
+     "succ": 28.000000000000004,
+     "steps": 24.8
+    },
+    "e_cost": {
+     "succ": 0.0,
+     "steps": 30.0
+    }
+   },
+   "door": {
+    "succ": 100.0,
+    "steps": 12.0,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     0.998,
+     0.998,
+     0.998
+    ],
+    "imag2": [
+     0.27,
+     0.234
+    ],
+    "bucket": {
+     "long(>=10)": "76/76",
+     "mid(5-9)": "22/22",
+     "short(<=4)": "2/2"
+    },
+    "e_cost": {
+     "succ": 100.0,
+     "steps": 12.0
+    }
+   }
+  },
+  "latent_pred": {
+   "fourroom": {
+    "succ": 100.0,
+    "steps": 6.0,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "imag2": null,
+    "bucket": {
+     "long(>=10)": "10/10",
+     "mid(5-9)": "52/52",
+     "short(<=4)": "38/38"
+    },
+    "argmax": {
+     "succ": 100.0,
+     "steps": 6.0
+    },
+    "e_cost": {
+     "succ": 100.0,
+     "steps": 6.0
+    }
+   },
+   "tp35": {
+    "succ": 100.0,
+    "steps": 6.0,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     0.99,
+     0.992,
+     0.979
+    ],
+    "imag2": null,
+    "bucket": {
+     "long(>=10)": "10/10",
+     "mid(5-9)": "52/52",
+     "short(<=4)": "38/38"
+    },
+    "argmax": {
+     "succ": 99.0,
+     "steps": 6.2
+    },
+    "e_cost": {
+     "succ": 100.0,
+     "steps": 6.0
+    }
+   },
+   "push": {
+    "succ": 32.0,
+    "steps": 23.8,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     0.992,
+     0.982,
+     0.979
+    ],
+    "imag2": null,
+    "bucket": {
+     "long(>=10)": "18/80",
+     "mid(5-9)": "13/18",
+     "short(<=4)": "1/2"
+    },
+    "argmax": {
+     "succ": 32.0,
+     "steps": 23.8
+    },
+    "e_cost": {
+     "succ": 0.0,
+     "steps": 30.0
+    }
+   },
+   "door": {
+    "succ": 99.0,
+    "steps": 12.2,
+    "fwd": 10.0,
+    "imag": [
+     1.0,
+     1.0,
+     0.996,
+     0.998
+    ],
+    "imag2": null,
+    "bucket": {
+     "long(>=10)": "76/76",
+     "mid(5-9)": "21/22",
+     "short(<=4)": "2/2"
+    },
+    "argmax": {
+     "succ": 100.0,
+     "steps": 12.0
+    },
+    "e_cost": {
+     "succ": 99.0,
+     "steps": 12.2
+    }
+   }
+  }
+ },
+ "probe": {
+  "joint_head_ctx3": {
+   "G8": {
+    "step": 3000,
+    "loss": 0.0769,
+    "probe_acc_after_P_1step": 1.0,
+    "probe_acc_after_P_3steps": 1.0,
+    "probe_on_zt_itself": 0.297,
+    "heldout_imagination_agent_cell": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "tp35": {
+    "step": 3000,
+    "loss": 0.444,
+    "probe_acc_after_P_1step": 1.0,
+    "probe_acc_after_P_3steps": 0.984,
+    "probe_on_zt_itself": 0.156,
+    "heldout_imagination_agent_cell": [
+     1.0,
+     0.99,
+     0.992,
+     0.979
+    ]
+   },
+   "push2": {
+    "step": 3000,
+    "loss": 0.3761,
+    "probe_acc_after_P_1step": 1.0,
+    "probe_acc_after_P_3steps": 0.984,
+    "probe_on_zt_itself": 0.359,
+    "heldout_imagination_agent_cell": [
+     1.0,
+     0.992,
+     0.982,
+     0.979
+    ]
+   },
+   "door4": {
+    "step": 3000,
+    "loss": 0.0861,
+    "probe_acc_after_P_1step": 1.0,
+    "probe_acc_after_P_3steps": 1.0,
+    "probe_on_zt_itself": 0.188,
+    "heldout_imagination_agent_cell": [
+     1.0,
+     1.0,
+     0.996,
+     0.998
+    ]
+   }
+  },
+  "joint_head_ctx1": {
+   "G8": {
+    "step": 3000,
+    "loss": 1.0858,
+    "probe_acc_after_P_1step": 0.906,
+    "probe_acc_after_P_3steps": 0.953,
+    "probe_on_zt_itself": 0.328,
+    "heldout_imagination_agent_cell": [
+     0.934,
+     0.895,
+     0.9,
+     0.828
+    ]
+   },
+   "door4": {
+    "step": 3000,
+    "loss": 6.7113,
+    "probe_acc_after_P_1step": 0.078,
+    "probe_acc_after_P_3steps": 0.188,
+    "probe_on_zt_itself": 0.062,
+    "heldout_imagination_agent_cell": [
+     0.074,
+     0.104,
+     0.145,
+     0.139
+    ]
+   }
+  },
+  "tokens_only_ctx3": {
+   "E3s1": {
+    "step": 3000,
+    "loss": 4.1299,
+    "probe_acc_after_P_1step": 0.312,
+    "probe_acc_after_P_3steps": 0.328,
+    "probe_on_zt_itself": 0.016,
+    "heldout_imagination_agent_cell": [
+     0.291,
+     0.25,
+     0.271,
+     0.213
+    ]
+   }
+  }
+ },
+ "acc": {},
+ "oracle": {},
+ "params": {
+  "G8": {
+   "E (frozen MDLM backbone)": 955648,
+   "P": 396928
+  },
+  "door4": {
+   "E (frozen MDLM backbone)": 955776,
+   "P": 396928
+  }
+ },
+ "acc_roll_head": {
+  "fourroom": null,
+  "tp35": 1.0,
+  "push": null,
+  "door": null,
+  "note": "tp35 head-acc 1.0 measured post hoc from the saved checkpoint (scripts/diag_tp35_acc.py); other values in docs \u00a79.x"
+ },
+ "wall_clock_seconds_100_configs": {
+  "source": "docs/mdlm_analysis_2026-11-28.md line 'Costo de evaluaci\u00f3n medido (eval_s)'",
+  "roll_head": {
+   "tp35": 185,
+   "door": 275,
+   "push": 399
+  },
+  "decode": {
+   "tp35": 2095,
+   "door": 1572,
+   "push": 4296
+  }
+ }
+}
