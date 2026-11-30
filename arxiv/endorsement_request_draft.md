@@ -40,5 +40,9 @@ Brian Schwabauer
 
 - El código de endorsement viaja en el e-mail de arXiv que reenviás; **no** lo pegues en el repo ni en mensaje público.
 - Si el endorser es de Argentina/latinoamérica, escribí en español el mismo contenido — no cambia nada para arXiv.
-- Pedile a 2–3 personas en paralelo (distintos papers de la lista); basta una.
+- **Etiqueta oficial (info.arxiv.org/help/endorsement.html):** está mal visto "escribirle a gran cantidad de endorsers de una vez" o "reiterarle al mismo endorser". Mandá como máximo 2–3 notas *personalizadas* (cada una con el paper del destinatario mencionado), escalonadas; si no responden en ~1–2 semanas, recién ahí seguís con la lista.
+- Un "no" **no es neutro**: si el endorser declina en el formulario, queda como voto negativo; si no hace nada, es abstención. Por eso, elegí gente con motivo real para decir que sí, y en la nota dejá explícito "si preferís no hacerlo, no hace falta que respondas".
+- Un endorsement en cs.LG cubre todo el dominio cs (los cross-list cs.AI/cs.CL no necesitan otro).
+- El endorser debe poder ver el paper (no es peer review: verifica que es apropiado para el área y que el autor conoce el campo). Por eso la nota nombra los papers previos y adjunta el PDF.
+- ORCID: creáte uno (gratis, 5 min, ORCID.org) y ponelo en la nota y en los metadatos de arXiv: te da una identidad de autor persistente sin institución — exactamente tu caso.
 - Mientras esperás, la submission queda "On hold" en tu cuenta de arXiv; no la canceles.
