@@ -1,0 +1,372 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22language%20models%22%20AND%20all%3A%22world%20models%22%20AND%20all%3Aprobing%20AND%20all%3Astate&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2503.04421v1",
+   "title": "Revisiting the Othello World Model Hypothesis",
+   "published": "2025-03-06",
+   "authors": [
+    "Yifei Yuan",
+    "Anders S\u00f8gaard"
+   ],
+   "abstract": "Li et al. (2023) used the Othello board game as a test case for the ability of GPT-2 to induce world models, and were followed up by Nanda et al. (2023b). We briefly discuss the original experiments, expanding them to include more language models with more comprehensive probing. Specifically, we analyze sequences of Othello board states and train the model to predict the next move based on previous moves. We evaluate seven language models (GPT-2, T5, Bart, Flan-T5, Mistral, LLaMA-2, and Qwen2.5) on the Othello task and conclude that these models not only learn to play Othello, but also induce the Othello board layout. We find that all models achieve up to 99% accuracy in unsupervised grounding and exhibit high similarity in the board features they learned. This provides considerably stronger evidence for the Othello World Model Hypothesis than previous works.",
+   "comment": "ICLR World Models Workshop",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2406.19501v2",
+   "title": "Monitoring Latent World States in Language Models with Propositional Probes",
+   "published": "2024-06-27",
+   "authors": [
+    "Jiahai Feng",
+    "Stuart Russell",
+    "Jacob Steinhardt"
+   ],
+   "abstract": "Language models are susceptible to bias, sycophancy, backdoors, and other tendencies that lead to unfaithful responses to the input context. Interpreting internal states of language models could help monitor and correct unfaithful behavior. We hypothesize that language models represent their input contexts in a latent world model, and seek to extract this latent world state from the activations. We do so with 'propositional probes', which compositionally probe tokens for lexical information and bind them into logical propositions representing the world state. For example, given the input context ''Greg is a nurse. Laura is a physicist.'', we decode the propositions ''WorksAs(Greg, nurse)'' and ''WorksAs(Laura, physicist)'' from the model's activations. Key to this is identifying a 'binding subspace' in which bound tokens have high similarity (''Greg'' and ''nurse'') but unbound ones do not (''Greg'' and ''physicist''). We validate propositional probes in a closed-world setting with finitely many predicates and properties. Despite being trained on simple templated contexts, propositional probes generalize to contexts rewritten as short stories and translated to Spanish. Moreover, we find that in three settings where language models respond unfaithfully to the input context -- prompt injections, backdoor attacks, and gender bias -- the decoded propositions remain faithful. This suggests that language models often encode a faithful world model but decode it unfaithfully, which motivates the search for better interpretability tools for monitoring LMs.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2508.19851v1",
+   "title": "Tracking World States with Language Models: State-Based Evaluation Using Chess",
+   "published": "2025-08-27",
+   "authors": [
+    "Romain Harang",
+    "Jason Naradowsky",
+    "Yaswitha Gujju",
+    "Yusuke Miyao"
+   ],
+   "abstract": "Large Language Models (LLMs) exhibit emergent capabilities in structured domains, suggesting they may implicitly internalize high-fidelity representations of world models. While probing techniques have shown promising signs of this in scientific and game-based settings, they rely on model-specific internal activations, which limit interpretability and generalizability. In this work, we propose a model-agnostic, state-based evaluation framework using chess as a benchmark to assess whether LLMs preserve the semantics of structured environments. Our method analyzes the downstream legal move distributions (state affordances) to estimate semantic fidelity between predicted and actual game states. This approach offers a more meaningful evaluation than conventional string-based metrics by aligning more closely with the strategic and rule-governed nature of chess. Experimental results demonstrate that our metrics capture deficiencies in state-tracking, highlighting limitations of LLMs in maintaining coherent internal models over long sequences. Our framework provides a robust tool for evaluating structured reasoning in LLMs without requiring internal model access, and generalizes to a wide class of symbolic environments.",
+   "comment": "Spotlight presentation at ICML 2025 Workshop on Assessing World Models",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2509.04633v3",
+   "title": "The Physical Basis of Prediction: World Model Formation in Neural Organoids via an LLM-Generated Curriculum",
+   "published": "2025-09-04",
+   "authors": [
+    "Brennen Hill"
+   ],
+   "abstract": "The capacity of an embodied agent to understand, predict, and interact with its environment is fundamentally contingent on an internal world model. This paper introduces a novel framework for investigating the formation and adaptation of such world models within a biological substrate: human neural organoids. We present a curriculum of three scalable, closed-loop virtual environments designed to train these biological agents and probe the underlying synaptic mechanisms of learning, such as long-term potentiation (LTP) and long-term depression (LTD). We detail the design of three distinct task environments that demand progressively more sophisticated world models for successful decision-making: (1) a conditional avoidance task for learning static state-action contingencies, (2) a one-dimensional predator-prey scenario for goal-directed interaction, and (3) a replication of the classic Pong game for modeling dynamic, continuous-time systems. For each environment, we formalize the state and action spaces, the sensory encoding and motor decoding mechanisms, and the feedback protocols based on predictable (reward) and unpredictable (punishment) stimulation, which serve to drive model refinement. In a significant methodological advance, we propose a meta-learning approach where a Large Language Model automates the generative design and optimization of experimental protocols, thereby scaling the process of environment and curriculum design. Finally, we outline a multi-modal evaluation strategy that moves beyond task performance to directly measure the physical correlates of the learned world model by quantifying synaptic plasticity at electrophysiological, cellular, and molecular levels. This work bridges the gap between model-based reinforcement learning and computational neuroscience, offering a unique platform for studying embodiment, decision-making, and the physical basis of intelligence.",
+   "comment": "Published in the proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS 2025) Workshop: Scaling Environments for Agents (SEA). Additionally accepted for presentation in NeurIPS 2025 Workshop: Embodied World Models for Decision Making",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2403.15498v2",
+   "title": "Emergent World Models and Latent Variable Estimation in Chess-Playing Language Models",
+   "published": "2024-03-21",
+   "authors": [
+    "Adam Karvonen"
+   ],
+   "abstract": "Language models have shown unprecedented capabilities, sparking debate over the source of their performance. Is it merely the outcome of learning syntactic patterns and surface level statistics, or do they extract semantics and a world model from the text? Prior work by Li et al. investigated this by training a GPT model on synthetic, randomly generated Othello games and found that the model learned an internal representation of the board state. We extend this work into the more complex domain of chess, training on real games and investigating our model's internal representations using linear probes and contrastive activations. The model is given no a priori knowledge of the game and is solely trained on next character prediction, yet we find evidence of internal representations of board state. We validate these internal representations by using them to make interventions on the model's activations and edit its internal board state. Unlike Li et al's prior synthetic dataset approach, our analysis finds that the model also learns to estimate latent variables like player skill to better predict the next character. We derive a player skill vector and add it to the model, improving the model's win rate by up to 2.6 times.",
+   "comment": "Accepted to the 2024 Conference on Language Modeling",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2611.19822v1",
+   "title": "The Flip Test: Video World Models Fail to Learn the World State",
+   "published": "2026-11-15",
+   "authors": [
+    "Mi Luo",
+    "Lijun Yu",
+    "Adams Wei Yu",
+    "Ang Cao",
+    "Baochen Sun",
+    "Ming-Hsuan Yang",
+    "Nan Hua",
+    "Yuan Hao",
+    "Alex Dimakis",
+    "Ya Xu",
+    "Ed H. Chi",
+    "Xuezhi Wang",
+    "Yinxiao Liu"
+   ],
+   "abstract": "Video world models promise to predict the future of a scene from its present. Do current models keep this promise? We probe this question counterfactually. When a small change to the present flips the future, such as a box resting a few millimeters before or past a table edge, a model that tracks the state of the world must flip its prediction too. We build FlipTest, a three-level hierarchy of increasingly strict tests over 1,680 initial frames from 10 simulated and 15 real-world tasks. At the base, visual minimal pairs, two nearly identical frames whose true futures differ, test whether predictions change across the boundary; matched controls go further and test whether they change only where the future does; and dense sweeps, the strictest level, locate exactly where they change. All 11 video world models we evaluate fall short. The best averages 18.3% pair accuracy over real and simulated scenes, below the 25% of random guessing. Models flip as often on steps that leave the future unchanged as on steps that change it, and their response stays flat across the sweeps. On the same frames, a vision-language model is selective and traces a near S-shaped curve near the boundary, and a coding agent that measures the image comes close to the true boundary. This implies that the deciding information is in the frame, and video models just miss it. We therefore urge the community to rethink world modeling as pure video prediction. Next-frame prediction must do more than draw plausible pixels; it must also identify the causal states that control future dynamics.",
+   "comment": "Project Page: https://flip-test.github.io/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2609.34826v2",
+   "title": "WM-VLM: Probing Internal World Models for Interleaved Visual-Textual Reasoning",
+   "published": "2026-09-28",
+   "authors": [
+    "Yuheng Zha",
+    "Yilei Wang",
+    "Qiyue Gao",
+    "Junrong Chen",
+    "Yujia Wu",
+    "Zhengfeng Lai",
+    "Zhengzhong Liu",
+    "Eric P. Xing"
+   ],
+   "abstract": "Humans often solve spatial problems by mentally simulating visual transformations. In contrast, conventional vision-language models (VLMs) reason primarily through language. We investigate whether VLMs can solve spatial problems by reasoning with both text and generated visual states. To this end, we introduce WM-VLM, which equips a pretrained VLM with a lightweight world model branch for generating intermediate visual states. Our two-stage training first teaches the model to generate the next visual state and then to use that state for reasoning. We programmatically construct spatial reasoning tasks with verifiable intermediate visual states. These tasks allow us to evaluate how well the model generates visual states and how much it relies on them to answer the question. On 2D and 3D mental rotation tasks, WM-VLM consistently outperforms the supervised fine-tuned backbone, with gains of up to 39.25 percentage points. Ablations suggest that these gains depend on the generated visual states, as removing or corrupting them sharply reduces performance. Together, these results suggest that internal world models offer a promising path toward VLMs that reason in both language and visual space. Code is publicly available at: https://github.com/yuh-zha/WM-VLM",
+   "comment": "31 pages, 22 figures, 9 tables",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2510.11892v2",
+   "title": "R-WoM: Retrieval-augmented World Model For Computer-use Agents",
+   "published": "2025-10-13",
+   "authors": [
+    "Kai Mei",
+    "Jiang Guo",
+    "Shuaichen Chang",
+    "Mingwen Dong",
+    "Dongkyu Lee",
+    "Xing Niu",
+    "Jiarong Jiang"
+   ],
+   "abstract": "Large Language Models (LLMs) can serve as world models to enhance agent decision-making in digital environments by simulating future states and predicting action outcomes, potentially eliminating costly trial-and-error exploration. However, this capability is fundamentally limited by LLMs' tendency toward hallucination and their reliance on static training knowledge, which can lead to compounding errors that inhibit long-horizon simulations. To systematically investigate whether LLMs are appropriate for world modeling, we probe two core capabilities of world models--future state prediction and reward estimation--through three tasks: next-state identification, full-procedure planning alignment, and milestone transition recognition. Our analysis shows that while LLMs effectively capture immediate next states and identify meaningful state transitions, their performance rapidly degrades in full-procedure planning. This highlights LLMs' limitations in reliably modeling environment dynamics over long horizons. To address these limitations, we propose the Retrieval-augmented World Model (R-WoM), which grounds LLM simulations by incorporating factual, up-to-date knowledge retrieved from external tutorials. Experiments show that R-WoM achieves relative improvements of up to 23.4% and 16.3% on the subsets of OSWorld and Webarena compared to baselines, with particular advantage in longer-horizon simulations.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2606.09936v1",
+   "title": "One Lens, Many Worlds : A Capability-Typed Interface for World-Model Interpretability",
+   "published": "2026-06-07",
+   "authors": [
+    "Bhavith Chandra Challagundla",
+    "Sanskar Pandey",
+    "Param Thakkar",
+    "Rishikesh Mallagundla",
+    "Yugandhar Reddy Gogireddy",
+    "Wenhao Lu",
+    "Hindol Roy Choudhury",
+    "Shravani Challagundla",
+    "Mohamed Deraz Nasr",
+    "Spursh Deshpande"
+   ],
+   "abstract": "World models are now built on substantially different computational substrates. Latent recurrent state-space models such as PlaNet and the Dreamer family compress observations into recurrent states; token-based models such as IRIS quantize observations into a learned codebook and predict autoregressively with a transformer; and joint-embedding predictive architectures such as I-JEPA predict in a learned latent space with no pixel decoder. The interpretability methods applied to these models, including probing, activation patching, sparse autoencoders, and surprise analysis, share a common set of primitives, yet they are re-implemented from scratch for each architecture because existing hook-and-cache tooling assumes a transformer language model with no notion of actions, environment steps, or imagined rollouts. We argue that this fragmentation reflects the tooling rather than the models, and that the shared structure of world models is captured by a small typed interface. We present WorldModelLens, an open-source interpretability substrate organized around a capability-typed adapter: every model implements four required methods (encode, transition, initial state, sample) and declares a set of optional heads (decode, reward, continue, actor, critic) through an explicit capability descriptor, so that reinforcement-learning and self-supervised world models are first-class without either imitating the other. A single hook and cache layer exposes time-indexed activations, imagination rollouts, and intervention replay over this interface, allowing each analysis to be written once.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2507.15521v1",
+   "title": "LLM world models are mental: Output layer evidence of brittle world model use in LLM mechanical reasoning",
+   "published": "2025-07-21",
+   "authors": [
+    "Cole Robertson",
+    "Philip Wolff"
+   ],
+   "abstract": "Do large language models (LLMs) construct and manipulate internal world models, or do they rely solely on statistical associations represented as output layer token probabilities? We adapt cognitive science methodologies from human mental models research to test LLMs on pulley system problems using TikZ-rendered stimuli. Study 1 examines whether LLMs can estimate mechanical advantage (MA). State-of-the-art models performed marginally but significantly above chance, and their estimates correlated significantly with ground-truth MA. Significant correlations between number of pulleys and model estimates suggest that models employed a pulley counting heuristic, without necessarily simulating pulley systems to derive precise values. Study 2 tested this by probing whether LLMs represent global features crucial to MA estimation. Models evaluated a functionally connected pulley system against a fake system with randomly placed components. Without explicit cues, models identified the functional system as having greater MA with F1=0.8, suggesting LLMs could represent systems well enough to differentiate jumbled from functional systems. Study 3 built on this by asking LLMs to compare functional systems with matched systems which were connected up but which transferred no force to the weight; LLMs identified the functional system with F1=0.46, suggesting random guessing. Insofar as they may generalize, these findings are compatible with the notion that LLMs manipulate internal world models, sufficient to exploit statistical associations between pulley count and MA (Study 1), and to approximately represent system components' spatial relations (Study 2). However, they may lack the facility to reason over nuanced structural connectivity (Study 3). We conclude by advocating the utility of cognitive scientific methods to evaluate the world-modeling capacities of artificial intelligence systems.",
+   "comment": "Manuscript comprises 14 pages, 4 figures, 4 tables in the Technical Appendix and Supplementary Material, and is under review at NeurIPS 2025",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2602.04212v3",
+   "title": "Language Models Struggle to Use Representations Learned In-Context",
+   "published": "2026-02-04",
+   "authors": [
+    "Michael A. Lepori",
+    "Tal Linzen",
+    "Ann Yuan",
+    "Katja Filippova"
+   ],
+   "abstract": "Though large language models (LLMs) have enabled great success across a wide variety of tasks, they still appear to fall short of one of the loftier goals of artificial intelligence research: creating an artificial system that can adapt its behavior to radically new contexts upon deployment. One important step towards this goal is to create systems that can induce rich representations of data that are seen in-context, and then flexibly deploy these representations to accomplish goals. Recently, Park et al. (2024) demonstrated that current LLMs are indeed capable of inducing such representation from context (i.e., in-context representation learning). The present study investigates whether LLMs can use these representations to complete simple downstream tasks. We first assess whether open-weights LLMs can use in-context representations for next-token prediction, and then probe models using a novel task, adaptive world modeling. In both tasks, we find evidence that open-weights LLMs struggle to deploy representations of novel semantics that are defined in-context, even if they encode these semantics in their latent representations. Furthermore, we assess closed-source, state-of-the-art reasoning models on the adaptive world modeling task, demonstrating that even the most performant LLMs cannot reliably leverage novel patterns presented in-context. Overall, this work seeks to inspire novel methods for encouraging models to not only encode information presented in-context, but to do so in a manner that supports flexible deployment of this information.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2511.13782v1",
+   "title": "Imagine in Space: Exploring the Frontier of Spatial Intelligence and Reasoning Efficiency in Vision Language Models",
+   "published": "2025-11-16",
+   "authors": [
+    "Xiaoxing Lian",
+    "Aidong Yang",
+    "Jun Zhu",
+    "Peng Wang",
+    "Yue Zhang"
+   ],
+   "abstract": "Large language models (LLMs) and vision language models (VLMs), such as DeepSeek R1,OpenAI o3, and Gemini 2.5 Pro, have demonstrated remarkable reasoning capabilities across logical inference, problem solving, and decision making. However, spatial reasoning:a fundamental component of human cognition that includes mental rotation, navigation, and spatial relationship comprehension remains a significant challenge for current advanced VLMs. We hypothesize that imagination, the internal simulation of spatial states, is the dominant reasoning mechanism within a spatial world model. To test this hypothesis and systematically probe current VLM spatial reasoning mechanisms, we introduce SpatiaLite, a fully synthetic benchmark that jointly measures spatial reasoning accuracy and reasoning efficiency. Comprehensive experiments reveal three key findings. First, advanced VLMs predominantly rely on linguistic representations for reasoning and imagination, resulting in significant deficiencies on visual centric tasks that demand perceptual spatial relations and 3D geometry transformations such as mental rotation or projection prediction. Second, advanced VLMs exhibit severe inefficiency in their current spatial reasoning mechanisms, with token usage growing rapidly as transformation complexity increases. Third, we propose an Imagery Driven Framework (IDF) for data synthesis and training, which can implicitly construct an internal world model that is critical for spatial reasoning in VLMs. Building on SpatiaLite, this work delineates the spatial reasoning limits and patterns of advanced VLMs, identifies key shortcomings, and informs future advances",
+   "comment": "10 pages,a detail and effective benchmark for spatial reasoning",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2603.07039v1",
+   "title": "Self-Supervised Multi-Modal World Model with 4D Space-Time Embedding",
+   "published": "2026-03-07",
+   "authors": [
+    "Lance Legel",
+    "Qin Huang",
+    "Brandon Voelker",
+    "Daniel Neamati",
+    "Patrick Alan Johnson",
+    "Favyen Bastani",
+    "Jeff Rose",
+    "James Ryan Hennessy",
+    "Robert Guralnick",
+    "Douglas Soltis",
+    "Pamela Soltis",
+    "Shaowen Wang"
+   ],
+   "abstract": "We present DeepEarth, a self-supervised multi-modal world model with Earth4D, a novel planetary-scale 4D space-time positional encoder. Earth4D extends 3D multi-resolution hash encoding to include time, efficiently scaling across the planet over centuries with sub-meter, sub-second precision. Multi-modal encoders (e.g. vision-language models) are fused with Earth4D embeddings and trained via masked reconstruction. We demonstrate Earth4D's expressive power by achieving state-of-the-art performance on an ecological forecasting benchmark. Earth4D with learnable hash probing surpasses a multi-modal foundation model pre-trained on substantially more data. Access open source code and download models at: https://github.com/legel/deepearth",
+   "comment": "8 pages, 5 figures, 1 table. Presented at 2026 World Modeling Workshop, Mila Quebec",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2601.22128v1",
+   "title": "The Patient is not a Moving Document: A World Model Training Paradigm for Longitudinal EHR",
+   "published": "2026-01-29",
+   "authors": [
+    "Irsyad Adam",
+    "Zekai Chen",
+    "David Laprade",
+    "Shaun Porwal",
+    "David Laub",
+    "Erik Reinertsen",
+    "Arda Pekis",
+    "Kevin Brown"
+   ],
+   "abstract": "Large language models (LLMs) trained with next-word-prediction have achieved success as clinical foundation models. Representations from these language backbones yield strong linear probe performance across biomedical tasks, suggesting that patient semantics emerge from next-token prediction at scale. However, this paradigm treats patients as a document to be summarized rather than a dynamical system to be simulated; a patient's trajectory emerges from their state evolving under interventions and time, requiring models that simulate dynamics rather than predict tokens. To address this, we introduce SMB-Structure, a world model for structured EHR that grounds a joint-embedding prediction architecture (JEPA) with next-token prediction (SFT). SFT grounds our model to reconstruct future patient states in token space, while JEPA predicts those futures in latent space from the initial patient representation alone, forcing trajectory dynamics to be encoded before the next state is observed. We validate across two large-scale cohorts: Memorial Sloan Kettering (23,319 oncology patients; 323,000+ patient-years) and INSPECT (19,402 pulmonary embolism patients). Using a linear probe evaluated at multiple points along the disease trajectory, we demonstrate that our training paradigm learns embeddings that capture disease dynamics not recoverable by autoregressive baselines, enabling SMB-Structure to achieve competitive performance on complex tasks characterized by high patient heterogeneity. Model weights are available at https://huggingface.co/standardmodelbio/SMB-v1-1.7B-Structure.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2605.19341v1",
+   "title": "HalluWorld: A Controlled Benchmark for Hallucination via Reference World Models",
+   "published": "2026-05-19",
+   "authors": [
+    "Emmy Liu",
+    "Varun Gangal",
+    "Michael Yu",
+    "Zhuofu Tao",
+    "Karan Singh",
+    "Sachin Kumar",
+    "Steven Y. Feng"
+   ],
+   "abstract": "Hallucination remains a central failure mode of large language models, but existing benchmarks operationalize it inconsistently across summarization, question answering, retrieval-augmented generation, and agentic interaction. This fragmentation makes it unclear whether a mitigation that works in one setting reduces hallucinations across contexts. Current benchmarks either require human annotation and fixed references that may be memorized, or rely on observations in settings that are difficult to reproduce. To study root causes, we introduce HalluWorld, an extensible benchmark grounded in an explicit reference-world formulation: a model hallucinates when it produces an observable claim that is false with respect to this world. Building on this view, we construct synthetic and semi-synthetic environments in which the reference world is fully specified, the model's view is controlled, and hallucination labels are generated automatically. HalluWorld spans gridworlds, chess, and realistic terminal tasks, enabling controlled variation of world complexity, observability, temporal change, and source-conflict policy, and disentangling hallucinations into fine-grained error categories. We evaluate frontier and open-weight language models across these settings and find consistent patterns: perceptual hallucination on directly observed information is near-solved for frontier models, while multi-step state tracking and causal forward simulation remain difficult and are not generally solved by extended thinking. In the terminal setting, models also struggle with when to abstain. The uneven profile of failures across probe types and domains suggests that hallucinations arise from distinct failure modes rather than a single capability. Our results suggest that controlled reference worlds offer a scalable and reproducible path toward measuring and reducing hallucinations in modern language models.",
+   "comment": "HalluWorld benchmark (code and data) at github.com/DegenAI-Labs/HalluWorld",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2611.17831v1",
+   "title": "V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations",
+   "published": "2026-11-13",
+   "authors": [
+    "Keuntae Kim",
+    "Dongjun Kim",
+    "Yong Suk Choi"
+   ],
+   "abstract": "World-model video encoders such as V-JEPA learn how scenes change (direction, speed, order, state) from video alone. To answer questions, they are joined to a language model trained on captions and question-answer pairs. But each caption or question names only a few attributes of a clip, so the model learns to retrieve those attributes rather than to read the clip, and the dynamics the encoder carries go unused: on the same items, a linear probe reads speed from frozen V-JEPA features at 87% while the VLM answers at chance. We show where dynamics lives in a frozen encoder: in a subspace shared across videos for predictive encoders such as V-JEPA, but not as a shared component of frame-wise, text-aligned encoders such as SigLIP. We then build counterfactual supervision that makes the language model read it: pixel transformations turn public videos into answer-balanced variants whose answers are set by the transformation and differ only in the change. Trained in a single stage on 4.53M public samples with 32 visual tokens per frame, where open video LLMs use several stages, 9M to 172M samples and 64 to 256 tokens per frame on average, the resulting V-JEPA-LM models (1B to 8B, Qwen3 and Llama) lead every size class in average score across eleven video benchmarks; our 4B model scores 72.1, against 61.1 for the best open 4B and 64.8 for the best open 8B model. A controlled encoder x supervision study shows that the encoder decides what can be read and the supervision what is read: at a matched budget, counterfactual supervision adds 4.5 points on average and 38 on the speed questions of natural benchmarks. Code and models: https://github.com/kkt94/Llama-V-JEPA-LM.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2506.03194v5",
+   "title": "HueManity: Probing Fine-Grained Visual Perception in MLLMs",
+   "published": "2025-05-31",
+   "authors": [
+    "Rynaa Grover",
+    "Jayant Sravan Tamarapalli",
+    "Sahiti Yerramilli",
+    "Nilay Pande"
+   ],
+   "abstract": "Recent Multimodal Large Language Models (MLLMs) demonstrate strong high-level visual reasoning on tasks such as visual question answering and image captioning. Yet existing benchmarks largely overlook their ability to capture fine-grained perceptual details. As MLLMs are increasingly deployed in safety and reliability critical settings, perceptual acuity becomes essential. We present HueManity, a scalable automated benchmark for assessing fine-grained visual perception in MLLMs. HueManity comprises 83,850 Ishihara-style images embedding alphanumeric strings, designed to evaluate pattern recognition, a core aspect of visual understanding. Our evaluation of nine state-of-the-art MLLMs uncovers a striking performance deficit: the strongest model achieved only 33.6% accuracy on a simple numeric task and 3% on a harder alphanumeric task, compared to near-ceiling performance from humans (99.38%, 93.25%) and a fine-tuned ResNet-50 (96.5%, 94.5%). These findings expose a critical weakness in MLLMs' perceptual grounding, one that remains obscured by conventional benchmarks emphasizing high-level semantics.",
+   "comment": "",
+   "journal_ref": "ICML 2025 Workshop on Assessing World Models",
+   "doi": "10.48550/arXiv.2506.03194"
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2512.23722v1",
+   "title": "Emergent World Beliefs: Exploring Transformers in Stochastic Games",
+   "published": "2025-12-18",
+   "authors": [
+    "Adam Kamel",
+    "Tanish Rastogi",
+    "Michael Ma",
+    "Kailash Ranganathan",
+    "Kevin Zhu"
+   ],
+   "abstract": "Transformer-based large language models (LLMs) have demonstrated strong reasoning abilities across diverse fields, from solving programming challenges to competing in strategy-intensive games such as chess. Prior work has shown that LLMs can develop emergent world models in games of perfect information, where internal representations correspond to latent states of the environment. In this paper, we extend this line of investigation to domains of incomplete information, focusing on poker as a canonical partially observable Markov decision process (POMDP). We pretrain a GPT-style model on Poker Hand History (PHH) data and probe its internal activations. Our results demonstrate that the model learns both deterministic structure, such as hand ranks, and stochastic features, such as equity, without explicit instruction. Furthermore, by using primarily nonlinear probes, we demonstrated that these representations are decodeable and correlate with theoretical belief states, suggesting that LLMs are learning their own representation of the stochastic environment of Texas Hold'em Poker.",
+   "comment": "Accepted at NeurIPS 2025 Mechanistic Interpretability Workshop",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2501.07108v1",
+   "title": "How GPT learns layer by layer",
+   "published": "2025-01-13",
+   "authors": [
+    "Jason Du",
+    "Kelly Hong",
+    "Alishba Imran",
+    "Erfan Jahanparast",
+    "Mehdi Khfifi",
+    "Kaichun Qiao"
+   ],
+   "abstract": "Large Language Models (LLMs) excel at tasks like language processing, strategy games, and reasoning but struggle to build generalizable internal representations essential for adaptive decision-making in agents. For agents to effectively navigate complex environments, they must construct reliable world models. While LLMs perform well on specific benchmarks, they often fail to generalize, leading to brittle representations that limit their real-world effectiveness. Understanding how LLMs build internal world models is key to developing agents capable of consistent, adaptive behavior across tasks. We analyze OthelloGPT, a GPT-based model trained on Othello gameplay, as a controlled testbed for studying representation learning. Despite being trained solely on next-token prediction with random valid moves, OthelloGPT shows meaningful layer-wise progression in understanding board state and gameplay. Early layers capture static attributes like board edges, while deeper layers reflect dynamic tile changes. To interpret these representations, we compare Sparse Autoencoders (SAEs) with linear probes, finding that SAEs offer more robust, disentangled insights into compositional features, whereas linear probes mainly detect features useful for classification. We use SAEs to decode features related to tile color and tile stability, a previously unexamined feature that reflects complex gameplay concepts like board control and long-term planning. We study the progression of linear probe accuracy and tile color using both SAE's and linear probes to compare their effectiveness at capturing what the model is learning. Although we begin with a smaller language model, OthelloGPT, this study establishes a framework for understanding the internal representations learned by GPT models, transformers, and LLMs more broadly. Our code is publicly available: https://github.com/ALT-JS/OthelloSAE.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+   "arxiv_id": "2610.17114v1",
+   "title": "D-World: An Explicit World-Language-Action Model with Recursive Self-Improvement under Dual Control",
+   "published": "2026-10-12",
+   "authors": [
+    "Xuan Wen",
+    "Baichao Wang"
+   ],
+   "abstract": "Frontier large language models (LLMs) now reason about space well enough to program robots, yet the world models behind robot policies are implicit, held in network weights or predicted video, and cannot be inspected or corrected directly. We present D-World, an explicit world-language-action model built on the Sense, Plan and Act decomposition. A perception agent writes the scene as an executable digital twin using generated vision and geometry code. A planning agent searches for actions in simulation and, after each executed action chunk, revises the twin's object states and named physical parameters against what the robot measured. A parameter revision is accepted only if replaying the latest chunk does not increase any measured residual beyond its tolerance, and every chunk is checked in the updated twin before it runs. Structural mismatches return to perception for reconstruction. We call this measurement-grounded cycle of correction and revision recursive self-improvement (RSI), in which the LLM stays frozen while the world it acts in improves. We model the choice of actions that both advance the task and expose model error as a dual control problem and show that the cost of incorporating evidence into the twin sets the threshold at which probing pays, so cheap local revision counteracts the turn-off of cautious controllers. Each episode runs a real-to-sim-to-real loop, and its recorded twins can be refitted and re-rendered offline into higher-fidelity environments for post-training. Because perception and planning communicate only through the twin and language, either can be replaced by a learned model, and since inference dominates the loop, the loop speeds up with faster models. On a dual-arm robot, towel and toaster tasks show local revisions, such as one reducing the bread's rendered-depth residual from 22.4 to 1.5 mm, that let execution continue without reconstruction.",
+   "comment": "23 pages, 4 figures, 2 tables",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

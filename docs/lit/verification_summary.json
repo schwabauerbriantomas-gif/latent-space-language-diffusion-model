@@ -1,0 +1,18 @@
+{
+ "arxiv": {
+  "matched": 75
+ },
+ "s2": {
+  "degraded": 59,
+  "S2_VERIFIED": 15,
+  "S2_FOUND_NOT_TIER0": 1
+ },
+ "oa": {
+  "matched": 70,
+  "unmatched": 5
+ },
+ "cr": {
+  "unmatched": 62,
+  "matched": 13
+ }
+}

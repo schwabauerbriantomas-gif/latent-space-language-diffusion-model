@@ -1,0 +1,155 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22masked%20diffusion%22%20AND%20all%3Arepresentation%20AND%20all%3Alanguage%20AND%20all%3Ahidden&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2603.05197v2",
+   "title": "Masked diffusion LLMs can use EoS tokens for hidden reasoning",
+   "published": "2026-03-05",
+   "authors": [
+    "Sarah Breckner",
+    "Sebastian Schuster"
+   ],
+   "abstract": "Diffusion LLMs have been proposed as an alternative to autoregressive LLMs. Curiously, they are especially capable if the generation length, i.e., the number of tokens the model has to output, is set to a much higher value than the correct answer length, and the model pads its answer with end-of-sequence (EoS) tokens. We hypothesize that off-the-shelf masked diffusion LLMs use the representations of EoS tokens as additional computing capacity, which enhances their performance. We experiment with the diffusion models LLaDA1.5, LLaDA2.0-mini, and Dream-v0 on three reasoning tasks: Addition, Entity Tracking, and Sudoku. In a controlled prompting experiment, we confirm that adding EoS tokens improves the LLMs' performance. To further verify whether their representations are used for hidden computations, we perform a causal intervention and transfer the hidden states of the EoS tokens between generations, which increases the models' relative likelihood of outputting the counterfactual answer. The behavioral experiments and the causal interventions indicate that fully bidirectional masked diffusion LLMs can indeed perform latent reasoning in the representations of EoS tokens. Furthermore, we find that these results generalize beyond toy tasks and that providing the model with additional EoS tokens also improves performance on GSM8K and two-hop reasoning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2610.36901v1",
+   "title": "HiLo-RD: Cross-Budget Self-Distillation for Masked Diffusion Language Models",
+   "published": "2026-10-27",
+   "authors": [
+    "Xiang Li",
+    "Chengting Yu",
+    "Jungang Li",
+    "Yilun Zheng",
+    "Junzhuo Li",
+    "Xingyao Zhang",
+    "Wenbo Su",
+    "Xuming Hu"
+   ],
+   "abstract": "We propose HiLo-RD (High-to-Low Budget Representation Distillation) to improve masked diffusion language models (MDLMs) under a limited generation budget. Unlike autoregressive models, MDLMs choose both what to generate and where to commit it. This creates two coupled challenges: predicting useful content before reasoning is complete, and deciding when to fix answer tokens that shape later predictions. We identify budget-induced premature commitment: even when a correct solution fits, the model can fix answer fragments near the window boundary before resolving intermediate steps. These fragments become context for later predictions and redirect subsequent reasoning. Existing post-training methods do not directly transfer the stronger trajectories that the same model follows with a larger window. HiLo-RD addresses this gap by (1) pairing large-window teacher states with cropped small-window views and (2) matching their hidden representations at committed positions. This supervision guides both token prediction and commitment order without an external teacher. Across mathematics benchmarks, HiLo-RD improves low-budget accuracy and shortens responses; these gains extend to code generation without code-domain training. On GSM8K, accuracy rises by 9.4 percentage points as mean readable length falls by about 25%. Attention diagnostics and fixed-budget order interventions support the proposed mechanism. Together, these results show that large-window reasoning can improve small-window decoding.",
+   "comment": "20 pages, 9 figures, 3 tables; Under review",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2609.24657v2",
+   "title": "Circuit Hypernetworks for Quantum-Augmented Diffusion Language Models",
+   "published": "2026-09-21",
+   "authors": [
+    "Xiaoqiang Wang",
+    "Mengyang Xiong",
+    "Jun Dai",
+    "Bang Liu"
+   ],
+   "abstract": "Improving pretrained language models with limited adaptation data calls for computational modules that are both effective and scalable. Parameterized quantum circuits offer expressive transformations for language modeling, yet existing quantum-enhanced language models apply the same predefined circuit design to every token in an input sequence, regardless of its content. This limitation is particularly acute in masked-diffusion language models, where token representations evolve across iterative denoising steps while the circuit design remains fixed. We introduce HyperQ, a quantum-augmented masked-diffusion language model that dynamically synthesizes token-specific quantum circuits. Built upon an IQP-inspired architecture, HyperQ employs a lightweight circuit hypernetwork to generate rotation angles and measurement bases conditioned on each token's hidden state. The resulting quantum expectation values are projected back into the frozen language-model backbone through a residual connection. To support wider quantum registers, HyperQ bounds circuit interaction degree, maintaining per-qubit gradient scale and readout cost independent of register width. Across six zero-shot benchmarks, scaling HyperQ from 16 to 64 qubits improves average accuracy from 47.65 to 54.30, surpassing the frozen backbone's 49.59 by 4.71 points while using only one tenth of the fine-tuning data used by classical baselines. We further execute the generated circuits on an IBM 156-qubit superconducting quantum processor, demonstrating their feasibility on physical quantum hardware.",
+   "comment": "Work in progress",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2610.36940v1",
+   "title": "TDLM: Adaptive Temporal Integration for Diffusion Language Models",
+   "published": "2026-10-27",
+   "authors": [
+    "Bohang Sun",
+    "Max Zhu",
+    "Francesco Caso",
+    "Christopher Irwin",
+    "Jialin Yu",
+    "Pietro Li\u00f2"
+   ],
+   "abstract": "Masked diffusion language models repeatedly compute representations for unresolved tokens, but conventional denoisers do not explicitly retain these representations for reuse across steps. We introduce Temporal Self-Conditioning Diffusion Language Model (TDLM), which lets each unresolved position attend to its own history of hidden representations within a frozen denoiser. This gives later predictions access to computation already performed. Training uses self-generated trajectories and a simple cross-entropy objective for tokens revealed between consecutively sampled decoding steps, while causal temporal attention permits parallel evaluation during training. On LLaDA, the temporal modules add only approximately 0.84% trainable parameters. Across LLaDA and Dream, the main comparison shows up to 7.15$\\times$ faster generation than the corresponding original diffusion language model, with competitive answer quality on the evaluated tasks. These results motivate temporal memory as a practical way to make more effective use of repeated denoising computation.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2605.06885v1",
+   "title": "Don't Retrain, Align: Adapting Autoregressive LMs to Diffusion LMs via Representation Alignment",
+   "published": "2026-05-07",
+   "authors": [
+    "Fred Zhangzhi Peng",
+    "Alexis Fox",
+    "Anru R. Zhang",
+    "Alexander Tong"
+   ],
+   "abstract": "Diffusion language models (DLMs) have recently demonstrated capabilities that complement standard autoregressive (AR) models, particularly in non-sequential generation and bidirectional editing. Although recent work has shown that pretrained autoregressive checkpoints can be converted into diffusion language models, existing recipes primarily transfer parameters through continued denoising training with objective- and attention-level modifications. We instead ask whether the internal representation geometry learned by next-token prediction can be explicitly preserved during AR-to-DLM conversion. We hypothesize that much of the semantic structure learned by AR pretraining can transfer across generation orders, and thus DLM training should be viewed as relearning the decoding path rather than relearning language representations. To investigate this, we introduce REPR-ALIGN, a representation alignment objective that adapts a bidirectional masked diffusion model to reuse representations from a pretrained AR model of identical architecture. Concretely, we align the hidden states of the DLM to the frozen AR model at every layer using cosine similarity, while optimizing the standard masked denoising objective. This simple alignment, with no adapters and no architectural changes beyond the attention mask, yields up to 4x training acceleration in our setting and is particularly effective in low-data regimes. Our results suggest that linguistic representations can transfer across generation order, and that representation alignment provides a simple and effective technique for training diffusion language models. Code is available at https://github.com/pengzhangzhi/Open-dLLM.",
+   "comment": "Code available at https://github.com/pengzhangzhi/Open-dLLM",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2507.06203v2",
+   "title": "A Survey on Latent Reasoning",
+   "published": "2025-07-08",
+   "authors": [
+    "Rui-Jie Zhu",
+    "Tianhao Peng",
+    "Tianhao Cheng",
+    "Xingwei Qu",
+    "Jinfa Huang",
+    "Dawei Zhu",
+    "Hao Wang",
+    "Kaiwen Xue",
+    "Xuanliang Zhang",
+    "Yong Shan",
+    "Tianle Cai",
+    "Taylor Kergan",
+    "Assel Kembay",
+    "Andrew Smith",
+    "Chenghua Lin",
+    "Binh Nguyen",
+    "Yuqi Pan",
+    "Yuhong Chou",
+    "Zefan Cai",
+    "Zhenhe Wu",
+    "Yongchi Zhao",
+    "Tianyu Liu",
+    "Jian Yang",
+    "Wangchunshu Zhou",
+    "Chujie Zheng",
+    "Chongxuan Li",
+    "Yuyin Zhou",
+    "Zhoujun Li",
+    "Zhaoxiang Zhang",
+    "Jiaheng Liu",
+    "Ge Zhang",
+    "Wenhao Huang",
+    "Jason Eshraghian"
+   ],
+   "abstract": "Large Language Models (LLMs) have demonstrated impressive reasoning capabilities, especially when guided by explicit chain-of-thought (CoT) reasoning that verbalizes intermediate steps. While CoT improves both interpretability and accuracy, its dependence on natural language reasoning limits the model's expressive bandwidth. Latent reasoning tackles this bottleneck by performing multi-step inference entirely in the model's continuous hidden state, eliminating token-level supervision. To advance latent reasoning research, this survey provides a comprehensive overview of the emerging field of latent reasoning. We begin by examining the foundational role of neural network layers as the computational substrate for reasoning, highlighting how hierarchical representations support complex transformations. Next, we explore diverse latent reasoning methodologies, including activation-based recurrence, hidden state propagation, and fine-tuning strategies that compress or internalize explicit reasoning traces. Finally, we discuss advanced paradigms such as infinite-depth latent reasoning via masked diffusion models, which enable globally consistent and reversible reasoning processes. By unifying these perspectives, we aim to clarify the conceptual landscape of latent reasoning and chart future directions for research at the frontier of LLM cognition. An associated GitHub repository collecting the latest papers and repos is available at: https://github.com/multimodal-art-projection/LatentCoT-Horizon/.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+   "arxiv_id": "2602.16092v1",
+   "title": "Why Any-Order Autoregressive Models Need Two-Stream Attention: A Structural-Semantic Tradeoff",
+   "published": "2026-02-17",
+   "authors": [
+    "Patrick Pynadath",
+    "Ruqi Zhang"
+   ],
+   "abstract": "Any-order autoregressive models (AO-ARMs) offer a promising path toward efficient masked diffusion by enabling native key-value caching, but competitive performance has so far required two-stream attention, typically motivated as a means of decoupling token content from position. In this work, we argue that two-stream attention may be serving a more subtle role. We identify a structural-semantic tradeoff in any-order generation: the hidden representation at each step must simultaneously attend to semantically informative tokens for prediction and structurally recent tokens for summarization, objectives that compete for attention capacity in a single stream but can specialize across two streams. To isolate this tradeoff from position-content separation, we propose Decoupled RoPE, a modification to rotary position embeddings that provides target position information without revealing target content. Decoupled RoPE performs competitively at short sequence lengths--where semantic and structural proximity coincide--but degrades as sequence length increases and the two orderings diverge. These results suggest that the success of two-stream attention stems not merely from separating position from content, but from circumventing the deeper structural-semantic tradeoff inherent to any-order generation.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3Adiffusion%20AND%20all%3A%22representation%20alignment%22%20AND%20all%3Atransformer%20AND%20all%3Agenerative&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2505.02831v5",
+   "title": "No Other Representation Component Is Needed: Diffusion Transformers Can Provide Representation Guidance by Themselves",
+   "published": "2025-05-05",
+   "authors": [
+    "Dengyang Jiang",
+    "Mengmeng Wang",
+    "Liuzhuozheng Li",
+    "Lei Zhang",
+    "Haoyu Wang",
+    "Wei Wei",
+    "Guang Dai",
+    "Yanning Zhang",
+    "Jingdong Wang"
+   ],
+   "abstract": "Recent studies have demonstrated that learning a meaningful internal representation can accelerate generative training. However, existing approaches necessitate to either introduce an off-the-shelf external representation task or rely on a large-scale, pre-trained external representation encoder to provide representation guidance during the training process. In this study, we posit that the unique discriminative process inherent to diffusion transformers enables them to offer such guidance without requiring external representation components. We propose SelfRepresentation Alignment (SRA), a simple yet effective method that obtains representation guidance using the internal representations of learned diffusion transformer. SRA aligns the latent representation of the diffusion transformer in the earlier layer conditioned on higher noise to that in the later layer conditioned on lower noise to progressively enhance the overall representation learning during only the training process. Experimental results indicate that applying SRA to DiTs and SiTs yields consistent performance improvements, and largely outperforms approaches relying on auxiliary representation task. Our approach achieves performance comparable to methods that are dependent on an external pre-trained representation encoder, which demonstrates the feasibility of acceleration with representation alignment in diffusion transformers themselves.",
+   "comment": "ICLR 2026. Self-Representation Alignment for Diffusion Transformers. Code: https://github.com/vvvvvjdy/SRA",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2410.06940v4",
+   "title": "Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think",
+   "published": "2024-10-09",
+   "authors": [
+    "Sihyun Yu",
+    "Sangkyung Kwak",
+    "Huiwon Jang",
+    "Jongheon Jeong",
+    "Jonathan Huang",
+    "Jinwoo Shin",
+    "Saining Xie"
+   ],
+   "abstract": "Recent studies have shown that the denoising process in (generative) diffusion models can induce meaningful (discriminative) representations inside the model, though the quality of these representations still lags behind those learned through recent self-supervised learning methods. We argue that one main bottleneck in training large-scale diffusion models for generation lies in effectively learning these representations. Moreover, training can be made easier by incorporating high-quality external visual representations, rather than relying solely on the diffusion models to learn them independently. We study this by introducing a straightforward regularization called REPresentation Alignment (REPA), which aligns the projections of noisy input hidden states in denoising networks with clean image representations obtained from external, pretrained visual encoders. The results are striking: our simple strategy yields significant improvements in both training efficiency and generation quality when applied to popular diffusion and flow-based transformers, such as DiTs and SiTs. For instance, our method can speed up SiT training by over 17.5$\\times$, matching the performance (without classifier-free guidance) of a SiT-XL model trained for 7M steps in less than 400K steps. In terms of final generation quality, our approach achieves state-of-the-art results of FID=1.42 using classifier-free guidance with the guidance interval.",
+   "comment": "ICLR 2025 (Oral). Project page: https://sihyun.me/REPA",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2606.08788v1",
+   "title": "MaskAlign: Token-Subset Representation Alignment for Efficient Diffusion Training",
+   "published": "2026-06-07",
+   "authors": [
+    "Lianyu Pang",
+    "Tianlin Pan",
+    "Cheng Da",
+    "Changqian Yu",
+    "Huan Yang",
+    "Kun Gai",
+    "Song Guo",
+    "Wenhan Luo"
+   ],
+   "abstract": "Representation alignment with pretrained vision models has recently shown strong potential for accelerating diffusion transformer training. By aligning intermediate diffusion features with clean-image representations from self-supervised vision encoders, existing methods improve convergence and generation quality. However, such alignment also introduces a non-trivial constraint: diffusion models operate on noisy inputs whose usable information varies across timesteps, while the reference features are extracted from clean images. In this paper, we revisit this mismatch from a token-level perspective. We find that, under full-token representation alignment, tokens with large alignment-gradient norms exhibit a stable spatial preference, suggesting that the alignment objective does not affect all tokens uniformly and may encourage the model to rely on the complete set of clean-image tokens. To address this issue, we propose MaskAlign, a token-subset representation alignment method that applies alignment to randomly sampled token subsets during training. By exposing the model to different token subsets across iterations, MaskAlign reduces the dependence of representation alignment on the complete token set and encourages alignment behavior that is more stable under token-subset perturbations. To mitigate the information loss caused by directly dropping tokens, we further introduce a lightweight pre-mask token mixing block that shares information across tokens before masking.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2610.39948v1",
+   "title": "UniRA: Unified Representation Alignment and Auto-Encoding for Efficient Diffusion Generation",
+   "published": "2026-10-29",
+   "authors": [
+    "An Lanji",
+    "Dawei Liu",
+    "Jin Li",
+    "Haoran Xu",
+    "Mei Chen",
+    "Yu Tian"
+   ],
+   "abstract": "Diffusion transformers (DiTs) have become the dominant architecture for high-fidelity image synthesis, yet they suffer from slow training convergence and high computational cost. Two recent lines of work address this from complementary angles: Representation Alignment (REPA) accelerates DiT training by aligning intermediate features with a pretrained external representation model (e.g., DINOv2), while Representation Auto-Encoders (RAE) replace the pixel-space VAE with a compact representation-space tokenizer learned from self-supervised features. However, these approaches are developed and applied in isolation: REPA still relies on a pixel-space VAE for latent diffusion, and RAE does not exploit the alignment signal that accelerates the diffusion backbone. We present \\textbf{UniRA}, a unified framework that couples representation alignment and representation auto-encoding into a single objective. UniRA learns a representation-space tokenizer whose output serves simultaneously as the diffusion target and the alignment anchor, so the tokenizer, the diffusion backbone, and the external representation model are co-optimized. We give a theoretical result showing that this joint optimization preserves the representation quality of the external model while accelerating diffusion convergence, and we derive a principled weighting that balances the reconstruction, alignment, and generation objectives. On ImageNet class-conditional generation at 256*256 and 512*512, UniRA matches or surpasses state-of-the-art DiTs (SD3, REPA, RAE) in FID while reducing training steps by up to 5*. We further show that the unified representation space supports improved zero-shot classification and linear probing, confirming that generation and understanding benefit from a shared, aligned latent space.",
+   "comment": "7 pages, 5 figures; submitted to ICML2027;",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2605.16949v1",
+   "title": "Beyond Point-Wise Matching: Structural Representation Alignment for Accelerating Diffusion Transformers",
+   "published": "2026-05-16",
+   "authors": [
+    "Shaodong Xu",
+    "Zhendong Wang",
+    "Litong Gong",
+    "Zexian Li",
+    "Wengang Zhou",
+    "Tiezheng Ge",
+    "Houqiang Li"
+   ],
+   "abstract": "Recent advances in Diffusion Transformers (DiTs) demonstrate that aligning noisy latent states with well-trained semantic features-as pioneered by Representation Alignment (REPA)-can substantially accelerate training and improve generation fidelity. Subsequent analysis(e.g., iREPA) suggests that these gains arise primarily from transferring spatial structure contained in pre-trained vision representations. However, mostly existing alignment methods employ point-wise matching objectives or rely on implicit architectural tweaks, which fail to explicitly model the spatial relational geometry inherent in vision foundation models. We argue that such element-wise supervision is insufficient to capture the rich spatial topology of visual representations, and that effective alignment for generation should instead be formulated as an explicit structural constraint. To this end, we propose sREPA, a structural REPresentation Alignment framework to enforce consistency in the relational geometry of feature maps, rather than merely matching individual feature points. By encouraging the model to internalize holistic spatial layouts and structural correlations from pre-trained features, sREPA achieves faster and more stable convergence, along with improved sample quality, compared to state-of-the-art alignment strategies. Our code and models will be released.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2605.30965v1",
+   "title": "ImmersiveTTS: Environment-Aware Text-to-Speech with Multimodal Diffusion Transformer and Domain-Specific Representation Alignment",
+   "published": "2026-05-29",
+   "authors": [
+    "Jun-Hak Yun",
+    "Seung-Bin Kim",
+    "Seong-Whan Lee"
+   ],
+   "abstract": "Recent advancements in text-guided audio generation have yielded promising results in diverse domains, including sound effects, speech, and music. However, jointly generating speech with environmental audio remains challenging due to the inherent disparities in their acoustic patterns and temporal dynamics. We propose ImmersiveTTS, an environment-aware text-to-speech (TTS) model that generates natural speech seamlessly integrated within environmental contexts by explicitly modeling cross-modal interactions. Our model builds on a multimodal diffusion transformer and fuses transcript-aligned speech latent with text-conditioned environmental context via joint attention. To enhance semantic consistency, we introduce a domain-specific representation alignment objective tailored to environment-aware TTS, leveraging complementary self-supervised representations from speech and audio encoders. Experimental results show that ImmersiveTTS achieves higher naturalness, intelligibility, and audio fidelity than existing approaches across objective metrics and human listening tests.",
+   "comment": "Accepted to ACL 2026 main conference. Code is available at https://github.com/jjunak-yun/ImmersiveTTS",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2509.14784v2",
+   "title": "MELA-TTS: Joint transformer-diffusion model with representation alignment for speech synthesis",
+   "published": "2025-09-18",
+   "authors": [
+    "Keyu An",
+    "Zhiyu Zhang",
+    "Changfeng Gao",
+    "Yabin Li",
+    "Zhendong Peng",
+    "Haoxu Wang",
+    "Zhihao Du",
+    "Han Zhao",
+    "Zhifu Gao",
+    "Xiangang Li"
+   ],
+   "abstract": "This work introduces MELA-TTS, a novel joint transformer-diffusion framework for end-to-end text-to-speech synthesis. By autoregressively generating continuous mel-spectrogram frames from linguistic and speaker conditions, our architecture eliminates the need for speech tokenization and multi-stage processing pipelines. To address the inherent difficulties of modeling continuous features, we propose a representation alignment module that aligns output representations of the transformer decoder with semantic embeddings from a pretrained ASR encoder during training. This mechanism not only speeds up training convergence, but also enhances cross-modal coherence between the textual and acoustic domains. Comprehensive experiments demonstrate that MELA-TTS achieves state-of-the-art performance across multiple evaluation metrics while maintaining robust zero-shot voice cloning capabilities, in both offline and streaming synthesis modes. Our results establish a new benchmark for continuous feature generation approaches in TTS, offering a compelling alternative to discrete-token-based paradigms.",
+   "comment": "accepted by ICASSP 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2411.01647v1",
+   "title": "Optical Flow Representation Alignment Mamba Diffusion Model for Medical Video Generation",
+   "published": "2024-11-03",
+   "authors": [
+    "Zhenbin Wang",
+    "Lei Zhang",
+    "Lituan Wang",
+    "Minjuan Zhu",
+    "Zhenwei Zhang"
+   ],
+   "abstract": "Medical video generation models are expected to have a profound impact on the healthcare industry, including but not limited to medical education and training, surgical planning, and simulation. Current video diffusion models typically build on image diffusion architecture by incorporating temporal operations (such as 3D convolution and temporal attention). Although this approach is effective, its oversimplification limits spatio-temporal performance and consumes substantial computational resources. To counter this, we propose Medical Simulation Video Generator (MedSora), which incorporates three key elements: i) a video diffusion framework integrates the advantages of attention and Mamba, balancing low computational load with high-quality video generation, ii) an optical flow representation alignment method that implicitly enhances attention to inter-frame pixels, and iii) a video variational autoencoder (VAE) with frequency compensation addresses the information loss of medical features that occurs when transforming pixel space into latent features and then back to pixel frames. Extensive experiments and applications demonstrate that MedSora exhibits superior visual quality in generating medical videos, outperforming the most advanced baseline methods. Further results and code are available at https://wongzbb.github.io/MedSora",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2606.00583v1",
+   "title": "Improving Visual Representation Alignment Generation with GRPO",
+   "published": "2026-05-30",
+   "authors": [
+    "Shentong Mo",
+    "Sukmin Yun"
+   ],
+   "abstract": "Recent diffusion transformers have demonstrated strong image synthesis capabilities but remain inefficient to train due to weak alignment between generative and discriminative representations. While representation alignment frameworks such as REPA improve convergence by aligning noisy denoising features with pretrained visual encoders, their externally supervised alignment loss is static and lacks adaptivity during training and inference. Existing methods rely on fixed cosine alignment or contrastive objectives, which cannot dynamically balance representation consistency and generation quality, resulting in limited discriminative benefit and failing to optimize alignment in a task-adaptive manner. To address this, we propose VRPO, a reinforcement-based optimization strategy that replaces REPA's static alignment loss with a generative representation policy optimization objective. Instead of enforcing a fixed similarity constraint, VRPO treats representation alignment as a reward-guided process: the model receives adaptive rewards based on generation fidelity, perceptual quality, and semantic coherence between the diffusion features and pretrained visual embeddings. This formulation enables the generator to continuously refine its internal representations toward semantically meaningful directions while improving image quality. Our VRPO-driven training seamlessly integrates into diffusion transformers, introducing negligible computation cost and preserving full compatibility with SiT and DiT architectures. Extensive experiments on ImageNet-256x256 demonstrate that our VRPO-Alignment substantially enhances both convergence and fidelity, achieving up to +1.8 FID improvement and 2.3x faster training compared to REPA under identical compute budgets.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2508.16930v1",
+   "title": "HunyuanVideo-Foley: Multimodal Diffusion with Representation Alignment for High-Fidelity Foley Audio Generation",
+   "published": "2025-08-23",
+   "authors": [
+    "Sizhe Shan",
+    "Qiulin Li",
+    "Yutao Cui",
+    "Miles Yang",
+    "Yuehai Wang",
+    "Qun Yang",
+    "Jin Zhou",
+    "Zhao Zhong"
+   ],
+   "abstract": "Recent advances in video generation produce visually realistic content, yet the absence of synchronized audio severely compromises immersion. To address key challenges in video-to-audio generation, including multimodal data scarcity, modality imbalance and limited audio quality in existing methods, we propose HunyuanVideo-Foley, an end-to-end text-video-to-audio framework that synthesizes high-fidelity audio precisely aligned with visual dynamics and semantic context. Our approach incorporates three core innovations: (1) a scalable data pipeline curating 100k-hour multimodal datasets through automated annotation; (2) a representation alignment strategy using self-supervised audio features to guide latent diffusion training, efficiently improving audio quality and generation stability; (3) a novel multimodal diffusion transformer resolving modal competition, containing dual-stream audio-video fusion through joint attention, and textual semantic injection via cross-attention. Comprehensive evaluations demonstrate that HunyuanVideo-Foley achieves new state-of-the-art performance across audio fidelity, visual-semantic alignment, temporal alignment and distribution matching. The demo page is available at: https://szczesnys.github.io/hunyuanvideo-foley/.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2611.02941v1",
+   "title": "RouteREPA: Routed Representation Alignment for Just Image Transformers",
+   "published": "2026-11-02",
+   "authors": [
+    "Yi Tan",
+    "Beier Zhu",
+    "Sirui Chen",
+    "Cheng Chen",
+    "Xingyu Zhu",
+    "Yuan Zhou",
+    "Zhenshan Tan",
+    "Tianrun Chen",
+    "Hanwang Zhang"
+   ],
+   "abstract": "Representation alignment (REPA) is widely used to accelerate the training of latent-space diffusion transformers (DiTs). However, applying it to pixel-space models such as Just Image Transformers (JiT) is challenging. Our analysis reveals a pronounced representation conflict between discriminative alignment and pixel-space generation. Compared with its latent counterpart, JiT learns representations that are substantially less aligned with DINOv2. Applying REPA to JiT consistently reduces the reconstructability of its intermediate representations, whereas this effect is not observed in Latent JiT. We attribute this conflict to JiT directly reconstructing pixels, which requires its representations to hierarchically encode discriminative semantics and reconstruction-relevant visual information across network depths. To address these challenges, we propose Routed Representation Alignment (RouteREPA), which uses lightweight, representation-dependent routers to adaptively route task-oriented representations for alignment and generation. We further apply routing across multiple network depths to accommodate their depth-dependent representation requirements. Extensive experiments on ImageNet-1K at 256x256 resolution show that RouteREPA consistently improves JiT across model scales and training budgets, outperforming standard REPA. On JiT-H/16, RouteREPA further surpasses PixelREPA using only one-third of its training epochs without classifier-free guidance.",
+   "comment": "23 pages",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2610.32161v1",
+   "title": "MG-REPA: Multi-Granularity Representation Alignment for Generative Target Speaker Extraction",
+   "published": "2026-10-23",
+   "authors": [
+    "Dohwan Kim",
+    "Jung-Woo Choi"
+   ],
+   "abstract": "Generative target speaker extraction (TSE) models achieve high-quality extraction, but suffer from considerably slow training convergence. Representation Alignment (REPA) accelerates diffusion transformer training by aligning hidden states with a pre-trained Self-Supervised Learning (SSL) teacher. However, existing alignment in the speech and audio domain operates at a single granularity. For TSE, frame-level alignment leaves the global, time-invariant characteristics of the target speech implicit, whereas utterance-level alignment leaves the time-varying content implicit, even though extracting the target requires both. We propose Multi-Granularity Representation Alignment (MG-REPA), aligning the hidden states with an SSL model at the frame level and a speaker verification model at the utterance level. We further apply temporal normalization to the frame-level target, removing its utterance-level statistics so that each branch concentrates on its granularity. On Libri2Mix, MG-REPA reaches the OVRL and PESQ of a MeanFlow-TSE baseline with $3.0\\times$ and $2.1\\times$ fewer epochs, respectively. Trained for 750 epochs, it is competitive with the published 2,000-epoch baseline on intrusive metrics while improving non-intrusive metrics. An ablation demonstrates that MG-REPA outperforms alignment at a single granularity.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2601.22468v1",
+   "title": "Training-Free Representation Guidance for Diffusion Models with a Representation Alignment Projector",
+   "published": "2026-01-30",
+   "authors": [
+    "Wenqiang Zu",
+    "Shenghao Xie",
+    "Bo Lei",
+    "Lei Ma"
+   ],
+   "abstract": "Recent progress in generative modeling has enabled high-quality visual synthesis with diffusion-based frameworks, supporting controllable sampling and large-scale training. Inference-time guidance methods such as classifier-free and representative guidance enhance semantic alignment by modifying sampling dynamics; however, they do not fully exploit unsupervised feature representations. Although such visual representations contain rich semantic structure, their integration during generation is constrained by the absence of ground-truth reference images at inference. This work reveals semantic drift in the early denoising stages of diffusion transformers, where stochasticity results in inconsistent alignment even under identical conditioning. To mitigate this issue, we introduce a guidance scheme using a representation alignment projector that injects representations predicted by a projector into intermediate sampling steps, providing an effective semantic anchor without modifying the model architecture. Experiments on SiTs and REPAs show notable improvements in class-conditional ImageNet synthesis, achieving substantially lower FID scores; for example, REPA-XL/2 improves from 5.9 to 3.3, and the proposed method outperforms representative guidance when applied to SiT models. The approach further yields complementary gains when combined with classifier-free guidance, demonstrating enhanced semantic coherence and visual fidelity. These results establish representation-informed diffusion sampling as a practical strategy for reinforcing semantic preservation and image consistency.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2510.11690v1",
+   "title": "Diffusion Transformers with Representation Autoencoders",
+   "published": "2025-10-13",
+   "authors": [
+    "Boyang Zheng",
+    "Nanye Ma",
+    "Shengbang Tong",
+    "Saining Xie"
+   ],
+   "abstract": "Latent generative modeling, where a pretrained autoencoder maps pixels into a latent space for the diffusion process, has become the standard strategy for Diffusion Transformers (DiT); however, the autoencoder component has barely evolved. Most DiTs continue to rely on the original VAE encoder, which introduces several limitations: outdated backbones that compromise architectural simplicity, low-dimensional latent spaces that restrict information capacity, and weak representations that result from purely reconstruction-based training and ultimately limit generative quality. In this work, we explore replacing the VAE with pretrained representation encoders (e.g., DINO, SigLIP, MAE) paired with trained decoders, forming what we term Representation Autoencoders (RAEs). These models provide both high-quality reconstructions and semantically rich latent spaces, while allowing for a scalable transformer-based architecture. Since these latent spaces are typically high-dimensional, a key challenge is enabling diffusion transformers to operate effectively within them. We analyze the sources of this difficulty, propose theoretically motivated solutions, and validate them empirically. Our approach achieves faster convergence without auxiliary representation alignment losses. Using a DiT variant equipped with a lightweight, wide DDT head, we achieve strong image generation results on ImageNet: 1.51 FID at 256x256 (no guidance) and 1.13 at both 256x256 and 512x512 (with guidance). RAE offers clear advantages and should be the new default for diffusion transformer training.",
+   "comment": "Technical Report; Project Page: https://rae-dit.github.io/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2606.20076v1",
+   "title": "Variable-Length Tokenization via Learnable Global Merging for Diffusion Transformers",
+   "published": "2026-06-18",
+   "authors": [
+    "Dong Hoon Lee",
+    "Seunghoon Hong"
+   ],
+   "abstract": "Latent Diffusion Models (LDMs) have become dominant in visual synthesis, but their quality-compute trade-off is largely constrained by the tokenizer's fixed compression ratio. Variable-length tokenizers (VLTs) promise adaptive compression by varying token counts, allowing diffusion models to flexibly balance quality and compute. However, conventional VLTs modulate length by truncating ordered token sequences, which makes token semantics depend on token position and breaks representational alignment across lengths. This leads to a cross-length shift in the latent distribution that hinders a single variable-length diffusion model from operating effectively. To address this, we propose a novel variable-length tokenizer that modulates length by merging tokens. We show that encouraging similar tokens to merge enables direct cross-length representation alignment when the diffusion transformer operates according to the merging pattern. Since conventional merging methods are data-dependent, making the merging pattern inaccessible during generation, we introduce learnable global merging, which is data-independent, to ensure compatibility with diffusion transformers. On ImageNet 256$\\times$256 generation, our merging-based variable-length tokenizer integrated with a diffusion transformer achieves a superior gFID-compute trade-off compared to prior VLT methods. Code is available at [this https URL](https://github.com/movinghoon/lgm)",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2603.25743v2",
+   "title": "RefAlign: Representation Alignment for Reference-to-Video Generation",
+   "published": "2026-03-26",
+   "authors": [
+    "Lei Wang",
+    "YuXin Song",
+    "Ge Wu",
+    "Haocheng Feng",
+    "Hang Zhou",
+    "Jingdong Wang",
+    "Yaxing Wang",
+    "Jian Yang"
+   ],
+   "abstract": "Reference-to-video (R2V) generation is a controllable video synthesis paradigm that constrains the generation process using both text prompts and reference images, enabling applications such as personalized advertising and virtual try-on. In practice, existing R2V methods typically introduce additional high-level semantic or cross-modal features alongside the VAE latent representation of the reference image and jointly feed them into the diffusion Transformer (DiT). These auxiliary representations provide semantic guidance and act as implicit alignment signals, which can partially alleviate pixel-level information leakage in the VAE latent space. However, they may still struggle to address copy--paste artifacts and multi-subject confusion caused by modality mismatch across heterogeneous encoder features. In this paper, we propose RefAlign, a representation alignment framework that explicitly aligns DiT reference-branch features to the semantic space of a visual foundation model (VFM). The core of RefAlign is a reference alignment loss that pulls the reference features and VFM features of the same subject closer to improve identity consistency, while pushing apart the corresponding features of different subjects to enhance semantic discriminability. This simple yet effective strategy is applied only during training, incurring no inference-time overhead, and achieves a better balance between text controllability and reference fidelity. Extensive experiments on the OpenS2V-Eval benchmark demonstrate that RefAlign outperforms current state-of-the-art methods in TotalScore, validating the effectiveness of explicit reference alignment for R2V tasks.",
+   "comment": "Accepted to ECCV 2026;Code: https://github.com/gudaochangsheng/RefAlign Project: https://gudaochangsheng.github.io/RefAlign-Page/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2609.34732v1",
+   "title": "What Visual Generators Need from Teachers: Rethinking Representation Alignment",
+   "published": "2026-09-28",
+   "authors": [
+    "Yongcong Wang",
+    "Hingchin Chen",
+    "Mingyu Fan",
+    "Shuo Jiang",
+    "Teer Zhang",
+    "Yucong Sun",
+    "Zijia Wang",
+    "Yiming Lu",
+    "Chengchao Shen"
+   ],
+   "abstract": "Representation alignment speeds up diffusion transformer training by pulling an intermediate block of the model (student) toward features of a frozen pretrained encoder (teacher). Which teacher layer to align, and for how long, is still set by convention, and each alternative costs a training run. We find that alignment helps where the student cannot linearly recover the teacher's features, not where it already resembles them. Since a deep teacher layer is largely predictable from the one below, we isolate what each layer adds, its increment, and measure how much of it an unaligned student recovers. The student fills the teacher's hierarchy from the bottom up and stalls near the top, which we call hierarchy filling: even after 400K steps it recovers almost none of the deepest. The recoverability gap is the unrecovered share of an increment, read from one unaligned checkpoint. In short runs that each align one teacher layer at one block, the gap nearly reproduces their ranking by FID improvement, and CKA, a measure of feature similarity, largely reverses it. Representation Alignment and Recoverability Estimation (RARE) picks the teacher layer with the largest gap before training. During training, it tracks each token's remaining distance to that layer, the online counterpart of the gap, weights tokens by it, and phases out the loss once the average distance stops falling. With SiT-B/2 on ImageNet $256\\times256$, RARE reaches an FID of 18.02 without guidance and 4.46 with it, ahead of seven alignment baselines including REPA, iREPA and HASTE. It also trains in 14% fewer GPU-hours than iREPA. Its FID stays below iREPA's across model scales, teachers, datasets and backbones.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2511.12072v1",
+   "title": "ProAV-DiT: A Projected Latent Diffusion Transformer for Efficient Synchronized Audio-Video Generation",
+   "published": "2025-11-15",
+   "authors": [
+    "Jiahui Sun",
+    "Weining Wang",
+    "Mingzhen Sun",
+    "Yirong Yang",
+    "Xinxin Zhu",
+    "Jing Liu"
+   ],
+   "abstract": "Sounding Video Generation (SVG) remains a challenging task due to the inherent structural misalignment between audio and video, as well as the high computational cost of multimodal data processing. In this paper, we introduce ProAV-DiT, a Projected Latent Diffusion Transformer designed for efficient and synchronized audio-video generation. To address structural inconsistencies, we preprocess raw audio into video-like representations, aligning both the temporal and spatial dimensions between audio and video. At its core, ProAV-DiT adopts a Multi-scale Dual-stream Spatio-Temporal Autoencoder (MDSA), which projects both modalities into a unified latent space using orthogonal decomposition, enabling fine-grained spatiotemporal modeling and semantic alignment. To further enhance temporal coherence and modality-specific fusion, we introduce a multi-scale attention mechanism, which consists of multi-scale temporal self-attention and group cross-modal attention. Furthermore, we stack the 2D latents from MDSA into a unified 3D latent space, which is processed by a spatio-temporal diffusion Transformer. This design efficiently models spatiotemporal dependencies, enabling the generation of high-fidelity synchronized audio-video content while reducing computational overhead. Extensive experiments conducted on standard benchmarks demonstrate that ProAV-DiT outperforms existing methods in both generation quality and computational efficiency.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2608.01298v2",
+   "title": "UDT: Reconciling U-Nets and Diffusion Transformers with Data-Adaptive Token Reduction",
+   "published": "2026-08-02",
+   "authors": [
+    "Junno Yun",
+    "Ya\u015far Utku Al\u00e7alar",
+    "Mehmet Ak\u00e7akaya"
+   ],
+   "abstract": "Diffusion Transformers (DiTs) have emerged as a core architecture in generative modeling due to their scalability and adaptability to multimodal tasks. DiTs comprise isotropic transformer blocks, and learn representations progressively across depth, where the denoising objective drives later layers to focus on fine-detail reconstruction. This results in degraded representation quality and an imbalanced encoder-decoder behavior. Prior approaches such as representation alignment (REPA) mitigate this by encouraging stronger early representations via training regularization. Alternatively, U-Net-style DiT architectures introduce explicit multi-scale encoder-decoder structures for improved convergence. But they build on standard U-Net wisdom via learnable operators for spatial downsampling, which are not well-suited to transformer architectures, introducing inefficiencies and compatibility issues with components such as cross-attention and representation regularization. In this work, we propose UDT, a U-Net diffusion transformer that combines the representation power of DiTs with the encoding-decoding benefits of U-Nets, through data-adaptive token merging for downsampling and upsampling, while preserving the DiT token dimension. Our baseline UDT architecture outperforms existing U-Net DiTs and achieves performance comparable to REPA across all model sizes. Furthermore, using architectural optimization and REPA, UDT outperforms SiT's 7.9 FID at 1400 epochs (w/o CFG) within 40 epochs (~ 40x faster convergence) for XL model size on 256x256 ImageNet. Finally, it achieves strong image generation performance with CFG, reaching FID of 1.38 (320 epochs) with SD-VAE and 1.35 (500 epochs) with VA-VAE, providing a new backbone for DiTs with strong empirical benefits. Code is available at https://github.com/JN-Yun/UDT",
+   "comment": "Neural Information Processing Systems (NeurIPS), 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+   "arxiv_id": "2611.24380v1",
+   "title": "Where Should a Diffusion Transformer Meet Its Teacher?",
+   "published": "2026-11-18",
+   "authors": [
+    "Zhuoqi Hu",
+    "Shiwei Li",
+    "Haozhao Wang",
+    "Xiandi Luo",
+    "Yihao Ouyang",
+    "Wenting Shen",
+    "Ang Wang",
+    "Jiamang Wang",
+    "Minyi Guo",
+    "Ruixuan Li"
+   ],
+   "abstract": "Representation Alignment (REPA) significantly accelerates Diffusion Transformer training by guiding intermediate student features with a pretrained visual teacher, yet existing methods typically attach supervision to a single fixed layer. As student representations evolve, however, we find that the most effective layer for alignment varies across training stages. To track this evolving layer suitability online without costly search, we measure gradient compatibility between the flow-matching and alignment objectives, and propose AdaREPA, an online routing framework that adaptively selects the supervision layer as training progresses. AdaREPA uses a softmax distribution over smoothed layer compatibility scores to sample a layer for alignment at each training step. This probabilistic routing adapts teacher supervision to the student's changing learning needs, with minimal training overhead and no additional inference cost. On ImageNet-256, AdaREPA accelerates convergence and improves generation quality across model sizes, while revealing how the most suitable layers for supervision shift over training.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

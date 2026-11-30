@@ -1,0 +1,92 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22emergent%20world%20representations%22%20OR%20all%3A%22linear%20latent%20world%20models%22&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"emergent world representations\" OR all:\"linear latent world models\"",
+   "arxiv_id": "2509.24559v1",
+   "title": "Emergent World Representations in OpenVLA",
+   "published": "2025-09-29",
+   "authors": [
+    "Marco Molinari",
+    "Leonardo Nevali",
+    "Saharsha Navani",
+    "Omar G. Younis"
+   ],
+   "abstract": "Vision Language Action models (VLAs) trained with policy-based reinforcement learning (RL) encode complex behaviors without explicitly modeling environmental dynamics. However, it remains unclear whether VLAs implicitly learn world models, a hallmark of model-based RL. We propose an experimental methodology using embedding arithmetic on state representations to probe whether OpenVLA, the current state of the art in VLAs, contains latent knowledge of state transitions. Specifically, we measure the difference between embeddings of sequential environment states and test whether this transition vector is recoverable from intermediate model activations. Using linear and non linear probes trained on activations across layers, we find statistically significant predictive ability on state transitions exceeding baselines (embeddings), indicating that OpenVLA encodes an internal world model (as opposed to the probes learning the state transitions). We investigate the predictive ability of an earlier checkpoint of OpenVLA, and uncover hints that the world model emerges as training progresses. Finally, we outline a pipeline leveraging Sparse Autoencoders (SAEs) to analyze OpenVLA's world model.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"emergent world representations\" OR all:\"linear latent world models\"",
+   "arxiv_id": "2310.07582v2",
+   "title": "Linear Latent World Models in Simple Transformers: A Case Study on Othello-GPT",
+   "published": "2023-10-11",
+   "authors": [
+    "Dean S. Hazineh",
+    "Zechen Zhang",
+    "Jeffery Chiu"
+   ],
+   "abstract": "Foundation models exhibit significant capabilities in decision-making and logical deductions. Nonetheless, a continuing discourse persists regarding their genuine understanding of the world as opposed to mere stochastic mimicry. This paper meticulously examines a simple transformer trained for Othello, extending prior research to enhance comprehension of the emergent world model of Othello-GPT. The investigation reveals that Othello-GPT encapsulates a linear representation of opposing pieces, a factor that causally steers its decision-making process. This paper further elucidates the interplay between the linear world representation and causal decision-making, and their dependence on layer depth and model complexity. We have made the code public.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"emergent world representations\" OR all:\"linear latent world models\"",
+   "arxiv_id": "2603.16689v2",
+   "title": "Predictive Statistics Shape Emergent World Representations of Grid Walkers",
+   "published": "2026-03-17",
+   "authors": [
+    "Sasha Brenner",
+    "Thomas R. Kn\u00f6sche",
+    "Nico Scherf"
+   ],
+   "abstract": "Next-token predictors often appear to develop internal representations of the latent world and its rules. The probabilistic nature of these models suggests a deep connection between the structure of the world and the geometry of probability distributions. In order to understand this link more precisely, we use a minimal stochastic process as a controlled setting: constrained random walks on a two-dimensional lattice that must reach a fixed endpoint after a predetermined number of steps. Optimal prediction of this process solely depends on a sufficient vector determined by the walker's position relative to the target and the remaining time horizon; in other words, the probability distributions are parametrized by the world's grid geometry. We train decoder-only transformers and recurrent networks on prefixes sampled from the exact distribution of these walks and compare their hidden activations to sufficient statistics of prediction, by measuring alignment and linear readability across layers. We find that the transformer's computation factors into two stages: the first attention block extracts the sufficient statistic from the input, and later layers transform it into the next-step predictive geometry. Across constraint variants the post-attention representation is universal: a shared world-state of the lattice that can be read directly as a world model, traced to the predictive geometry of the data. Later layers then specialize it to each variant's next-step distribution. Recurrent networks reach the same Bayes-optimal loss but do not isolate this world-state as a separate stage, showing that the world-model geometry also depends on architecture. Although demonstrated in a toy system, the results suggest that the geometry of the predictive distribution is a useful lens on how neural networks internalize the structure of their data.",
+   "comment": "24 pages, 15 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"emergent world representations\" OR all:\"linear latent world models\"",
+   "arxiv_id": "2210.13382v5",
+   "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+   "published": "2022-10-24",
+   "authors": [
+    "Kenneth Li",
+    "Aspen K. Hopkins",
+    "David Bau",
+    "Fernanda Vi\u00e9gas",
+    "Hanspeter Pfister",
+    "Martin Wattenberg"
+   ],
+   "abstract": "Language models show a surprising range of capabilities, but the source of their apparent competence is unclear. Do these networks just memorize a collection of surface statistics, or do they rely on internal representations of the process that generates the sequences they see? We investigate this question by applying a variant of the GPT model to the task of predicting legal moves in a simple board game, Othello. Although the network has no a priori knowledge of the game or its rules, we uncover evidence of an emergent nonlinear internal representation of the board state. Interventional experiments indicate this representation can be used to control the output of the network and create \"latent saliency maps\" that can help explain predictions in human terms.",
+   "comment": "ICLR 2023 oral (notable-top-5%): https://openreview.net/forum?id=DeG07_TcZvT ; code: https://github.com/likenneth/othello_world",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"emergent world representations\" OR all:\"linear latent world models\"",
+   "arxiv_id": "2611.28508v1",
+   "title": "State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics",
+   "published": "2026-11-21",
+   "authors": [
+    "Yuxiang Wei",
+    "Zundong Wu",
+    "Weiyu Sun",
+    "Qizhen Lan",
+    "Yanteng Zhang",
+    "Vince D. Calhoun"
+   ],
+   "abstract": "Understanding naturalistic brain activity requires going beyond the stimulus alone, as external inputs continuously interact with an individual's evolving brain state. A world model captures such dynamics in a latent state by inferring it from neural observations, predicting stimulus-driven evolution, and updating with new observations. However, existing brain world models fail to maintain a persistent latent state over time, and standard metrics of neural prediction accuracy cannot tell whether a model tracks an individual's brain state or relies solely on the stimulus. To directly test state inference, prediction, and updating, we introduce BrainStateBench, which evaluates a model's latent state through a frozen linear probe on whole-cortex, movie-driven fMRI. Its State task tests whether a model captures trial-to-trial variability in an individual's responses to repeated stimuli, while Forecast and Updating evaluate future activity predictions without and with new observations, respectively. To track individual brain state across time, we propose Spectator, a linear latent world model trained with a joint-embedding predictive objective. Spectator encodes short- and long-horizon observation histories into a two-timescale latent state and predicts state transitions linearly from the current state and stimulus. Stimulus-only encoders reach 0.320 in fMRI prediction correlation without observing the brain (0% on State), while prior deep brain world models reach 0.239 yet score at most 0.4% on State. In contrast, Spectator achieves 0.349 correlation alongside 5.5% on State, 16.0% on Forecast, and 20.3% on Updating, outperforming all baselines while forecasting over 20x faster than deep forecasting models.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

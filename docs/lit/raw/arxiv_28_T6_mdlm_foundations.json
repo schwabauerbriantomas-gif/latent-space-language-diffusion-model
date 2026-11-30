@@ -1,0 +1,409 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22diffusion%20forcing%22%20OR%20all%3A%22masked%20diffusion%22%20AND%20all%3Aautoregressive%20AND%20all%3A%22full-sequence%22&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2407.01392v4",
+   "title": "Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion",
+   "published": "2024-07-01",
+   "authors": [
+    "Boyuan Chen",
+    "Diego Marti Monso",
+    "Yilun Du",
+    "Max Simchowitz",
+    "Russ Tedrake",
+    "Vincent Sitzmann"
+   ],
+   "abstract": "This paper presents Diffusion Forcing, a new training paradigm where a diffusion model is trained to denoise a set of tokens with independent per-token noise levels. We apply Diffusion Forcing to sequence generative modeling by training a causal next-token prediction model to generate one or several future tokens without fully diffusing past ones. Our approach is shown to combine the strengths of next-token prediction models, such as variable-length generation, with the strengths of full-sequence diffusion models, such as the ability to guide sampling to desirable trajectories. Our method offers a range of additional capabilities, such as (1) rolling-out sequences of continuous tokens, such as video, with lengths past the training horizon, where baselines diverge and (2) new sampling and guiding schemes that uniquely profit from Diffusion Forcing's variable-horizon and causal architecture, and which lead to marked performance gains in decision-making and planning tasks. In addition to its empirical success, our method is proven to optimize a variational lower bound on the likelihoods of all subsequences of tokens drawn from the true joint distribution. Project website: https://boyuan.space/diffusion-forcing",
+   "comment": "Project website: https://boyuan.space/diffusion-forcing",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2604.02340v2",
+   "title": "Not All Denoising Steps Are Equal: Model Scheduling for Faster Masked Diffusion Language Models",
+   "published": "2026-02-04",
+   "authors": [
+    "Ivan Sedykh",
+    "Nikita Sorokin",
+    "Valentin Malykh"
+   ],
+   "abstract": "Recent advances in masked diffusion language models (MDLMs) narrow the quality gap to autoregressive LMs, but their sampling remains expensive because generation requires many full-sequence denoising passes with a large Transformer and, unlike autoregressive decoding, cannot benefit from KV caching. In this work, we exploit the flexibility of the diffusion framework and study model scheduling, where a smaller MDLM replaces the full model at a subset of denoising steps. Across models trained on OpenWebText and LM1B, we show that early and late denoising steps are substantially more robust to such replacement than middle steps, enabling up to a 17% reduction in FLOPs with only modest degradation in generative perplexity under both unconditional and prefix-conditional generation, while preserving sample diversity. We support these findings with a step-importance analysis based on loss and KL divergence between small and large models across timesteps, as well as an exhaustive search over coarse step segments, both of which identify the middle of the diffusion trajectory as most sensitive consistently across datasets. Our results suggest that simple, architecture-agnostic scheduling rules can significantly accelerate MDLM sampling while largely preserving generation quality.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2610.03665v1",
+   "title": "Pivot-SD: Efficient Self-Distillation for Masked Diffusion Language Models",
+   "published": "2026-10-02",
+   "authors": [
+    "Seo Hyun Kim",
+    "Sunwoo Hong",
+    "Younwoo Choi",
+    "Chen-Hao Chao",
+    "Se-Young Yun",
+    "Rahul G. Krishnan"
+   ],
+   "abstract": "Masked diffusion language models (dLMs) offer a promising parallel alternative to autoregressive models for complex reasoning. However, they face a distinct credit-assignment challenge, since a few commitments during denoising sharply reduce the uncertainty over the remaining masked positions and shape much of the response. Most post-training recipes for dLMs do not use this signal to decide which tokens to train on: they typically train on the final text or assign rewards to whole denoising steps, rather than selecting the individual commitments that shape the response. We introduce Pivot-SD, an efficient offline self-distillation framework that supervises only these high-impact commitments (pivots). Pivot-SD selects pivots using an information-gain metric measuring uncertainty reduction over the remaining masked positions. Pivots from successful trajectories are trained with cross-entropy, and pivots from failed trajectories with targeted unlikelihood, leaving the rest of the failed trajectory untouched. Using only 200 questions and four rollouts each, Pivot-SD improves LLaDA-8B-Instruct over full-sequence SFT and budget-matched diffusion RL baselines across math and code benchmarks.",
+   "comment": "EMNLP 2026 Main (Oral)",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2512.03520v2",
+   "title": "FloodDiffusion: Tailored Diffusion Forcing for Streaming Motion Generation",
+   "published": "2025-12-03",
+   "authors": [
+    "Yiyi Cai",
+    "Yuhan Wu",
+    "Kunhang Li",
+    "You Zhou",
+    "Bo Zheng",
+    "Haiyang Liu"
+   ],
+   "abstract": "We present FloodDiffusion, a new framework for text-driven, streaming human motion generation. Given time-varying text prompts, FloodDiffusion generates text-aligned, seamless motion sequences with real-time latency. Unlike existing methods that rely on chunk-by-chunk or auto-regressive model with diffusion head, we adopt a diffusion forcing framework to model this time-series generation task under time-varying control events. We find that a straightforward implementation of vanilla diffusion forcing (as proposed for video models) fails to model real motion distributions. We demonstrate that to guarantee modeling the output distribution, the vanilla diffusion forcing must be tailored to: (i) train with a bi-directional attention instead of casual attention; (ii) implement a lower triangular time scheduler instead of a random one; (iii) utilize a continues time-varying way to introduce text conditioning. With these improvements, we demonstrate in the first time that the diffusion forcing-based framework achieves state-of-the-art performance on the streaming motion generation task, reaching an FID of 0.057 on the HumanML3D benchmark. Models, code, and weights are available. https://shandaai.github.io/FloodDiffusion/",
+   "comment": "15 pages, 7 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2605.09603v1",
+   "title": "Edit-Based Refinement for Parallel Masked Diffusion Language Models",
+   "published": "2026-05-10",
+   "authors": [
+    "Houxing Ren",
+    "Mingjie Zhan",
+    "Zimu Lu",
+    "Ke Wang",
+    "Yunqiao Yang",
+    "Haotian Hou",
+    "Junting Pan",
+    "Hongsheng Li"
+   ],
+   "abstract": "Masked diffusion language models enable parallel token generation and offer improved decoding efficiency over autoregressive models. However, their performance degrades significantly when generating multiple tokens simultaneously, due to a mismatch between token-level training objectives and joint sequence consistency. In this paper, we propose ME-DLM, an edit-based refinement framework that augments diffusion generation with lightweight post-editing steps. After producing an initial complete response, the model refines it through minimal edit operations, including replacement, deletion, and insertion, conditioned on the full sequence. Training supervision is derived from edit distance, providing a deterministic signal under a fixed canonicalization scheme for learning minimal corrections. This approach encourages sequence-level consistency through globally conditioned edits while preserving the efficiency benefits of parallel diffusion decoding. Extensive experiments demonstrate that ME-DLM improves the quality and robustness of multi-token parallel generation. In particular, when built upon LLaDA, our method achieves consistent gains of 11.6 points on HumanEval and 33.6 points on GSM8K while using one-eighth of the total diffusion steps. Code is available at https://github.com/renhouxing/ME-DLM.",
+   "comment": "Accepted to ICML 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2511.04812v2",
+   "title": "Multimodal Diffusion Forcing for Forceful Manipulation",
+   "published": "2025-11-06",
+   "authors": [
+    "Zixuan Huang",
+    "Huaidian Hou",
+    "Dmitry Berenson"
+   ],
+   "abstract": "Given a dataset of expert trajectories, standard imitation learning approaches typically learn a direct mapping from observations (e.g., RGB images) to actions. However, such methods often overlook the rich interplay between different modalities, i.e., sensory inputs, actions, and rewards, which is crucial for modeling robot behavior and understanding task outcomes. In this work, we propose Multimodal Diffusion Forcing, a unified framework for learning from multimodal robot trajectories that extends beyond action generation. Rather than modeling a fixed distribution, MDF applies random partial masking and trains a diffusion model to reconstruct the trajectory. This training objective encourages the model to learn temporal and cross-modal dependencies, such as predicting the effects of actions on force signals or inferring states from partial observations. We evaluate MDF on contact-rich, forceful manipulation tasks in simulated and real-world environments. Our results show that MDF not only delivers versatile functionalities, but also achieves strong performance, and robustness under noisy observations. More visualizations can be found on our $\\href{https://unified-df.github.io}{website}$.",
+   "comment": "Project website: https://unified-df.github.io",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2508.09192v1",
+   "title": "Diffusion LLMs Can Do Faster-Than-AR Inference via Discrete Diffusion Forcing",
+   "published": "2025-08-08",
+   "authors": [
+    "Xu Wang",
+    "Chenkai Xu",
+    "Yijie Jin",
+    "Jiachun Jin",
+    "Hao Zhang",
+    "Zhijie Deng"
+   ],
+   "abstract": "Diffusion Large Language Models (dLLMs) have emerged as a promising alternative to autoregressive (AR) LLMs for text generation, with the potential to decode multiple tokens in a single iteration. However, none of the existing open-source dLLMs have achieved superior inference speed over AR LLMs of similar size. This paper breaks this barrier based on a simple and effective strategy named discrete diffusion forcing (D2F). D2F equips dLLMs with two key capabilities: (1) block-wise autoregressive generation to enable KV cache utilization; (2) prediction of following tokens without requiring completion of prior blocks for inter-block parallel decoding. In this way, the vanilla dLLMs are refurbished into an AR-diffusion hybrid paradigm for efficient inference. D2F can be implemented with an asymmetric distillation process based on pre-trained dLLMs. We further propose a pipelined parallel decoding algorithm, which enables a trade-off between efficiency and efficacy. Empirically, D2F dLLMs achieve more than $\\mathbf{2.5\\times}$ inference speed than LLaMA3 and Qwen2.5 on GSM8K. Compared to vanilla dLLMs like LLaDA and Dream, the acceleration can be more than $\\mathbf{50\\times}$ while maintaining comparable output quality. The code is available at https://github.com/zhijie-group/Discrete-Diffusion-Forcing.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2605.13041v1",
+   "title": "EgoForce: Robust Online Egocentric Motion Reconstruction via Diffusion Forcing",
+   "published": "2026-05-13",
+   "authors": [
+    "Inwoo Hwang",
+    "Donggeun Lim",
+    "Hojun Jang",
+    "Young Min Kim"
+   ],
+   "abstract": "With recent advances in embodied agents and AR devices, egocentric observations are readily available as input for real-world interactive online applications. However, egocentric viewpoints can only sporadically observe hands, in addition to the estimated head trajectory. We propose EgoForce, an online framework for reconstructing long-term full-body motion from noisy egocentric input. While existing generative frameworks can robustly handle noisy and sparse measurements, they assume a fixed-length observation window is available and are thus not suitable for real-time applications. Faster inference often relies on autoregressive prediction, sacrificing robustness. In contrast, we adopt a diffusion-based method with a temporally asymmetric noise schedule inspired by Diffusion Forcing. Specifically, our approach models temporally evolving uncertainty and incrementally denoises states as new streaming observations arrive. Combined with a noise-robust imputation strategy, EgoForce progressively generates stable and coherent full-body motion under strict causal constraints. Experiments demonstrate that our online framework outperforms existing online and offline methods, enabling long-horizon, full-body motion reconstruction in challenging egocentric scenarios.",
+   "comment": "Project page: https://inwoohwang.me/EgoForce",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2606.11019v1",
+   "title": "Diffusion Forcing Planner: History-Annealed Planning with Time-Dependent Guidance for Autonomous Driving",
+   "published": "2026-06-09",
+   "authors": [
+    "Zehan Zhang",
+    "Neng Zhang",
+    "Yaoyi Li",
+    "Jia Cai",
+    "Zhiling Wang"
+   ],
+   "abstract": "Learning-based motion planners, despite recent progress, often suffer from temporal inconsistency. Small perturbations across frames can accumulate into unstable trajectories, degrading comfort and safety in closed-loop driving. Several methods attempt to inject history as a static conditioning signal to stabilize outputs, only to induce the planner to copy historical patterns instead of adapting to environment contexts. To address this limitation, we propose Diffusion Forcing Planner (DFP), a diffusion-based planning framework driven by history-guided control. Specifically, DFP decomposes the full trajectory into history, current and future segments, and assign independent noise levels to each segment. The model jointly denoises the historical and the future segments, enforcing a heterogeneous joint diffusion process. At inference, classifier-free guidance (CFG) is applied to steer future sampling using annealed history in a controllable manner. Closed-loop evaluation and comprehensive ablations on nuPlan show that DFP achieves competitive performance while producing continuous, stable, and controllable motion plans in complex driving scenarios.",
+   "comment": "CVPR2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2605.14285v4",
+   "title": "ForcingDAS: Unified and Robust Data Assimilation via Diffusion Forcing",
+   "published": "2026-05-14",
+   "authors": [
+    "Yixuan Jia",
+    "Siyi Chen",
+    "Yida Pan",
+    "Xiao Li",
+    "Lianghe Shi",
+    "Chanyong Jung",
+    "Haijie Yuan",
+    "Ismail Alkhouri",
+    "Yue Cynthia Wu",
+    "Saiprasad Ravishankar",
+    "Jeffrey A Fessler",
+    "Qing Qu"
+   ],
+   "abstract": "Data assimilation (DA) estimates the state of an evolving dynamical system from noisy, partial observations, and is widely used in scientific simulation as well as weather and climate science. In practice, filtering methods rely on frame-to-frame transition models. However, these models are fragile when observations are non-Markovian (when they form only a partial slice of a higher-dimensional latent state as in real-world weather data): they tend to accumulate errors over long horizons. At the same time, learned DA methods typically commit to a single regime, either filtering (nowcasting, real-time forecasting) or smoothing (retrospective reanalysis), which splits what should be a shared prior across application-specific pipelines. To address both issues, we introduce ForcingDAS, a unified and robust DA framework. Built on Diffusion Forcing with an independent noise level assigned to each frame, ForcingDAS learns a joint-trajectory prior instead of frame-to-frame transitions. This allows it to capture long-horizon temporal dependencies and reduce error accumulation. In addition, the same trained model spans the full filtering to smoothing spectrum at inference time. Specifically, nowcasting, fixed-lag smoothing, and batch reanalysis are selected through the inference schedule alone, without retraining. We evaluate ForcingDAS on 2D Navier-Stokes vorticity, precipitation nowcasting, and global atmospheric state estimation. Across all settings, a single model is competitive with or outperforms both learned and classical baselines that are specialized for individual regimes, with the largest gains observed on real-world weather benchmarks.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2510.21744v1",
+   "title": "FORGE-Tree: Diffusion-Forcing Tree Search for Long-Horizon Robot Manipulation",
+   "published": "2025-10-07",
+   "authors": [
+    "Yanjia Huang",
+    "Shuo Liu",
+    "Sheng Liu",
+    "Qingxiao Xu",
+    "Mingyang Wu",
+    "Xiangbo Gao",
+    "Zhengzhong Tu"
+   ],
+   "abstract": "Long-horizon robot manipulation tasks remain challenging for Vision-Language-Action (VLA) policies due to drift and exposure bias, often denoise the entire trajectory with fixed hyperparameters, causing small geometric errors to compound across stages and offering no mechanism to allocate extra test-time compute where clearances are tight. To address these challenges, we introduce FORGE-Tree, a plug-in control layer that couples a stage-aligned Diffusion Forcing (DF) head with test-time Monte Carlo Tree Diffusion (MCTD). With a frozen VLA encoder, DF aligns timesteps to subtask stages; during inference we partially denoise only a target segment while keeping other tokens frozen, turning trajectory refinement into a sequence of local edits. We then apply Monte Carlo Tree Diffusion to select the next segment to refine. A scene graph supplies priors for expansion and geometry relation-aware scoring for rollouts, yielding tree-structured denoising whose performance scales with search budget while preserving the executed prefix. Evaluation on LIBERO, FORGE-Tree improves success rate by 13.4 to 17.2 pp over the native VLA baselines with both OpenVLA and Octo-Base. Gains remain consistent under comparable compute budgets, especially on long-horizon variants. Videos available at: https://taco-group.github.io/FORGE-Tree/",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2605.28491v1",
+   "title": "DiscoForcing: A Unified Framework for Real-Time Audio-Driven Character Control with Diffusion Forcing",
+   "published": "2026-05-27",
+   "authors": [
+    "Kaiyang Ji",
+    "Bingsheng Qian",
+    "Binghuan Wu",
+    "Kangyi Chen",
+    "Ye Shi",
+    "Jingya Wang"
+   ],
+   "abstract": "We study real-time audio-responsive character control as a deployment-faithful problem: strictly causal, bounded-latency streaming that must generate coherent full-body motion at interactive frame rates while the audio condition can change abruptly, including tempo shifts, drops, or user edits. Prior music-to-motion systems are largely optimized for offline generation with global context, and degrade in streaming rollouts where conditioning history becomes stale or unreliable. We introduce DiscoForcing, a streaming audio-driven diffusion framework that combines a causal music encoder that captures rhythmic structure and phase dynamics with a diffusion-forcing sequence model trained under heterogeneous noise levels across the temporal horizon. Building on this, we design a hybrid temporal schedule and a history-guided streaming sampler to explicitly trade off responsiveness against long-horizon consistency under non-stationary audio. Implemented in an end-to-end real-time interactive system with online avatar playback and humanoid deployment workflows, DiscoForcing delivers more stable long-horizon rollouts and sharper audio-motion alignment than prior baselines under matched causality and latency constraints while maintaining real-time throughput.",
+   "comment": "accepted by ICML 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2604.11052v2",
+   "title": "LaDA-Band: Language Diffusion Models for Vocal-to-Accompaniment Generation",
+   "published": "2026-04-13",
+   "authors": [
+    "Qi Wang",
+    "Zhexu Shen",
+    "Meng Chen",
+    "Guoxin Yu",
+    "Chaoxu Pang",
+    "Weifeng Zhao",
+    "Wenjiang Zhou"
+   ],
+   "abstract": "Vocal-to-accompaniment (V2A) generation, which aims to transform a raw vocal recording into a fully arranged accompaniment, inherently requires jointly addressing an accompaniment trilemma: preserving acoustic authenticity, maintaining global coherence with the vocal track, and producing dynamic orchestration across a full song. Existing open-source approaches typically make compromises among these goals. Continuous-latent generation models can capture long musical spans but often struggle to preserve fine-grained acoustic detail. In contrast, discrete autoregressive models retain local fidelity but suffer from unidirectional generation and error accumulation in extended contexts. We present LaDA-Band, an end-to-end framework that introduces Discrete Masked Diffusion to the V2A task. Our approach formulates V2A generation as Discrete Masked Diffusion, i.e., a global, non-autoregressive denoising formulation that combines the representational advantages of discrete audio codec tokens with full-sequence bidirectional context modeling. This design improves long-range structural consistency and temporal synchronization while preserving crisp acoustic details. Built on this formulation, LaDA-Band further introduces a dual-track prefix-conditioning architecture, an auxiliary replaced-token detection objective for weakly anchored accompaniment regions, and a two-stage progressive curriculum to scale Discrete Masked Diffusion to full-song vocal-to-accompaniment generation. Extensive experiments on both academic and real-world benchmarks show that LaDA-Band consistently improves acoustic authenticity, global coherence, and dynamic orchestration over existing baselines, while maintaining strong performance even without auxiliary reference audio. Codes and audio samples are available at https://github.com/Duoluoluos/TME-LaDA-Band .",
+   "comment": "Accepted by ACMMM 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2606.24773v1",
+   "title": "Posterior Refinement: Fast Language Generation via Any-Order Flow Maps",
+   "published": "2026-06-23",
+   "authors": [
+    "Manan Agarwal",
+    "Sheel Shah",
+    "Chanhyuk Lee",
+    "Jaehoon Yoo",
+    "Jerry Huang",
+    "Seunghoon Hong",
+    "Aditi Raghunathan",
+    "Jinwoo Kim",
+    "Nicholas M. Boffi"
+   ],
+   "abstract": "Non-autoregressive generation offers a powerful paradigm for iterative refinement, allowing models to recursively critique, erase and regenerate arbitrary subsets of tokens. However, existing non-autoregressive models fail to realize this potential. Masked Diffusion Models (MDMs) suffer from factorization error, causing sample quality to collapse when generating multiple tokens simultaneously. Flow Map Language Models (FMLMs) circumvent this bottleneck via joint sequence transport for excellent few-step generation, but sacrifice the inference-time flexibility of MDMs. We introduce FMLM+, a framework that bridges this gap by equipping FMLM with masking-style noise schedules. While generating the full sequence in a single step, FMLM+ simultaneously scores the global consistency of each token a posteriori. We leverage this to introduce Posterior Refinement, a novel inference-time refinement strategy that enables the model to adaptively self-correct its outputs, matching the performance of discrete baselines with 32x fewer NFEs. Across diverse benchmarks, we demonstrate that FMLM+ with Posterior Refinement improves the speed--quality tradeoff over both MDM and FMLM families, providing a scalable foundation for high-fidelity language modeling.",
+   "comment": "24 pages, 23 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2512.17900v2",
+   "title": "Diffusion Forcing for Multi-Agent Interaction Sequence Modeling",
+   "published": "2025-12-19",
+   "authors": [
+    "Vongani H. Maluleke",
+    "Kie Horiuchi",
+    "Lea Wilken",
+    "Evonne Ng",
+    "Jitendra Malik",
+    "Angjoo Kanazawa"
+   ],
+   "abstract": "Understanding and generating multi-person interactions is a fundamental challenge with broad implications for robotics and social computing. While humans naturally coordinate in groups, modeling such interactions remains difficult due to long temporal horizons, strong inter-agent dependencies, and variable group sizes. Existing motion generation methods are largely task-specific and do not generalize to flexible multi-agent generation. We introduce MAGNet (Multi-Agent Generative Network), a unified autoregressive diffusion framework for multi-agent motion generation that supports a wide range of interaction tasks through flexible conditioning and sampling. MAGNet performs dyadic and polyadic prediction, partner inpainting, partner prediction, and agentic generation all within a single model, and can autoregressively generate ultra-long sequences spanning hundreds of motion steps. We explicitly model inter-agent coupling during autoregressive denoising, enabling coherent coordination across agents. As a result, MAGNet captures both tightly synchronized activities (e.g., dancing, boxing) and loosely structured social interactions. Our approach performs on par with specialized methods on dyadic benchmarks while naturally extending to polyadic scenarios involving three or more interacting people. Please watch the supplemental video, where the temporal dynamics and spatial coordination of generated interactions are best appreciated. Project page: https://von31.github.io/MAGNet/",
+   "comment": "Project page: https://von31.github.io/MAGNet/ ; Code: https://github.com/Von31/MAGNet-code",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2607.15898v2",
+   "title": "Orbis 2: A Hierarchical World Model for Driving",
+   "published": "2026-07-17",
+   "authors": [
+    "Sudhanshu Mittal",
+    "Arian Mousakhan",
+    "Silvio Galesso",
+    "Karim Farid",
+    "Johannes Dienert",
+    "Rajat Sahay",
+    "Muhammad Ali",
+    "Thomas Brox"
+   ],
+   "abstract": "Current world models operate at a single level of abstraction, with most prioritizing perceptual fidelity while lacking the spatial reasoning and semantic understanding required for real-world downstream tasks. We present a hierarchical driving world model that factorizes future prediction across two levels operating at distinct temporal and abstraction scales: a high-level predictor that forecasts coarse scene structure over extended temporal horizons, and a low-level generator that produces detailed predictions conditioned on the high-level output. This decomposition yields high perceptual fidelity while also capturing strong spatial and semantic representations. We further show that pretraining with a diffusion forcing objective yields substantially richer internal representations than the standard teacher forcing objective, while teacher forcing -- predicting only the next frame from clean context -- produces more stable autoregressive rollouts. We therefore introduce a generic two-stage training paradigm that pretrains the model with diffusion forcing and fine-tunes with teacher forcing, combining the representational benefits of the former with the rollout stability of the latter. Our approach achieves state-of-the-art results across the standard suite of driving world model evaluations on established benchmarks, including long-horizon generation fidelity, steering responsiveness evaluated on counterfactual scenarios, and internal representation quality. Project page with code, demo, checkpoints and qualitative results: https://lmb-freiburg.github.io/orbis2.github.io/",
+   "comment": "Accepted at Neurips 2026. Project page: https://lmb-freiburg.github.io/orbis2.github.io/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2607.19919v2",
+   "title": "Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction",
+   "published": "2026-07-22",
+   "authors": [
+    "Seonsoo Kim",
+    "Seongil Hong",
+    "Jun-Gill Kang"
+   ],
+   "abstract": "We propose Diffusion ReRoll, a diffusion-based framework for robotic sequential prediction that enables revisable denoising over horizons. Existing diffusion-based sequence predictors typically perform a single monotonic denoising process. In contrast, Diffusion ReRoll selectively re-noises regions that reach a predefined noise threshold while the remaining regions continue denoising, so the re-noised regions can be refined again using context from the rest of the horizon. This structured re-noising enables iterative cross-horizon revision, allowing earlier and later segments to revise one another, while maintaining local consistency. We evaluate Diffusion ReRoll against full-sequence diffusion and causal denoising based on Diffusion Forcing across long-horizon planning, policy learning, unified video-action modeling, and real-world navigation. On OGBench PointMaze and AntMaze, Diffusion ReRoll achieves relative gains in average success rate of 21% over Diffusion Forcing in matched guidance-based planning and 23% over Diffuser in goal-inpainting. In diffusion-policy-style action prediction, Diffusion ReRoll improves average success by 56.5% relative to Diffusion Policy across different prediction horizons and history lengths on LIBERO-10 under the official reset protocol. In unified video-action prediction, Diffusion ReRoll improves policy and inverse dynamics performance, especially under out-of-distribution evaluation, and achieves the best action-video consistency. Real-world navigation further demonstrates improved success under visual distribution shifts with onboard inference. These results show that structured re-noising enables cross-horizon revision and improves performance across robotic sequential prediction tasks.",
+   "comment": "Accepted to CoRL 2026 as Spotlight. Project Page: https://seonsoo-p1.github.io/DiffusionReRoll/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2606.29215v2",
+   "title": "Multi-Block Diffusion Language Models",
+   "published": "2026-06-28",
+   "authors": [
+    "Yijie Jin",
+    "Jiajun Xu",
+    "Yuxuan Liu",
+    "Chenkai Xu",
+    "Yi Tu",
+    "Jiajun Li",
+    "Dandan Tu",
+    "Xiaohui Yan",
+    "Kai Yu",
+    "Pengfei Liu",
+    "Zhijie Deng"
+   ],
+   "abstract": "Block Diffusion Language Models (BD-LMs) improve diffusion-based text generation with KV caching and flexible-length generation. A natural next step is to extend them from Single-Block Diffusion (SingleBD) to Multi-Block Diffusion (MultiBD), where a running-set of consecutive blocks is decoded concurrently for inter-block parallelism. However, existing BD-LMs are mostly trained under teacher forcing, where the model observes only one noisy block conditioned on a clean prefix. While the recent diffusion forcing strategy introduces visibility among multiple noisy blocks, its training states still differ from MultiBD inference, where decoding operates on a bounded running-set with heterogeneous slot-wise noise patterns. To bridge this gap, we propose Multi-Block Diffusion Language Models (MBD-LMs), obtained by post-training BD-LMs with Multi-block Teacher Forcing (MultiTF). MultiTF integrates teacher forcing and diffusion forcing by training on bounded noise-groups conditioned on clean prefixes, with randomized noise-schedulers that better match MultiBD inference states. To make MultiBD practically executable, we further introduce an optimized decoding algorithm based on the Block Buffer mechanism that preserves prefix-cache reuse, keeps input shapes static, and translates increased decoding parallelism into wall-clock acceleration. Empirically, MBD-LLaDA2-Mini increases average Tokens Per Forward pass (TPF) from 3.47 to 6.19 and improves average accuracy from 79.95% to 81.03%; when combined with DMax, MBD-LLaDA2-Mini-DMax reaches an average TPF of 9.34 with only a 1.02% accuracy drop on math and code benchmarks.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2504.13074v3",
+   "title": "SkyReels-V2: Infinite-length Film Generative Model",
+   "published": "2025-04-17",
+   "authors": [
+    "Guibin Chen",
+    "Dixuan Lin",
+    "Jiangping Yang",
+    "Chunze Lin",
+    "Junchen Zhu",
+    "Mingyuan Fan",
+    "Hao Zhang",
+    "Sheng Chen",
+    "Zheng Chen",
+    "Chengcheng Ma",
+    "Weiming Xiong",
+    "Wei Wang",
+    "Nuo Pang",
+    "Kang Kang",
+    "Zhiheng Xu",
+    "Yuzhe Jin",
+    "Yupeng Liang",
+    "Yubing Song",
+    "Peng Zhao",
+    "Boyuan Xu",
+    "Di Qiu",
+    "Debang Li",
+    "Zhengcong Fei",
+    "Yang Li",
+    "Yahui Zhou"
+   ],
+   "abstract": "Recent advances in video generation have been driven by diffusion models and autoregressive frameworks, yet critical challenges persist in harmonizing prompt adherence, visual quality, motion dynamics, and duration: compromises in motion dynamics to enhance temporal visual quality, constrained video duration (5-10 seconds) to prioritize resolution, and inadequate shot-aware generation stemming from general-purpose MLLMs' inability to interpret cinematic grammar, such as shot composition, actor expressions, and camera motions. These intertwined limitations hinder realistic long-form synthesis and professional film-style generation. To address these limitations, we propose SkyReels-V2, an Infinite-length Film Generative Model, that synergizes Multi-modal Large Language Model (MLLM), Multi-stage Pretraining, Reinforcement Learning, and Diffusion Forcing Framework. Firstly, we design a comprehensive structural representation of video that combines the general descriptions by the Multi-modal LLM and the detailed shot language by sub-expert models. Aided with human annotation, we then train a unified Video Captioner, named SkyCaptioner-V1, to efficiently label the video data. Secondly, we establish progressive-resolution pretraining for the fundamental video generation, followed by a four-stage post-training enhancement: Initial concept-balanced Supervised Fine-Tuning (SFT) improves baseline quality; Motion-specific Reinforcement Learning (RL) training with human-annotated and synthetic distortion data addresses dynamic artifacts; Our diffusion forcing framework with non-decreasing noise schedules enables long-video synthesis in an efficient search space; Final high-quality SFT refines visual fidelity. All the code and models are available at https://github.com/SkyworkAI/SkyReels-V2.",
+   "comment": "31 pages,10 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+   "arxiv_id": "2610.34564v1",
+   "title": "FlockWorld: Toward Population-Scale Multi-Agent Video World Models through Artificial Life Simulation",
+   "published": "2026-10-25",
+   "authors": [
+    "Meryem Koksal",
+    "Yunzhe Wang",
+    "Volkan Ustun"
+   ],
+   "abstract": "Most action-conditioned video world models remain limited to a single player, while existing multiplayer models support only small, fixed groups of agents. We introduce FlockWorld, an artificial-life environment built on Reynolds's Boids algorithm for studying population-scale multi-agent video world models. Specifically, FlockWorld renders synchronized egocentric crops, assigns distinct colors to preserve camera-agent identity across views, exposes rule-derived accelerations as actions, and lets the number of camera agents be configured independently of the size of the surrounding population. We further introduce FlockDiT, an action-conditioned latent diffusion transformer trained with flow matching on FlockWorld data to jointly generate synchronized egocentric videos for multiple agents. Our results suggest that joint generation benefits agent detection at density-matched settings and that diffusion forcing improves rollout fidelity. Together, FlockWorld and FlockDiT provide a controlled testbed for multi-agent video generation.",
+   "comment": "Accepted to NeurIPS 2026, Creative AI Track",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

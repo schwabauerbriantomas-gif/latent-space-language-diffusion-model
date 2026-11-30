@@ -1,0 +1,379 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3AJEPA%20AND%20all%3A%22world%20model%22%20AND%20all%3Aplanning%20AND%20all%3Alatent&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2610.00722v1",
+   "title": "JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts",
+   "published": "2026-09-30",
+   "authors": [
+    "Zheyuan Zhang",
+    "Suyu Ye",
+    "Nakul Agarwal",
+    "Hossein Nourkhiz Mahjoub",
+    "Ehsan Moradi Pari",
+    "Daniel Khashabi",
+    "Tianmin Shu",
+    "Vaishnav Tadiparthi"
+   ],
+   "abstract": "World models enable agents to plan by predicting future states of the environment, but their predictions can become unreliable when test-time dynamics differ from those seen during training. We present JEPA-TTT, which adapts the latent dynamics predictor of a pretrained action-conditioned Joint-Embedding Predictive Architecture world model throughout test time. Self-supervised updates accumulate across episodes, while the visual encoder and reward head remain fixed, preserving the pretrained representation and task objective. Planning requires neither a goal image nor online environment reward. JEPA-TTT uses dense replay, which forms prediction windows at every temporal offset, retains them in a growing buffer, and samples minibatches from that buffer for predictor updates. Across eight dynamics shifts in four continuous-control environments, JEPA-TTT improves planning on every shift. After 500 test-time episodes, it reduces autoregressive latent prediction error by 83% on average and improves planning performance by 153% over the frozen JEPA world model. These results show that persistent self-supervised test-time training can adapt a pretrained latent world model under changed dynamics.",
+   "comment": "Accepted to World Models in Physical AI Workshop @ NeurIPS 2026 | Project page: https://jepa-ttt.github.io/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2611.16579v1",
+   "title": "ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving",
+   "published": "2026-11-12",
+   "authors": [
+    "Ziying Song",
+    "Shengkai Zhang",
+    "Caiyan Jia",
+    "Lei Yang",
+    "Lin Liu",
+    "Yuchen Liu",
+    "Ziyang Liu",
+    "Zirui Li",
+    "Gang Wang",
+    "Peiliang Wu",
+    "Li Wang",
+    "Yadan Luo",
+    "Chen Lv"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) enable future prediction in latent space without pixel reconstruction. However, latent predictive consistency alone does not establish the relative driving quality of candidate plans. We present ActWorld-JEPA, a joint-embedding formulation for candidate-based driving. Where Plan-Conditioned JEPA (PC-JEPA) uses global and step-wise trajectory intentions to guide recurrent latent prediction, then combines the predicted future with the current scene through gated cross-attention; Relational Residual Reranking ($R^3$) models agreement and discrepancy between plan and future representations under planning supervision, yielding bounded, gated residual corrections to the base planning scores. This formulation connects latent prediction to candidate selection using only observed context and proposed trajectories at inference. Benchmark-specific implementations report 94.1 PDMS on NAVSIM v1 navtest, with the final selector calibrated using aggregate NAVTEST feedback, and 91.6 and 42.7 EPDMS on NAVSIM v2 navtest and navhard, respectively. The nuScenes evaluation reports a mean $L_2$ error of 1.20 m and a predicted collision rate of 0.76% over 1--6 s. This work provides an effective path from JEPA's predictive representations to driving decisions informed by anticipated consequences.",
+   "comment": "19 pages, including appendix. Code: https://github.com/adept-thu/ActWorld-JEPA. Project: https://adept-thu.github.io/ActWorld-JEPA/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2611.29609v1",
+   "title": "JEPA-Shield: Safe Diffusion Planning with Latent World Models via Conformal Shielding",
+   "published": "2026-11-22",
+   "authors": [
+    "Taekyung Kim",
+    "Ege Yuceel",
+    "Steven Hong",
+    "Georgios Fainekos",
+    "Dimitra Panagou",
+    "Bardh Hoxha"
+   ],
+   "abstract": "Latent world models enable planning from images, but their predictions do not directly establish whether a robot will satisfy physical constraints. We present JEPA-Shield, which connects a frozen action-conditioned Joint-Embedding Predictive Architecture (JEPA) world model to task-space safety enforcement. Two downstream models predict relative motion from imagined latent rollouts and decode unsafe geometry from the current image. Split conformal prediction turns end-to-end motion-prediction errors into multi-horizon uncertainty tubes. A backup-based shield checks these tubes against physical constraints and screens both candidate trajectories and final proposals in diffusion-inspired sampling-based model predictive control. Under the stated exchangeability and initial-backup assumptions, we establish probabilistic constraint satisfaction at action-block boundaries for a returned plan executed without replanning. We also introduce VParkBench, with geometric car and tractor-trailer parking tasks and a editable photorealistic Gaussian-splatting environment. In closed-loop evaluation, JEPA-Shield achieves success rates of 84.4%, 82.3%, and 99.0%, respectively, with no observed constraint violations. Ablations show complementary benefits from shielding and uncertainty calibration. The results demonstrate the importance of grounding latent world-model predictions in task-space quantities and explicitly accounting for prediction uncertainty in safety-critical planning.",
+   "comment": "Project page: https://www.taekyung.me/jepa-shield",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2609.24749v1",
+   "title": "D-JEPA: A Decision-Aligned Latent World Model",
+   "published": "2026-09-21",
+   "authors": [
+    "Shuaijun Liu",
+    "Chengyu Wu",
+    "Qifu Wen",
+    "Feiyang You",
+    "Chenglong Zhang",
+    "Shuyang Hao",
+    "Xi Lin",
+    "Ningxin Su"
+   ],
+   "abstract": "Latent world models predict the consequences of actions, but accurate prediction does not guarantee that latent distance reflects which candidate will execute successfully. We identify a decision-local prediction gap: among the few futures competing for execution, a candidate predicted closer to the goal can produce a worse realized outcome than an available alternative. We introduce D-JEPA, a decision-aligned latent world model that learns decision-relevant relations among candidate futures from executed outcomes. A bounded, permutation-equivariant operator jointly reasons over goal-relative predictive features and ordinal evidence, refining pretrained predictive geometry where action choices are most consequential. Restricted predictor adaptation and a shared ordinal interface extend this alignment across complementary predictive geometries. D-JEPA further realizes the learned decision structure in JEPA-compatible future representations, enabling deployment through native latent-distance planning. Evaluations across latent control, manipulation, pretrained action-producing models, physical robots and autonomous driving demonstrate improved action selection, including 87.89% success on PushT, a 15.04-point average gain on RoboTwin, and a 17-point gain on physical robot tasks. These results establish decision-relevant relational structure as a direct bridge between predictive world modeling and effective control.",
+   "comment": "26 pages, including references and appendices. Project website: https://nebulis-lab.com/D-JEPA",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2611.26825v1",
+   "title": "Skill-JEPA: Learning Planner-Aligned Action Spaces for World Models",
+   "published": "2026-11-19",
+   "authors": [
+    "Tom\u00e1s Couso Coddou",
+    "Christ Devia",
+    "Rex G. Liu",
+    "Rodrigo Toro Icarte"
+   ],
+   "abstract": "World models based on Joint-Embedding Predictive Architectures (JEPAs) learn from pixels to predict the outcome of actions in a latent space. To reach a goal, a planner samples many candidate action sequences, uses the model to predict where each one leads, and executes the best one. However, standard planners draw their candidates from a Gaussian, while the model has only seen the structured, state-dependent actions of its training data. Its predictions for such candidates are unreliable, and planning fails more often as goals move farther away. We propose Skill-JEPA, which learns an action space aligned with the planner. A variational autoencoder conditioned on the current state encodes short action sequences into latent skills with a standard Gaussian prior, and decodes them back into actions. The world model predicts the effect of skills rather than raw actions, and the planner searches over skills starting from that same Gaussian, so its candidates resemble the model's training data. Skill-JEPA adds a single module, trained end-to-end with the world model, and leaves the planner untouched, with no subgoals, hierarchy, or hand-designed skills. Across three JEPA world models and four benchmarks, average success on goals 80 steps away rises from 42% with raw actions to 62%; the gains grow with goal distance and hold across four planners. On AntMaze, a quadruped locomotion task, success on goals two maze cells away rises from 0.4% to 38%. This suggests that part of the difficulty of reaching distant goals lies in the action space, and can be removed without changing the planner.",
+   "comment": "Code: https://github.com/tcouso/Skill-JEPA",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2607.25337v3",
+   "title": "Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control",
+   "published": "2026-07-28",
+   "authors": [
+    "Jiaxin Bai",
+    "Jiaxuan Xiong"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) learn world models by predicting in representation space rather than reconstructing pixels, making them a natural backbone for latent model predictive control from offline demonstration logs. JEPA-style training optimizes short-horizon latent prediction, whereas planning requires a multi-step ranking of imagined futures by goal progress. Prior JEPA planners often inherit that ranking from embedding geometry, typically latent Euclidean distance, which arises as a byproduct of representation learning rather than as a progress cost mined from the logs. We propose Progress-JEPA, which retains the LeWM encoder-predictor backbone and mines a directed temporal cost from reward-free trajectories: same-trajectory step order supplies positive targets, cross-trajectory pairs act as heuristic negatives, and a rollout-consistency term matches the planner horizon.The mined supervision serves two roles: as the deployed planning cost when progress is topological, and as a representation signal that improves Euclidean planning when contact geometry dominates. Under locked evaluation, deploying the mined cost raises Two-Room success to 100.0% versus LeWM's 97.4%, while shared Euclidean planning on the same temporally trained checkpoint raises OGB-Cube by 14.2 points over LeWM and improves Push-T. Against LeWM and the concurrent RC-aux baseline under locked evaluation, Progress-JEPA matches or exceeds both methods on every environment. Ablations show that the directed head, cross-trajectory negatives, and rollout consistency each contribute. Progress-JEPA narrows the train-plan gap for JEPA world-model planners by discovering temporal progress structure in offline logs and co-designing cost form with plan-time deployment. Code is available at https://github.com/HKBU-KnowComp/Progress-JEPA.",
+   "comment": "Accepted by KDD-2027",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2610.23896v2",
+   "title": "InJePA: Intention-First Latent Planning with Coupled JEPA World Models for Visual Navigation",
+   "published": "2026-09-28",
+   "authors": [
+    "Siming Zhou",
+    "Bowen Ma",
+    "Ruiran Du",
+    "Pengcheng Zheng",
+    "Sheng Zheng",
+    "Dongshen Han",
+    "Zhijie Li",
+    "Wei Dong",
+    "Fan Mo",
+    "Chaoning Zhang"
+   ],
+   "abstract": "Visual navigation requires goal directed planning informed by predictions of environment dynamics. Representative navigation world model methods propose complete action candidates before predicting consequences for selection or search updates. For each candidate, predictions primarily evaluate proposed actions rather than guide its stepwise construction. To this end, we propose InJepa, an architecture for intention first coupled predictive planning centered on latent states. A goal conditioned JEPA proposes latent intentions, and an action conditioned JEPA continually predicts future latent states. Both operate in a shared latent space to align their predictive representations. Within each candidate, predicted consequences feed into the next intention proposal and action inference, forming a closed loop of intention, action, and consequence. This extends the world model's role beyond evaluation to leading candidate construction through latent intentions. Across three visual encoders, offline evaluation demonstrates accurate goal directed planning and reliable action selection, while Habitat MP3D experiments validate closed loop navigation. Zero shot generalization to a quadruped further achieves the best overall real world navigation performance. Feedback pathway ablations further demonstrate that consequence feedback improves navigation performance. These findings support latent intentions as the central planning object and show that world models can directly guide plan construction through coordinated reasoning about intentions and consequences. Code is available at https://github.com/zhuxun132/InJepa.",
+   "comment": "38 pages, 7 figures. Includes appendices. Code is available at https://github.com/zhuxun132/InJepa",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2606.09311v1",
+   "title": "FF-JEPA: Long-Horizon Planning in World Models with Latent Planners",
+   "published": "2026-06-08",
+   "authors": [
+    "Sergi Masip",
+    "Jonathan Swinnen",
+    "Yutong Hu",
+    "Renaud Detry",
+    "Tinne Tuytelaars"
+   ],
+   "abstract": "Joint Embedding Predictive Architectures (JEPAs) have shown promising world modeling capabilities, enabling planning in latent space by optimizing action trajectories using methods like the Cross-Entropy Method (CEM). These methods are, however, too computationally expensive and ineffective for long-horizon planning. Furthermore, these methods typically require an explicit image of the goal state, which is not always possible in real-world tasks. In this work, we tackle these limitations by proposing Forward-Forward-JEPA (FF-JEPA), a hierarchical approach leveraging two forward dynamics models. Alongside a standard action-conditioned forward model, we introduce an action-free latent planner that predicts the next subgoal given the current state. This approach removes the need for goal images and enables long-horizon planning by decomposing complex trajectories into a sequence of tractable, short-term optimization problems. Preliminary results on PushT demonstrate that FF-JEPA successfully overcomes flat world models' long-horizon collapse, highlighting this approach as a promising direction for goal-free planning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2611.19771v1",
+   "title": "JEPA4R: Embodied JEPA World Models with 4D Point Planning",
+   "published": "2026-11-15",
+   "authors": [
+    "Jiarui Dong",
+    "Zhiheng Liang",
+    "Yanjun Li",
+    "Zeyu Zhang",
+    "Heejeong Nam",
+    "Haoyu Chen",
+    "Hao Tang"
+   ],
+   "abstract": "Joint-embedding predictive architecture (JEPA) world models predict future embeddings instead of pixels and plan in latent space. Two challenges remain: 2D images leave the metric geometry that manipulation acts on implicit and entangled with appearance, and what these models imagine stays hidden, as they are mostly judged in simulation by short-horizon latent planning. We present JEPA4R, a JEPA world model that observes single-depth-camera point clouds, predicts and plans in their latent space, and acts through a policy head on its frozen latents; we call this 4D point planning. A decoder on the frozen world model shows what it imagines as 4D point clouds, with a mean point error within 1.1 cm over 200 steps. Under the policy-learning protocols of OGBench and CortexBench, JEPA4R leads pixel JEPA models on OGBench Cube-Single, Cube-Double, Cube-Triple and Scene, and ranks first on MetaWorld and Adroit Relocate with 98.4% and 88.0%, above the runner-up, R3M, at 96.0% and 65.3%. Trained only in a digital twin, JEPA4R and its policy heads run zero-shot on the real arm with both a gripper and a dexterous hand.",
+   "comment": "Code: https://github.com/AIGeeksGroup/JEPA4R, Website: https://aigeeksgroup.github.io/JEPA4R",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2608.29434v3",
+   "title": "Does Latent Planning Survive Point Clouds? Action-Conditioned JEPA World Models for Geometric Observations and Goals",
+   "published": "2026-08-29",
+   "authors": [
+    "Fabio F. Oberweger",
+    "Michael Schwingshackl",
+    "Markus Murschitz"
+   ],
+   "abstract": "Latent action world models let agents plan new behaviors at test time by predicting how actions change the environment, and joint-embedding predictive architectures (JEPAs) do so by forecasting future latent states rather than pixels. Yet nearly all such models see the world through a camera, even though robotic manipulation is fundamentally geometric: in robotics goals for manipulation are traditionally specified by target object poses, not by images of the object once placed. We ask whether latent planning survives a shift from appearance to geometry, on the observation side as well as on the goal specifications side. To answer this, we extend the stable-worldmodel evaluation platform with simulated LiDAR-style raycast point clouds as a new sensor modality, and adapt three JEPA designs to point clouds: a frozen-encoder model built on Utonia features, a distribution-prior model based on LeWM, and an action-sensitive model based on Delta-JEPA. We further introduce a goal-encoding mechanism that constructs the goal latent from the current latent and a 3D target pose, removing the need for goal images or goal point clouds. A comparative evaluation of the different anti-collapse mechanisms shows that point-cloud world models can match their image-based counterparts, demonstrating that the modality shift from appearance to geometry is achievable. All models are released as open weights with open-source training and inference code, to make world-model planning accessible for LiDAR-driven and pose-directed robotic tasks.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2608.29029v3",
+   "title": "Flow-JEPA: Robust Latent Dynamics for JEPA World Models via Flow Matching",
+   "published": "2026-08-29",
+   "authors": [
+    "Yanchen Huo",
+    "Ziying Song",
+    "Yadan Luo"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) provide a powerful framework for latent world modeling and planning in a reconstruction-free manner. Although numerous JEPA-based approaches have been proposed to mitigate representation collapse, our experiments on localized, out-of-distribution visual noise reveal that performance degradation remains pronounced and unresolved. We propose Flow-JEPA (F-JEPA), a flow-based latent dynamics model that jointly generates a sequence of future latent states conditioned on the current observation and actions. A Gaussian distribution serves as the flow source, exposing the vector field to perturbed latent trajectories as it learns to transport them toward clean future representations. This formulation retains the reconstruction-free JEPA framework while switching from pointwise transition regression to stochastic trajectory-level prediction. F-JEPA raises mean success from $86\\%$ to $92\\%$ under clean observations and from $67\\%$ to $86\\%$ under noisy conditions. Further evaluations over varying perturbation severity and inference settings show that the performance advantage persists across a broad range of conditions. These results suggest that conditional flow matching provides a promising alternative to deterministic autoregressive prediction as a dynamics formulation in JEPA world models.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2608.17542v1",
+   "title": "No Gaussian Required: Contrastive Inverse Dynamics for JEPA World Models",
+   "published": "2026-08-18",
+   "authors": [
+    "Jack Boylan",
+    "Chris Hokamp"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) learn world models by predicting future embeddings, but the objective admits a trivial solution of a constant encoder, so every practical system adds an anti-collapse mechanism (LeCun, 2022; Assran et al., 2023; Bardes et al., 2022; 2024). LeWorldModel (LeWM) prevents collapse with SIGReg, a regularizer that forces the latent distribution to match an isotropic Gaussian: the representation is stabilized by prescribing what it must look like, independently of the environment it models. We argue that the anti-collapse pressure can instead come from the transition data itself. Action-Contrastive Masked Transition Modeling (AC-MTM) keeps LeWM's forward latent-prediction objective and adds a training-only inverse-dynamics head trained with Action-NCE: each latent transition must identify the action that produced it among the other actions in the batch, a discrimination task that a collapsed encoder provably fails. The inverse branch is discarded after training, leaving test-time encoding, forward prediction, planning, and compute identical to LeWM. On four standard pixel-control tasks under a matched planning protocol, AC-MTM trains stably from scratch and matches SIGReg on average. On the harder multi-object OGBench Visual Scene task, results are consistent with the prescribed geometry becoming a bottleneck: AC-MTM reaches 80.0$\\pm$2.0% success versus 58.0$\\pm$2.0% for SIGReg, improving by 20-24 points in each training seed. A single 50-episode random-policy run gives a 52% baseline estimate. Contrastive inverse dynamics thus provides a distribution-free anti-collapse signal that requires no target network, stop-gradient, pretrained encoder, or reconstruction objective, and we characterize the action-space and observability assumptions under which it holds. We make our code available at https://github.com/jackboyla/action-contrastive-jepa",
+   "comment": "17 pages, 5 figures. Code: https://github.com/jackboyla/action-contrastive-jepa",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2610.06805v2",
+   "title": "H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning",
+   "published": "2026-10-05",
+   "authors": [
+    "Wancong Zhang",
+    "Basile Terver",
+    "Michael Rabbat",
+    "Yann LeCun",
+    "Randall Balestriero"
+   ],
+   "abstract": "Long-horizon planning with latent world models requires reasoning across timescales and levels of abstraction. Existing task-agnostic JEPA world models predict and plan in a single latent space, often at a single timescale. We introduce H-JEPA, an end-to-end recipe for training a hierarchy of action-conditioned JEPAs in which each level predicts farther ahead in its own learned latent space. Planning proceeds top-down: the top level optimizes progress toward the goal, and each level's predictions become subgoals for the planner below it. When factors in the data evolve at separated timescales, higher levels discard fast, unpredictable detail and retain slower task-relevant state. Across four simulated navigation and manipulation environments, hierarchical planning improves over a flat JEPA; on Visual AntMaze, a three-level hierarchy raises success from 18% to 73% using less planner compute. Ablations attribute these gains to both temporal decomposition and higher-level goal representations. With inverse-dynamics supervision, the approach extends to diverse real-robot videos from DROID, where hierarchy improves offline planning fidelity at lower planner compute.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2606.31232v1",
+   "title": "Delta-JEPA: Learning Action-Sensitive World Models via Latent Difference Decoding",
+   "published": "2026-06-30",
+   "authors": [
+    "Zhenghao Zhang",
+    "Yuanxiang Wang",
+    "Zhenyu Guan",
+    "Yujia Yang",
+    "Bingkang Shi",
+    "Tianyu Zong",
+    "Hongzhu Yi",
+    "Guoqing Chao",
+    "Xingchen Chen",
+    "Tiankun Yang",
+    "Chenxi Bao",
+    "Tao Yu",
+    "Jingjing Zhou",
+    "Jungang Xu"
+   ],
+   "abstract": "Learning visual world models for planning requires compact latent dynamics that remain sensitive to actions, yet reconstruction-free joint-embedding objectives can collapse to action-insensitive representations. We propose Delta-JEPA, an end-to-end reconstruction-free world model that augments latent forward prediction with a Latent Difference Action Decoder (LDAD). Unlike inverse decoders that infer actions from concatenated endpoint embeddings, LDAD reconstructs the executed action from the latent displacement between consecutive observations. This displacement-level supervision directly regularizes transition geometry: adjacent embeddings cannot collapse without losing action information, and different actions are encouraged to induce distinguishable latent changes for rollout-based planning. Delta-JEPA uses only latent prediction and action reconstruction, avoiding pixel reconstruction and distribution-matching regularizers. Across four visual continuous-control tasks, Delta-JEPA improves planning over JEPA-based and representation-learning world model baselines. Ablations show that displacement-based action decoding is consistently more effective than endpoint concatenation, and action-sensitivity analyses show clearer action-conditioned latent responses. These results indicate that supervising latent differences is a simple and effective mechanism for collapse-resistant and action-sensitive world model learning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2609.03565v2",
+   "title": "Toward Physically Grounded JEPA World Models for Goal-Conditioned Robotic Planning",
+   "published": "2026-09-03",
+   "authors": [
+    "Muyuan Liu",
+    "Yue Huang",
+    "Zheng Liang",
+    "Xiang Gao"
+   ],
+   "abstract": "Action-conditioned JEPA world models enable planning toward visually specified goals without reconstructing future pixels, yet latent prediction alone does not explicitly encourage the learned representations to retain information relevant to robotic control. We introduce an end-to-end JEPA world model that augments latent prediction with inverse dynamics (IDM) and state alignment (SA). While inverse dynamics discourages latent collapse and makes latent transitions informative of the actions that produced them, state alignment grounds consecutive representations in their associated physical configuration and motion. Across four benchmark tasks, our model attains the highest success rates on TwoRoom (100%), PushT (98%), and OGBench-Cube (87%), while performing comparably to LeWorldModel on Reacher. Our ablation further shows that adding state alignment consistently improves planning success over IDM alone across all four tasks. Although LeWorldModel, our primary baseline, attains higher average straightening on OGBench-Cube, transition-subspace analysis shows that its transition energy is concentrated in a substantially lower-dimensional subspace. Our state-aligned model exhibits a higher effective transition dimension than LeWorldModel and improves planning over IDM alone, supporting state alignment as an effective complement to inverse dynamics for robotic planning.",
+   "comment": "5 pages, 4 figures, 2 tables. Accepted to the IROS 2026 Workshop on Physical World Models for Scaling Embodied AI (PWMS 2026)",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2606.27014v2",
+   "title": "A Generalization Theory for JEPA-Based World Models",
+   "published": "2026-06-25",
+   "authors": [
+    "Jingyi Cui",
+    "Qi Zhang",
+    "Hongwei Wen",
+    "Letian Cheng",
+    "Yisen Wang"
+   ],
+   "abstract": "Joint Embedding Predictive Architectures (JEPAs) have emerged as a promising paradigm for world modeling by predicting future representations rather than reconstructing observations. Despite their empirical success, the theoretical understanding of JEPA-based world models remains limited. In this paper, we develop the first generalization theory for JEPA-based world models. We formulate JEPA pretraining as a conditional spectral graph learning problem and show that the JEPA objective is equivalent to a low-rank factorization of an action-conditioned co-occurrence matrix. Building on this characterization, we establish a connection between JEPA pretraining error and downstream planning regret, leading to a finite-sample generalization bound for JEPA-based world models. Our analysis reveals an approximation-sample error trade-off governed by latent dimensionality, providing insights into latent- versus input-level prediction. The theoretical trade-off motivates us to investigate a simple Multi-Depth JEPA extension that combines representations from different network depths. In validation experiments, latent-level prediction exhibits greater robustness under unpredictable observations and difficult planning tasks. Multi-depth representations further improve planning success over single-depth representations and a dimensionality-matched control.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2611.25927v2",
+   "title": "Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models",
+   "published": "2026-11-19",
+   "authors": [
+    "Yao Zhang",
+    "Bin Yu",
+    "Shijie Lian",
+    "Haishan Liu",
+    "Changti Wu",
+    "Yu Wu",
+    "Kai Chen"
+   ],
+   "abstract": "Latent world models predict the outcomes of action sequences, but comparing candidate plans through recursive rollout remains expensive at test time. We introduce Fast-JEPA, a latent world model planning framework that advances the success-latency Pareto frontier of predictive search. Fast-JEPA reorganizes predictive computation to support effective action-sequence search at low planning cost. It constructs a goal-directed plan to guide search and directly predicts the outcomes of complete candidates for efficient comparison, avoiding recursive state rollout during refinement. Across PushT, Reacher, Cube, and TwoRoom, Fast-JEPA achieves 96.50% average success rate with 2.41x faster planning than INTACT. Search-budget sweeps show that its competitive success and low latency extend across candidate counts and refinement depths. We further introduce DynaGoal, a benchmark for evaluating world-model planning under dynamic out-of-distribution conditions, execution deadlines, and controlled response delays. Fast-JEPA achieves average success rates of 73.83% on DynaGoal-Shift and 87.67% on DynaGoal-Deadline, demonstrating the practical value of low-latency predictive planning under changing control conditions and execution-time constraints. Our project page is available at https://deepcybo-physai.github.io/Fast-JEPA.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2611.05847v1",
+   "title": "Time-to-Goal: Learned Temporal Metrics for Long-Horizon Planning with JEPA World Models",
+   "published": "2026-11-04",
+   "authors": [
+    "Ruilong Yu",
+    "Fei Ye"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) support planning by comparing predicted latent states with an encoded goal. For this comparison to guide temporal progress, states closer in time to the goal should receive lower costs. However, training representations for prediction and distribution regularization does not directly enforce this ordering. We examine this mismatch in flat LeWorldModel (LeWM) by analyzing how its Euclidean goal cost changes with temporal separation. Our analysis identifies conditions under which states at different long offsets receive similar average costs, weakening their temporal distinction. To learn the missing ordering explicitly, we introduce Time-to-Goal (T2G), a lightweight metric trained on latent triples from offline trajectories. A margin ranking loss encourages smaller distances for temporally nearer states, requiring no rewards or policy labels. The learned metric then replaces the Euclidean planning cost while the JEPA encoder and predictor remain frozen. Diagnostics on AntMaze and FourRoom show that T2G preserves stronger temporal contrast and improves near--far ranking at long offsets. Across four navigation and manipulation benchmarks, T2G improves the average planning success rate from 32.7\\% (flat LeWM) to 63.0\\% and approaches or even surpasses the performance of the hierarchical H-JEPA baselines. These results show that learning temporal ordering for the goal cost can substantially improve latent planning even with a flat world model.",
+   "comment": "10 pages, 6 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2610.31194v1",
+   "title": "Inside-JEPA: From Prediction to Relational Grounding in Latent World Models",
+   "published": "2026-10-22",
+   "authors": [
+    "Hossein Resani",
+    "Javen Qinfeng Shi"
+   ],
+   "abstract": "Joint-embedding predictive architectures (JEPAs) learn world models in latent space, enabling efficient planning but leaving their states opaque. We introduce Inside-JEPA, which places relational channels for ordered entity pairs inside the JEPA latent state and shows that an inverse-dynamics loss can ground these channels without relation labels when its head reads them, either alone or as part of the full state. On Something-Something V2, latent prediction alone performs no better than a random relation head, while inverse-dynamics supervision that recovers actions from channel changes improves relational AUROC by .065-.103 across ten settings with annotated boxes, by .081 on RH20T robot episodes with held-out tasks, and by .050-.061 across five relations using off-the-shelf detection and tracking. An inverse head on entity latents decodes actions more accurately but barely improves relational grounding; shuffled labels, two label-free objectives, and action labels on only 5% of the pairs also fail to ground the channels. Given an action, predicted relational changes approach the quality of observed future relations (AUROC .599 vs .621). For one-step relational goals, a supervised readout of the 16 channels ranks the correct action among the top five of 65 in 43% of cases, compared with 24% for prediction-only latents and 17% for a frequency prior.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+   "arxiv_id": "2607.29031v1",
+   "title": "Auto-JEPA: A Latent World Model of Continuous Intent for End-to-End Autonomous Driving",
+   "published": "2026-07-31",
+   "authors": [
+    "Jiwei Yang",
+    "Zhengxian Chen",
+    "Chaosheng Huang",
+    "Jun Li"
+   ],
+   "abstract": "Existing autonomous-driving world models typically perform dense prediction of future videos, occupancy states, BEV representations, or agent motion. We argue that planning need not reconstruct the complete future world, but only focus on scene features that affect future ego action. Based on this perspective, we propose Auto-JEPA, an action-oriented latent world model that learns continuous future driving intent through joint-embedding prediction. Given visual observations, egomotion history, and navigation commands, Auto-JEPA predicts an intent embedding aligned with the latent representation of the future ego trajectory. The predicted intent retrieves executable trajectories from a fixed trajectory memory, which are then ranked by a scene-conditioned candidate selection module. Auto-JEPA keeps the visual encoder frozen, requires no explicit perception annotations, and uses no learned trajectory generator. By optimizing only task-specific modules for trajectory representation, intent prediction, and candidate selection, Auto-JEPA achieves 91.3 PDMS on NAVSIM v1 and 89.1 EPDMS on NAVSIM v2. Semantic occlusion experiments show that masking dynamic-agent regions induces an average intent change 2.97x that of equal-area random masking. Moreover, occluding vehicles that affect future driving substantially changes the predicted intent and selected trajectory, whereas both remain essentially unchanged when non-influential vehicles are occluded. These results show that future-intent prediction encourages the model to focus on planning-relevant visual features and supports high-quality planning without dense future-world modeling.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

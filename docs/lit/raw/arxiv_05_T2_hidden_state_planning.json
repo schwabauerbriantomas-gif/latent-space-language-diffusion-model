@@ -1,0 +1,88 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22world-action%20model%22%20AND%20all%3Ahidden%20AND%20all%3Apolicy%20AND%20all%3Avideo&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T2_hidden_state_planning",
+   "query": "all:\"world-action model\" AND all:hidden AND all:policy AND all:video",
+   "arxiv_id": "2611.31740v1",
+   "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+   "published": "2026-11-24",
+   "authors": [
+    "Shaolong Li",
+    "Hongze Fu",
+    "Joyce Chai",
+    "Yinpei Dai"
+   ],
+   "abstract": "World action models (WAMs) typically adapt large pretrained video generators to jointly predict future observations and robot actions, incurring substantial training and deployment costs. However, it remains unclear which future representations a policy actually needs and how compactly they can be represented. Our probing study shows that complementary future representations can be compressed into a few tokens while retaining most of their action-decoding performance. Motivated by this finding, we introduce LeanWAM, a latent WAM that transfers video priors from a frozen video generator to a lightweight policy via two-stage training. In the first stage, a Future Extractor compresses observed transitions into 32 predictive tokens. These tokens condition the frozen generator and are jointly shaped by action, RGB, semantic, and geometric supervision, while a compact readout of the generator's hidden states supplies complementary world tokens. The second stage distills both representations into the policy, which learns to predict them from current observations while generating actions. With 1.4B parameters and no large-scale embodied pretraining, LeanWAM outperforms strong vision-language-action (VLA) and WAM baselines on LIBERO, LIBERO-Plus, and RoboTwin~2.0. It predicts an action chunk in 25.1\\,ms on an A100 GPU, 12.3--41.5$\\times$ faster than representative WAMs. These results demonstrate that compact predictive supervision can transfer video priors to robust and efficient control.",
+   "comment": "Project Page: https://shaolonl-16.github.io/leanwam/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T2_hidden_state_planning",
+   "query": "all:\"world-action model\" AND all:hidden AND all:policy AND all:video",
+   "arxiv_id": "2606.12217v1",
+   "title": "Making Foresight Actionable: Repurposing Representation Alignment in World Action Models",
+   "published": "2026-06-10",
+   "authors": [
+    "Lu Qiu",
+    "Yizhuo Li",
+    "Yi Chen",
+    "Yuying Ge",
+    "Yixiao Ge",
+    "Xihui Liu"
+   ],
+   "abstract": "World Action Models (WAMs) offer a promising route for robot manipulation by using video generation models to model future scene evolution before producing control actions. However, our empirical observations reveal a phenomenon: generating plausible visual futures does not always guarantee the extraction of accurate actions. To diagnose this failure, we conduct action-head attention analysis and causal interventions. We find that the action decoder fails to focus on task-relevant interaction regions and remains sensitive to perturbations in task-irrelevant areas. This reveals a representation mismatch: hidden states optimized for visual reconstruction are not inherently organized in a form useful for low-level action control. In this paper, we propose AGRA, an Action-Grounded Representation Alignment objective that regularizes the world-action interface by aligning intermediate video diffusion features with spatially coherent semantic representations from a foundation visual encoder. We evaluate AGRA on real-world manipulation tasks. Experiments show that AGRA makes world model representations more action-grounded: by focusing the action decoder on the correct interaction regions, it improves object localization accuracy and affordance understanding, and makes the policy more robust to perturbations in task-irrelevant regions. As a result, AGRA consistently improves both in-distribution performance and out-of-distribution generalization over the baseline world action model.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T2_hidden_state_planning",
+   "query": "all:\"world-action model\" AND all:hidden AND all:policy AND all:video",
+   "arxiv_id": "2605.17077v1",
+   "title": "How to Instruct Your Robot: Dense Language Annotations Power Robot Policy Learning",
+   "published": "2026-05-16",
+   "authors": [
+    "Bosung Kim",
+    "Ruiyi Wang",
+    "David Acuna",
+    "Jaehun Jung",
+    "Alexander Trevithick",
+    "Brandon Cui",
+    "Yejin Choi",
+    "Prithviraj Ammanabrolu"
+   ],
+   "abstract": "Scaling robot policy learning is bottlenecked by the cost of collecting demonstrations, while language annotations for existing demonstrations are comparatively cheap. We study language density as a lever for extracting more signal from a fixed robot or egocentric-video corpus. We introduce DeMiAn (Dense Multi-aspect Annotation), a two-stage approach that first re-labels demonstration segments with VLM-generated annotations along four complementary aspects: physical motion, scene composition, arm pose, and reasoning. A learned instructor then maps a task description and initial scene snapshot to a task-appropriate annotation at deployment, running asynchronously so generation latency is hidden behind policy execution. Across over 1M robot manipulation clips and 50K EgoVerse human-egocentric videos, DeMiAn improves both a vision-language-action policy and a video-based world-action model without collecting new demonstrations. On RoboCasa, the instructor raises success by 5 points over a task-only baseline and comes within 3 points of a per-task oracle. No fixed annotation aspect dominates across tasks, showing that selecting the right dense language matters. DeMiAn also improves composite-task and out-of-distribution performance, and shifts the compute-performance frontier in both mid-training and post-training after accounting for annotation-generation FLOPs. These results position dense re-annotation as a practical scaling lever for robot policy learning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T2_hidden_state_planning",
+   "query": "all:\"world-action model\" AND all:hidden AND all:policy AND all:video",
+   "arxiv_id": "2611.09892v4",
+   "title": "On Agentic Manipulation Policies",
+   "published": "2026-11-06",
+   "authors": [
+    "Omid Bagherieh",
+    "Naveen Nikamanth Appiah Balaji",
+    "Chen Chen",
+    "Jesse T. Gonzalez",
+    "Negin Heravi",
+    "Fahad Islam",
+    "Xueting Li",
+    "Jean-Baptiste Regli",
+    "Kejia Ren",
+    "Petr \u0160vec",
+    "David J. Yoon",
+    "Matthias M\u00fcller",
+    "Vladlen Koltun"
+   ],
+   "abstract": "Recent work on robot manipulation has focused on specialist policies trained on demonstrations. We show that generalist AI models can control manipulators more reliably than specialist policies such as vision-language-action models (VLAs) and world-action models (WAMs). We systematically analyze agentic manipulation policies (AMPs), in which a generalist AI model commands the manipulator directly, adapting its actions as the task unfolds. We present AMP1, a reference harness that runs unchanged across single-arm, bimanual, and mobile manipulation. AMP1 achieves state-of-the-art results on the RoboLab-120 and CaP-Gym benchmarks, with no demonstrations or task-specific training. On RoboLab-120, AMP1 reaches an 85.6% success rate zero-shot, compared to 49.2% and 42.9% for leading VLA and WAM policies. The agent succeeds zero-shot in 104 of 108 real-world trials spanning twelve tasks and three robot instances, reducing failure rates by 20x and 15x relative to strong VLA and WAM baselines. The basic harness supplies no grasping, pushing, or placing skills; the agent develops its own strategies, such as searching for hidden objects, using objects as tools, and calibrating its cameras. With the addition of a persistent memory store, the agent can also learn from experience: an augmented harness with a memory representation that is carried across episodes lowers the failure rate on RoboDojo bimanual manipulation tasks by 4.6x relative to zero-shot deployment. Our analysis suggests that AMPs are substantially more general and robust than specialist manipulation policies, providing a promising foundation for robot manipulation. See https://apple-aiml-research.github.io/ml-amp/ for code and videos.",
+   "comment": "Code and videos at: https://apple-aiml-research.github.io/ml-amp/",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

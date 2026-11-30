@@ -1,0 +1,40 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22world%20model%22%20AND%20all%3Adiffusion%20AND%20all%3A%22hidden%20states%22%20AND%20all%3Aplanning%20AND%20all%3Adecoding&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T2_hidden_state_planning",
+   "query": "all:\"world model\" AND all:diffusion AND all:\"hidden states\" AND all:planning AND all:decoding",
+   "arxiv_id": "2611.29125v1",
+   "title": "SilentWAM: Planning in the Masked State of a Diffusion World Model",
+   "published": "2026-11-22",
+   "authors": [
+    "Ziyu Zhao",
+    "Casey Sun",
+    "Zeyu Wang",
+    "Shicong Ma",
+    "Emily T Zhang",
+    "Cheng Lu"
+   ],
+   "abstract": "World-action models learn from future prediction, but accessing their future representations directly at test time can require costly frame generation. Methods that generate future frames before planning incur additional forward passes, while future co-training methods omit explicit future predictions at inference. We introduce \\method, a planner that reads the hidden states of masked future tokens without decoding future frames. We pretrain MMaDA-Parallel-M on driving video using frame-level masked world modeling, which predicts a masked suffix of future frames and explicitly includes inputs with all future frames masked. Learned planning queries attend to these masked positions and the observed context, and a continuous head predicts the trajectory in the same forward pass. With a single front camera, \\method reaches 92.0 PDMS on NAVSIM v1 and 89.3 EPDMS on NAVSIM v2, with an end-to-end latency of 60.3\\,ms.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T2_hidden_state_planning",
+   "query": "all:\"world model\" AND all:diffusion AND all:\"hidden states\" AND all:planning AND all:decoding",
+   "arxiv_id": "2608.06008v2",
+   "title": "Adaptive-WAM: Quality-Guided Early-Exit Planning from Intermediate Video-Diffusion Features",
+   "published": "2026-08-06",
+   "authors": [
+    "Sining Ang",
+    "Yuguang Yang",
+    "Yan Wang"
+   ],
+   "abstract": "Large video diffusion models provide rich spatiotemporal priors for autonomous driving, but existing world-action models often inherit the cost of iterative future-video generation even though deployment only requires an ego trajectory. We ask a more basic question: how much of a video diffusion model must be executed to make a reliable driving decision? Through a controlled study of video denoising timesteps and Diffusion Transformer (DiT) depth, we find that planning performance is largely insensitive to the tested video-noise levels, whereas strong trajectories can already be decoded from intermediate layers. Based on this observation, we introduce Adaptive-WAM, a quality-aware multi-exit planner built on a Wan2.2-5B backbone. Trajectory diffusion heads are attached to selected DiT blocks, and a lightweight trajectory-quality scorer terminates inference once the best trajectory decoded so far satisfies a quality threshold; otherwise, computation continues from the cached hidden state to a deeper exit. The deployed planner therefore avoids the iterative classifier-free denoising loop and VAE decoding required for future-video synthesis, while dynamically allocating backbone depth according to trajectory quality. On NAVSIM, the adaptive single-trajectory planner achieves 90.8 PDMS; a separate fixed-exit variant reaches 92.6 PDMS with 64 proposals. It further obtains 89.9 EPDMS on NAVSIM v2, yielding the best reported results among the compared front-view video world-model planners. Without target-domain fine-tuning, Adaptive-WAM transfers to nuScenes with 0.88 m average L2 error and a 0.08\\% collision rate. On an A100, adaptive routing improves PDMS from 90.62 to 90.79 while averaging 170 ms end-to-end planning latency, approximately 10\\% below the 190 ms fixed block-15 planner and 47\\% below the 320 ms fixed full-depth planner. Code will be released.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

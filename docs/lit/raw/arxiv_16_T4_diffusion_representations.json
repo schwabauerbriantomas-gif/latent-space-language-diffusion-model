@@ -1,0 +1,21 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3Adiffusion%20AND%20all%3A%22linearly%20separable%22%20AND%20all%3Aprobe%20AND%20all%3Atraining%20AND%20all%3Arepresentations&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:diffusion AND all:\"linearly separable\" AND all:probe AND all:training AND all:representations",
+   "arxiv_id": "2509.21565v1",
+   "title": "No Alignment Needed for Generation: Learning Linearly Separable Representations in Diffusion Models",
+   "published": "2025-09-25",
+   "authors": [
+    "Junno Yun",
+    "Ya\u015far Utku Al\u00e7alar",
+    "Mehmet Ak\u00e7akaya"
+   ],
+   "abstract": "Efficient training strategies for large-scale diffusion models have recently emphasized the importance of improving discriminative feature representations in these models. A central line of work in this direction is representation alignment with features obtained from powerful external encoders, which improves the representation quality as assessed through linear probing. Alignment-based approaches show promise but depend on large pretrained encoders, which are computationally expensive to obtain. In this work, we propose an alternative regularization for training, based on promoting the Linear SEParability (LSEP) of intermediate layer representations. LSEP eliminates the need for an auxiliary encoder and representation alignment, while incorporating linear probing directly into the network's learning dynamics rather than treating it as a simple post-hoc evaluation tool. Our results demonstrate substantial improvements in both training efficiency and generation quality on flow-based transformer architectures such as SiTs, achieving an FID of 1.46 on $256 \\times 256$ ImageNet dataset.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

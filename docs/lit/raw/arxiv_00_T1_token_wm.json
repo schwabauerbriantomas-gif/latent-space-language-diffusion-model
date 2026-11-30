@@ -1,0 +1,97 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22world%20model%22%20AND%20all%3Atransformer%20AND%20all%3Adiscrete%20AND%20all%3Atokens%20AND%20all%3Aimagination&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"world model\" AND all:transformer AND all:discrete AND all:tokens AND all:imagination",
+   "arxiv_id": "2402.05643v5",
+   "title": "Improving Token-Based World Models with Parallel Observation Prediction",
+   "published": "2024-02-08",
+   "authors": [
+    "Lior Cohen",
+    "Kaixin Wang",
+    "Bingyi Kang",
+    "Shie Mannor"
+   ],
+   "abstract": "Motivated by the success of Transformers when applied to sequences of discrete symbols, token-based world models (TBWMs) were recently proposed as sample-efficient methods. In TBWMs, the world model consumes agent experience as a language-like sequence of tokens, where each observation constitutes a sub-sequence. However, during imagination, the sequential token-by-token generation of next observations results in a severe bottleneck, leading to long training times, poor GPU utilization, and limited representations. To resolve this bottleneck, we devise a novel Parallel Observation Prediction (POP) mechanism. POP augments a Retentive Network (RetNet) with a novel forward mode tailored to our reinforcement learning setting. We incorporate POP in a novel TBWM agent named REM (Retentive Environment Model), showcasing a 15.4x faster imagination compared to prior TBWMs. REM attains superhuman performance on 12 out of 26 games of the Atari 100K benchmark, while training in less than 12 hours. Our code is available at \\url{https://github.com/leor-c/REM}.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"world model\" AND all:transformer AND all:discrete AND all:tokens AND all:imagination",
+   "arxiv_id": "2406.15836v2",
+   "title": "Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models",
+   "published": "2024-06-22",
+   "authors": [
+    "Yang Zhang",
+    "Chenjia Bai",
+    "Bin Zhao",
+    "Junchi Yan",
+    "Xiu Li",
+    "Xuelong Li"
+   ],
+   "abstract": "Learning a world model for model-free Reinforcement Learning (RL) agents can significantly improve the sample efficiency by learning policies in imagination. However, building a world model for Multi-Agent RL (MARL) can be particularly challenging due to the scalability issue in a centralized architecture arising from a large number of agents, and also the non-stationarity issue in a decentralized architecture stemming from the inter-dependency among agents. To address both challenges, we propose a novel world model for MARL that learns decentralized local dynamics for scalability, combined with a centralized representation aggregation from all agents. We cast the dynamics learning as an auto-regressive sequence modeling problem over discrete tokens by leveraging the expressive Transformer architecture, in order to model complex local dynamics across different agents and provide accurate and consistent long-term imaginations. As the first pioneering Transformer-based world model for multi-agent systems, we introduce a Perceiver Transformer as an effective solution to enable centralized representation aggregation within this context. Results on Starcraft Multi-Agent Challenge (SMAC) show that it outperforms strong model-free approaches and existing model-based methods in both sample efficiency and overall performance.",
+   "comment": "Accepted by Transactions on Machine Learning Research",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"world model\" AND all:transformer AND all:discrete AND all:tokens AND all:imagination",
+   "arxiv_id": "2511.14262v4",
+   "title": "Object-Centric World Models for Causality-Aware Reinforcement Learning",
+   "published": "2025-11-18",
+   "authors": [
+    "Yosuke Nishimoto",
+    "Takashi Matsubara"
+   ],
+   "abstract": "World models have been developed to support sample-efficient deep reinforcement learning agents. However, it remains challenging for world models to accurately replicate environments that are high-dimensional, non-stationary, and composed of multiple objects with rich interactions since most world models learn holistic representations of all environmental components. By contrast, humans perceive the environment by decomposing it into discrete objects, facilitating efficient decision-making. Motivated by this insight, we propose \\emph{Slot Transformer Imagination with CAusality-aware reinforcement learning} (STICA), a unified framework in which object-centric Transformers serve as the world model and causality-aware policy and value networks. STICA represents each observation as a set of object-centric tokens, together with tokens for the agent action and the resulting reward, enabling the world model to predict token-level dynamics and interactions. The policy and value networks then estimate token-level cause--effect relations and use them in the attention layers, yielding causality-guided decision-making. Experiments on object-rich benchmarks demonstrate that STICA consistently outperforms state-of-the-art agents in both sample efficiency and final performance.",
+   "comment": "Accepted by AAAI-26. Code is available at https://github.com/nishimoto0430/STICA. v4: Fixed the mean score of STICA in Table 1 and the hyperparameters in Table 3. Updated Figure 7",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"world model\" AND all:transformer AND all:discrete AND all:tokens AND all:imagination",
+   "arxiv_id": "2405.15223v3",
+   "title": "iVideoGPT: Interactive VideoGPTs are Scalable World Models",
+   "published": "2024-05-24",
+   "authors": [
+    "Jialong Wu",
+    "Shaofeng Yin",
+    "Ningya Feng",
+    "Xu He",
+    "Dong Li",
+    "Jianye Hao",
+    "Mingsheng Long"
+   ],
+   "abstract": "World models empower model-based agents to interactively explore, reason, and plan within imagined environments for real-world decision-making. However, the high demand for interactivity poses challenges in harnessing recent advancements in video generative models for developing world models at scale. This work introduces Interactive VideoGPT (iVideoGPT), a scalable autoregressive transformer framework that integrates multimodal signals--visual observations, actions, and rewards--into a sequence of tokens, facilitating an interactive experience of agents via next-token prediction. iVideoGPT features a novel compressive tokenization technique that efficiently discretizes high-dimensional visual observations. Leveraging its scalable architecture, we are able to pre-train iVideoGPT on millions of human and robotic manipulation trajectories, establishing a versatile foundation that is adaptable to serve as interactive world models for a wide range of downstream tasks. These include action-conditioned video prediction, visual planning, and model-based reinforcement learning, where iVideoGPT achieves competitive performance compared with state-of-the-art methods. Our work advances the development of interactive general world models, bridging the gap between generative video models and practical model-based reinforcement learning applications. Code and pre-trained models are available at https://thuml.github.io/iVideoGPT.",
+   "comment": "NeurIPS 2024. Code is available at project website: https://thuml.github.io/iVideoGPT",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"world model\" AND all:transformer AND all:discrete AND all:tokens AND all:imagination",
+   "arxiv_id": "2610.04009v1",
+   "title": "SUAVE: Unified Video-Action Models via Masked Diffusion",
+   "published": "2026-10-02",
+   "authors": [
+    "Rhythm Syed",
+    "Jean Mercat",
+    "Sedrick Keh",
+    "Kushal Arora",
+    "Paarth Shah",
+    "Aykut Onol",
+    "Mengchao Zhang",
+    "Tony Dear"
+   ],
+   "abstract": "Vision-language-action models (VLAs) inherit strong semantic grounding from pretrained vision-language backbones but are typically optimized for predicting actions rather than future observations. They can see and act, but they do not imagine the future before acting. World action models (WAMs) built on video diffusion backbones can imagine but treat language as frozen conditioning on a continuous latent space. Unified models bring these modalities into one architecture, but they either decode autoregressively, one token at a time, or keep video continuous with an auxiliary action head. In this work, we present SUAVE, a Single vocabulary Unified Action-Video modEl in which a masked diffusion transformer generates video and actions conditioned on language, with all three modalities represented as discrete tokens in a shared sequence. Choosing which tokens to mask at inference turns the same network into a world model, a robot policy, or a video-action model. For action-free co-training, the action positions of unlabeled video are filled with mask tokens and excluded from the loss. Simulation and real-world experiments demonstrate two findings. First, a single SUAVE model predicts long-horizon video and acts as a policy, competitive with dedicated world models and specialized action policies on static and dynamic manipulation tasks. On a real robot, our model generates subgoal images and an action chunk spanning one second of motion in 1,030 ms on an RTX 5090 GPU, sustaining closed-loop control at 2.5 actions per second. Second, pretraining on robot video and co-training on human video substantially improves policy performance and zero-shot robustness to distribution shift. Together, these results show that masked diffusion is a practical and versatile foundation for unified video-action modeling.",
+   "comment": "Preprint version",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22joint%20embedding%20predictive%22%20AND%20all%3A%22world%20model%22%20AND%20all%3Ahierarchical&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T3_jepa",
+   "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+   "arxiv_id": "2611.10806v1",
+   "title": "WARP-JEPA: World-Model-in-the-Loop Amortized Rollout Planning for Frozen Hierarchical Joint-Embedding Predictive Architectures",
+   "published": "2026-11-07",
+   "authors": [
+    "Junjie Li",
+    "Zhaojiacheng Zhou",
+    "Kaixiang Wang",
+    "Zihan Wang",
+    "QingSong Zhao",
+    "Jiong Lou",
+    "Jie Li"
+   ],
+   "abstract": "Hierarchical Joint-Embedding Predictive Architectures (H-JEPA) enable long-horizon visual control but rely on costly test-time gradient descent for planning. Our analysis reveals that iterative optimization consumes up to 97.7% of episode runtime and that low predicted rollout costs do not necessarily translate into successful control. We further identify a planning-horizon asymmetry between long-horizon top-level composition and short two-step subordinate planning. To address these challenges, we propose WARP-JEPA, a hierarchical amortized planning framework that replaces online gradient optimization with learned multi-candidate trajectory proposers while keeping the world models frozen. WARP-JEPA combines a lightweight world-model-in-the-loop causal Transformer at the top level with parallel residual MLPs at subordinate levels. The proposers are trained using model-based rollout costs and best-of-K behavior cloning, enabling efficient candidate selection without test-time gradient optimization. Across 30 frozen H-JEPA models on four benchmarks, WARP-JEPA achieves 9.6-18.8x faster episode inference on long-horizon tasks (2.9-3.0x on Cube) and improves task success by up to 33.3 percentage points. These results demonstrate that amortized planning can substantially improve both inference efficiency and control performance without retraining the world models. Code is available at https://github.com/hideinsewer/WARP-JEPA.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+   "arxiv_id": "2606.09311v1",
+   "title": "FF-JEPA: Long-Horizon Planning in World Models with Latent Planners",
+   "published": "2026-06-08",
+   "authors": [
+    "Sergi Masip",
+    "Jonathan Swinnen",
+    "Yutong Hu",
+    "Renaud Detry",
+    "Tinne Tuytelaars"
+   ],
+   "abstract": "Joint Embedding Predictive Architectures (JEPAs) have shown promising world modeling capabilities, enabling planning in latent space by optimizing action trajectories using methods like the Cross-Entropy Method (CEM). These methods are, however, too computationally expensive and ineffective for long-horizon planning. Furthermore, these methods typically require an explicit image of the goal state, which is not always possible in real-world tasks. In this work, we tackle these limitations by proposing Forward-Forward-JEPA (FF-JEPA), a hierarchical approach leveraging two forward dynamics models. Alongside a standard action-conditioned forward model, we introduce an action-free latent planner that predicts the next subgoal given the current state. This approach removes the need for goal images and enables long-horizon planning by decomposing complex trajectories into a sequence of tractable, short-term optimization problems. Preliminary results on PushT demonstrate that FF-JEPA successfully overcomes flat world models' long-horizon collapse, highlighting this approach as a promising direction for goal-free planning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+   "arxiv_id": "2611.05847v1",
+   "title": "Time-to-Goal: Learned Temporal Metrics for Long-Horizon Planning with JEPA World Models",
+   "published": "2026-11-04",
+   "authors": [
+    "Ruilong Yu",
+    "Fei Ye"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) support planning by comparing predicted latent states with an encoded goal. For this comparison to guide temporal progress, states closer in time to the goal should receive lower costs. However, training representations for prediction and distribution regularization does not directly enforce this ordering. We examine this mismatch in flat LeWorldModel (LeWM) by analyzing how its Euclidean goal cost changes with temporal separation. Our analysis identifies conditions under which states at different long offsets receive similar average costs, weakening their temporal distinction. To learn the missing ordering explicitly, we introduce Time-to-Goal (T2G), a lightweight metric trained on latent triples from offline trajectories. A margin ranking loss encourages smaller distances for temporally nearer states, requiring no rewards or policy labels. The learned metric then replaces the Euclidean planning cost while the JEPA encoder and predictor remain frozen. Diagnostics on AntMaze and FourRoom show that T2G preserves stronger temporal contrast and improves near--far ranking at long offsets. Across four navigation and manipulation benchmarks, T2G improves the average planning success rate from 32.7\\% (flat LeWM) to 63.0\\% and approaches or even surpasses the performance of the hierarchical H-JEPA baselines. These results show that learning temporal ordering for the goal cost can substantially improve latent planning even with a flat world model.",
+   "comment": "10 pages, 6 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+   "arxiv_id": "2306.02572v1",
+   "title": "Introduction to Latent Variable Energy-Based Models: A Path Towards Autonomous Machine Intelligence",
+   "published": "2023-06-05",
+   "authors": [
+    "Anna Dawid",
+    "Yann LeCun"
+   ],
+   "abstract": "Current automated systems have crucial limitations that need to be addressed before artificial intelligence can reach human-like levels and bring new technological revolutions. Among others, our societies still lack Level 5 self-driving cars, domestic robots, and virtual assistants that learn reliable world models, reason, and plan complex action sequences. In these notes, we summarize the main ideas behind the architecture of autonomous intelligence of the future proposed by Yann LeCun. In particular, we introduce energy-based and latent variable models and combine their advantages in the building block of LeCun's proposal, that is, in the hierarchical joint embedding predictive architecture (H-JEPA).",
+   "comment": "23 pages + 1-page appendix, 11 figures. These notes follow the content of three lectures given by Yann LeCun during the Les Houches Summer School on Statistical Physics and Machine Learning in 2022. Feedback and comments are most welcome!",
+   "journal_ref": "J. Stat. Mech. (2024) 104011",
+   "doi": "10.1088/1742-5468/ad292b"
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+   "arxiv_id": "2606.20627v4",
+   "title": "Latent Goal Prediction from Language for Model-Based Planning",
+   "published": "2026-05-26",
+   "authors": [
+    "Samuel Barbeau",
+    "Simon Roy",
+    "Giovanni Beltrame",
+    "Christian Desrosiers",
+    "Nicolas Thome"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) enable agents to plan in latent space by imagining the outcomes of candidate actions, yet task specification remains a bottleneck. Visual targets provide precise local gradients but poor distant guidance, while language is flexible yet limited by noisy cross-modal alignment or dependence on distinct large generative models. We introduce LAGO (Latent Goal Prediction from Language), a hierarchical world model in which a single predictor both forecasts action-conditioned dynamics and grounds language instructions as sequences of intermediate latent subgoals, training both modes with a single regression objective over a shared latent space. At each planning step, LAGO predicts a sequence of latent subgoals from a language instruction and optimizes an action sequence using a soft-minimum alignment cost that rewards subgoal proximity without enforcing a rigid path. Subgoals are repredicted as the agent's state evolves, turning a single long-horizon instruction into a sequence of locally tractable objectives. Across environments spanning navigation and manipulation, LAGO outperforms flat and hierarchical image-goal planners, with the largest gains on long-horizon navigation with curved, hazard-constrained paths, where it more than doubles the success rate of a goal-conditioned behavior cloning policy trained on the same demonstrations. Grounding language in the world model's own latent space also outperforms vision-language reward models, including one that plans with ground-truth dynamics.",
+   "comment": "10 pages. Preprint under review",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+   "arxiv_id": "2609.31868v3",
+   "title": "Metro-WM: Long-Horizon Latent Planning with Realisable Sub-Goals",
+   "published": "2026-09-25",
+   "authors": [
+    "Royson Lee",
+    "Fady Rezk",
+    "Titouan Parcollet",
+    "Timothy Hospedales",
+    "Cristina Cornelio"
+   ],
+   "abstract": "Model-predictive control with Joint-Embedding Predictive Architectures (JEPAs) provides a strong zero-shot goal-reaching planner, but it is only effective over short planning horizons. Hierarchical extensions attempt to bridge this gap by learning a macro planner to predict intermediate latent sub-goals to guide the micro planner. In this work, we demonstrate that unconstrained latent sub-goal prediction is fundamentally flawed. A rigorous evaluation reveals that leading hierarchical macro planners routinely emit physically unrealisable sub-goals. To resolve this, we introduce Metro-WM, a hierarchical framework that issues sub-goals by retrieving genuine states from prior experience rather than generating ungrounded latent vectors. Specifically, Metro-WM constructs a graph whose vertices are observed frames from offline expert demonstrations or random-action trajectories, allowing frames from different episodes to be connected and stitched into routes to the goal. Planning over the full graph also makes the system highly robust to execution errors: if the micro planner drifts off course, Metro-WM instantly finds a new optimal path from the current state. Our experiments show that Metro-WM achieves superior long-horizon success rates of up to 37.33 percentage points over the strongest hierarchical baseline on the same world model while being up to 10.9 times faster, requiring both 13-56 times less offline compute and fewer tuned hyperparameters. Additional analysis reveals that Metro-WM frequently finds shorter paths than the offline demonstrations, outperforms an oracle relying on the query's own demonstration on most benchmarks, and maintains robust performance under extremely sparse dataset conditions.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

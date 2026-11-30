@@ -1,0 +1,103 @@
+[ 1/75] cohen2024pop                 arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 2/75] meo2024gitstorm              arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 3/75] micheli2023iris              arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 4/75] robine2023twm                arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 5/75] zhang2023storm               arxiv=matched s2=degraded oa=matched cr=matched
+[ 6/75] chang2022maskgit             arxiv=matched s2=degraded oa=matched cr=matched
+[ 7/75] hafner2023dreamerv3          arxiv=matched s2=S2_VERIFIED oa=unmatched cr=unmatched
+[ 8/75] xu2026costgrad               arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 9/75] zhao2026silentwam            arxiv=matched s2=degraded oa=matched cr=unmatched
+[10/75] huang2026forewam             arxiv=matched s2=degraded oa=matched cr=unmatched
+[11/75] lou2026mwm                   arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[12/75] li2026leanwam                arxiv=matched s2=degraded oa=matched cr=unmatched
+[13/75] ang2026adaptivewam           arxiv=matched s2=degraded oa=matched cr=unmatched
+[14/75] qiu2026foresight             arxiv=matched s2=degraded oa=matched cr=unmatched
+[15/75] zhang2023copilot4d           arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[16/75] syed2026suave                arxiv=matched s2=degraded oa=matched cr=unmatched
+[17/75] baldassarre2025dinoworld     arxiv=matched s2=degraded oa=unmatched cr=unmatched
+[18/75] lecun2022path                arxiv=matched s2=degraded oa=matched cr=matched
+[19/75] assran2023ijepa              arxiv=matched s2=degraded oa=matched cr=matched
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/lit_verify.py", line 133, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/lit_verify.py", line 73, in main
+    r["arxiv_title"] = t; r["arxiv_sim"] = round(sim(t, r["title_ref"]), 3) if t else 0.0
+                                                 ~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/lit_verify.py", line 43, in sim
+    if norm(a) == norm(b):
+                  ~~~~^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/lit_verify.py", line 37, in norm
+    t = t.lower()
+        ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'lower'
+resuming; 56 entries left
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/lit_verify.py", line 137, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/lit_verify.py", line 98, in main
+    q = urllib.parse.quote(r["title_ref"])
+  File "/home/schwabauer/.hermes/tools/python-3.14.7+20260901-linux-x64/lib/python3.14/urllib/parse.py", line 954, in quote
+    return quote_from_bytes(string, safe)
+  File "/home/schwabauer/.hermes/tools/python-3.14.7+20260901-linux-x64/lib/python3.14/urllib/parse.py", line 984, in quote_from_bytes
+    raise TypeError("quote_from_bytes() expected bytes")
+TypeError: quote_from_bytes() expected bytes
+resuming; 56 entries left
+[ 1/56] bardes2024vjepa              arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[ 2/56] assran2025vjepa2             arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 3/56] zhou2024dinowm               arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[ 4/56] maes2026lewm                 arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 5/56] zhang2026hjepa               arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 6/56] xiang2026subgoals            arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 7/56] yu2026t2g                    arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 8/56] terver2025drives             arxiv=matched s2=degraded oa=matched cr=unmatched
+[ 9/56] hu2026scale                  arxiv=matched s2=degraded oa=matched cr=unmatched
+[10/56] song2026lalaworld            arxiv=matched s2=degraded oa=matched cr=unmatched
+[11/56] yan2026psgjepa               arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[12/56] wang2026anchorwm             arxiv=matched s2=degraded oa=matched cr=unmatched
+[13/56] thil2026sdjepa               arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[14/56] cui2026generalization        arxiv=matched s2=degraded oa=matched cr=unmatched
+[15/56] ren2026contentgeometry       arxiv=matched s2=degraded oa=matched cr=unmatched
+[16/56] kang2026anisotropic          arxiv=matched s2=degraded oa=matched cr=unmatched
+[17/56] huang2026vjepa               arxiv=matched s2=degraded oa=matched cr=unmatched
+[18/56] singh2026repro               arxiv=matched s2=degraded oa=matched cr=unmatched
+[19/56] caselli2026hilewm            arxiv=matched s2=degraded oa=matched cr=unmatched
+[20/56] vasilev2026actiongeometry    arxiv=matched s2=degraded oa=matched cr=unmatched
+[21/56] yun2025lsep                  arxiv=matched s2=degraded oa=unmatched cr=unmatched
+[22/56] yu2024repa                   arxiv=matched s2=degraded oa=matched cr=matched
+[23/56] hansenestruch2024umd         arxiv=matched s2=degraded oa=matched cr=unmatched
+[24/56] hudson2023soda               arxiv=matched s2=degraded oa=matched cr=matched
+[25/56] pan2023mdm                   arxiv=matched s2=degraded oa=matched cr=unmatched
+[26/56] zheng2025rae                 arxiv=matched s2=degraded oa=unmatched cr=unmatched
+[27/56] li2026icr                    arxiv=matched s2=degraded oa=matched cr=unmatched
+[28/56] pynadath2026twostream        arxiv=matched s2=degraded oa=matched cr=unmatched
+[29/56] peng2026retrain              arxiv=matched s2=degraded oa=matched cr=unmatched
+[30/56] pang2026maskalign            arxiv=matched s2=degraded oa=matched cr=unmatched
+[31/56] li2025reprdynamics           arxiv=matched s2=S2_VERIFIED oa=matched cr=matched
+[32/56] li2023zeroshot               arxiv=matched s2=S2_VERIFIED oa=matched cr=matched
+[33/56] yang2023dprepr               arxiv=matched s2=S2_VERIFIED oa=matched cr=matched
+[34/56] li2023othello                arxiv=matched s2=degraded oa=matched cr=unmatched
+[35/56] hazineh2023linear            arxiv=matched s2=degraded oa=matched cr=unmatched
+[36/56] yuan2025othello              arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[37/56] karvonen2024chess            arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[38/56] harang2025chess              arxiv=matched s2=degraded oa=unmatched cr=unmatched
+[39/56] feng2024probes               arxiv=matched s2=degraded oa=matched cr=unmatched
+[40/56] deshpande2026mdlmwm          arxiv=matched s2=degraded oa=matched cr=unmatched
+[41/56] ye2024ddp                    arxiv=matched s2=degraded oa=matched cr=unmatched
+[42/56] liu2024ddpd                  arxiv=matched s2=degraded oa=matched cr=unmatched
+[43/56] ye2025diffusesearch          arxiv=matched s2=degraded oa=matched cr=unmatched
+[44/56] israel2025planned            arxiv=matched s2=degraded oa=matched cr=unmatched
+[45/56] casado2026binary             arxiv=matched s2=degraded oa=matched cr=unmatched
+[46/56] kamel2025poker               arxiv=matched s2=degraded oa=matched cr=unmatched
+[47/56] luo2026fliptest              arxiv=matched s2=degraded oa=matched cr=unmatched
+[48/56] brenner2026gridwalkers       arxiv=matched s2=degraded oa=matched cr=unmatched
+[49/56] sahoo2024mdlm                arxiv=matched s2=S2_VERIFIED oa=matched cr=matched
+[50/56] shi2024simplified            arxiv=matched s2=degraded oa=matched cr=matched
+[51/56] lou2024sedd                  arxiv=matched s2=degraded oa=matched cr=unmatched
+[52/56] austin2021d3pm               arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[53/56] chen2024forcing              arxiv=matched s2=degraded oa=matched cr=matched
+[54/56] zheng2024timeagnostic        arxiv=matched s2=S2_VERIFIED oa=matched cr=unmatched
+[55/56] ghazvininejad2019maskpredict arxiv=matched s2=S2_FOUND_NOT_TIER0 oa=matched cr=matched
+[56/56] nie2025llada                 arxiv=matched s2=degraded oa=matched cr=unmatched
+SUMMARY {'arxiv': {'matched': 75}, 's2': {'degraded': 59, 'S2_VERIFIED': 15, 'S2_FOUND_NOT_TIER0': 1}, 'oa': {'matched': 70, 'unmatched': 5}, 'cr': {'unmatched': 62, 'matched': 13}}

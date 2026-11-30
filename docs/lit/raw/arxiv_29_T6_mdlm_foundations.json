@@ -1,0 +1,84 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22masked%20diffusion%22%20AND%20all%3Alanguage%20AND%20all%3Asurvey&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:language AND all:survey",
+   "arxiv_id": "2607.12829v1",
+   "title": "Accelerating Masked Diffusion Large Language Models: A Survey of Efficient Inference Techniques",
+   "published": "2026-07-14",
+   "authors": [
+    "Daehoon Gwak",
+    "Minhyung Lee",
+    "Junwoo Park",
+    "Jaegul Choo"
+   ],
+   "abstract": "Diffusion large language models (dLLMs) offer a theoretical advantage in parallel generation over standard autoregressive models. However, parallel generation alone does not guarantee practical speedups. Realizing this efficiency requires specialized inference mechanisms, such as diffusion-aware caching and reuse. Consequently, as inference efficiency becomes a prerequisite for practical deployment, recent research has actively explored acceleration techniques across algorithms, architectures, and systems. However, rigorous comparisons remain difficult, as end-to-end latency stems from intricate trade-offs between algorithmic, architectural, and system-level factors that are often conflated in existing benchmarks. In this survey, we introduce a unified latency decomposition framework for dLLMs to disentangle these factors and analyze their impact on inference speed in real deployments. Guided by this framework, we categorize acceleration techniques along three axes covering algorithmic innovations, architectural and system optimizations, and inference-time scaling. Finally, we provide guidelines for reproducible benchmarking and highlight open challenges for realizing the full potential of parallel generation.",
+   "comment": "Accepted at IJCAI-ECAI 2026 (Survey Track)",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:language AND all:survey",
+   "arxiv_id": "2507.06203v2",
+   "title": "A Survey on Latent Reasoning",
+   "published": "2025-07-08",
+   "authors": [
+    "Rui-Jie Zhu",
+    "Tianhao Peng",
+    "Tianhao Cheng",
+    "Xingwei Qu",
+    "Jinfa Huang",
+    "Dawei Zhu",
+    "Hao Wang",
+    "Kaiwen Xue",
+    "Xuanliang Zhang",
+    "Yong Shan",
+    "Tianle Cai",
+    "Taylor Kergan",
+    "Assel Kembay",
+    "Andrew Smith",
+    "Chenghua Lin",
+    "Binh Nguyen",
+    "Yuqi Pan",
+    "Yuhong Chou",
+    "Zefan Cai",
+    "Zhenhe Wu",
+    "Yongchi Zhao",
+    "Tianyu Liu",
+    "Jian Yang",
+    "Wangchunshu Zhou",
+    "Chujie Zheng",
+    "Chongxuan Li",
+    "Yuyin Zhou",
+    "Zhoujun Li",
+    "Zhaoxiang Zhang",
+    "Jiaheng Liu",
+    "Ge Zhang",
+    "Wenhao Huang",
+    "Jason Eshraghian"
+   ],
+   "abstract": "Large Language Models (LLMs) have demonstrated impressive reasoning capabilities, especially when guided by explicit chain-of-thought (CoT) reasoning that verbalizes intermediate steps. While CoT improves both interpretability and accuracy, its dependence on natural language reasoning limits the model's expressive bandwidth. Latent reasoning tackles this bottleneck by performing multi-step inference entirely in the model's continuous hidden state, eliminating token-level supervision. To advance latent reasoning research, this survey provides a comprehensive overview of the emerging field of latent reasoning. We begin by examining the foundational role of neural network layers as the computational substrate for reasoning, highlighting how hierarchical representations support complex transformations. Next, we explore diverse latent reasoning methodologies, including activation-based recurrence, hidden state propagation, and fine-tuning strategies that compress or internalize explicit reasoning traces. Finally, we discuss advanced paradigms such as infinite-depth latent reasoning via masked diffusion models, which enable globally consistent and reversible reasoning processes. By unifying these perspectives, we aim to clarify the conceptual landscape of latent reasoning and chart future directions for research at the frontier of LLM cognition. An associated GitHub repository collecting the latest papers and repos is available at: https://github.com/multimodal-art-projection/LatentCoT-Horizon/.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:language AND all:survey",
+   "arxiv_id": "2603.06623v1",
+   "title": "Advances in GRPO for Generation Models: A Survey",
+   "published": "2026-02-21",
+   "authors": [
+    "Zexiang Liu",
+    "Xianglong He",
+    "Yangguang Li"
+   ],
+   "abstract": "Large-scale flow matching models have achieved strong performance across generative tasks such as text-to-image, video, 3D, and speech synthesis. However, aligning their outputs with human preferences and task-specific objectives remains challenging. Flow-GRPO extends Group Relative Policy Optimization (GRPO) to generation models, enabling stable reinforcement learning alignment for generative systems. Since its introduction, Flow-GRPO has triggered rapid research growth, spanning methodological refinements and diverse application domains. This survey provides a comprehensive review of Flow-GRPO and its subsequent developments. We organize existing work along two primary dimensions. First, we analyze methodological advances beyond the original framework, including reward signal design, credit assignment, sampling efficiency, diversity preservation, reward hacking mitigation, and reward model construction. Second, we examine extensions of GRPO-based alignment across generative paradigms and modalities, including text-to-image, video generation, image editing, speech and audio, 3D modeling, embodied vision-language-action systems, unified multimodal models, autoregressive and masked diffusion models, and restoration tasks. By synthesizing theoretical insights and practical adaptations, this survey highlights Flow-GRPO as a general alignment framework for modern generative models and outlines key open challenges for scalable and robust reinforcement-based generation.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

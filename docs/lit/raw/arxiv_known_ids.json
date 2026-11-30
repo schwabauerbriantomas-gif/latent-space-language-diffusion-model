@@ -1,0 +1,462 @@
+[
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2309.12288v4",
+  "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
+  "published": "2023-09-21",
+  "authors": [
+   "Lukas Berglund",
+   "Meg Tong",
+   "Max Kaufmann",
+   "Mikita Balesni",
+   "Asa Cooper Stickland",
+   "Tomasz Korbak",
+   "Owain Evans"
+  ],
+  "abstract": "We expose a surprising failure of generalization in auto-regressive large language models (LLMs). If a model is trained on a sentence of the form \"A is B\", it will not automatically generalize to the reverse direction \"B is A\". This is the Reversal Curse. For instance, if a model is trained on \"Valentina Tereshkova was the first woman to travel to space\", it will not automatically be able to answer the question, \"Who was the first woman to travel to space?\". Moreover, the likelihood of the correct answer (\"Valentina Tershkova\") will not be higher than for a random name. Thus, models do not generalize a prevalent pattern in their training set: if \"A is B\" occurs, \"B is A\" is more likely to occur. It is worth noting, however, that if \"A is B\" appears in-context, models can deduce the reverse relationship. We provide evidence for the Reversal Curse by finetuning GPT-3 and Llama-1 on fictitious statements such as \"Uriah Hawthorne is the composer of Abyssal Melodies\" and showing that they fail to correctly answer \"Who composed Abyssal Melodies?\". The Reversal Curse is robust across model sizes and model families and is not alleviated by data augmentation. We also evaluate ChatGPT (GPT-3.5 and GPT-4) on questions about real-world celebrities, such as \"Who is Tom Cruise's mother? [A: Mary Lee Pfeiffer]\" and the reverse \"Who is Mary Lee Pfeiffer's son?\". GPT-4 correctly answers questions like the former 79% of the time, compared to 33% for the latter. Code available at: https://github.com/lukasberglund/reversal_curse.",
+  "comment": "21 pages, 11 figures",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2411.04983v2",
+  "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+  "published": "2024-11-07",
+  "authors": [
+   "Gaoyue Zhou",
+   "Hengkai Pan",
+   "Yann LeCun",
+   "Lerrel Pinto"
+  ],
+  "abstract": "The ability to predict future outcomes given control actions is fundamental for physical reasoning. However, such predictive models, often called world models, remains challenging to learn and are typically developed for task-specific solutions with online policy learning. To unlock world models' true potential, we argue that they should 1) be trainable on offline, pre-collected trajectories, 2) support test-time behavior optimization, and 3) facilitate task-agnostic reasoning. To this end, we present DINO World Model (DINO-WM), a new method to model visual dynamics without reconstructing the visual world. DINO-WM leverages spatial patch features pre-trained with DINOv2, enabling it to learn from offline behavioral trajectories by predicting future patch features. This allows DINO-WM to achieve observational goals through action sequence optimization, facilitating task-agnostic planning by treating goal features as prediction targets. We demonstrate that DINO-WM achieves zero-shot behavioral solutions at test time on six environments without expert demonstrations, reward modeling, or pre-learned inverse models, outperforming prior state-of-the-art work across diverse task families such as arbitrarily configured mazes, push manipulation with varied object shapes, and multi-particle scenarios.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2507.19468v1",
+  "title": "Back to the Features: DINO as a Foundation for Video World Models",
+  "published": "2025-07-25",
+  "authors": [
+   "Federico Baldassarre",
+   "Marc Szafraniec",
+   "Basile Terver",
+   "Vasil Khalidov",
+   "Francisco Massa",
+   "Yann LeCun",
+   "Patrick Labatut",
+   "Maximilian Seitzer",
+   "Piotr Bojanowski"
+  ],
+  "abstract": "We present DINO-world, a powerful generalist video world model trained to predict future frames in the latent space of DINOv2. By leveraging a pre-trained image encoder and training a future predictor on a large-scale uncurated video dataset, DINO-world learns the temporal dynamics of diverse scenes, from driving and indoor scenes to simulated environments. We show that DINO-world outperforms previous models on a variety of video prediction benchmarks, e.g. segmentation and depth forecasting, and demonstrates strong understanding of intuitive physics. Furthermore, we show that it is possible to fine-tune the predictor on observation-action trajectories. The resulting action-conditioned world model can be used for planning by simulating candidate trajectories in latent space.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2608.06799v1",
+  "title": "Is Forward Prediction Enough? Physical State Grounding for JEPA World Models",
+  "published": "2026-08-07",
+  "authors": [
+   "Haodong Yan",
+   "Jiaguan Zhu",
+   "Mingyuan Jia",
+   "Ruiqing Yin",
+   "Junjie He",
+   "Zhide Zhong",
+   "Junfeng Li",
+   "Jinxuan Lu",
+   "Hengtao Li",
+   "Tianran Zhang",
+   "Jiayi Chen",
+   "Wenxuan Song",
+   "Wen Chen",
+   "Yuxiang Gao",
+   "Haoang Li"
+  ],
+  "abstract": "Learning structured and control-relevant latent representations remains a key challenge for world models. Recent JEPA-based world models learn action-conditioned predictive latent dynamics from observation sequences. However, their forward-prediction objectives do not explicitly enforce reliable identifiability of robot-centric physical state from individual latents or state changes from latent pairs, which can limit downstream planning and policy performance. We propose PSG-JEPA, a physically grounded JEPA world model that shapes its latent space with two complementary grounding objectives beyond forward prediction: grounding individual latents in robot proprioceptive state, and grounding latent pairs in multi-horizon joint-angle changes. Both objectives are applied only during training, leaving the inference architecture and computational cost unchanged. To comprehensively evaluate PSG-JEPA, we conduct experiments at three levels: (1) latent identifiability via probing, (2) goal-conditioned planning on frozen latents, and (3) policy learning in simulation and on a real robot. Experiments demonstrate that our PSG-JEPA consistently outperforms state-of-the-art latent world-model baselines at all three levels.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2306.16948v1",
+  "title": "The War of the Efficiencies: Understanding the Tension between Carbon and Energy Optimization",
+  "published": "2023-06-29",
+  "authors": [
+   "Walid A. Hanafy",
+   "Roozbeh Bostandoost",
+   "Noman Bashir",
+   "David Irwin",
+   "Mohammad Hajiesmaili",
+   "Prashant Shenoy"
+  ],
+  "abstract": "Major innovations in computing have been driven by scaling up computing infrastructure, while aggressively optimizing operating costs. The result is a network of worldwide datacenters that consume a large amount of energy, mostly in an energy-efficient manner. Since the electric grid powering these datacenters provided a simple and opaque abstraction of an unlimited and reliable power supply, the computing industry remained largely oblivious to the carbon intensity of the electricity it uses. Much like the rest of the society, it generally treated the carbon intensity of the electricity as constant, which was mostly true for a fossil fuel-driven grid. As a result, the cost-driven objective of increasing energy-efficiency -- by doing more work per unit of energy -- has generally been viewed as the most carbon-efficient approach. However, as the electric grid is increasingly powered by clean energy and is exposing its time-varying carbon intensity, the most energy-efficient operation is no longer necessarily the most carbon-efficient operation. There has been a recent focus on exploiting the flexibility of computing's workloads -- along temporal, spatial, and resource dimensions -- to reduce carbon emissions, which comes at the cost of either performance or energy efficiency. In this paper, we discuss the trade-offs between energy efficiency and carbon efficiency in exploiting computing's flexibility and show that blindly optimizing for energy efficiency is not always the right approach.",
+  "comment": "2nd Workshop on Sustainable Computer Systems (HotCarbon'23)",
+  "journal_ref": "",
+  "doi": "10.1145/3604930.3605709"
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2310.07582v2",
+  "title": "Linear Latent World Models in Simple Transformers: A Case Study on Othello-GPT",
+  "published": "2023-10-11",
+  "authors": [
+   "Dean S. Hazineh",
+   "Zechen Zhang",
+   "Jeffery Chiu"
+  ],
+  "abstract": "Foundation models exhibit significant capabilities in decision-making and logical deductions. Nonetheless, a continuing discourse persists regarding their genuine understanding of the world as opposed to mere stochastic mimicry. This paper meticulously examines a simple transformer trained for Othello, extending prior research to enhance comprehension of the emergent world model of Othello-GPT. The investigation reveals that Othello-GPT encapsulates a linear representation of opposing pieces, a factor that causally steers its decision-making process. This paper further elucidates the interplay between the linear world representation and causal decision-making, and their dependence on layer depth and model complexity. We have made the code public.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2406.07524v2",
+  "title": "Simple and Effective Masked Diffusion Language Models",
+  "published": "2024-06-11",
+  "authors": [
+   "Subham Sekhar Sahoo",
+   "Marianne Arriola",
+   "Yair Schiff",
+   "Aaron Gokaslan",
+   "Edgar Marroquin",
+   "Justin T Chiu",
+   "Alexander Rush",
+   "Volodymyr Kuleshov"
+  ],
+  "abstract": "While diffusion models excel at generating high-quality images, prior work reports a significant performance gap between diffusion and autoregressive (AR) methods in language modeling. In this work, we show that simple masked discrete diffusion is more performant than previously thought. We apply an effective training recipe that improves the performance of masked diffusion models and derive a simplified, Rao-Blackwellized objective that results in additional improvements. Our objective has a simple form -- it is a mixture of classical masked language modeling losses -- and can be used to train encoder-only language models that admit efficient samplers, including ones that can generate arbitrary lengths of text semi-autoregressively like a traditional language model. On language modeling benchmarks, a range of masked diffusion models trained with modern engineering practices achieves a new state-of-the-art among diffusion models, and approaches AR perplexity. We provide the code, along with a blog post and video tutorial on the project page: https://s-sahoo.com/mdlm",
+  "comment": "NeurIPS 2024. We provide the code at https://github.com/kuleshov-group/mdlm",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2610.06805v2",
+  "title": "H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning",
+  "published": "2026-10-05",
+  "authors": [
+   "Wancong Zhang",
+   "Basile Terver",
+   "Michael Rabbat",
+   "Yann LeCun",
+   "Randall Balestriero"
+  ],
+  "abstract": "Long-horizon planning with latent world models requires reasoning across timescales and levels of abstraction. Existing task-agnostic JEPA world models predict and plan in a single latent space, often at a single timescale. We introduce H-JEPA, an end-to-end recipe for training a hierarchy of action-conditioned JEPAs in which each level predicts farther ahead in its own learned latent space. Planning proceeds top-down: the top level optimizes progress toward the goal, and each level's predictions become subgoals for the planner below it. When factors in the data evolve at separated timescales, higher levels discard fast, unpredictable detail and retain slower task-relevant state. Across four simulated navigation and manipulation environments, hierarchical planning improves over a flat JEPA; on Visual AntMaze, a three-level hierarchy raises success from 18% to 73% using less planner compute. Ablations attribute these gains to both temporal decomposition and higher-level goal representations. With inverse-dynamics supervision, the approach extends to diverse real-robot videos from DROID, where hierarchy improves offline planning fidelity at lower planner compute.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2608.11605v2",
+  "title": "Foresight Without Seeing: Latent Futures for World Action Models",
+  "published": "2026-08-12",
+  "authors": [
+   "Jiakai Huang",
+   "Zhongbo Wu",
+   "Siyu Xu",
+   "Zheng Zhang",
+   "Zihan Wang",
+   "Shan You",
+   "Chang Xu",
+   "Tao Huang"
+  ],
+  "abstract": "World Action Models (WAMs) connect visual prediction with robot control, but supplying predictive context often requires expensive future-video generation. Direct policies avoid this cost but lack an explicit interface for accessing future-indexed predictive information. We introduce ForeWAM, a World Action Model that separates forecasting from rendering to expose and shape latent predictive context for efficient control. Its core mechanism, Future-KV, performs a single Video DiT prefill over the current visual latent and noise-initialized future slots, then reuses the resulting key-value states throughout action denoising. To make this context relevant to control, we introduce dynamics registers supervised by latent actions from a frozen teacher during training, encouraging representations of interaction-induced transitions. This reusable context supports a lightweight, single-layer action decoder. We evaluate ForeWAM on LIBERO, LIBERO-Plus, RoboCasa, and real-world manipulation tasks. Without additional policy-level embodied pretraining, ForeWAM improves RoboCasa success by 9.7 percentage points over Fast-WAM at the same budget of 50 demonstrations per task, reaching 59.2%. With a single-layer decoder, it achieves 77.6% success on LIBERO-Plus and reduces policy-query latency to 88.7 ms on an NVIDIA A800, delivering a 6.27-fold speedup over Fast-WAM. These results show that latent predictive computation provides useful foresight for robust, efficient control without explicit future-video generation.",
+  "comment": "17 pages, 5 figures",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2610.26179v4",
+  "title": "Learning Goal-Conditioned Subgoals through Frozen Hierarchical World Models",
+  "published": "2026-10-19",
+  "authors": [
+   "Xiang Kaibo",
+   "Liu Qingfeng"
+  ],
+  "abstract": "Hierarchical world models plan over long horizons by passing predicted states from a coarse model to a lower-level controller. Choosing these states can be expensive: the upper-level planner repeatedly differentiates through candidate macro-action trajectories. We replace this search with a lightweight goal-conditioned network trained through the frozen high-level predictor. The network supplies a conditioning vector, while the predictor generates the next latent waypoint. Training uses hindsight goals and state-prediction losses on offline trajectories, without search-solution targets or macro-action labels. Inference retains an autoregressive high-level rollout, but requires no high-level candidate optimization. We evaluate this approach on the shared-latent HWM checkpoints distributed with H-JEPA, using three backbone seeds and three head initializations per backbone. With a common evaluation protocol, mean success is 70.4% on Cube, 48.7% on Push-T, 100.0% on FourRoom, and 71.1% on Visual AntMaze. The method improves over the corresponding HWM search baseline on three environments and has the same mean on Push-T. Dedicated measurements on an NVIDIA L40S give 1.28-4.39x end-to-end speedups for batched evaluation. Ablations identify state-adaptive conditioning as a consistent contributor, while predictor-mediated subgoals and unrestricted conditions have environment-dependent benefits.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2611.29125v1",
+  "title": "SilentWAM: Planning in the Masked State of a Diffusion World Model",
+  "published": "2026-11-22",
+  "authors": [
+   "Ziyu Zhao",
+   "Casey Sun",
+   "Zeyu Wang",
+   "Shicong Ma",
+   "Emily T Zhang",
+   "Cheng Lu"
+  ],
+  "abstract": "World-action models learn from future prediction, but accessing their future representations directly at test time can require costly frame generation. Methods that generate future frames before planning incur additional forward passes, while future co-training methods omit explicit future predictions at inference. We introduce \\method, a planner that reads the hidden states of masked future tokens without decoding future frames. We pretrain MMaDA-Parallel-M on driving video using frame-level masked world modeling, which predicts a masked suffix of future frames and explicitly includes inputs with all future frames masked. Learned planning queries attend to these masked positions and the observed context, and a continuous head predicts the trajectory in the same forward pass. With a single front camera, \\method reaches 92.0 PDMS on NAVSIM v1 and 89.3 EPDMS on NAVSIM v2, with an end-to-end latency of 60.3\\,ms.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2210.13382v5",
+  "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+  "published": "2022-10-24",
+  "authors": [
+   "Kenneth Li",
+   "Aspen K. Hopkins",
+   "David Bau",
+   "Fernanda Vi\u00e9gas",
+   "Hanspeter Pfister",
+   "Martin Wattenberg"
+  ],
+  "abstract": "Language models show a surprising range of capabilities, but the source of their apparent competence is unclear. Do these networks just memorize a collection of surface statistics, or do they rely on internal representations of the process that generates the sequences they see? We investigate this question by applying a variant of the GPT model to the task of predicting legal moves in a simple board game, Othello. Although the network has no a priori knowledge of the game or its rules, we uncover evidence of an emergent nonlinear internal representation of the board state. Interventional experiments indicate this representation can be used to control the output of the network and create \"latent saliency maps\" that can help explain predictions in human terms.",
+  "comment": "ICLR 2023 oral (notable-top-5%): https://openreview.net/forum?id=DeG07_TcZvT ; code: https://github.com/likenneth/othello_world",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2402.05643v5",
+  "title": "Improving Token-Based World Models with Parallel Observation Prediction",
+  "published": "2024-02-08",
+  "authors": [
+   "Lior Cohen",
+   "Kaixin Wang",
+   "Bingyi Kang",
+   "Shie Mannor"
+  ],
+  "abstract": "Motivated by the success of Transformers when applied to sequences of discrete symbols, token-based world models (TBWMs) were recently proposed as sample-efficient methods. In TBWMs, the world model consumes agent experience as a language-like sequence of tokens, where each observation constitutes a sub-sequence. However, during imagination, the sequential token-by-token generation of next observations results in a severe bottleneck, leading to long training times, poor GPU utilization, and limited representations. To resolve this bottleneck, we devise a novel Parallel Observation Prediction (POP) mechanism. POP augments a Retentive Network (RetNet) with a novel forward mode tailored to our reinforcement learning setting. We incorporate POP in a novel TBWM agent named REM (Retentive Environment Model), showcasing a 15.4x faster imagination compared to prior TBWMs. REM attains superhuman performance on 12 out of 26 games of the Atari 100K benchmark, while training in less than 12 hours. Our code is available at \\url{https://github.com/leor-c/REM}.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2410.14157v3",
+  "title": "Beyond Autoregression: Discrete Diffusion for Complex Reasoning and Planning",
+  "published": "2024-10-18",
+  "authors": [
+   "Jiacheng Ye",
+   "Jiahui Gao",
+   "Shansan Gong",
+   "Lin Zheng",
+   "Xin Jiang",
+   "Zhenguo Li",
+   "Lingpeng Kong"
+  ],
+  "abstract": "Autoregressive language models, despite their impressive capabilities, struggle with complex reasoning and long-term planning tasks. We introduce discrete diffusion models as a novel solution to these challenges. Through the lens of subgoal imbalance, we demonstrate how diffusion models effectively learn difficult subgoals that elude autoregressive approaches. We propose Multi-Granularity Diffusion Modeling (MGDM), which prioritizes subgoals based on difficulty during learning. On complex tasks like Countdown, Sudoku, and Boolean Satisfiability Problems, MGDM significantly outperforms autoregressive models without using search techniques. For instance, MGDM achieves 91.5\\% and 100\\% accuracy on Countdown and Sudoku, respectively, compared to 45.8\\% and 20.7\\% for autoregressive models. Our work highlights the potential of diffusion-based approaches in advancing AI capabilities for sophisticated language understanding and problem-solving tasks. All associated codes are available at \\href{https://github.com/HKUNLP/diffusion-vs-ar}{https://github.com/HKUNLP/diffusion-vs-ar}.",
+  "comment": "ICLR 2025",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2406.17688v1",
+  "title": "Unified Auto-Encoding with Masked Diffusion",
+  "published": "2024-06-25",
+  "authors": [
+   "Philippe Hansen-Estruch",
+   "Sriram Vishwanath",
+   "Amy Zhang",
+   "Manan Tomar"
+  ],
+  "abstract": "At the core of both successful generative and self-supervised representation learning models there is a reconstruction objective that incorporates some form of image corruption. Diffusion models implement this approach through a scheduled Gaussian corruption process, while masked auto-encoder models do so by masking patches of the image. Despite their different approaches, the underlying similarity in their methodologies suggests a promising avenue for an auto-encoder capable of both de-noising tasks. We propose a unified self-supervised objective, dubbed Unified Masked Diffusion (UMD), that combines patch-based and noise-based corruption techniques within a single auto-encoding framework. Specifically, UMD modifies the diffusion transformer (DiT) training process by introducing an additional noise-free, high masking representation step in the diffusion noising schedule, and utilizes a mixed masked and noised image for subsequent timesteps. By integrating features useful for diffusion modeling and for predicting masked patch tokens, UMD achieves strong performance in downstream generative and representation learning tasks, including linear probing and class-conditional generation. This is achieved without the need for heavy data augmentations, multiple views, or additional encoders. Furthermore, UMD improves over the computational efficiency of prior diffusion based methods in total training time. We release our code at https://github.com/philippe-eecs/small-vision.",
+  "comment": "19 Pages, 8 Figures, 3Tables",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2512.24497v4",
+  "title": "What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?",
+  "published": "2025-12-30",
+  "authors": [
+   "Basile Terver",
+   "Tsung-Yen Yang",
+   "Jean Ponce",
+   "Adrien Bardes",
+   "Yann LeCun"
+  ],
+  "abstract": "A long-standing challenge in AI is to develop agents capable of solving a wide range of physical tasks and generalizing to new, unseen tasks and environments. A popular recent approach involves training a world model from state-action trajectories and subsequently use it with a planning algorithm to solve new tasks. Planning is commonly performed in the input space, but a recent family of methods has introduced planning algorithms that optimize in the learned representation space of the world model, with the promise that abstracting irrelevant details yields more efficient planning. In this work, we characterize models from this family as JEPA-WMs and investigate the technical choices that make algorithms from this class work. We propose a comprehensive study of several key components with the objective of finding the optimal approach within the family. We conducted experiments using both simulated environments and real-world robotic data, and studied how the model architecture, the training objective, and the planning algorithm affect planning success. We combine our findings to propose a model that outperforms two established baselines, DINO-WM and V-JEPA-2-AC, in both navigation and manipulation tasks. Code, data and checkpoints are available at https://github.com/facebookresearch/jepa-wms.",
+  "comment": "V2 of the article: - Added AdaLN-zero - Added table comparing JEPA-WMs with baselines with std translating per-seed variability only, no variability across epochs - Reordered figures in main body of the paper V3: added data scaling experiments, theoretical appendix section on autoregressive rollout, acceptance at TMLR V4: Added funding acknowledgements for Jean Ponce",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2607.16204v2",
+  "title": "Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL",
+  "published": "2026-05-07",
+  "authors": [
+   "Darshan Deshpande"
+  ],
+  "abstract": "Recent growth in reinforcement learning (RL) has surfaced a need for diverse, specialized training environments. Hand-curated environments with fixed task and reward difficulties become ineffective signals as model performance improves, and sparse rewards over long horizons induce mode collapse on specific workflows or tool structures. World models that simulate environment states have matched pure rollout performance, making them promising for scaling diversity on-demand. However, autoregressive (AR) world models suffer from a left-to-right bias preventing conditioning on globally interdependent state anchors such as tool schemas, prior turns, and expected outcomes. We (i) formalize text-based world modeling as a steerable transition-dynamics problem decomposed into initial state, task context, tool schemas, domain rules, and steering directives, and (ii) curate 239,403 grounded state-action trajectories spanning nine open-source environments and twelve frontier model families. We compare AR LMs and masked diffusion language models (MDLMs), showing MDLMs, via bidirectional anchor-aware denoising, achieve better coherence, groundedness, and empirically validated rollout diversity than LLMs over 4x their parameter size, at comparable inference latency. We introduce a plug-and-play GRPO training framework with deterministic state checks, and perform zero-shot transfer ablations on three OOD environments (ScienceWorld, ALFWorld, AppWorld) across three 1.2B-7B agent backbones (LFM2.5, Qwen3, Mistral), achieving up to 47% absolute gains over baselines without environment-specific fine-tuning. We further conduct behavioral analysis of failure modes under adversarial scenarios and human evaluation on realism, outcome correctness, and training utility. We open-source our work to encourage research in this direction.",
+  "comment": "Accepted to NeurIPS 2026 Dataset: https://huggingface.co/PatronusAI/world_model_corpus Training code: https://github.com/patronus-ai/mdlm_world_modeling",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2608.16287v3",
+  "title": "Reperesentation Geometry Matters for Planning with JEPA World Models",
+  "published": "2026-08-17",
+  "authors": [
+   "Jiaming Hu",
+   "Yan Zheng",
+   "Shi Bo",
+   "Tian Wang",
+   "Florian Dubost",
+   "Alejandro Mottini",
+   "Junze Liu",
+   "Arvind Srinivasan",
+   "Kai Zhong",
+   "Kun Qian",
+   "Sharon Gao",
+   "Qingjun Cui"
+  ],
+  "abstract": "Joint-embedding predictive world models support planning through latent predictions, but unconstrained joint training can collapse distinct observations to identical embeddings. Two prominent strategies for avoiding collapse are to inherit pretrained features, as in DINO-WM, or to learn representations end-to-end with anti-collapse regularization, as in LeWorldModel (LeWM). Yet avoiding collapse does not ensure that latent distances distinguish outcomes in ways that matter for the task. In object manipulation, for example, success depends on the object's position and orientation relative to the goal. Such task-relevant state information can remain accurately decodable while barely influencing latent distance. The resulting planning cost may fail to reflect how close a predicted outcome is to the task goal. In this paper, we propose SCALE (State-CAlibrated Latent Embeddings), a method that correlates sampled pairwise latent distances with distances in task-relevant state space. Added to LeWM's existing objective, SCALE preserves its architecture, requires privileged state only during training, and adds no planning-time computation. We show that SCALE improves planning success over LeWM across manipulation and navigation tasks with multiple solvers and provide a comprehensive analysis of how SCALE reshapes representation geometry to support planning.",
+  "comment": "19 pages, 3 figures",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2410.06940v4",
+  "title": "Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think",
+  "published": "2024-10-09",
+  "authors": [
+   "Sihyun Yu",
+   "Sangkyung Kwak",
+   "Huiwon Jang",
+   "Jongheon Jeong",
+   "Jonathan Huang",
+   "Jinwoo Shin",
+   "Saining Xie"
+  ],
+  "abstract": "Recent studies have shown that the denoising process in (generative) diffusion models can induce meaningful (discriminative) representations inside the model, though the quality of these representations still lags behind those learned through recent self-supervised learning methods. We argue that one main bottleneck in training large-scale diffusion models for generation lies in effectively learning these representations. Moreover, training can be made easier by incorporating high-quality external visual representations, rather than relying solely on the diffusion models to learn them independently. We study this by introducing a straightforward regularization called REPresentation Alignment (REPA), which aligns the projections of noisy input hidden states in denoising networks with clean image representations obtained from external, pretrained visual encoders. The results are striking: our simple strategy yields significant improvements in both training efficiency and generation quality when applied to popular diffusion and flow-based transformers, such as DiTs and SiTs. For instance, our method can speed up SiT training by over 17.5$\\times$, matching the performance (without classifier-free guidance) of a SiT-XL model trained for 7M steps in less than 400K steps. In terms of final generation quality, our approach achieves state-of-the-art results of FID=1.42 using classifier-free guidance with the guidance interval.",
+  "comment": "ICLR 2025 (Oral). Project page: https://sihyun.me/REPA",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2509.21565v1",
+  "title": "No Alignment Needed for Generation: Learning Linearly Separable Representations in Diffusion Models",
+  "published": "2025-09-25",
+  "authors": [
+   "Junno Yun",
+   "Ya\u015far Utku Al\u00e7alar",
+   "Mehmet Ak\u00e7akaya"
+  ],
+  "abstract": "Efficient training strategies for large-scale diffusion models have recently emphasized the importance of improving discriminative feature representations in these models. A central line of work in this direction is representation alignment with features obtained from powerful external encoders, which improves the representation quality as assessed through linear probing. Alignment-based approaches show promise but depend on large pretrained encoders, which are computationally expensive to obtain. In this work, we propose an alternative regularization for training, based on promoting the Linear SEParability (LSEP) of intermediate layer representations. LSEP eliminates the need for an auxiliary encoder and representation alignment, while incorporating linear probing directly into the network's learning dynamics rather than treating it as a simple post-hoc evaluation tool. Our results demonstrate substantial improvements in both training efficiency and generation quality on flow-based transformer architectures such as SiTs, achieving an FID of 1.46 on $256 \\times 256$ ImageNet dataset.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2604.19683v2",
+  "title": "Mask World Model: Predicting What Matters for Robust Robot Policy Learning",
+  "published": "2026-04-21",
+  "authors": [
+   "Yunfan Lou",
+   "Xiaowei Chi",
+   "Xiaojie Zhang",
+   "Zezhong Qian",
+   "Chengxuan Li",
+   "Rongyu Zhang",
+   "Yaoxu Lyu",
+   "Guoyu Song",
+   "Chuyao Fu",
+   "Haoxuan Xu",
+   "Pengwei Wang",
+   "Shanghang Zhang"
+  ],
+  "abstract": "World models derived from large-scale video generative pre-training have emerged as a promising paradigm for generalist robot policy learning. However, standard approaches often focus on high-fidelity RGB video prediction, this can result in overfitting to irrelevant factors, such as dynamic backgrounds and illumination changes. These distractions reduce the model's ability to generalize, ultimately leading to unreliable and fragile control policies. To address this, we introduce the Mask World Model (MWM), which leverages video diffusion architectures to predict the evolution of semantic masks instead of pixels. This shift imposes a geometric information bottleneck, forcing the model to capture essential physical dynamics and contact relations while filtering out visual noise. We seamlessly integrate this mask dynamics backbone with a diffusion-based policy head to enable robust end-to-end control. Extensive evaluations demonstrate the superiority of MWM on the LIBERO and RLBench simulation benchmarks, significantly outperforming the state-of-the-art RGB-based world models. Furthermore, real-world experiments and robustness evaluation (via random token pruning) reveal that MWM exhibits superior generalization capabilities and robust resilience to texture information loss.",
+  "comment": "16 pages,5 figures",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2610.23984v1",
+  "title": "Pretrained Features as Teachers, Not States: Compact Latent World Models for Visual Planning",
+  "published": "2026-10-14",
+  "authors": [
+   "Yanbo Wang",
+   "Nan Lin",
+   "Wendelin B\u00f6hmer",
+   "Javier Alonso-Mora"
+  ],
+  "abstract": "A key design choice in visual world models is what information the latent state is encouraged to preserve. Models that learn a latent space with only a latent-prediction objective adapt to environment dynamics, but the predictive objective alone admits collapsed solutions and provides no explicit constraint on the visual information retained by the latent. Models built directly on pretrained visual features inherit a strong visual prior, but tie prediction and planning to a frozen state space. We propose Anchor-WM, which instead uses pretrained visual features as a teacher for learning a compact latent state rather than as the world-model state itself. Anchor-WM learns this compact latent with action-conditioned dynamics, while distilling the dense DINO representations through a training-only distillation head. This encourages the compact latent to retain visual information captured by the pretrained representation while discouraging representational collapse. At inference, the DINO encoder and distillation head are discarded, allowing prediction and planning to operate entirely in the learned latent space. Anchor-WM achieves the best average success rate across the four evaluated environments while enabling substantially faster planning than world models operating directly on DINO patch features. These results show that pretrained visual features can effectively guide world-model learning without defining the state space used for prediction and planning.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2610.27851v2",
+  "title": "LaLa-World: Scaling Latent World Models with Natural Language Actions",
+  "published": "2026-10-20",
+  "authors": [
+   "Junha Song",
+   "Geonmo Gu",
+   "Jeongeun Park",
+   "Heejeong Nam",
+   "Lucas Maes",
+   "Byeongho Heo",
+   "Dongyoon Han",
+   "Sangdoo Yun"
+  ],
+  "abstract": "This paper shows that JEPA-style latent world models (LWMs) can learn across diverse domains and data sources by adopting the language-conditioned interface of video generation models. We establish this approach as an effective and efficient basis for planning with imagination and downstream policy fine-tuning. To this end, we introduce LaLa-World, a Language-conditioned Latent World model that learns from simulation and robot trajectories together with broader image and video data. Two designs make this work. First, we describe both numerical actions and visual changes in language, enabling joint training of a single future predictor across heterogeneous datasets. Second, we build the predictor on a language model, allowing it to interpret language conditions while predicting future latent states. The resulting predictor achieves higher average MPC planning performance than existing LWMs trained separately for each domain or task. Adding image and video data further improves average planning performance and robustness to action phrasing. In a matched comparison with an RAEv2-based video generation model baseline, LaLa-World reaches comparable planning performance with $6\\times$ less training cost and $13.9\\times$ faster planning. Beyond planning, the pretrained LaLa-World serves as an initialization for LaLa-Policy, which jointly predicts actions and future visual representations. LaLa-Policy performs competitively with Cosmos Policy on LIBERO and RoboCasa, with up to $5.5\\times$ faster inference.",
+  "comment": "Project page: https://june-page.github.io/lala-world/ Code: https://github.com/junha1125/LaLa-World",
+  "journal_ref": "",
+  "doi": ""
+ },
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "arxiv_id": "2611.05847v1",
+  "title": "Time-to-Goal: Learned Temporal Metrics for Long-Horizon Planning with JEPA World Models",
+  "published": "2026-11-04",
+  "authors": [
+   "Ruilong Yu",
+   "Fei Ye"
+  ],
+  "abstract": "Joint-Embedding Predictive Architectures (JEPAs) support planning by comparing predicted latent states with an encoded goal. For this comparison to guide temporal progress, states closer in time to the goal should receive lower costs. However, training representations for prediction and distribution regularization does not directly enforce this ordering. We examine this mismatch in flat LeWorldModel (LeWM) by analyzing how its Euclidean goal cost changes with temporal separation. Our analysis identifies conditions under which states at different long offsets receive similar average costs, weakening their temporal distinction. To learn the missing ordering explicitly, we introduce Time-to-Goal (T2G), a lightweight metric trained on latent triples from offline trajectories. A margin ranking loss encourages smaller distances for temporally nearer states, requiring no rewards or policy labels. The learned metric then replaces the Euclidean planning cost while the JEPA encoder and predictor remain frozen. Diagnostics on AntMaze and FourRoom show that T2G preserves stronger temporal contrast and improves near--far ranking at long offsets. Across four navigation and manipulation benchmarks, T2G improves the average planning success rate from 32.7\\% (flat LeWM) to 63.0\\% and approaches or even surpasses the performance of the hierarchical H-JEPA baselines. These results show that learning temporal ordering for the goal cost can substantially improve latent planning even with a flat world model.",
+  "comment": "10 pages, 6 figures",
+  "journal_ref": "",
+  "doi": ""
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22token-based%20world%20model%22%20OR%20all%3A%22token-based%20world%20models%22&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"token-based world model\" OR all:\"token-based world models\"",
+   "arxiv_id": "2402.05643v5",
+   "title": "Improving Token-Based World Models with Parallel Observation Prediction",
+   "published": "2024-02-08",
+   "authors": [
+    "Lior Cohen",
+    "Kaixin Wang",
+    "Bingyi Kang",
+    "Shie Mannor"
+   ],
+   "abstract": "Motivated by the success of Transformers when applied to sequences of discrete symbols, token-based world models (TBWMs) were recently proposed as sample-efficient methods. In TBWMs, the world model consumes agent experience as a language-like sequence of tokens, where each observation constitutes a sub-sequence. However, during imagination, the sequential token-by-token generation of next observations results in a severe bottleneck, leading to long training times, poor GPU utilization, and limited representations. To resolve this bottleneck, we devise a novel Parallel Observation Prediction (POP) mechanism. POP augments a Retentive Network (RetNet) with a novel forward mode tailored to our reinforcement learning setting. We incorporate POP in a novel TBWM agent named REM (Retentive Environment Model), showcasing a 15.4x faster imagination compared to prior TBWMs. REM attains superhuman performance on 12 out of 26 games of the Atari 100K benchmark, while training in less than 12 hours. Our code is available at \\url{https://github.com/leor-c/REM}.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"token-based world model\" OR all:\"token-based world models\"",
+   "arxiv_id": "2610.10274v1",
+   "title": "Sparse Planning in Visual World Models via Cost Gradients",
+   "published": "2026-10-07",
+   "authors": [
+    "Yingchen Xu",
+    "Edward Grefenstette"
+   ],
+   "abstract": "Token-based world models enable fine-grained latent planning, but repeatedly processing large spatial token grids makes action search expensive. We introduce COSTGRAD, a training-free, goal-conditioned selector that ranks spatial tokens by the gradient norm of the planning cost with respect to each input token. By deriving importance from the downstream control objective, COSTGRAD targets tokens that matter for planning rather than merely for prediction. On AdaLN-conditioned predictors at $50\\%$ sparsity, COSTGRAD matches or exceeds full-token planning on three of four continuous-control benchmarks, while giving a measured $2.6\\times$ wall-clock speedup per environment planning step. Combining token sparsity with reduced CEM search increases this to a $\\sim 5\\times$ total speedup while still exceeding the full-token baseline. We also identify an architecture-dependent failure mode: in a matched AdaLN-vs-concat comparison, concat maintains comparable full-token performance but pure COSTGRAD loses its advantage over random selection. This difference tracks action-pathway drift: gradient-selected removal produces less drift than random removal on AdaLN, but more on concat. These results highlight selector-architecture compatibility as a design axis for sparse world-model planning. Project page and demos: https://ycxuyingchen.github.io/costgrad/",
+   "comment": "Accepted at NeurIPS 2026. 20 pages, 6 figures, 8 tables. Project page and demos: https://ycxuyingchen.github.io/costgrad/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T1_token_wm",
+   "query": "all:\"token-based world model\" OR all:\"token-based world models\"",
+   "arxiv_id": "2606.01935v2",
+   "title": "Unified Driving Tokens: Representation- and Geometry-Guided Discrete Tokenizer for Driving World Models and Planning",
+   "published": "2026-06-01",
+   "authors": [
+    "Ziyang Yao",
+    "Zeyu Zhu",
+    "YunCheng Jiang",
+    "Zibin Guo",
+    "Huijing Zhao"
+   ],
+   "abstract": "Discrete visual tokens should provide a compact representation for both token-based world modeling and planning in autonomous driving. However, most tokenizers are inherited from image generation and are optimized mainly for pixel reconstruction, which may leave a gap between what is easy to generate and what is useful to decode for driving decisions. We present a representation-guided and geometry-enhanced tokenizer that learns discrete tokens under joint supervision. The tokenizer aligns its discrete bottleneck with a frozen DINO feature space through feature decoding, while preserving appearance via RGB reconstruction with perceptual and adversarial losses. To inject geometric state-related cues, we add adjacent-frame depth and relative-pose supervision during training and stabilize joint objectives with multi-codebook quantization. We evaluate the same learned tokens with a lightweight planning readout and a GPT-style next-token world model. Experiments on NAVSIM show improved reconstruction fidelity and representation consistency, competitive planning performance under a fixed decoder, and better generative quality under matched settings.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

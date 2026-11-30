@@ -1,0 +1,340 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22discrete%20diffusion%22%20AND%20all%3Aplanning%20AND%20all%3A%22language%20model%22%20AND%20all%3Atokens&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2410.06264v2",
+   "title": "Think While You Generate: Discrete Diffusion with Planned Denoising",
+   "published": "2024-10-08",
+   "authors": [
+    "Sulin Liu",
+    "Juno Nam",
+    "Andrew Campbell",
+    "Hannes St\u00e4rk",
+    "Yilun Xu",
+    "Tommi Jaakkola",
+    "Rafael G\u00f3mez-Bombarelli"
+   ],
+   "abstract": "Discrete diffusion has achieved state-of-the-art performance, outperforming or approaching autoregressive models on standard benchmarks. In this work, we introduce Discrete Diffusion with Planned Denoising (DDPD), a novel framework that separates the generation process into two models: a planner and a denoiser. At inference time, the planner selects which positions to denoise next by identifying the most corrupted positions in need of denoising, including both initially corrupted and those requiring additional refinement. This plan-and-denoise approach enables more efficient reconstruction during generation by iteratively identifying and denoising corruptions in the optimal order. DDPD outperforms traditional denoiser-only mask diffusion methods, achieving superior results on language modeling benchmarks such as text8, OpenWebText, and token-based image generation on ImageNet $256 \\times 256$. Notably, in language modeling, DDPD significantly reduces the performance gap between diffusion-based and autoregressive methods in terms of generative perplexity. Code is available at https://github.com/liusulin/DDPD.",
+   "comment": "ICLR 2025",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2610.28543v1",
+   "title": "Binary Discrete Diffusion: Candidate-Set Diffusion for Logic and Planning Tasks",
+   "published": "2026-10-20",
+   "authors": [
+    "Rodrigo Casado Noguerales",
+    "Dimitri von R\u00fctte",
+    "Bernhard Sch\u00f6lkopf",
+    "Thomas Hofmann",
+    "Aran Raoufi"
+   ],
+   "abstract": "Discrete diffusion models iteratively denoise a noisy sequence of categorical data such as text, enabling any-order generation with self-correction and in-filling capabilities. This makes them promising candidates for reasoning, planning, and constrained-generation tasks like coding and math. Yet masked and uniform diffusion erase a token's identity in a single corruption event, so their noisy states cannot explicitly represent partially resolved uncertainty in which several alternatives remain plausible. We close this gap with Binary Discrete Diffusion, a family of continuous-time discrete-diffusion processes whose noisy state is a set of candidate tokens per position, represented as a binary membership vector. Binary diffusion changes candidate sets through additions and removals, allowing information to be lost and recovered gradually while the diffusion state itself represents partial uncertainty. On Sudoku-Extreme, Boxoban, and graph coloring, the symmetric formulation of binary diffusion consistently outperforms strong, well-tuned masked and uniform baselines under matched architectures and controlled training, sampling, and tuning budgets, with its largest gains on the hardest instances, while remaining competitive on language modeling (Text8, TinyStories, OpenWebText). These results support candidate sets as an effective intermediate representation for iterative reasoning and show that the corruption kernel can materially change the computation learned by the reverse model.",
+   "comment": "42 pages, 7 figures, 12 tables",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2602.03769v1",
+   "title": "Reasoning with Latent Tokens in Diffusion Language Models",
+   "published": "2026-02-03",
+   "authors": [
+    "Andre He",
+    "Sean Welleck",
+    "Daniel Fried"
+   ],
+   "abstract": "Discrete diffusion models have recently become competitive with autoregressive models for language modeling, even outperforming them on reasoning tasks requiring planning and global coherence, but they require more computation at inference time. We trace this trade-off to a key mechanism: diffusion models are trained to jointly predict a distribution over all unknown tokens, including those that will not actually be decoded in the current step. Ablating this joint prediction yields faster inference but degrades performance, revealing that accurate prediction at the decoded position relies on joint reasoning about the distribution of undecoded tokens. We interpret these as latent tokens and introduce a method for modulating their number, demonstrating empirically that this enables a smooth tradeoff between inference speed and sample quality. Furthermore, we demonstrate that latent tokens can be introduced into autoregressive models through an auxiliary multi-token prediction objective, yielding substantial improvements on the same reasoning tasks where they have traditionally struggled. Our results suggest that latent tokens, while arising naturally in diffusion, represent a general mechanism for improving performance on tasks requiring global coherence or lookahead.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2508.15487v1",
+   "title": "Dream 7B: Diffusion Large Language Models",
+   "published": "2025-08-21",
+   "authors": [
+    "Jiacheng Ye",
+    "Zhihui Xie",
+    "Lin Zheng",
+    "Jiahui Gao",
+    "Zirui Wu",
+    "Xin Jiang",
+    "Zhenguo Li",
+    "Lingpeng Kong"
+   ],
+   "abstract": "We introduce Dream 7B, the most powerful open diffusion large language model to date. Unlike autoregressive (AR) models that generate tokens sequentially, Dream 7B employs discrete diffusion modeling to refine sequences in parallel through iterative denoising. Our model consistently outperforms existing diffusion language models on general, mathematical, and coding tasks. Dream 7B demonstrates superior planning abilities and inference flexibility, including arbitrary-order generation, infilling capabilities, and tunable quality-speed trade-offs. These results are achieved through simple yet effective training techniques, including AR-based LLM initialization and context-adaptive token-level noise rescheduling. We release both Dream-Base and Dream-Instruct to facilitate further research in diffusion-based language modeling.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2510.15244v2",
+   "title": "Planner and Executor: Collaboration between Discrete Diffusion And Autoregressive Models in Reasoning",
+   "published": "2025-10-17",
+   "authors": [
+    "Lina Berrayana",
+    "Ahmed Heakl",
+    "Muhammad Abdullah Sohail",
+    "Thomas Hofmann",
+    "Salman Khan",
+    "Wei Chen"
+   ],
+   "abstract": "Current autoregressive language models (ARMs) achieve high accuracy but require long token sequences, making them costly. Discrete diffusion language models (DDLMs) enable parallel and flexible generation within a fixed number of steps and have recently emerged for their strong performance in complex reasoning and long-term planning tasks. We present a study exploring hybrid architectures that couple DDLMs with ARMs to assess whether their collaboration can yield complementary benefits. We first examine collaboration in text space, where one model plans the reasoning process and another executes the final answer based on that plan. We then extend this setup to latent-space communication, introducing a learned projector that maps DDLM latents into the ARM's embedding space, potentially bypassing some of the text-generation limitations of diffusion models. We find that shifting DDLM --> ARM communication from text space to latent space yields significant accuracy gains, for example increasing from 27.0% to 54.0% on DART-5 and from 0.0% to 14.0% on AIME24. We also find that combining a DDLM planner with an ARM executor can provide substantial computational savings with little to no impact on accuracy. For example, the latent-space pipeline, using 64 tokens for planning and roughly 5 for execution, surpasses Qwen3.1-7B on DART-5 and AIME, despite Qwen using 44 times more tokens. Overall, our study offers new insights into reasoning with DDLMs and highlights their potential in hybrid architectures.",
+   "comment": "Under Submission",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2502.19805v1",
+   "title": "Implicit Search via Discrete Diffusion: A Study on Chess",
+   "published": "2025-02-27",
+   "authors": [
+    "Jiacheng Ye",
+    "Zhenyu Wu",
+    "Jiahui Gao",
+    "Zhiyong Wu",
+    "Xin Jiang",
+    "Zhenguo Li",
+    "Lingpeng Kong"
+   ],
+   "abstract": "In the post-AlphaGo era, there has been a renewed interest in search techniques such as Monte Carlo Tree Search (MCTS), particularly in their application to Large Language Models (LLMs). This renewed attention is driven by the recognition that current next-token prediction models often lack the ability for long-term planning. Is it possible to instill search-like abilities within the models to enhance their planning abilities without relying on explicit search? We propose DiffuSearch , a model that does \\textit{implicit search} by looking into the future world via discrete diffusion modeling. We instantiate DiffuSearch on a classical board game, Chess, where explicit search is known to be essential. Through extensive controlled experiments, we show DiffuSearch outperforms both the searchless and explicit search-enhanced policies. Specifically, DiffuSearch outperforms the one-step policy by 19.2% and the MCTS-enhanced policy by 14% on action accuracy. Furthermore, DiffuSearch demonstrates a notable 30% enhancement in puzzle-solving abilities compared to explicit search-based policies, along with a significant 540 Elo increase in game-playing strength assessment. These results indicate that implicit search via discrete diffusion is a viable alternative to explicit search over a one-step policy. All codes are publicly available at \\href{https://github.com/HKUNLP/DiffuSearch}{https://github.com/HKUNLP/DiffuSearch}.",
+   "comment": "ICLR 2025",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2603.09184v1",
+   "title": "Latent-DARM: Bridging Discrete Diffusion And Autoregressive Models For Reasoning",
+   "published": "2026-03-10",
+   "authors": [
+    "Lina Berrayana",
+    "Ahmed Heakl",
+    "Abdullah Sohail",
+    "Thomas Hofmann",
+    "Salman Khan",
+    "Wei Chen"
+   ],
+   "abstract": "Most multi-agent systems rely exclusively on autoregressive language models (ARMs) that are based on sequential generation. Although effective for fluent text, ARMs limit global reasoning and plan revision. On the other hand, Discrete Diffusion Language Models (DDLMs) enable non-sequential, globally revisable generation and have shown strong planning capabilities, but their limited text fluency hinders direct collaboration with ARMs. We introduce Latent-DARM, a latent-space communication framework bridging DDLM (planners) and ARM (executors), maximizing collaborative benefits. Across mathematical, scientific, and commonsense reasoning benchmarks, Latent-DARM outperforms text-based interfaces on average, improving accuracy from 27.0% to 36.0% on DART-5 and from 0.0% to 14.0% on AIME2024. Latent-DARM approaches the results of state-of-the-art reasoning models while using less than 2.2% of its token budget. This work advances multi-agent collaboration among agents with heterogeneous models.",
+   "comment": "Published at LIT Workshop at ICLR 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2610.02193v1",
+   "title": "Hierarchical Continuous Diffusion Language Models",
+   "published": "2026-10-01",
+   "authors": [
+    "Hui Ren",
+    "Zihan Li",
+    "Chang Liu",
+    "Huidong Liu",
+    "Alexander Schwing"
+   ],
+   "abstract": "Discrete diffusion language models offer a compelling alternative to autoregressive generation for tasks demanding bidirectional reasoning and global constraint satisfaction. Yet they share a structural bottleneck: when decoding in parallel, each token is sampled independently from its marginal, severing the statistical dependencies among the tokens decoded together. Continuous diffusion language models avoid this by denoising a shared continuous state, but their denoiser sees only that state, so nothing ties it to a valid token configuration until it is finally decoded. To address this, we propose Hierarchical Continuous Diffusion Language Models (HC-DLM), which couple discrete token generation with a continuous latent trajectory in a single, principled denoising process, whose training objective is derived from a variational bound on the token likelihood. In contrast to recent methods that attach continuous context to a self-contained discrete chain, HC-DLM makes the latent the only persistent generative state: tokens are read out from it at every step and feed back as a scaffold for the next latent update. On structured reasoning (Sudoku), mathematical planning (Countdown) and language modeling (LM1B), HC-DLM improves over discrete and continuous diffusion baselines at matched model size, in puzzle accuracy on Sudoku and Countdown and in generative perplexity on LM1B. Project page: https://hc-dlm.github.io/.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2510.18087v2",
+   "title": "Planned Diffusion",
+   "published": "2025-10-20",
+   "authors": [
+    "Daniel Israel",
+    "Tian Jin",
+    "Ellie Cheng",
+    "Guy Van den Broeck",
+    "Aditya Grover",
+    "Suvinay Subramanian",
+    "Michael Carbin"
+   ],
+   "abstract": "Most large language models are autoregressive: they generate tokens one at a time. Discrete diffusion language models can generate multiple tokens in parallel, but sampling from them requires a denoising order: a strategy for deciding which tokens to decode at each step. Determining a good denoising order is difficult, and existing approaches use heuristics that create a steep trade-off between quality and latency. We propose planned diffusion, a system that trains the model to determine its own denoising order. Planned diffusion uses a single model that transitions between autoregressive and diffusion-based generation: first, the model autoregressively generates a plan that partitions the response into semantically independent chunks; second, the model denoises all chunks in parallel. The autoregressive plan enables the model to define the denoising order itself. On AlpacaEval, planned diffusion achieves 1.27x to 1.81x speedup over autoregressive generation with only 0.87% to 5.4% drop in win rate, establishing a new Pareto frontier for parallel generation with discrete diffusion. Additionally, planned diffusion's instruction following quality continues to improve with more finetuning compute, while the autoregressive baseline plateaus. Our implementation provides simple runtime knobs that offer tunable control over the quality-latency trade-off.",
+   "comment": "10 pages, 7 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2509.20109v1",
+   "title": "Discrete Diffusion for Reflective Vision-Language-Action Models in Autonomous Driving",
+   "published": "2025-09-24",
+   "authors": [
+    "Pengxiang Li",
+    "Yinan Zheng",
+    "Yue Wang",
+    "Huimin Wang",
+    "Hang Zhao",
+    "Jingjing Liu",
+    "Xianyuan Zhan",
+    "Kun Zhan",
+    "Xianpeng Lang"
+   ],
+   "abstract": "End-to-End (E2E) solutions have emerged as a mainstream approach for autonomous driving systems, with Vision-Language-Action (VLA) models representing a new paradigm that leverages pre-trained multimodal knowledge from Vision-Language Models (VLMs) to interpret and interact with complex real-world environments. However, these methods remain constrained by the limitations of imitation learning, which struggles to inherently encode physical rules during training. Existing approaches often rely on complex rule-based post-refinement, employ reinforcement learning that remains largely limited to simulation, or utilize diffusion guidance that requires computationally expensive gradient calculations. To address these challenges, we introduce ReflectDrive, a novel learning-based framework that integrates a reflection mechanism for safe trajectory generation via discrete diffusion. We first discretize the two-dimensional driving space to construct an action codebook, enabling the use of pre-trained Diffusion Language Models for planning tasks through fine-tuning. Central to our approach is a safety-aware reflection mechanism that performs iterative self-correction without gradient computation. Our method begins with goal-conditioned trajectory generation to model multi-modal driving behaviors. Based on this, we apply local search methods to identify unsafe tokens and determine feasible solutions, which then serve as safe anchors for inpainting-based regeneration. Evaluated on the NAVSIM benchmark, ReflectDrive demonstrates significant advantages in safety-critical trajectory generation, offering a scalable and reliable solution for autonomous driving systems.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2508.13070v1",
+   "title": "Reinforced Context Order Recovery for Adaptive Reasoning and Planning",
+   "published": "2025-08-18",
+   "authors": [
+    "Long Ma",
+    "Fangwei Zhong",
+    "Yizhou Wang"
+   ],
+   "abstract": "Modern causal language models, followed by rapid developments in discrete diffusion models, can now produce a wide variety of interesting and useful content. However, these families of models are predominantly trained to output tokens with a fixed (left-to-right) or random order, which may deviate from the logical order in which tokens are generated originally. In this paper, we observe that current causal and diffusion models encounter difficulties in problems that require adaptive token generation orders to solve tractably, which we characterize with the $\\mathcal{V}$-information framework. Motivated by this, we propose Reinforced Context Order Recovery (ReCOR), a reinforcement-learning-based framework to extract adaptive, data-dependent token generation orders from text data without annotations. Self-supervised by token prediction statistics, ReCOR estimates the hardness of predicting every unfilled token and adaptively selects the next token during both training and inference. Experiments on challenging reasoning and planning datasets demonstrate the superior performance of ReCOR compared with baselines, sometimes outperforming oracle models supervised with the ground-truth order.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2610.09416v1",
+   "title": "Efficient Reasoning with Flow Language Models",
+   "published": "2026-10-07",
+   "authors": [
+    "Hanru Bai",
+    "Faissal Izermine",
+    "Oscar Davis",
+    "T. Konstantin Rusch"
+   ],
+   "abstract": "Flow Language Models (FLMs) have emerged as a continuous-state alternative to discrete diffusion language models, yet the role of their continuous representations in reasoning remains unclear. We investigate this question by comparing the reasoning efficiency of FLMs and discrete diffusion models, measured by solution accuracy under matched denoising steps. Unlike discrete diffusion, which passes categorical states between denoising steps, FLMs evolve a continuous sequence representation throughout denoising and decodes it into discrete tokens only at the end. Our theoretical analysis shows, from a superposition perspective, how information retained in these continuous states can benefit reasoning. Intermediate-state interventions provide further empirical support for this theoretical account, showing that removing information about alternative candidates reduces subsequent solution recovery. Together, these findings show that FLMs allow evidence for multiple candidates to persist and inform subsequent reasoning before a discrete answer is produced. Furthermore, our experiments on maze planning and Sudoku tasks show that FLMs achieve greater reasoning efficiency in the few-step regime: FLMs achieves higher sequence accuracy than discrete diffusion baselines at matched model sizes and small denoising steps. On maze planning tasks, FLMs can also achieve comparable accuracy with smaller models. For example, on Maze15, FLM reaches the 95\\% accuracy target at 64 denoising steps with 36.5\\% fewer parameters than MDLM. These findings point to continuous state spaces as a promising foundation for reasoning models that require fewer refinement steps.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2609.14850v1",
+   "title": "Self-Orchestrating Language Models: Leveraging Semantic Dependence for Efficient Inference",
+   "published": "2026-09-13",
+   "authors": [
+    "Tian Jin"
+   ],
+   "abstract": "Large language models (LLMs) demonstrate impressive capabilities, but their deployment presents significant efficiency challenges. Autoregressive decoding imposes substantial inference latency and under-utilizes hardware accelerators in low batch size regimes. Discrete diffusion models can generate in parallel but struggle to match autoregressive quality without many diffusion denoising steps. Long-context reasoning creates memory bottlenecks that strain even state-of-the-art accelerators. My thesis is that language models can direct their own inference execution strategy by annotating semantic dependence -- which tokens depend on which others -- in their generation. I call such models self-orchestrating language models. For each system, I design a runtime that acts on these annotations to parallelize autoregressive decoding, evict intermediate context, or derive denoising orders, achieving Pareto-optimal quality-efficiency trade-offs. I demonstrate this approach through three self-orchestrating systems. First, PASTA uses semantic dependence to parallelize autoregressive decoding, training the model to annotate which output chunks can generate independently. Second, TIP uses semantic dependence to evict intermediate reasoning steps from the KV cache, reducing memory consumption while preserving accuracy. Third, Planned Diffusion uses semantic dependence to derive a denoising order for discrete diffusion, autoregressively generating a plan that specifies which chunks to denoise in parallel.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2609.15177v1",
+   "title": "Temporal Self-Distillation: Faster Inference in Discrete Diffusion Language Models",
+   "published": "2026-09-14",
+   "authors": [
+    "Shijian Xu",
+    "Andrea Miele",
+    "Metod Jazbec",
+    "Volker Roth",
+    "Eric Nalisnick",
+    "Ilija Bogunovic"
+   ],
+   "abstract": "Diffusion language models (dLLMs) promise fast inference by generating multiple tokens in parallel, but suffer severe performance degradation when parallel decoding is pushed too aggressively. We introduce Temporal Self-Distillation (TSD), a simple on-policy method that trains dLLMs for fast inference by distilling predictions across time. Specifically, TSD distills the model's denoising distribution at earlier timesteps toward its distribution at the final timestep at which a token is committed. This encourages earlier predictions to better anticipate the model's eventual output, enabling much more aggressive parallel decoding. Because its teacher signal comes from the model itself, TSD requires no offline teacher generation and applies seamlessly to both base and post-trained policies. Across seven benchmarks in mathematics, planning, and code, TSD substantially shifts the speed--quality frontier toward the low-compute regime. TSD thus provides a simple, single-stage approach to accelerating dLLMs, achieving speedups competitive with offline distillation while avoiding a complex two-stage pipeline.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2512.04459v1",
+   "title": "dVLM-AD: Enhance Diffusion Vision-Language-Model for Driving via Controllable Reasoning",
+   "published": "2025-12-04",
+   "authors": [
+    "Yingzi Ma",
+    "Yulong Cao",
+    "Wenhao Ding",
+    "Shuibai Zhang",
+    "Yan Wang",
+    "Boris Ivanovic",
+    "Ming Jiang",
+    "Marco Pavone",
+    "Chaowei Xiao"
+   ],
+   "abstract": "The autonomous driving community is increasingly focused on addressing the challenges posed by out-of-distribution (OOD) driving scenarios. A dominant research trend seeks to enhance end-to-end (E2E) driving systems by integrating vision-language models (VLMs), leveraging their rich world knowledge and reasoning abilities to improve generalization across diverse environments. However, most existing VLMs or vision-language agents (VLAs) are built upon autoregressive (AR) models. In this paper, we observe that existing AR-based VLMs -- limited by causal attention and sequential token generation -- often fail to maintain consistency and controllability between high-level reasoning and low-level planning. In contrast, recent discrete diffusion VLMs equipped with bidirectional attention exhibit superior controllability and reliability through iterative denoising. Building on these observations, we introduce dVLM-AD, a diffusion-based vision-language model that unifies perception, structured reasoning, and low-level planning for end-to-end driving. Evaluated on nuScenes and WOD-E2E, dVLM-AD yields more consistent reasoning-action pairs and achieves planning performance comparable to existing driving VLM/VLA systems despite a modest backbone, outperforming AR-based baselines with a 9 percent improvement in behavior-trajectory consistency and a 6 percent increase in RFS on long-tail WOD-E2E scenarios. These results suggest a controllable and reliable pathway for scalable end-to-end driving.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2602.17688v1",
+   "title": "AnCoder: Anchored Code Generation via Discrete Diffusion Models",
+   "published": "2026-02-05",
+   "authors": [
+    "Anton Xue",
+    "Litu Rout",
+    "Constantine Caramanis",
+    "Sanjay Shakkottai"
+   ],
+   "abstract": "Diffusion language models offer a compelling alternative to autoregressive code generation, enabling global planning and iterative refinement of complex program logic. However, existing approaches fail to respect the rigid structure of programming languages and, as a result, often produce broken programs that fail to execute. To address this, we introduce AnchorTree, a framework that explicitly anchors the diffusion process using structured, hierarchical priors native to code. Specifically, AnchorTree uses the abstract syntax tree to prioritize resolving syntactically and semantically salient tokens, such as keywords (e.g., if, while) and identifiers (e.g., variable names), thereby establishing a structural scaffold that guides the remaining generation. We validate this framework via AnCoder, a family of models showing that structurally anchored diffusion offers a parameter-efficient path to high-quality code generation.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2611.15238v1",
+   "title": "Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model",
+   "published": "2026-11-11",
+   "authors": [
+    "Shunming Liu",
+    "Pei Huang",
+    "Yajing Sun",
+    "Huaxiao Liu"
+   ],
+   "abstract": "Discrete diffusion generation is emerging as a competitive alternative to autoregressive generation by denoising the entire token sequence through iterative refinement. Its global planning and progressive correction capabilities are particularly well suited to autonomous driving. However, transferring this generation paradigm from general-purpose settings to driving introduces substantial domain gaps in both training and inference. To unlock its potential, we propose a multi-stage optimization pipeline for standard vision-language model architectures, without auxiliary action experts or specialized mixture-of-experts Transformer, spanning post-training and inference. During supervised fine-tuning, we optimize the representation of planning inputs to suppress hallucinations in task responses. During reinforcement learning, we introduce metric-guided diversity filtering to identify stronger learning starting points and improve policy exploration. At inference time, we propose Dynamic Autonomous Driving Decoding (DAD), which adaptively adjusts decoding modes according to scene complexity. Based on this pipeline, we develop Masked Diffusion Drive (MD-Drive), improving its performance by 29.7\\% over the unoptimized model. Experiments on the NAVSIM closed loop benchmark and the nuScenes and DriveCoT open loop datasets show that MD-Drive outperforms autoregressive VLM baselines with the same architecture, while achieving a more favorable balance between performance and computational cost than systems with different architectures through discrete diffusion training and inference.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T5_emergent_world_rep",
+   "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+   "arxiv_id": "2605.22967v4",
+   "title": "Learned Relay Representations for Forward-Thinking Discrete Diffusion Models",
+   "published": "2026-05-21",
+   "authors": [
+    "Benjamin Rozonoyer",
+    "Jacopo Minniti",
+    "Dhruvesh Patel",
+    "Neil Band",
+    "Avishek Joey Bose",
+    "Tim G. J. Rudner",
+    "Andrew McCallum"
+   ],
+   "abstract": "When Masked Diffusion Models (MDMs) generate sequences through iterative refinement, the rich internal computation over masked positions is discarded, forcing every subsequent refinement step to recompute the valuable internal information stored as model representations. To avoid a hard reset between denoising rounds, we propose Learned Relay Representations (Relay), a method that allows MDMs to be forward-thinking when denoising by explicitly learning how to propagate latent information for the benefit of future denoising steps. Relay introduces a differentiable per-token channel that passes information between forward passes and is trained via truncated backpropagation through time (BPTT). We show that this framework can be scaled to state-of-the-art Diffusion Language Models (DLMs), and is seamlessly compatible with techniques like block diffusion and KV caching. We first provide a thorough justification of the design choices in Relay on a challenging Sudoku-based planning task. We then scale Relay to Fast-dLLM v2, a state-of-the-art DLM, outperforming standard supervised finetuning on coding tasks while reducing inference latency by up to 32%. Our empirical results demonstrate that state-of-the-art DLMs can be explicitly trained to relay latent information forward across decoding steps, advancing the performance-latency Pareto frontier. We provide code for all our experiments.",
+   "comment": "18 pages, 3 figures. Equal contribution: Benjamin Rozonoyer, Jacopo Minniti, and Dhruvesh Patel. Code: https://github.com/jacopo-minniti/relay",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+[
+ {
+  "theme": "KNOWN",
+  "query": "id_list",
+  "n": 24,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T1_token_wm",
+  "query": "all:\"world model\" AND all:transformer AND all:discrete AND all:tokens AND all:imagination",
+  "n": 5,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T1_token_wm",
+  "query": "all:\"token-based world model\" OR all:\"token-based world models\"",
+  "n": 3,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T1_token_wm",
+  "query": "all:\"world model\" AND all:MaskGIT AND all:reinforcement",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T1_token_wm",
+  "query": "all:\"world model\" AND all:\"parallel\" AND all:\"observation prediction\" AND all:token",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T2_hidden_state_planning",
+  "query": "all:\"world model\" AND all:diffusion AND all:\"hidden states\" AND all:planning AND all:decoding",
+  "n": 2,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T2_hidden_state_planning",
+  "query": "all:\"world-action model\" AND all:hidden AND all:policy AND all:video",
+  "n": 4,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T2_hidden_state_planning",
+  "query": "all:\"world model\" AND all:diffusion AND all:masked AND all:\"future frames\" AND all:planning",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T2_hidden_state_planning",
+  "query": "all:\"video world model\" AND all:\"frozen\" AND all:encoder AND all:latent AND all:planning AND all:action",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T2_hidden_state_planning",
+  "query": "all:\"discrete diffusion\" AND all:\"world model\" AND all:driving",
+  "n": 2,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T2_hidden_state_planning",
+  "query": "all:\"diffusion world model\" AND all:policy AND all:\"without decoding\"",
+  "n": 0,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T3_jepa",
+  "query": "all:JEPA AND all:\"world model\" AND all:planning AND all:latent",
+  "n": 20,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T3_jepa",
+  "query": "all:\"latent world model\" AND all:\"generative world model\" AND all:planning AND all:comparison",
+  "n": 0,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T3_jepa",
+  "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+  "n": 20,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T3_jepa",
+  "query": "all:\"joint embedding predictive\" AND all:\"world model\" AND all:hierarchical",
+  "n": 6,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T3_jepa",
+  "query": "all:\"pre-trained\" AND all:\"visual features\" AND all:\"world model\" AND all:\"zero-shot planning\"",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T4_diffusion_representations",
+  "query": "all:diffusion AND all:\"representation learning\" AND all:\"linear probe\" AND all:\"hidden\"",
+  "n": 0,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T4_diffusion_representations",
+  "query": "all:diffusion AND all:\"linearly separable\" AND all:probe AND all:training AND all:representations",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T4_diffusion_representations",
+  "query": "all:diffusion AND all:\"representation alignment\" AND all:transformer AND all:generative",
+  "n": 20,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T4_diffusion_representations",
+  "query": "all:\"masked diffusion\" AND all:representation AND all:language AND all:hidden",
+  "n": 7,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T4_diffusion_representations",
+  "query": "all:diffusion AND all:\"representation dynamics\" AND all:features AND all:timestep",
+  "n": 2,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T4_diffusion_representations",
+  "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+  "n": 7,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T5_emergent_world_rep",
+  "query": "all:\"world model\" AND all:\"language model\" AND all:probe AND all:board AND all:linear",
+  "n": 2,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T5_emergent_world_rep",
+  "query": "all:\"emergent world representations\" OR all:\"linear latent world models\"",
+  "n": 5,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T5_emergent_world_rep",
+  "query": "all:\"masked diffusion\" AND all:\"world model\" AND all:text AND all:agent",
+  "n": 1,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T5_emergent_world_rep",
+  "query": "all:\"discrete diffusion\" AND all:planning AND all:\"language model\" AND all:tokens",
+  "n": 18,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T5_emergent_world_rep",
+  "query": "all:\"language models\" AND all:\"world models\" AND all:probing AND all:state",
+  "n": 20,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T6_mdlm_foundations",
+  "query": "all:\"masked diffusion\" AND all:\"language models\" AND all:masking AND all:simplified",
+  "n": 4,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T6_mdlm_foundations",
+  "query": "all:\"discrete diffusion\" AND all:\"ratio matching\" OR all:\"score entropy\"",
+  "n": 11,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T6_mdlm_foundations",
+  "query": "all:\"diffusion forcing\" OR all:\"masked diffusion\" AND all:autoregressive AND all:\"full-sequence\"",
+  "n": 20,
+  "date": "2026-11-30"
+ },
+ {
+  "theme": "T6_mdlm_foundations",
+  "query": "all:\"masked diffusion\" AND all:language AND all:survey",
+  "n": 3,
+  "date": "2026-11-30"
+ }
+]

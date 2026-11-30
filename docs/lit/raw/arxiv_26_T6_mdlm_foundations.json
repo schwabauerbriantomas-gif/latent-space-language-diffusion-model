@@ -1,0 +1,87 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22masked%20diffusion%22%20AND%20all%3A%22language%20models%22%20AND%20all%3Amasking%20AND%20all%3Asimplified&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:\"language models\" AND all:masking AND all:simplified",
+   "arxiv_id": "2406.07524v2",
+   "title": "Simple and Effective Masked Diffusion Language Models",
+   "published": "2024-06-11",
+   "authors": [
+    "Subham Sekhar Sahoo",
+    "Marianne Arriola",
+    "Yair Schiff",
+    "Aaron Gokaslan",
+    "Edgar Marroquin",
+    "Justin T Chiu",
+    "Alexander Rush",
+    "Volodymyr Kuleshov"
+   ],
+   "abstract": "While diffusion models excel at generating high-quality images, prior work reports a significant performance gap between diffusion and autoregressive (AR) methods in language modeling. In this work, we show that simple masked discrete diffusion is more performant than previously thought. We apply an effective training recipe that improves the performance of masked diffusion models and derive a simplified, Rao-Blackwellized objective that results in additional improvements. Our objective has a simple form -- it is a mixture of classical masked language modeling losses -- and can be used to train encoder-only language models that admit efficient samplers, including ones that can generate arbitrary lengths of text semi-autoregressively like a traditional language model. On language modeling benchmarks, a range of masked diffusion models trained with modern engineering practices achieves a new state-of-the-art among diffusion models, and approaches AR perplexity. We provide the code, along with a blog post and video tutorial on the project page: https://s-sahoo.com/mdlm",
+   "comment": "NeurIPS 2024. We provide the code at https://github.com/kuleshov-group/mdlm",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:\"language models\" AND all:masking AND all:simplified",
+   "arxiv_id": "2406.04329v4",
+   "title": "Simplified and Generalized Masked Diffusion for Discrete Data",
+   "published": "2024-06-06",
+   "authors": [
+    "Jiaxin Shi",
+    "Kehang Han",
+    "Zhe Wang",
+    "Arnaud Doucet",
+    "Michalis K. Titsias"
+   ],
+   "abstract": "Masked (or absorbing) diffusion is actively explored as an alternative to autoregressive models for generative modeling of discrete data. However, existing work in this area has been hindered by unnecessarily complex model formulations and unclear relationships between different perspectives, leading to suboptimal parameterization, training objectives, and ad hoc adjustments to counteract these issues. In this work, we aim to provide a simple and general framework that unlocks the full potential of masked diffusion models. We show that the continuous-time variational objective of masked diffusion models is a simple weighted integral of cross-entropy losses. Our framework also enables training generalized masked diffusion models with state-dependent masking schedules. When evaluated by perplexity, our models trained on OpenWebText surpass prior diffusion language models at GPT-2 scale and demonstrate superior performance on 4 out of 5 zero-shot language modeling tasks. Furthermore, our models vastly outperform previous discrete diffusion models on pixel-level image modeling, achieving 2.75 (CIFAR-10) and 3.40 (ImageNet 64x64) bits per dimension that are better than autoregressive models of similar sizes. Our code is available at https://github.com/google-deepmind/md4.",
+   "comment": "NeurIPS 2024. Code is available at: https://github.com/google-deepmind/md4",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:\"language models\" AND all:masking AND all:simplified",
+   "arxiv_id": "2409.02908v6",
+   "title": "Masked Diffusion Models are Secretly Time-Agnostic Masked Models and Exploit Inaccurate Categorical Sampling",
+   "published": "2024-09-04",
+   "authors": [
+    "Kaiwen Zheng",
+    "Yongxin Chen",
+    "Hanzi Mao",
+    "Ming-Yu Liu",
+    "Jun Zhu",
+    "Qinsheng Zhang"
+   ],
+   "abstract": "Masked diffusion models (MDMs) have emerged as a popular research topic for generative modeling of discrete data, thanks to their superior performance over other discrete diffusion models, and are rivaling the auto-regressive models (ARMs) for language modeling tasks. The recent effort in simplifying the masked diffusion framework further leads to alignment with continuous-space diffusion models and more principled training and sampling recipes. In this paper, however, we reveal that both training and sampling of MDMs are theoretically free from the time variable, arguably the key signature of diffusion models, and are instead equivalent to masked models. The connection on the sampling aspect is drawn by our proposed first-hitting sampler (FHS). Specifically, we show that the FHS is theoretically equivalent to MDMs' original generation process while significantly alleviating the time-consuming categorical sampling and achieving a 20$\\times$ speedup. In addition, our investigation raises doubts about whether MDMs can truly beat ARMs in text generation. We identify, for the first time, an underlying numerical issue, even with the commonly used 32-bit floating-point precision, which results in inaccurate categorical sampling. We show that it lowers the effective temperature both theoretically and empirically, and the resulting decrease in token diversity makes previous evaluations, which assess the generation quality solely through the incomplete generative perplexity metric, somewhat unfair.",
+   "comment": "Accepted at ICLR 2025",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T6_mdlm_foundations",
+   "query": "all:\"masked diffusion\" AND all:\"language models\" AND all:masking AND all:simplified",
+   "arxiv_id": "2510.22926v2",
+   "title": "Simple Denoising Diffusion Language Models",
+   "published": "2025-10-27",
+   "authors": [
+    "Huaisheng Zhu",
+    "Zhengyu Chen",
+    "Shijie Zhou",
+    "Zhihui Xie",
+    "Yige Yuan",
+    "Shiqi Chen",
+    "Zhimeng Guo",
+    "Siyuan Xu",
+    "Hangfan Zhang",
+    "Vasant Honavar",
+    "Teng Xiao"
+   ],
+   "abstract": "Recent Uniform State Diffusion Models (USDMs), initialized from a uniform prior, offer the promise of fast text generation due to their inherent self-correction ability compared to masked diffusion models. However, they still rely on complex loss formulations with additional computational overhead, which hinders scalability. In this work, we explore a simplified denoising-based loss for USDMs that optimizes only noise-replaced tokens, stabilizing training while matching the performance of prior methods with more complex objectives. In addition, we introduce an efficient regularization term to mitigate corruption toward uniform output distributions, which further improves performance. We demonstrate the effectiveness and efficiency of our simple and improved loss formulations by pretraining models on widely used text datasets for USDMs. More importantly, our conclusions scale to larger models, showing strong potential for large-scale training.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

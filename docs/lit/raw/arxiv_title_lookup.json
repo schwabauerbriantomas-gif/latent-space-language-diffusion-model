@@ -1,0 +1,644 @@
+{
+ "Transformers are Sample-Efficient World Models": [
+  {
+   "theme": "Transformers are Sample-Efficient World Models",
+   "query": "ti:\"Transformers are Sample-Efficient World Models\"",
+   "arxiv_id": "2209.00588v2",
+   "title": "Transformers are Sample-Efficient World Models",
+   "published": "2022-09-01",
+   "authors": [
+    "Vincent Micheli",
+    "Eloi Alonso",
+    "Fran\u00e7ois Fleuret"
+   ],
+   "abstract": "Deep reinforcement learning agents are notoriously sample inefficient, which considerably limits their application to real-world problems. Recently, many model-based methods have been designed to address this issue, with learning in the imagination of a world model being one of the most prominent approaches. However, while virtually unlimited interaction with a simulated environment sounds appealing, the world model has to be accurate over extended periods of time. Motivated by the success of Transformers in sequence modeling tasks, we introduce IRIS, a data-efficient agent that learns in a world model composed of a discrete autoencoder and an autoregressive Transformer. With the equivalent of only two hours of gameplay in the Atari 100k benchmark, IRIS achieves a mean human normalized score of 1.046, and outperforms humans on 10 out of 26 games, setting a new state of the art for methods without lookahead search. To foster future research on Transformers and world models for sample-efficient reinforcement learning, we release our code and models at https://github.com/eloialonso/iris.",
+   "comment": "ICLR 2023 (notable top 5%)",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "TWM": [
+  {
+   "theme": "TWM",
+   "query": "ti:\"Transformer-based World Models Are Happy With 100k Interactions\"",
+   "arxiv_id": "2303.07109v1",
+   "title": "Transformer-based World Models Are Happy With 100k Interactions",
+   "published": "2023-03-13",
+   "authors": [
+    "Jan Robine",
+    "Marc H\u00f6ftmann",
+    "Tobias Uelwer",
+    "Stefan Harmeling"
+   ],
+   "abstract": "Deep neural networks have been successful in many reinforcement learning settings. However, compared to human learners they are overly data hungry. To build a sample-efficient world model, we apply a transformer to real-world episodes in an autoregressive manner: not only the compact latent states and the taken actions but also the experienced or predicted rewards are fed into the transformer, so that it can attend flexibly to all three modalities at different time steps. The transformer allows our world model to access previous states directly, instead of viewing them through a compressed recurrent state. By utilizing the Transformer-XL architecture, it is able to learn long-term dependencies while staying computationally efficient. Our transformer-based world model (TWM) generates meaningful, new experience, which is used to train a policy that outperforms previous model-free and model-based reinforcement learning algorithms on the Atari 100k benchmark.",
+   "comment": "Published as a conference paper at ICLR 2023. Code is available at https://github.com/jrobine/twm",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "STORM": [
+  {
+   "theme": "STORM",
+   "query": "ti:\"STORM: Efficient Stochastic Transformer based World Models\"",
+   "arxiv_id": "2310.09615v1",
+   "title": "STORM: Efficient Stochastic Transformer based World Models for Reinforcement Learning",
+   "published": "2023-10-14",
+   "authors": [
+    "Weipu Zhang",
+    "Gang Wang",
+    "Jian Sun",
+    "Yetian Yuan",
+    "Gao Huang"
+   ],
+   "abstract": "Recently, model-based reinforcement learning algorithms have demonstrated remarkable efficacy in visual input environments. These approaches begin by constructing a parameterized simulation world model of the real environment through self-supervised learning. By leveraging the imagination of the world model, the agent's policy is enhanced without the constraints of sampling from the real environment. The performance of these algorithms heavily relies on the sequence modeling and generation capabilities of the world model. However, constructing a perfectly accurate model of a complex unknown environment is nearly impossible. Discrepancies between the model and reality may cause the agent to pursue virtual goals, resulting in subpar performance in the real environment. Introducing random noise into model-based reinforcement learning has been proven beneficial. In this work, we introduce Stochastic Transformer-based wORld Model (STORM), an efficient world model architecture that combines the strong sequence modeling and generation capabilities of Transformers with the stochastic nature of variational autoencoders. STORM achieves a mean human performance of $126.7\\%$ on the Atari $100$k benchmark, setting a new record among state-of-the-art methods that do not employ lookahead search techniques. Moreover, training an agent with $1.85$ hours of real-time interaction experience on a single NVIDIA GeForce RTX 3090 graphics card requires only $4.3$ hours, showcasing improved efficiency compared to previous methodologies.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "MaskGIT": [
+  {
+   "theme": "MaskGIT",
+   "query": "ti:\"MaskGIT: Masked Generative Image Transformer\"",
+   "arxiv_id": "2202.04200v1",
+   "title": "MaskGIT: Masked Generative Image Transformer",
+   "published": "2022-02-08",
+   "authors": [
+    "Huiwen Chang",
+    "Han Zhang",
+    "Lu Jiang",
+    "Ce Liu",
+    "William T. Freeman"
+   ],
+   "abstract": "Generative transformers have experienced rapid popularity growth in the computer vision community in synthesizing high-fidelity and high-resolution images. The best generative transformer models so far, however, still treat an image naively as a sequence of tokens, and decode an image sequentially following the raster scan ordering (i.e. line-by-line). We find this strategy neither optimal nor efficient. This paper proposes a novel image synthesis paradigm using a bidirectional transformer decoder, which we term MaskGIT. During training, MaskGIT learns to predict randomly masked tokens by attending to tokens in all directions. At inference time, the model begins with generating all tokens of an image simultaneously, and then refines the image iteratively conditioned on the previous generation. Our experiments demonstrate that MaskGIT significantly outperforms the state-of-the-art transformer model on the ImageNet dataset, and accelerates autoregressive decoding by up to 64x. Besides, we illustrate that MaskGIT can be easily extended to various image editing tasks, such as inpainting, extrapolation, and image manipulation.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "I-JEPA": [
+  {
+   "theme": "I-JEPA",
+   "query": "ti:\"Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture\"",
+   "arxiv_id": "2301.08243v3",
+   "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+   "published": "2023-01-19",
+   "authors": [
+    "Mahmoud Assran",
+    "Quentin Duval",
+    "Ishan Misra",
+    "Piotr Bojanowski",
+    "Pascal Vincent",
+    "Michael Rabbat",
+    "Yann LeCun",
+    "Nicolas Ballas"
+   ],
+   "abstract": "This paper demonstrates an approach for learning highly semantic image representations without relying on hand-crafted data-augmentations. We introduce the Image-based Joint-Embedding Predictive Architecture (I-JEPA), a non-generative approach for self-supervised learning from images. The idea behind I-JEPA is simple: from a single context block, predict the representations of various target blocks in the same image. A core design choice to guide I-JEPA towards producing semantic representations is the masking strategy; specifically, it is crucial to (a) sample target blocks with sufficiently large scale (semantic), and to (b) use a sufficiently informative (spatially distributed) context block. Empirically, when combined with Vision Transformers, we find I-JEPA to be highly scalable. For instance, we train a ViT-Huge/14 on ImageNet using 16 A100 GPUs in under 72 hours to achieve strong downstream performance across a wide range of tasks, from linear classification to object counting and depth prediction.",
+   "comment": "2023 IEEE/CVF International Conference on Computer Vision",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "V-JEPA": [],
+ "V-JEPA 2": [
+  {
+   "theme": "V-JEPA 2",
+   "query": "ti:\"V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning\"",
+   "arxiv_id": "2506.09985v1",
+   "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+   "published": "2025-06-11",
+   "authors": [
+    "Mido Assran",
+    "Adrien Bardes",
+    "David Fan",
+    "Quentin Garrido",
+    "Russell Howes",
+    " Mojtaba",
+    " Komeili",
+    "Matthew Muckley",
+    "Ammar Rizvi",
+    "Claire Roberts",
+    "Koustuv Sinha",
+    "Artem Zholus",
+    "Sergio Arnaud",
+    "Abha Gejji",
+    "Ada Martin",
+    "Francois Robert Hogan",
+    "Daniel Dugas",
+    "Piotr Bojanowski",
+    "Vasil Khalidov",
+    "Patrick Labatut",
+    "Francisco Massa",
+    "Marc Szafraniec",
+    "Kapil Krishnakumar",
+    "Yong Li",
+    "Xiaodong Ma",
+    "Sarath Chandar",
+    "Franziska Meier",
+    "Yann LeCun",
+    "Michael Rabbat",
+    "Nicolas Ballas"
+   ],
+   "abstract": "A major challenge for modern AI is to learn to understand the world and learn to act largely by observation. This paper explores a self-supervised approach that combines internet-scale video data with a small amount of interaction data (robot trajectories), to develop models capable of understanding, predicting, and planning in the physical world. We first pre-train an action-free joint-embedding-predictive architecture, V-JEPA 2, on a video and image dataset comprising over 1 million hours of internet video. V-JEPA 2 achieves strong performance on motion understanding (77.3 top-1 accuracy on Something-Something v2) and state-of-the-art performance on human action anticipation (39.7 recall-at-5 on Epic-Kitchens-100) surpassing previous task-specific models. Additionally, after aligning V-JEPA 2 with a large language model, we demonstrate state-of-the-art performance on multiple video question-answering tasks at the 8 billion parameter scale (e.g., 84.0 on PerceptionTest, 76.9 on TempCompass). Finally, we show how self-supervised learning can be applied to robotic planning tasks by post-training a latent action-conditioned world model, V-JEPA 2-AC, using less than 62 hours of unlabeled robot videos from the Droid dataset. We deploy V-JEPA 2-AC zero-shot on Franka arms in two different labs and enable picking and placing of objects using planning with image goals. Notably, this is achieved without collecting any data from the robots in these environments, and without any task-specific training or reward. This work demonstrates how self-supervised learning from web-scale data and a small amount of robot interaction data can yield a world model capable of planning in the physical world.",
+   "comment": "48 pages, 19 figures",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "D3PM": [
+  {
+   "theme": "D3PM",
+   "query": "ti:\"Structured Denoising Diffusion Models in Discrete State-Spaces\"",
+   "arxiv_id": "2107.03006v3",
+   "title": "Structured Denoising Diffusion Models in Discrete State-Spaces",
+   "published": "2021-07-07",
+   "authors": [
+    "Jacob Austin",
+    "Daniel D. Johnson",
+    "Jonathan Ho",
+    "Daniel Tarlow",
+    "Rianne van den Berg"
+   ],
+   "abstract": "Denoising diffusion probabilistic models (DDPMs) (Ho et al. 2020) have shown impressive results on image and waveform generation in continuous state spaces. Here, we introduce Discrete Denoising Diffusion Probabilistic Models (D3PMs), diffusion-like generative models for discrete data that generalize the multinomial diffusion model of Hoogeboom et al. 2021, by going beyond corruption processes with uniform transition probabilities. This includes corruption with transition matrices that mimic Gaussian kernels in continuous space, matrices based on nearest neighbors in embedding space, and matrices that introduce absorbing states. The third allows us to draw a connection between diffusion models and autoregressive and mask-based generative models. We show that the choice of transition matrix is an important design decision that leads to improved results in image and text domains. We also introduce a new loss function that combines the variational lower bound with an auxiliary cross entropy loss. For text, this model class achieves strong results on character-level text generation while scaling to large vocabularies on LM1B. On the image dataset CIFAR-10, our models approach the sample quality and exceed the log-likelihood of the continuous-space DDPM model.",
+   "comment": "10 pages plus references and appendices. First two authors contributed equally",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "DreamerV3": [
+  {
+   "theme": "DreamerV3",
+   "query": "ti:\"Mastering Diverse Domains through World Models\"",
+   "arxiv_id": "2301.04104v2",
+   "title": "Mastering Diverse Domains through World Models",
+   "published": "2023-01-10",
+   "authors": [
+    "Danijar Hafner",
+    "Jurgis Pasukonis",
+    "Jimmy Ba",
+    "Timothy Lillicrap"
+   ],
+   "abstract": "Developing a general algorithm that learns to solve tasks across a wide range of applications has been a fundamental challenge in artificial intelligence. Although current reinforcement learning algorithms can be readily applied to tasks similar to what they have been developed for, configuring them for new application domains requires significant human expertise and experimentation. We present DreamerV3, a general algorithm that outperforms specialized methods across over 150 diverse tasks, with a single configuration. Dreamer learns a model of the environment and improves its behavior by imagining future scenarios. Robustness techniques based on normalization, balancing, and transformations enable stable learning across domains. Applied out of the box, Dreamer is the first algorithm to collect diamonds in Minecraft from scratch without human data or curricula. This achievement has been posed as a significant challenge in artificial intelligence that requires exploring farsighted strategies from pixels and sparse rewards in an open world. Our work allows solving challenging control problems without extensive experimentation, making reinforcement learning broadly applicable.",
+   "comment": "Website: https://danijar.com/dreamerv3",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "ReprDynamics": [
+  {
+   "theme": "ReprDynamics",
+   "query": "ti:\"Understanding Representation Dynamics of Diffusion Models\"",
+   "arxiv_id": "2502.05743v4",
+   "title": "Understanding Representation Dynamics of Diffusion Models via Low-Dimensional Modeling",
+   "published": "2025-02-09",
+   "authors": [
+    "Xiao Li",
+    "Zekai Zhang",
+    "Xiang Li",
+    "Siyi Chen",
+    "Zhihui Zhu",
+    "Peng Wang",
+    "Qing Qu"
+   ],
+   "abstract": "Diffusion models, though originally designed for generative tasks, have demonstrated impressive self-supervised representation learning capabilities. A particularly intriguing phenomenon in these models is the emergence of unimodal representation dynamics, where the quality of learned features peaks at an intermediate noise level. In this work, we conduct a comprehensive theoretical and empirical investigation of this phenomenon. Leveraging the inherent low-dimensionality structure of image data, we theoretically demonstrate that the unimodal dynamic emerges when the diffusion model successfully captures the underlying data distribution. The unimodality arises from an interplay between denoising strength and class confidence across noise scales. Empirically, we further show that, in classification tasks, the presence of unimodal dynamics reliably reflects the generalization of the diffusion model: it emerges when the model generates novel images and gradually transitions to a monotonically decreasing curve as the model begins to memorize the training data.",
+   "comment": "First two authors contributed equally. Accepted at NeurIPS 2025",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "ZeroShotClassifier": [
+  {
+   "theme": "ZeroShotClassifier",
+   "query": "ti:\"Your Diffusion Model is Secretly a Zero-Shot Classifier\"",
+   "arxiv_id": "2303.16203v3",
+   "title": "Your Diffusion Model is Secretly a Zero-Shot Classifier",
+   "published": "2023-03-28",
+   "authors": [
+    "Alexander C. Li",
+    "Mihir Prabhudesai",
+    "Shivam Duggal",
+    "Ellis Brown",
+    "Deepak Pathak"
+   ],
+   "abstract": "The recent wave of large-scale text-to-image diffusion models has dramatically increased our text-based image generation abilities. These models can generate realistic images for a staggering variety of prompts and exhibit impressive compositional generalization abilities. Almost all use cases thus far have solely focused on sampling; however, diffusion models can also provide conditional density estimates, which are useful for tasks beyond image generation. In this paper, we show that the density estimates from large-scale text-to-image diffusion models like Stable Diffusion can be leveraged to perform zero-shot classification without any additional training. Our generative approach to classification, which we call Diffusion Classifier, attains strong results on a variety of benchmarks and outperforms alternative methods of extracting knowledge from diffusion models. Although a gap remains between generative and discriminative approaches on zero-shot recognition tasks, our diffusion-based approach has significantly stronger multimodal compositional reasoning ability than competing discriminative approaches. Finally, we use Diffusion Classifier to extract standard classifiers from class-conditional diffusion models trained on ImageNet. Our models achieve strong classification performance using only weak augmentations and exhibit qualitatively better \"effective robustness\" to distribution shift. Overall, our results are a step toward using generative over discriminative models for downstream tasks. Results and visualizations at https://diffusion-classifier.github.io/",
+   "comment": "In ICCV 2023. Website at https://diffusion-classifier.github.io/",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "LLaDA": [
+  {
+   "theme": "LLaDA",
+   "query": "ti:\"LLaDA\" AND ti:\"Diffusion\"",
+   "arxiv_id": "2509.06932v2",
+   "title": "LLaDA-VLA: Vision Language Diffusion Action Models",
+   "published": "2025-09-08",
+   "authors": [
+    "Yuqing Wen",
+    "Hebei Li",
+    "Kefan Gu",
+    "Yucheng Zhao",
+    "Tiancai Wang",
+    "Xiaoyan Sun"
+   ],
+   "abstract": "The rapid progress of auto-regressive vision-language models (VLMs) has inspired growing interest in vision-language-action models (VLA) for robotic manipulation. Recently, masked diffusion models, a paradigm distinct from autoregressive models, have begun to demonstrate competitive performance in text generation and multimodal applications, leading to the development of a series of diffusion-based VLMs (d-VLMs). However, leveraging such models for robot policy learning remains largely unexplored. In this work, we present LLaDA-VLA, the first Vision-Language-Diffusion-Action model built upon pretrained d-VLMs for robotic manipulation. To effectively adapt d-VLMs to robotic domain, we introduce two key designs: (1) a localized special-token classification strategy that replaces full-vocabulary classification with special action token classification, reducing adaptation difficulty; (2) a hierarchical action-structured decoding strategy that decodes action sequences hierarchically considering the dependencies within and across actions. Extensive experiments demonstrate that LLaDA-VLA significantly outperforms state-of-the-art VLAs on both simulation and real-world robots.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LLaDA",
+   "query": "ti:\"LLaDA\" AND ti:\"Diffusion\"",
+   "arxiv_id": "2509.24389v1",
+   "title": "LLaDA-MoE: A Sparse MoE Diffusion Language Model",
+   "published": "2025-09-29",
+   "authors": [
+    "Fengqi Zhu",
+    "Zebin You",
+    "Yipeng Xing",
+    "Zenan Huang",
+    "Lin Liu",
+    "Yihong Zhuang",
+    "Guoshan Lu",
+    "Kangyu Wang",
+    "Xudong Wang",
+    "Lanning Wei",
+    "Hongrui Guo",
+    "Jiaqi Hu",
+    "Wentao Ye",
+    "Tieyuan Chen",
+    "Chenchen Li",
+    "Chengfu Tang",
+    "Haibo Feng",
+    "Jun Hu",
+    "Jun Zhou",
+    "Xiaolu Zhang",
+    "Zhenzhong Lan",
+    "Junbo Zhao",
+    "Da Zheng",
+    "Chongxuan Li",
+    "Jianguo Li",
+    "Ji-Rong Wen"
+   ],
+   "abstract": "We introduce LLaDA-MoE, a large language diffusion model with the Mixture-of-Experts (MoE) architecture, trained from scratch on approximately 20T tokens. LLaDA-MoE achieves competitive performance with significantly reduced computational overhead by maintaining a 7B-parameter capacity while activating only 1.4B parameters during inference. Our empirical evaluation reveals that LLaDA-MoE achieves state-of-the-art performance among diffusion language models with larger parameters, surpassing previous diffusion language models LLaDA, LLaDA 1.5, and Dream across multiple benchmarks. The instruct-tuned model LLaDA-MoE-7B-A1B-Instruct demonstrates capabilities comparable to Qwen2.5-3B-Instruct in knowledge understanding, code generation, mathematical reasoning, agent and alignment tasks, despite using fewer active parameters. Our results show that integrating a sparse MoE architecture into the training objective of masked diffusion language models still brings out MoE's strengths under efficient inference with few active parameters, and opens ample room for further exploration of diffusion language models. LLaDA-MoE models are available at Huggingface.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LLaDA",
+   "query": "ti:\"LLaDA\" AND ti:\"Diffusion\"",
+   "arxiv_id": "2608.03457v1",
+   "title": "LLaDA MoE v2: Scaling Mixture-of-Experts Diffusion Language Models",
+   "published": "2026-08-04",
+   "authors": [
+    "Fengqi Zhu",
+    "Shaoxuan Xu",
+    "Jingyang Ou",
+    "Zebin You",
+    "Yipeng Xing",
+    "Huabin Liu",
+    "Xiaolu Zhang",
+    "Jun Zhou",
+    "Zhenzhong Lan",
+    "Yankai Lin",
+    "Wayne Xin Zhao",
+    "Jianguo Li",
+    "Chongxuan Li",
+    "Ji-Rong Wen"
+   ],
+   "abstract": "Diffusion language models (dLLMs) offer an alternative to autoregressive (AR) language modeling, yet the scaling behavior of Mixture-of-Experts (MoE) dLLMs remains poorly understood. We systematically characterize how optimization hyperparameters, compute allocation, and architecture scale for MoE dLLMs, identifying quantitative differences from scaling trends previously reported for AR models. Specifically, for optimization, the optimal nominal batch size grows faster, while the optimal learning rate decays more rapidly with compute. For model--data allocation, IsoFLOP analysis reveals a slight data-side tilt: the optimal token budget grows faster than activated model-side computation. For MoE architecture, larger scales increasingly favor larger expert pools at fixed activated capacity, while moderate expert granularity remains consistently effective and the preferred fraction of activated capacity assigned to shared experts remains stable across scales. Guided by these findings, we train LLaDA MoE v2, a 30B-A3B dLLM, from scratch on 23.5T tokens. With approximately 65\\% as many pretraining tokens as Qwen3, LLaDA MoE v2 approaches Qwen3 on several knowledge, reasoning, and coding benchmarks. After supervised fine-tuning alone, it outperforms SDAR Chat on seven of eight reasoning and coding benchmarks and remains close to Qwen3 on several tasks. These results establish practical scaling laws and design principles for MoE dLLMs.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LLaDA",
+   "query": "ti:\"LLaDA\" AND ti:\"Diffusion\"",
+   "arxiv_id": "2603.01068v1",
+   "title": "LLaDA-o: An Effective and Length-Adaptive Omni Diffusion Model",
+   "published": "2026-03-01",
+   "authors": [
+    "Zebin You",
+    "Xiaolu Zhang",
+    "Jun Zhou",
+    "Chongxuan Li",
+    "Ji-Rong Wen"
+   ],
+   "abstract": "We present \\textbf{LLaDA-o}, an effective and length-adaptive omni diffusion model for multimodal understanding and generation. LLaDA-o is built on a Mixture of Diffusion (MoD) framework that decouples discrete masked diffusion for text understanding and continuous diffusion for visual generation, while coupling them through a shared, simple, and efficient attention backbone that reduces redundant computation for fixed conditions. Building on MoD, we further introduce a data-centric length adaptation strategy that enables flexible-length decoding in multimodal settings without architectural changes. Extensive experiments show that LLaDA-o achieves state-of-the-art performance among omni-diffusion models on multimodal understanding and generation benchmarks, and reaches 87.04 on DPG-Bench for text-to-image generation, supporting the effectiveness of unified omni diffusion modeling. Code is available at https://github.com/ML-GSAI/LLaDA-o.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LLaDA",
+   "query": "ti:\"LLaDA\" AND ti:\"Diffusion\"",
+   "arxiv_id": "2606.01024v1",
+   "title": "DSL-LLaDA: Scaling Continuous Denoising to 8B Masked Diffusion LMs",
+   "published": "2026-05-31",
+   "authors": [
+    "Longxuan Yu",
+    "Yunshu Wu",
+    "Yu Fu",
+    "Siheng Xiong",
+    "Rob Brekelmans",
+    "Hui Liu",
+    "Yue Dong",
+    "Greg Ver Steeg"
+   ],
+   "abstract": "Discrete Masked diffusion language models generate text by iterative parallel decoding, but few-step decoding suffers from a tradeoff between length and quality: with a fixed step budget, standard methods can generate a short, high-quality output, or they can produce long but repetitive text. Continuous denoising can sidestep this tradeoff by evolving all positions jointly in embedding space, but building such a model from scratch at scale remains an open problem. We show that a pretrained masked DLM can instead be lightly adapted to support continuous embedding-space denoising. Starting from LLaDA-8B-Instruct, we continue-pretrain for only 1,000 steps with Discrete Stochastic Localization (DSL), replacing binary masking with continuous per-token Gaussian noise as a soft mask. The adapted model supports continuous inference that evolves all positions jointly in embedding space and defers hard token commitment to the final step. On zero-shot summarization at low step budgets (<=16 forward passes), DSL-LLaDA-SDE achieves the best ROUGE-1 on all four benchmarks and largely avoids the premature-termination / repetition tradeoff of iterative unmasking. The same adaptation also yields selective noisy-state robustness: the model corrects corrupted tokens while preserving clean ones. Control experiments using standard masked diffusion training with the same compute demonstrate neither behavior.",
+   "comment": "8 pages, 4 figures, 28 tables",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "LeWM": [
+  {
+   "theme": "LeWM",
+   "query": "all:\"LeWorldModel\"",
+   "arxiv_id": "2606.26217v2",
+   "title": "Fast LeWorldModel",
+   "published": "2026-06-24",
+   "authors": [
+    "Yuntian Gao",
+    "Xiangyu Xu"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs), including recent LeWorldModel (LeWM), have become a promising foundation for reconstruction-free visual world models. For visual planning, however, LeWM evaluates candidate action sequences by repeatedly applying a local one-step latent transition model. This autoregressive rollout makes planning computationally expensive and exposes the predicted trajectory to accumulated latent errors as the horizon grows. We propose Fast LeWorldModel (Fast-LeWM), a fast latent world model that replaces repeated local rollout with action-prefix prediction. Given the current latent and a candidate action sequence, Fast-LeWM encodes its prefixes and predicts the future latents reached after executing those prefixes in parallel. By making action prefixes the basic prediction unit, Fast-LeWM directly models action effects accumulated to different extents over multiple horizons. This prefix-level supervision forces the model to learn how states continuously evolve under different action prefixes, rather than only fitting one-step state transitions. During planning, the predictor can use the prefix token from the encoded action sequence to evaluate the corresponding future latent without explicitly rolling through each intermediate imagined state. Across multiple tasks, Fast-LeWM improves average success over LeWM while substantially reducing planning time, achieving lower open-loop latent loss whose growth becomes significantly slower as the rollout horizon increases.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWM",
+   "query": "all:\"LeWorldModel\"",
+   "arxiv_id": "2610.31716v1",
+   "title": "Does LeWorldModel Preserve Local Action Geometry?",
+   "published": "2026-10-22",
+   "authors": [
+    "Vasil Vasilev",
+    "Siddharth Nayak"
+   ],
+   "abstract": "We examine how closely pretrained LeWorldModel (LeWM) reproduces the effects of small action changes. Using matched simulator and model responses, we measure action sensitivity with Gram matrices at three perturbation scales. Across nearly a thousand states from Reacher and OGBench Cube, the most sensitive action directions differ by median angles of about $36^\\circ$ and $42^\\circ$, respectively, at the smallest scale. Increasing the perturbation tenfold reduces median normalized Gram discrepancy by roughly 70\\% on Reacher and 47\\% on Cube. Geometry measured in pixels and embeddings varies more across scales than the chosen physical-state geometry. On held-out directions, environment Grams achieve median embedding response errors of 17\\% and 28\\%, compared with 26\\% and 38\\% for an isotropic reference with the same trace. LeWM's errors are higher at this scale. These findings support scale-specific evaluation of action sensitivity; its effect on control remains an open question.",
+   "comment": "13 pages, 3 figures. Accepted as a poster at the NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (NeurReps), Extended Abstract Track",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWM",
+   "query": "all:\"LeWorldModel\"",
+   "arxiv_id": "2607.12547v2",
+   "title": "Mind the Gap: Promises and Pitfalls of Hierarchical Planning in LeWorldModel",
+   "published": "2026-07-14",
+   "authors": [
+    "Niccol\u00f2 Caselli",
+    "Francesco Massafra",
+    "Samuele Punzo",
+    "Salvatore Lo Sardo",
+    "Ippokratis Pantelidis",
+    "Sathya Kamesh Bhethanabhotla"
+   ],
+   "abstract": "We investigate whether temporal hierarchy can improve LeWorldModel on long-horizon goal-conditioned control. We introduce Hi-LeWM, an extension that freezes the pretrained low-level LeWM and adds high-level planning over latent subgoals. We evaluate Hi-LeWM on PushT and Cube across increasing goal offsets. Hierarchy does not automatically improve performance: at short horizons, the best configuration uses a one-step high-level horizon, while longer horizons reveal a mismatch between the learned high-level action space and the inference-time search distribution. Experiments with true future latent subgoals show that the frozen low-level controller can execute well-aligned intermediate targets, indicating that high-level subgoal generation is the main bottleneck. Unconstrained search can select latent macro-actions that appear favorable under the learned model but produce poor control targets. Constraining search around macro-actions encoded from training trajectories, with appropriate subgoal execution timing, recovers useful hierarchical regimes, improving over flat LeWM by +11.3 percentage points at medium-range horizons and +14.7 percentage points at the longest PushT horizon. Overall, temporal abstraction can benefit compact frozen LeWM, but only when high-level search remains compatible with the low-level controller",
+   "comment": "Accepted at WM@Booth 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWM",
+   "query": "all:\"LeWorldModel\"",
+   "arxiv_id": "2603.19312v3",
+   "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+   "published": "2026-03-13",
+   "authors": [
+    "Lucas Maes",
+    "Quentin Le Lidec",
+    "Damien Scieur",
+    "Yann LeCun",
+    "Randall Balestriero"
+   ],
+   "abstract": "Joint Embedding Predictive Architectures (JEPAs) offer a compelling framework for learning world models in compact latent spaces, yet existing methods remain fragile, relying on complex multi-term losses, exponential moving averages, pre-trained encoders, or auxiliary supervision to avoid representation collapse. In this work, we introduce LeWorldModel (LeWM), the first JEPA that trains stably end-to-end from raw pixels using only two loss terms: a next-embedding prediction loss and a regularizer enforcing Gaussian-distributed latent embeddings. This reduces tunable loss hyperparameters from six to one compared to the only existing end-to-end alternative. With ~15M parameters trainable on a single GPU in a few hours, LeWM plans up to 48x faster than foundation-model-based world models while remaining competitive across diverse 2D and 3D control tasks. Beyond control, we show that LeWM's latent space encodes meaningful physical structure through probing of physical quantities. Surprise evaluation confirms that the model reliably detects physically implausible events.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWM",
+   "query": "all:\"LeWorldModel\"",
+   "arxiv_id": "2608.10145v1",
+   "title": "The Evaluation Protocol Determines the Result: An Independent Reproduction of LeWorldModel on TwoRoom",
+   "published": "2026-08-10",
+   "authors": [
+    "Joyjeet Singh"
+   ],
+   "abstract": "LeWorldModel trains a latent world model with a prediction loss and a single anti-collapse regulariser, and reports approximately 87% of goals reached on TwoRoom, its simplest diagnostic environment. We reproduce that result by independent reimplementation on roughly $25 of rented compute, with all evaluation on one laptop CPU. We reach 94.0% at the repository's evaluation goal offset, against 84.0% for the authors' own released checkpoint measured under our protocol on identical episodes, and we reproduce the reported representation result directly (position probe Pearson r = 0.9988 against a reported 0.996). Reaching that point required four conventions that determine the outcome and appear in no released configuration file: dense action gathering across a frameskip block, a programmatically-set action-encoder width, ImageNet pixel normalisation, and action z-scoring. A reproducer following the released configurations alone obtains a model whose predictor cannot converge. The evaluation protocol is itself contested by the released material. The paper's appendix and the repository's configuration specify different goal offsets and step budgets; on the authors' own weights these yield 14.0% and 84.0%, and only the configuration's values reproduce the reported figure. On fifty identical episodes, changing nothing but how the goal is constructed moves that checkpoint from 84.0% to 8.0%. Two findings generalise. One-step prediction accuracy does not predict long-horizon planning success: across three checkpoints spanning a sevenfold range in prediction error, including the authors' own, it orders short-horizon success monotonically and fails to order long-horizon success at all. And a batch normalisation layer inflated our reported validation loss by up to a factor of 300, concealing a training loss that was flat throughout.",
+   "comment": "Independent reproduction of arXiv:2603.19312 - https://github.com/joyjeet-singh/tinylab",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "HWM": [],
+ "LeWAM": [
+  {
+   "theme": "LeWAM",
+   "query": "ti:\"LeWAM\" OR (all:\"world-action model\" AND all:probing AND all:latent)",
+   "arxiv_id": "2611.14365v1",
+   "title": "From Video Frames to Robot Meta-Frames: A Unified Latent Interface for World Action Models",
+   "published": "2026-11-10",
+   "authors": [
+    "Guoqiang Liang",
+    "Yiqi Lin",
+    "Yanzhe Chen",
+    "Kevin Yuchen Ma",
+    "Mike Zheng Shou"
+   ],
+   "abstract": "Pretrained video diffusion models (VDMs) offer a powerful foundation for World Action Models (WAMs), which jointly predict robot actions and future observations. Building such models requires injecting low-dimensional robot signals (e.g. proprioception, actions, and values) into a latent space shaped by natural videos, and a key design choice is the interface through which these signals enter: existing schemes treat it as a formatting detail, spending a separate latent frame on each signal or bolting on dedicated encoders and decoders. We argue that signal injection is instead a distribution-alignment problem: how well a representation matches the prior of the pretrained VDMs during denoising. Using the relative reconstruction error of a frozen VDM denoiser as a probe, we find that conventional spatial encodings sit far off this prior, whereas frequency-domain packing yields latents that the denoiser corrects far less. Motivated by this diagnostic result, we propose MetaWAM, which folds all robot signals into a single unified meta-frame: each signal is assigned to a disjoint frequency-domain channel band and lifted to the spatial latent by an inverse DCT, yielding a decodable interface aligned with the pretrained VDM prior without any added module or architectural change. A fixed band layout together with slot-aware routing lets the same meta-frame support policy, world-model, and value prediction over a shared set of robot variables. On RoboCasa, MetaWAM reaches 68.9% success while collapsing the per-signal frames into one and cutting inference latency by 39%, and attains 85.0% success on three real-world Franka tasks. Code and models are available at https://github.com/showlab/MetaWAM",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWAM",
+   "query": "ti:\"LeWAM\" OR (all:\"world-action model\" AND all:probing AND all:latent)",
+   "arxiv_id": "2611.31740v1",
+   "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+   "published": "2026-11-24",
+   "authors": [
+    "Shaolong Li",
+    "Hongze Fu",
+    "Joyce Chai",
+    "Yinpei Dai"
+   ],
+   "abstract": "World action models (WAMs) typically adapt large pretrained video generators to jointly predict future observations and robot actions, incurring substantial training and deployment costs. However, it remains unclear which future representations a policy actually needs and how compactly they can be represented. Our probing study shows that complementary future representations can be compressed into a few tokens while retaining most of their action-decoding performance. Motivated by this finding, we introduce LeanWAM, a latent WAM that transfers video priors from a frozen video generator to a lightweight policy via two-stage training. In the first stage, a Future Extractor compresses observed transitions into 32 predictive tokens. These tokens condition the frozen generator and are jointly shaped by action, RGB, semantic, and geometric supervision, while a compact readout of the generator's hidden states supplies complementary world tokens. The second stage distills both representations into the policy, which learns to predict them from current observations while generating actions. With 1.4B parameters and no large-scale embodied pretraining, LeanWAM outperforms strong vision-language-action (VLA) and WAM baselines on LIBERO, LIBERO-Plus, and RoboTwin~2.0. It predicts an action chunk in 25.1\\,ms on an A100 GPU, 12.3--41.5$\\times$ faster than representative WAMs. These results demonstrate that compact predictive supervision can transfer video priors to robust and efficient control.",
+   "comment": "Project Page: https://shaolonl-16.github.io/leanwam/",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWAM",
+   "query": "ti:\"LeWAM\" OR (all:\"world-action model\" AND all:probing AND all:latent)",
+   "arxiv_id": "2610.12407v2",
+   "title": "Diffusion-Steering-Based MPC with a JEPA World Action Model",
+   "published": "2026-10-08",
+   "authors": [
+    "Shashank Hegde",
+    "Alexander Popov",
+    "Elie Aljalbout",
+    "Nikolai Smolyanskiy"
+   ],
+   "abstract": "World action models (WAMs) predict actions and future observations, typically from a reconstruction-based representation that carries noisy, redundant information which can complicate downstream predictions. We introduce LeWAM, a bidirectional transformer for forward, backward, inverse dynamics and policy prediction, on a decoder-free JEPA latent trained end-to-end through all four modes. We see the following benefits: 1) Alignment: linear probes read robot and object state from LeWAM's latent better than from a regular Le World Model (a forward-only JEPA world model), while the latent ignores visual distractors as well as LeWM does and far better than a reconstruction-based WAM. 2) Acting: Closed-loop evaluations of LeWAM match a regular flow-matching policy trained on the same encoder at matched size, while also providing a world model. 3) Planning: Sampling raw actions when planning with WAMs lets MPC exploit dynamics-model inaccuracies; planning in the noise space of the policy head instead improves the closed-loop performance of these WAMs.",
+   "comment": "14 pages, 6 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWAM",
+   "query": "ti:\"LeWAM\" OR (all:\"world-action model\" AND all:probing AND all:latent)",
+   "arxiv_id": "2606.27504v2",
+   "title": "ReWorld: Representation Learning for World Action Models",
+   "published": "2026-06-25",
+   "authors": [
+    "Tianze Xia",
+    "Lijun Zhou",
+    "Kaixin Xiong",
+    "Jingfeng Yao",
+    "Zhenxin Zhu",
+    "Haiyang Sun",
+    "Bing Wang",
+    "Guang Chen",
+    "Wenyu Liu",
+    "Hangjun Ye",
+    "Xinggang Wang"
+   ],
+   "abstract": "World Action Models (WAMs) unify future environment prediction with action generation for autonomous driving, yet existing approaches optimize only the final outputs, leaving intermediate representations as incidental byproducts. We present ReWorld, the first representation learning framework specifically designed for autonomous-driving WAMs. ReWorld explicitly optimizes the latent world-to-action pathway through three complementary mechanisms. First, it imposes future-predictive supervision on intermediate Video DiT states to encode temporal scene dynamics, enabling self-guided sampling and a roughly twofold convergence speedup. Second, it aligns Action DiT states with their attended video readouts so that the retrieved world information is retained in the representations used for planning. Third, it shapes the action space using geometrically close yet low-scoring hard negatives to separate the expert trajectory from nearby unsafe alternatives. ReWorld constructs supervision entirely from the WAM's own generation targets and attended features, requiring no external encoders or teacher models and introducing only 0.3% additional per-step training cost. Experiments show that ReWorld reduces FVD from 81.3 to 61.9 on nuScenes, improves closed-loop PDMS from 89.1 to 90.4 on NAVSIM without reinforcement learning or test-time scoring, and increases frozen linear-probe accuracy from 68.3% to 80.2% on UCF-101 action recognition. These results indicate that explicitly optimized representations are central to translating world knowledge into planning capability in WAMs.",
+   "comment": "15 pages,5 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "LeWAM",
+   "query": "ti:\"LeWAM\" OR (all:\"world-action model\" AND all:probing AND all:latent)",
+   "arxiv_id": "2610.09734v1",
+   "title": "\u0394WAM: Distilling Action Tangent Fields into World Action Models",
+   "published": "2026-10-07",
+   "authors": [
+    "Ke Wu",
+    "Hanwen Huang",
+    "Bo Gu",
+    "Kaizhao Zhang",
+    "Xiangting Meng",
+    "Yupeng Zheng",
+    "Zijun Xu",
+    "Jieru Zhao",
+    "Wenchao Ding"
+   ],
+   "abstract": "World Action Models (WAM) improve robot policies by augmenting sparse action supervision with dense future prediction. However, much of the predictable future is dominated by appearance and scene persistence rather than action-dependent dynamics. We observe that several recent WAM designs, including optical flow, motion-centric representations, and latent actions, can be understood from a common perspective in which world supervision becomes more efficient as it contains a higher proportion of action-relevant variation. Based on this insight, we introduce Action Tangent Fields, which reformulate world supervision through a local Taylor expansion of how actions induce changes in future dynamics. We represent future dynamics in Residual-VAE space, where the future latent remains recoverable from the current latent and its residual, and use a strong action-conditioned world model (ACWM) to probe the local correspondence between action variations and residual-world variations. This local first-order structure is distilled into the WAM to guide its denoising supervision toward dynamics that are more tightly coupled to action, rather than merely predictable from appearance. Across LIBERO-Plus, RoboTwin, and RoboTwin2.0-Plus, our method consistently improves robustness to lighting, background, camera, layout, and other environmental perturbations. Despite using no large-scale embodied pretraining, it achieves stronger robustness under several distribution shifts than pretrained policies. We further distill multi-step VideoDiT denoising into a single step for efficient inference. Our results suggest that effective WAM supervision should remain information-rich while concentrating its predictive capacity on the directions along which actions change the future.",
+   "comment": "9 pages, 4 figures",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "MaskPredict": [
+  {
+   "theme": "MaskPredict",
+   "query": "ti:\"Mask-Predict\"",
+   "arxiv_id": "2001.08785v1",
+   "title": "Semi-Autoregressive Training Improves Mask-Predict Decoding",
+   "published": "2020-01-23",
+   "authors": [
+    "Marjan Ghazvininejad",
+    "Omer Levy",
+    "Luke Zettlemoyer"
+   ],
+   "abstract": "The recently proposed mask-predict decoding algorithm has narrowed the performance gap between semi-autoregressive machine translation models and the traditional left-to-right approach. We introduce a new training method for conditional masked language models, SMART, which mimics the semi-autoregressive behavior of mask-predict, producing training examples that contain model predictions as part of their inputs. Models trained with SMART produce higher-quality translations when using mask-predict decoding, effectively closing the remaining performance gap with fully autoregressive models.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "MaskPredict",
+   "query": "ti:\"Mask-Predict\"",
+   "arxiv_id": "1904.09324v2",
+   "title": "Mask-Predict: Parallel Decoding of Conditional Masked Language Models",
+   "published": "2019-04-19",
+   "authors": [
+    "Marjan Ghazvininejad",
+    "Omer Levy",
+    "Yinhan Liu",
+    "Luke Zettlemoyer"
+   ],
+   "abstract": "Most machine translation systems generate text autoregressively from left to right. We, instead, use a masked language modeling objective to train a model to predict any subset of the target words, conditioned on both the input text and a partially masked target translation. This approach allows for efficient iterative decoding, where we first predict all of the target words non-autoregressively, and then repeatedly mask out and regenerate the subset of words that the model is least confident about. By applying this strategy for a constant number of iterations, our model improves state-of-the-art performance levels for non-autoregressive and parallel decoding translation models by over 4 BLEU on average. It is also able to reach within about 1 BLEU point of a typical left-to-right transformer model, while decoding significantly faster.",
+   "comment": "EMNLP 2019",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "MaskPredict",
+   "query": "ti:\"Mask-Predict\"",
+   "arxiv_id": "2212.10818v2",
+   "title": "4D ASR: Joint modeling of CTC, Attention, Transducer, and Mask-Predict decoders",
+   "published": "2022-12-21",
+   "authors": [
+    "Yui Sudo",
+    "Muhammad Shakeel",
+    "Brian Yan",
+    "Jiatong Shi",
+    "Shinji Watanabe"
+   ],
+   "abstract": "The network architecture of end-to-end (E2E) automatic speech recognition (ASR) can be classified into several models, including connectionist temporal classification (CTC), recurrent neural network transducer (RNN-T), attention mechanism, and non-autoregressive mask-predict models. Since each of these network architectures has pros and cons, a typical use case is to switch these separate models depending on the application requirement, resulting in the increased overhead of maintaining all models. Several methods for integrating two of these complementary models to mitigate the overhead issue have been proposed; however, if we integrate more models, we will further benefit from these complementary models and realize broader applications with a single system. This paper proposes four-decoder joint modeling (4D) of CTC, attention, RNN-T, and mask-predict, which has the following three advantages: 1) The four decoders are jointly trained so that they can be easily switched depending on the application scenarios. 2) Joint training may bring model regularization and improve the model robustness thanks to their complementary properties. 3) Novel one-pass joint decoding methods using CTC, attention, and RNN-T further improves the performance. The experimental results showed that the proposed model consistently reduced the WER.",
+   "comment": "Accepted by INTERRSPEECH2023",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "MaskPredict",
+   "query": "ti:\"Mask-Predict\"",
+   "arxiv_id": "2005.08700v2",
+   "title": "Mask CTC: Non-Autoregressive End-to-End ASR with CTC and Mask Predict",
+   "published": "2020-05-18",
+   "authors": [
+    "Yosuke Higuchi",
+    "Shinji Watanabe",
+    "Nanxin Chen",
+    "Tetsuji Ogawa",
+    "Tetsunori Kobayashi"
+   ],
+   "abstract": "We present Mask CTC, a novel non-autoregressive end-to-end automatic speech recognition (ASR) framework, which generates a sequence by refining outputs of the connectionist temporal classification (CTC). Neural sequence-to-sequence models are usually \\textit{autoregressive}: each output token is generated by conditioning on previously generated tokens, at the cost of requiring as many iterations as the output length. On the other hand, non-autoregressive models can simultaneously generate tokens within a constant number of iterations, which results in significant inference time reduction and better suits end-to-end ASR model for real-world scenarios. In this work, Mask CTC model is trained using a Transformer encoder-decoder with joint training of mask prediction and CTC. During inference, the target sequence is initialized with the greedy CTC outputs and low-confidence tokens are masked based on the CTC probabilities. Based on the conditional dependence between output tokens, these masked low-confidence tokens are then predicted conditioning on the high-confidence tokens. Experimental results on different speech recognition tasks show that Mask CTC outperforms the standard CTC model (e.g., 17.9% -> 12.1% WER on WSJ) and approaches the autoregressive model, requiring much less inference time using CPUs (0.07 RTF in Python implementation). All of our codes will be publicly available.",
+   "comment": "Accepted to INTERSPEECH2020",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "MaskPredict",
+   "query": "ti:\"Mask-Predict\"",
+   "arxiv_id": "2202.09305v1",
+   "title": "Masked prediction tasks: a parameter identifiability view",
+   "published": "2022-02-18",
+   "authors": [
+    "Bingbin Liu",
+    "Daniel Hsu",
+    "Pradeep Ravikumar",
+    "Andrej Risteski"
+   ],
+   "abstract": "The vast majority of work in self-supervised learning, both theoretical and empirical (though mostly the latter), have largely focused on recovering good features for downstream tasks, with the definition of \"good\" often being intricately tied to the downstream task itself. This lens is undoubtedly very interesting, but suffers from the problem that there isn't a \"canonical\" set of downstream tasks to focus on -- in practice, this problem is usually resolved by competing on the benchmark dataset du jour. In this paper, we present an alternative lens: one of parameter identifiability. More precisely, we consider data coming from a parametric probabilistic model, and train a self-supervised learning predictor with a suitably chosen parametric form. Then, we ask whether we can read off the ground truth parameters of the probabilistic model from the optimal predictor. We focus on the widely used self-supervised learning method of predicting masked tokens, which is popular for both natural languages and visual data. While incarnations of this approach have already been successfully used for simpler probabilistic models (e.g. learning fully-observed undirected graphical models), we focus instead on latent-variable models capturing sequential structures -- namely Hidden Markov Models with both discrete and conditionally Gaussian observations. We show that there is a rich landscape of possibilities, out of which some prediction tasks yield identifiability, while others do not. Our results, borne of a theoretical grounding of self-supervised learning, could thus potentially beneficially inform practice. Moreover, we uncover close connections with uniqueness of tensor rank decompositions -- a widely used tool in studying identifiability through the lens of the method of moments.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ],
+ "ReprLearner": [
+  {
+   "theme": "ReprLearner",
+   "query": "ti:\"Diffusion Model as Representation Learner\"",
+   "arxiv_id": "2308.10916v1",
+   "title": "Diffusion Model as Representation Learner",
+   "published": "2023-08-21",
+   "authors": [
+    "Xingyi Yang",
+    "Xinchao Wang"
+   ],
+   "abstract": "Diffusion Probabilistic Models (DPMs) have recently demonstrated impressive results on various generative tasks.Despite its promises, the learned representations of pre-trained DPMs, however, have not been fully understood. In this paper, we conduct an in-depth investigation of the representation power of DPMs, and propose a novel knowledge transfer method that leverages the knowledge acquired by generative DPMs for recognition tasks. Our study begins by examining the feature space of DPMs, revealing that DPMs are inherently denoising autoencoders that balance the representation learning with regularizing model capacity. To this end, we introduce a novel knowledge transfer paradigm named RepFusion. Our paradigm extracts representations at different time steps from off-the-shelf DPMs and dynamically employs them as supervision for student networks, in which the optimal time is determined through reinforcement learning. We evaluate our approach on several image classification, semantic segmentation, and landmark detection benchmarks, and demonstrate that it outperforms state-of-the-art methods. Our results uncover the potential of DPMs as a powerful tool for representation learning and provide insights into the usefulness of generative models beyond sample generation. The code is available at \\url{https://github.com/Adamdad/Repfusion}.",
+   "comment": "Accepted by ICCV 2023",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

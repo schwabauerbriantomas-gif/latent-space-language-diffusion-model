@@ -1,0 +1,147 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22diffusion%20model%22%20AND%20all%3A%22representation%20learner%22%20AND%20all%3A%22self-supervised%22&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2308.05695v4",
+   "title": "Masked Diffusion as Self-supervised Representation Learner",
+   "published": "2023-08-10",
+   "authors": [
+    "Zixuan Pan",
+    "Jianxu Chen",
+    "Yiyu Shi"
+   ],
+   "abstract": "Denoising diffusion probabilistic models have recently demonstrated state-of-the-art generative performance and have been used as strong pixel-level representation learners. This paper decomposes the interrelation between the generative capability and representation learning ability inherent in diffusion models. We present the masked diffusion model (MDM), a scalable self-supervised representation learner for semantic segmentation, substituting the conventional additive Gaussian noise of traditional diffusion with a masking mechanism. Our proposed approach convincingly surpasses prior benchmarks, demonstrating remarkable advancements in both medical and natural image semantic segmentation tasks, particularly in few-shot scenarios.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2606.09718v1",
+   "title": "Evaluating the Representation Space of Diffusion Models via Self-Supervised Principles",
+   "published": "2026-06-08",
+   "authors": [
+    "Xiao Li",
+    "Yixuan Jia",
+    "Zekai Zhang",
+    "Xiang Li",
+    "Lianghe Shi",
+    "Jinxin Zhou",
+    "Zhihui Zhu",
+    "Liyue Shen",
+    "Qing Qu"
+   ],
+   "abstract": "Diffusion models have demonstrated remarkable generative capabilities and have also emerged as powerful self-supervised representation learners, yet the connection between these two abilities remains less explored. Drawing inspiration from self-supervised learning (SSL), we introduce a framework for jointly evaluating the representation and generation capabilities of diffusion models. Specifically, we decompose features into invariant and residual components and derive the Invariant Contamination Ratio (ICR), a Fisher-based metric that quantifies how residual variation contaminates invariant signal in feature space. We use this framework to analyze both discriminative and generative behavior of diffusion models. On the representation side, we find that invariance peaks at intermediate noise levels, which also yield the best downstream classification performance. On the generative side, we study how training transitions from genuine generalization to memorization in data-limited regimes, and show that ICR serves as a sensitive training-time indicator of early learning: increasing residual energy along Fisher directions marks the onset of memorization, detectable from training features alone without external evaluators or held-out test sets. Overall, our results show that diffusion models can be monitored from a self-supervised perspective through the geometry of their learned representations.",
+   "comment": "First two authors contributed equally. Accepted at ICML 2026",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2401.05153v2",
+   "title": "CrossDiff: Exploring Self-Supervised Representation of Pansharpening via Cross-Predictive Diffusion Model",
+   "published": "2024-01-10",
+   "authors": [
+    "Yinghui Xing",
+    "Litao Qu",
+    "Shizhou Zhang",
+    "Kai Zhang",
+    "Yanning Zhang"
+   ],
+   "abstract": "Fusion of a panchromatic (PAN) image and corresponding multispectral (MS) image is also known as pansharpening, which aims to combine abundant spatial details of PAN and spectral information of MS. Due to the absence of high-resolution MS images, available deep-learning-based methods usually follow the paradigm of training at reduced resolution and testing at both reduced and full resolution. When taking original MS and PAN images as inputs, they always obtain sub-optimal results due to the scale variation. In this paper, we propose to explore the self-supervised representation of pansharpening by designing a cross-predictive diffusion model, named CrossDiff. It has two-stage training. In the first stage, we introduce a cross-predictive pretext task to pre-train the UNet structure based on conditional DDPM, while in the second stage, the encoders of the UNets are frozen to directly extract spatial and spectral features from PAN and MS, and only the fusion head is trained to adapt for pansharpening task. Extensive experiments show the effectiveness and superiority of the proposed model compared with state-of-the-art supervised and unsupervised methods. Besides, the cross-sensor experiments also verify the generalization ability of proposed self-supervised representation learners for other satellite's datasets. We will release our code for reproducibility.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2311.17901v1",
+   "title": "SODA: Bottleneck Diffusion Models for Representation Learning",
+   "published": "2023-11-29",
+   "authors": [
+    "Drew A. Hudson",
+    "Daniel Zoran",
+    "Mateusz Malinowski",
+    "Andrew K. Lampinen",
+    "Andrew Jaegle",
+    "James L. McClelland",
+    "Loic Matthey",
+    "Felix Hill",
+    "Alexander Lerchner"
+   ],
+   "abstract": "We introduce SODA, a self-supervised diffusion model, designed for representation learning. The model incorporates an image encoder, which distills a source view into a compact representation, that, in turn, guides the generation of related novel views. We show that by imposing a tight bottleneck between the encoder and a denoising decoder, and leveraging novel view synthesis as a self-supervised objective, we can turn diffusion models into strong representation learners, capable of capturing visual semantics in an unsupervised manner. To the best of our knowledge, SODA is the first diffusion model to succeed at ImageNet linear-probe classification, and, at the same time, it accomplishes reconstruction, editing and synthesis tasks across a wide range of datasets. Further investigation reveals the disentangled nature of its emergent latent space, that serves as an effective interface to control and manipulate the model's produced images. All in all, we aim to shed light on the exciting and promising potential of diffusion models, not only for image generation, but also for learning rich and robust representations.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2412.01672v1",
+   "title": "Gen-SIS: Generative Self-augmentation Improves Self-supervised Learning",
+   "published": "2024-12-02",
+   "authors": [
+    "Varun Belagali",
+    "Srikar Yellapragada",
+    "Alexandros Graikos",
+    "Saarthak Kapse",
+    "Zilinghan Li",
+    "Tarak Nath Nandi",
+    "Ravi K Madduri",
+    "Prateek Prasanna",
+    "Joel Saltz",
+    "Dimitris Samaras"
+   ],
+   "abstract": "Self-supervised learning (SSL) methods have emerged as strong visual representation learners by training an image encoder to maximize similarity between features of different views of the same image. To perform this view-invariance task, current SSL algorithms rely on hand-crafted augmentations such as random cropping and color jittering to create multiple views of an image. Recently, generative diffusion models have been shown to improve SSL by providing a wider range of data augmentations. However, these diffusion models require pre-training on large-scale image-text datasets, which might not be available for many specialized domains like histopathology. In this work, we introduce Gen-SIS, a diffusion-based augmentation technique trained exclusively on unlabeled image data, eliminating any reliance on external sources of supervision such as text captions. We first train an initial SSL encoder on a dataset using only hand-crafted augmentations. We then train a diffusion model conditioned on embeddings from that SSL encoder. Following training, given an embedding of the source image, this diffusion model can synthesize its diverse views. We show that these `self-augmentations', i.e. generative augmentations based on the vanilla SSL encoder embeddings, facilitate the training of a stronger SSL encoder. Furthermore, based on the ability to interpolate between images in the encoder latent space, we introduce the novel pretext task of disentangling the two source images of an interpolated synthetic image. We validate Gen-SIS's effectiveness by demonstrating performance improvements across various downstream tasks in both natural images, which are generally object-centric, as well as digital histopathology images, which are typically context-based.",
+   "comment": "Webpage: https://histodiffusion.github.io/docs/publications/gensis",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2502.03493v1",
+   "title": "MetaFE-DE: Learning Meta Feature Embedding for Depth Estimation from Monocular Endoscopic Images",
+   "published": "2025-02-05",
+   "authors": [
+    "Dawei Lu",
+    "Deqiang Xiao",
+    "Danni Ai",
+    "Jingfan Fan",
+    "Tianyu Fu",
+    "Yucong Lin",
+    "Hong Song",
+    "Xujiong Ye",
+    "Lei Zhang",
+    "Jian Yang"
+   ],
+   "abstract": "Depth estimation from monocular endoscopic images presents significant challenges due to the complexity of endoscopic surgery, such as irregular shapes of human soft tissues, as well as variations in lighting conditions. Existing methods primarily estimate the depth information from RGB images directly, and often surffer the limited interpretability and accuracy. Given that RGB and depth images are two views of the same endoscopic surgery scene, in this paper, we introduce a novel concept referred as ``meta feature embedding (MetaFE)\", in which the physical entities (e.g., tissues and surgical instruments) of endoscopic surgery are represented using the shared features that can be alternatively decoded into RGB or depth image. With this concept, we propose a two-stage self-supervised learning paradigm for the monocular endoscopic depth estimation. In the first stage, we propose a temporal representation learner using diffusion models, which are aligned with the spatial information through the cross normalization to construct the MetaFE. In the second stage, self-supervised monocular depth estimation with the brightness calibration is applied to decode the meta features into the depth image. Extensive evaluation on diverse endoscopic datasets demonstrates that our approach outperforms the state-of-the-art method in depth estimation, achieving superior accuracy and generalization. The source code will be publicly available.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T4_diffusion_representations",
+   "query": "all:\"diffusion model\" AND all:\"representation learner\" AND all:\"self-supervised\"",
+   "arxiv_id": "2409.10473v1",
+   "title": "MacDiff: Unified Skeleton Modeling with Masked Conditional Diffusion",
+   "published": "2024-09-16",
+   "authors": [
+    "Lehong Wu",
+    "Lilang Lin",
+    "Jiahang Zhang",
+    "Yiyang Ma",
+    "Jiaying Liu"
+   ],
+   "abstract": "Self-supervised learning has proved effective for skeleton-based human action understanding. However, previous works either rely on contrastive learning that suffers false negative problems or are based on reconstruction that learns too much unessential low-level clues, leading to limited representations for downstream tasks. Recently, great advances have been made in generative learning, which is naturally a challenging yet meaningful pretext task to model the general underlying data distributions. However, the representation learning capacity of generative models is under-explored, especially for the skeletons with spacial sparsity and temporal redundancy. To this end, we propose Masked Conditional Diffusion (MacDiff) as a unified framework for human skeleton modeling. For the first time, we leverage diffusion models as effective skeleton representation learners. Specifically, we train a diffusion decoder conditioned on the representations extracted by a semantic encoder. Random masking is applied to encoder inputs to introduce a information bottleneck and remove redundancy of skeletons. Furthermore, we theoretically demonstrate that our generative objective involves the contrastive learning objective which aligns the masked and noisy views. Meanwhile, it also enforces the representation to complement for the noisy view, leading to better generalization performance. MacDiff achieves state-of-the-art performance on representation learning benchmarks while maintaining the competence for generative tasks. Moreover, we leverage the diffusion model for data augmentation, significantly enhancing the fine-tuning performance in scenarios with scarce labeled data. Our project is available at https://lehongwu.github.io/ECCV24MacDiff/.",
+   "comment": "Accepted by ECCV 2024",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3A%22latent%20world%20model%22%20AND%20all%3A%22generative%20world%20model%22%20AND%20all%3Aplanning%20AND%20all%3Acomparison&max_results=20&sortBy=relevance",
+ "entries": []
+}

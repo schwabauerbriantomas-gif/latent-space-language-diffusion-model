@@ -1,0 +1,374 @@
+{
+ "url": "http://export.arxiv.org/api/query?search_query=all%3AJEPA%20AND%20all%3Aplanning%20AND%20all%3Acollapse%20AND%20all%3Arepresentation&max_results=20&sortBy=relevance",
+ "entries": [
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2608.17542v1",
+   "title": "No Gaussian Required: Contrastive Inverse Dynamics for JEPA World Models",
+   "published": "2026-08-18",
+   "authors": [
+    "Jack Boylan",
+    "Chris Hokamp"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) learn world models by predicting future embeddings, but the objective admits a trivial solution of a constant encoder, so every practical system adds an anti-collapse mechanism (LeCun, 2022; Assran et al., 2023; Bardes et al., 2022; 2024). LeWorldModel (LeWM) prevents collapse with SIGReg, a regularizer that forces the latent distribution to match an isotropic Gaussian: the representation is stabilized by prescribing what it must look like, independently of the environment it models. We argue that the anti-collapse pressure can instead come from the transition data itself. Action-Contrastive Masked Transition Modeling (AC-MTM) keeps LeWM's forward latent-prediction objective and adds a training-only inverse-dynamics head trained with Action-NCE: each latent transition must identify the action that produced it among the other actions in the batch, a discrimination task that a collapsed encoder provably fails. The inverse branch is discarded after training, leaving test-time encoding, forward prediction, planning, and compute identical to LeWM. On four standard pixel-control tasks under a matched planning protocol, AC-MTM trains stably from scratch and matches SIGReg on average. On the harder multi-object OGBench Visual Scene task, results are consistent with the prescribed geometry becoming a bottleneck: AC-MTM reaches 80.0$\\pm$2.0% success versus 58.0$\\pm$2.0% for SIGReg, improving by 20-24 points in each training seed. A single 50-episode random-policy run gives a 52% baseline estimate. Contrastive inverse dynamics thus provides a distribution-free anti-collapse signal that requires no target network, stop-gradient, pretrained encoder, or reconstruction objective, and we characterize the action-space and observability assumptions under which it holds. We make our code available at https://github.com/jackboyla/action-contrastive-jepa",
+   "comment": "17 pages, 5 figures. Code: https://github.com/jackboyla/action-contrastive-jepa",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2605.10840v5",
+   "title": "Clin-JEPA: A Multi-Phase Co-Training Framework for Joint-Embedding Predictive Pretraining on EHR Patient Trajectories",
+   "published": "2026-05-11",
+   "authors": [
+    "Yixuan Yang",
+    "Mehak Arora",
+    "Ryan Zhang",
+    "Baraa Abed",
+    "Junseob Kim",
+    "Tilendra Choudhary",
+    "Md Hassanuzzaman",
+    "Kevin Zhu",
+    "Ayman Ali",
+    "Chengkun Yang",
+    "Alasdair Edward Gent",
+    "Victor Moas",
+    "Rishikesan Kamaleswaran"
+   ],
+   "abstract": "Joint-embedding predictive architectures (JEPA) learn representations by predicting in latent space, as in computer vision; retaining the action-conditioned predictor at inference turns them into latent world models, enabling planning in robotics (V-JEPA 2-AC). Bringing this design to EHR patient trajectories---a predictor that simulates a patient's trajectory in latent space---has not been explored. We use an LLM as the encoder, reading the hourly record as text, avoiding feature engineering and vocabulary harmonisation. But an LLM adapted by supervised fine-tuning does not organise its latent space around physiological dynamics, and freezing it to train the predictor, as in V-JEPA 2-AC, leaves the encoder unaware of the rollout signal: the predictor degrades under rollout. We instead co-train encoder and predictor under one latent-prediction objective, grounding the encoder in the dynamics its predictor must follow. Na\u00efve co-training, however, is unstable: the untrained predictor drags the encoder toward collapse, and the predictor's rollout diverges as its target space moves. We present Clin-JEPA, a five-phase curriculum that stably co-trains an LLM encoder with a latent trajectory predictor on MIMIC-IV. Three evaluations support the design: (1) under 48-hour autoregressive rollout the co-trained predictor degrades least (predictor degradation $\\times$1.06, against $\\times$1.23--1.36 for two-stage designs and $\\times$6.3--66 for curriculum ablations) while the co-trained encoder resolves the progression of patient state most sharply (largest state displacement); (2) the co-trained encoder separates deteriorating from stable patients in its latent space with Cohen's $d{=}1.59$, against $\\leq$0.50 for two-stage encoders; (3) one set of embeddings serves 34 downstream tasks across three benchmarks, outperforming strong per-task tuned baselines and a pretrained EHR foundation model.",
+   "comment": "42 pages, 7 figures, 18 tables. Code: https://github.com/Kamaleswaran-Lab/Clin-JEPA",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2609.03565v2",
+   "title": "Toward Physically Grounded JEPA World Models for Goal-Conditioned Robotic Planning",
+   "published": "2026-09-03",
+   "authors": [
+    "Muyuan Liu",
+    "Yue Huang",
+    "Zheng Liang",
+    "Xiang Gao"
+   ],
+   "abstract": "Action-conditioned JEPA world models enable planning toward visually specified goals without reconstructing future pixels, yet latent prediction alone does not explicitly encourage the learned representations to retain information relevant to robotic control. We introduce an end-to-end JEPA world model that augments latent prediction with inverse dynamics (IDM) and state alignment (SA). While inverse dynamics discourages latent collapse and makes latent transitions informative of the actions that produced them, state alignment grounds consecutive representations in their associated physical configuration and motion. Across four benchmark tasks, our model attains the highest success rates on TwoRoom (100%), PushT (98%), and OGBench-Cube (87%), while performing comparably to LeWorldModel on Reacher. Our ablation further shows that adding state alignment consistently improves planning success over IDM alone across all four tasks. Although LeWorldModel, our primary baseline, attains higher average straightening on OGBench-Cube, transition-subspace analysis shows that its transition energy is concentrated in a substantially lower-dimensional subspace. Our state-aligned model exhibits a higher effective transition dimension than LeWorldModel and improves planning over IDM alone, supporting state alignment as an effective complement to inverse dynamics for robotic planning.",
+   "comment": "5 pages, 4 figures, 2 tables. Accepted to the IROS 2026 Workshop on Physical World Models for Scaling Embodied AI (PWMS 2026)",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2608.05720v2",
+   "title": "PhyLatent: Learning Dynamics-Relevant Representations for JEPA World Models",
+   "published": "2026-08-06",
+   "authors": [
+    "Xi Zeng",
+    "Haojie Ren",
+    "Ziying Song",
+    "Yuanbo Nie",
+    "Ross Drummond"
+   ],
+   "abstract": "We propose PhyLatent, a dynamics-relevant training objective for Joint-Embedding Predictive Architecture (JEPA) world models. Our key observation is that preventing global latent collapse does not necessarily ensure that the learned representation preserves physically meaningful state and action relationships. We identify three failure modes: sensitivity to appearance changes that leave the physical state unchanged, insufficient separation of distinct physical states, and insufficient separation of different action-conditioned futures. We refer to these as Physical Invariance Collapse, Physical Distinguishability Collapse, and Counterfactual Dynamics Collapse, respectively. PhyLatent targets these failures through three coordinated training pathways, implemented with static visual invariance, physical state grounding, future representation alignment, counterfactual branch separation, and latent denoising. On OGBench-Cube, PhyLatent reduces the three collapse rates by 43.9%, 27.9%, and 47.1%, respectively, while improving model predictive control (MPC) success by 12.0 percentage points (17.2% relative). Across four visual-control tasks, average planning success increases by 6.62 percentage points (8.3% relative). These results show that global non-collapse alone is insufficient for learning a reliable JEPA world-model state space, and that explicitly preserving dynamics-relevant structure can improve closed-loop planning.",
+   "comment": "26 pages, 6 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2609.23881v1",
+   "title": "MotionJEPA: Preventing Temporal Feature Collapse by Capturing Visual Changes in Latent Space",
+   "published": "2026-09-20",
+   "authors": [
+    "Markus Karmann",
+    "Shile Li",
+    "Christian Intern\u00f2",
+    "Bruno Andreis",
+    "David Klindt",
+    "Randall Balestriero",
+    "Jindong Gu",
+    "Philip Torr",
+    "Qi Zhang",
+    "Peng-Tao Jiang",
+    "Hao Zhang",
+    "Bo Li",
+    "Onay Urfalioglu"
+   ],
+   "abstract": "Joint Embedding Predictive Architectures (JEPAs) are a promising paradigm for learning task-agnostic latent world models without visual reconstruction. However, standard JEPA training exhibits a strong inductive bias towards slow features, causing feature suppression and the collapse of latent representation. While inverse dynamics provides temporal anti-collapse, it relies on action labels and offers little incentive to embed general, unlabeled dynamics. We introduce Difference Image and Single image embedding Regularization (DISReg), a novel regularizer that builds on an inverse-dynamics-style module that predicts temporal difference image embeddings without any pixel reconstruction loss, encouraging balanced static and dynamic feature learning. DISReg consists of a static term that shapes the distribution of the image embedding and encourages slow features, and a dynamic term, which, unlike direct regularization on the embedding, imposes no constraint on the image embedding's shape or distribution and instead only incentivizes that dynamic features be present. By integrating this regularizer into a standard JEPA, we establish our new architecture, MotionJEPA. Latent probing demonstrates that MotionJEPA produces more complete representations than other methods, and our trajectory analysis shows it maintains geometrically simple latent embeddings with low curvature. We further show that MotionJEPA improves downstream planning success under static-background distractors across four environments.",
+   "comment": "*Equal contribution (Markus Karmann, Shile Li). Code available: https://github.com/mkarmann/motion-jepa",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2608.29029v3",
+   "title": "Flow-JEPA: Robust Latent Dynamics for JEPA World Models via Flow Matching",
+   "published": "2026-08-29",
+   "authors": [
+    "Yanchen Huo",
+    "Ziying Song",
+    "Yadan Luo"
+   ],
+   "abstract": "Joint-Embedding Predictive Architectures (JEPAs) provide a powerful framework for latent world modeling and planning in a reconstruction-free manner. Although numerous JEPA-based approaches have been proposed to mitigate representation collapse, our experiments on localized, out-of-distribution visual noise reveal that performance degradation remains pronounced and unresolved. We propose Flow-JEPA (F-JEPA), a flow-based latent dynamics model that jointly generates a sequence of future latent states conditioned on the current observation and actions. A Gaussian distribution serves as the flow source, exposing the vector field to perturbed latent trajectories as it learns to transport them toward clean future representations. This formulation retains the reconstruction-free JEPA framework while switching from pointwise transition regression to stochastic trajectory-level prediction. F-JEPA raises mean success from $86\\%$ to $92\\%$ under clean observations and from $67\\%$ to $86\\%$ under noisy conditions. Further evaluations over varying perturbation severity and inference settings show that the performance advantage persists across a broad range of conditions. These results suggest that conditional flow matching provides a promising alternative to deterministic autoregressive prediction as a dynamics formulation in JEPA world models.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2610.03587v2",
+   "title": "AVL-JEPA: Preventing Causal Dynamics Information Collapse In Joint Embedding Predictive Architecture World Models",
+   "published": "2026-10-02",
+   "authors": [
+    "Yikang Qiao",
+    "Ling Zhang",
+    "Ziying Song",
+    "Duan Huang"
+   ],
+   "abstract": "Joint embedding predictive architectures (JEPAs) predict future latent representations without reconstructing observations, enabling world models to focus on high-level semantic dynamics. However, a JEPA can preserve high dimensional visual information while discarding information about the physical consequences of actions. We call this failure mode causal dynamics information collapse and propose action-grounded vision-invariance latent (AVL) to prevent this collapse. We first use the executed action as an auxiliary dynamics anchor that encourages the model to preserve dynamics information, and then use a vision-invariance pathway which aligns perturbed and clean latent predictions without discarding dynamics information, forcing the model to fully understand and utilize causal dynamics information. We validate AVL on four robotic control tasks (TwoRoom, PushT, OGBench Cube, and Reacher), showing that it substantially improves success rates under visual perturbations while preserving clean-environment performance. We further evaluate physical consequence alignment, clean-noisy dynamics consistency, and the causal effect of targeted transition subspace erasure. Collectively, these results indicate that dynamic information causally relevant to planning is preserved from collapse under AVL.",
+   "comment": "17 pages, 10 figures, 12 tables",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2609.37441v1",
+   "title": "Anisotropic Representations Improve Planning in JEPA World Models",
+   "published": "2026-09-29",
+   "authors": [
+    "Mingu Kang",
+    "Yoori Oh",
+    "Sookyung Kim",
+    "Joonseok Lee"
+   ],
+   "abstract": "Latent world models learn action-conditioned dynamics in representation space and often score candidate actions by Euclidean distance to a goal representation. Joint training typically regularizes the representation to prevent collapse, but the resulting representation geometry also determines how terminal errors are weighted during planning. We show that accurate prediction and noncollapsed representations do not guarantee a task-aligned latent planning cost: isotropic Gaussian regularization can induce a geometry that ranks feasible outcomes differently from the task cost. To address this mismatch, we introduce AnisoWM with $\u039b$Reg, which replaces the fixed isotropic Gaussian target with a learnable diagonal covariance under fixed-trace and anisotropy constraints. The prediction objective, predictor architecture, and Euclidean planner remain unchanged; the target is used only during training. Our analysis characterizes the prediction-driven allocation of target variance, its dependence on the training distribution, and the conditions under which the induced metric reduces planning regret. Across four visual control environments, AnisoWM improves planning success over LeWorldModel in all four. Its latent planning cost also shows better agreement with task outcomes. Project website: https://rkdrn79.github.io/AnisoWM-page/",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2606.31232v1",
+   "title": "Delta-JEPA: Learning Action-Sensitive World Models via Latent Difference Decoding",
+   "published": "2026-06-30",
+   "authors": [
+    "Zhenghao Zhang",
+    "Yuanxiang Wang",
+    "Zhenyu Guan",
+    "Yujia Yang",
+    "Bingkang Shi",
+    "Tianyu Zong",
+    "Hongzhu Yi",
+    "Guoqing Chao",
+    "Xingchen Chen",
+    "Tiankun Yang",
+    "Chenxi Bao",
+    "Tao Yu",
+    "Jingjing Zhou",
+    "Jungang Xu"
+   ],
+   "abstract": "Learning visual world models for planning requires compact latent dynamics that remain sensitive to actions, yet reconstruction-free joint-embedding objectives can collapse to action-insensitive representations. We propose Delta-JEPA, an end-to-end reconstruction-free world model that augments latent forward prediction with a Latent Difference Action Decoder (LDAD). Unlike inverse decoders that infer actions from concatenated endpoint embeddings, LDAD reconstructs the executed action from the latent displacement between consecutive observations. This displacement-level supervision directly regularizes transition geometry: adjacent embeddings cannot collapse without losing action information, and different actions are encouraged to induce distinguishable latent changes for rollout-based planning. Delta-JEPA uses only latent prediction and action reconstruction, avoiding pixel reconstruction and distribution-matching regularizers. Across four visual continuous-control tasks, Delta-JEPA improves planning over JEPA-based and representation-learning world model baselines. Ablations show that displacement-based action decoding is consistently more effective than endpoint concatenation, and action-sensitivity analyses show clearer action-conditioned latent responses. These results indicate that supervising latent differences is a simple and effective mechanism for collapse-resistant and action-sensitive world model learning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2608.16287v3",
+   "title": "Reperesentation Geometry Matters for Planning with JEPA World Models",
+   "published": "2026-08-17",
+   "authors": [
+    "Jiaming Hu",
+    "Yan Zheng",
+    "Shi Bo",
+    "Tian Wang",
+    "Florian Dubost",
+    "Alejandro Mottini",
+    "Junze Liu",
+    "Arvind Srinivasan",
+    "Kai Zhong",
+    "Kun Qian",
+    "Sharon Gao",
+    "Qingjun Cui"
+   ],
+   "abstract": "Joint-embedding predictive world models support planning through latent predictions, but unconstrained joint training can collapse distinct observations to identical embeddings. Two prominent strategies for avoiding collapse are to inherit pretrained features, as in DINO-WM, or to learn representations end-to-end with anti-collapse regularization, as in LeWorldModel (LeWM). Yet avoiding collapse does not ensure that latent distances distinguish outcomes in ways that matter for the task. In object manipulation, for example, success depends on the object's position and orientation relative to the goal. Such task-relevant state information can remain accurately decodable while barely influencing latent distance. The resulting planning cost may fail to reflect how close a predicted outcome is to the task goal. In this paper, we propose SCALE (State-CAlibrated Latent Embeddings), a method that correlates sampled pairwise latent distances with distances in task-relevant state space. Added to LeWM's existing objective, SCALE preserves its architecture, requires privileged state only during training, and adds no planning-time computation. We show that SCALE improves planning success over LeWM across manipulation and navigation tasks with multiple solvers and provide a comprehensive analysis of how SCALE reshapes representation geometry to support planning.",
+   "comment": "19 pages, 3 figures",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2607.28443v3",
+   "title": "One Future, Every Robot: Label-Efficient Collective-State Prediction with Decentralized JEPA",
+   "published": "2026-07-30",
+   "authors": [
+    "Alan-Barsag Gazzaev",
+    "Alexey Gavrilov",
+    "Sergey Muravyov"
+   ],
+   "abstract": "Decentralized robots often need a common view of what their team is becoming, even though each robot sees different evidence and cannot rely on a central estimate or output-level consensus. We ask whether compatible collective-state predictions can emerge under this constraint. Collective-State JEPA (CS-JEPA) trains every robot to predict the same fixed-width latent future from its own history and bounded neighbor messages, with no agreement loss; predictions and plans are never pooled at deployment. In a fresh independent replication, agreement improves for every seed and every evaluated split. Accuracy improves at the same time, ruling out the uninformative solution in which all robots merely collapse to one prediction: relative to capacity-matched raw-future reconstruction, collective-state error falls by 28.4 percent in distribution and by 64.4 to 75.6 percent under topology and swarm-size shift. Translation-free and crossed-pretraining controls preserve this joint result, while action-conditioned and rigid-body evaluations show that the receiver-local representation supports independent decisions. A shared latent future can therefore align decentralized predictions without consensus training while preserving useful, label-efficient information.",
+   "comment": "Submitted to IEEE ICRA 2027",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2609.33497v1",
+   "title": "Hamiltonian JEPA: Action-Conditioned World Models with an Inherited Control State",
+   "published": "2026-09-27",
+   "authors": [
+    "Tamim Zoabi",
+    "Ameen Ali",
+    "Lior Wolf"
+   ],
+   "abstract": "Planning from pixels needs more than a latent space that is stable and predictable. The state the planner scores must also be organized by how actions move the system. Joint-embedding predictive architectures (JEPAs) avoid pixel reconstruction by predicting future representations, but existing action-conditioned JEPAs ask one embedding to serve both perception and control. We introduce H-JEPA, which separates the two. A wide perceptual code is regularized toward a well-scaled isotropic geometry with a Bures-Wasserstein prior, and a fixed orthonormal slice of that code is the control state, which inherits the code's covariance without any objective of its own. The state evolves under phase-conditioned dissipative port-Hamiltonian dynamics whose input port has orthonormal columns. Port-inverse consistency (PIC) reads the executed action back through the transpose of that port. We show that this readout is exactly the rollout error projected onto the port directions, so PIC is a parameter-free reweighting of prediction error and not an auxiliary action decoder. Untying the readout from the port breaks this identity and loses half of the gain. H-JEPA matches or exceeds reconstruction-free baselines, including the action-decoding Delta-JEPA, on four pixel-based control benchmarks after at most $10$ training epochs, and its largest gain is on OGB-Cube ($91.9$ against $79.3$ percent). Ablations on PushT and OGB-Cube separate the contributions of the structured predictor, PIC, the prediction horizon, the state rank, and the anti-collapse prior.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2608.20065v2",
+   "title": "Orthogonal JEPA: Factorized Predictive States for Latent World Models",
+   "published": "2026-08-20",
+   "authors": [
+    "Taoyong Cui",
+    "Pheng Ann Heng",
+    "Wanli Ouyang"
+   ],
+   "abstract": "World models construct latent states that support prediction, planning, and reasoning about an underlying system. Joint-embedding predictive architectures (JEPAs) offer a direct way to learn such states by predicting targets in representation space instead of reconstructing every detail of the observation. Standard JEPAs, however, organize all predictable content through one target embedding and one prediction pathway. In complex systems, this monolithic state can allocate redundant capacity to dominant signals while providing weak or conflicting gradients to less dominant predictive structure. We introduce \\method, a latent world-modeling framework based on orthogonal predictive factorization. Learned basis matrices analyze each target state into multiple components, and a dedicated prediction branch estimates each component from a shared context representation. Predictive regression preserves the factor magnitudes required for state synthesis, an orthogonality objective discourages repeated directions, factor-activity regularization maintains variation in projected targets, and online variance regularization discourages coordinate-wise encoder collapse. Predicted components are synthesized into a complete latent state that can be used by a readout, decoder, planner, or autoregressive rollout. The same predictive-state mechanism applies when the target is temporally future, spatially hidden, or another partial observation of the same system. Experiments on controlled vision, single-cell transcriptomics, longitudinal health records, continuous control, and molecular dynamics evaluate representation quality, forecasting, planning, and long-horizon stability.",
+   "comment": "This manuscript has been superseded by a substantially revised version, arXiv:2609.20800. The simultaneous existence of both records has caused significant confusion regarding the relationship and development of the work. To prevent further misunderstanding and maintain a clear scientific record, we request withdrawal of arXiv:2608.20065",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2608.22764v1",
+   "title": "LpWM: A Case for Sparse Representations in World Models",
+   "published": "2026-08-24",
+   "authors": [
+    "Yilun Kuang",
+    "Yash Dagade",
+    "Quentin Le Lidec",
+    "Lucas Maes",
+    "Randall Balestriero",
+    "Yann LeCun"
+   ],
+   "abstract": "Joint-embedding predictive architectures (JEPAs) learn latent dynamics for planning and avoid representation collapse by matching features to maximum-entropy distributions such as isotropic Gaussians, yielding dense representations. However, it is unclear whether dense representations are the most favorable geometry for modeling dynamics. In this work, we ask whether a different geometry, sparse representations, can make action-conditioned latent dynamics easier to model, and what dynamical structure emerges from such representations. We first show that nonlinear Lipschitz dynamics can be approximated arbitrarily well by action-conditioned linear dynamics in a sufficiently high-dimensional one-hot latent space, with rollout error vanishing as the dimension grows. This motivates distributed sparse representations as a practical relaxation of one-hot sparsity. We introduce LpWorldModel (LpWM), a JEPA model regularized with Rectified Distribution Matching Regularization (RDMReg) to match encoder features to a Rectified Generalized Gaussian distribution, yielding non-negative sparse codes. Empirically, sparsity lowers the predictor complexity required for successful planning: on PushT, sparse LpWM outperforms dense LeWM by up to 57% in planning success at intermediate predictor capacities. This advantage also extends beyond Gaussian distribution matching, with LpWM outperforming dense VICReg representations across multiple predictor families. We further find that the learned sparse representations are mode-factored, with support encoding discrete dynamical regimes and feature magnitudes capturing continuous within-regime state. Together, these results suggest that sparse representations can reduce the predictor complexity required for control while revealing interpretable structure.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2605.31111v3",
+   "title": "Subspace-Decomposed JEPAs: Disentangling Progression and Content in Latent World Models",
+   "published": "2026-05-29",
+   "authors": [
+    "Lucas Thil",
+    "Jesse Read",
+    "Rim Kaddah",
+    "Guillaume Doquet"
+   ],
+   "abstract": "World models used for planning learn to predict how a scene evolves, yet they rarely hold a global view of how far a task has progressed. We argue that such a view should be part of the representation, and that it can be compact: describing a scene takes many dimensions, but where the scene stands on its way to the goal can be summarised by only a few. We propose SD-JEPA, a joint-embedding predictive world model whose latent is split into a small progression subspace and a large content subspace. A temporal triplet loss keeps consecutive frames of a trajectory close in the progression coordinates and separates different trajectories, while a distributional regulariser keeps the content coordinates from collapsing. On four control benchmarks, the model plans as well as the same architecture without the split. In return, its latent becomes easier to read. A few percent of its dimensions are enough to predict progress within an episode, and the angle they form follows the task, moves backward when the agent backtracks and changes fastest around events such as grasps and releases. Surprise also becomes anchored in the trajectory: when the scene changes mid-episode, the angle spikes and then relocalizes on a new part of the progression, anchoring surprise in the agent's own map of the task.",
+   "comment": "Rewritten presentation, corrected method description, new figures, updated related work",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2609.36305v2",
+   "title": "Bilinear World Models: Learning Representations with Structured Dynamics for Efficient Control",
+   "published": "2026-09-28",
+   "authors": [
+    "Antonio Pariente",
+    "Ignacio Boero",
+    "Nikolai Matni",
+    "Alejandro Ribeiro"
+   ],
+   "abstract": "World models jointly learn latent representations and dynamics that predict how high-dimensional observations evolve under actions. In this work, we propose a JEPA-style world model in which, rather than learning arbitrary latent dynamics, we restrict them to follow a bilinear parameterization. This structure enables efficient planning and control while shifting the modeling burden onto the encoder, encouraging richer representations that expose the controllable geometry of the system. In particular, this structured parameterization allows us to structurally enforce action recoverability, thereby preventing representation collapse by construction. Although prescribing a bilinear parametrization may appear restrictive, we show that a broad class of nonlinear dynamical systems admits a transformation under which the dynamics become bilinear. Empirically, we show across standard 2D and 3D control tasks that representations with bilinear-parameterized dynamics can be learned directly from high-dimensional observations, reducing planning time by nearly three orders of magnitude while retaining or even improving control accuracy. We also propose more demanding regimes of longer-horizon planning and real-time control, and demonstrate that our method succeeds in both, moving JEPA-style world models beyond short-horizon offline planning.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2610.19683v3",
+   "title": "MemWM: Associative Memory-Enhanced Latent World Models for Long-Horizon Planning",
+   "published": "2026-10-14",
+   "authors": [
+    "Yuwei Sun",
+    "Siyu Zhu"
+   ],
+   "abstract": "World models trained via latent dynamics offer a scalable path for embodied planning, yet existing methods suffer from representational collapse, computational overhead, and limited long-horizon capability. We introduce Memory World Model (MemWM), an associative memory-enhanced latent world model that augments JEPA-style prediction with a content-addressable memory bank. MemWM learns high-level historical representations directly from observations and leverages them to condition predictions via adaptive layer normalization, complementing low-level action-conditioned dynamics within a shared latent space. To prevent memory slots from collapsing into identical representations, we propose two complementary losses that encourage structural diversity across slots and balanced utilization across timesteps. On PushT, TwoRoom, Reacher, and OGBCube, MemWM attains an average success rate of 89.9%, matching DINO-WM (89.3%) while using roughly 4$\\times$ fewer trainable parameters and no pretrained encoder, and improving over LeWM by 4.1%. Additionally, we extend the horizon to 50 timesteps, double the 25 timesteps of the original evaluation, demonstrating MemWM's robustness to long-horizon generalization.",
+   "comment": "",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2601.14354v1",
+   "title": "VJEPA: Variational Joint Embedding Predictive Architectures as Probabilistic World Models",
+   "published": "2026-01-20",
+   "authors": [
+    "Yongchao Huang"
+   ],
+   "abstract": "Joint Embedding Predictive Architectures (JEPA) offer a scalable paradigm for self-supervised learning by predicting latent representations rather than reconstructing high-entropy observations. However, existing formulations rely on \\textit{deterministic} regression objectives, which mask probabilistic semantics and limit its applicability in stochastic control. In this work, we introduce \\emph{Variational JEPA (VJEPA)}, a \\textit{probabilistic} generalization that learns a predictive distribution over future latent states via a variational objective. We show that VJEPA unifies representation learning with Predictive State Representations (PSRs) and Bayesian filtering, establishing that sequential modeling does not require autoregressive observation likelihoods. Theoretically, we prove that VJEPA representations can serve as sufficient information states for optimal control without pixel reconstruction, while providing formal guarantees for collapse avoidance. We further propose \\emph{Bayesian JEPA (BJEPA)}, an extension that factorizes the predictive belief into a learned dynamics expert and a modular prior expert, enabling zero-shot task transfer and constraint (e.g. goal, physics) satisfaction via a Product of Experts. Empirically, through a noisy environment experiment, we demonstrate that VJEPA and BJEPA successfully filter out high-variance nuisance distractors that cause representation collapse in generative baselines. By enabling principled uncertainty estimation (e.g. constructing credible intervals via sampling) while remaining likelihood-free regarding observations, VJEPA provides a foundational framework for scalable, robust, uncertainty-aware planning in high-dimensional, noisy environments.",
+   "comment": "77 pages",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2609.04264v3",
+   "title": "Spectral-Target Physical Latent Structuring for JEPA-Style World Models",
+   "published": "2026-09-02",
+   "authors": [
+    "Penghao Zhu",
+    "Salvatore Penachio",
+    "Kaustav Mukherjee",
+    "Aneesh Jonelagadda"
+   ],
+   "abstract": "Latent world models have become increasingly popular as a method to predict and plan in latent space rather than pixel space. Recent architectures, such as LeWorldModel (LeWM), jointly train the encoder and predictor using regularization techniques like SIGReg to prevent representation collapse. Even with such regularization preventing representation collapse, we identify a new world model failure mode of physical representation laziness, particularly noted in highly dynamic environments. For these lazy cases, the learned latent states do not collapse but nonetheless fail to represent key physical properties, causing ubiquitous downstream planning failure. To resolve this issue, we propose training-time auxiliary supervision with a lightweight \"Fourier auxiliary head\", which enforces physically-informed structuring of the latent space with no additional inference-time cost and can be generalized to any environment. Experimentally, we show that the auxiliary head substantially improves planning success rates in dynamic environments where the baseline LeWM exhibits physical representation laziness. It also leads to modest improvements in other environments, even when the baseline does not exhibit physical representation laziness. We further observe superior planning performance being accompanied by higher latent space correlations with key physical properties, indicating both the ability of our method to physically structure latent states and the potential planning-side benefit to the learned representation being physically structured. We also see in low-data regimes, auxiliary supervision is particularly impactful in increasing success rate. These findings support the use of our Fourier auxiliary head method to improve both overall success rate and data efficiency, while avoiding representation laziness in latent world models.",
+   "comment": "9 pages, 4 figures; updated method based on new results",
+   "journal_ref": "",
+   "doi": ""
+  },
+  {
+   "theme": "T3_jepa",
+   "query": "all:JEPA AND all:planning AND all:collapse AND all:representation",
+   "arxiv_id": "2611.35007v1",
+   "title": "The Content-Geometry Tradeoff in World Models: When JEPA Learns Latent Maps",
+   "published": "2026-11-19",
+   "authors": [
+    "Mengye Ren",
+    "Ying Wang",
+    "Christopher Hoang",
+    "Yilun Kuang",
+    "Yann LeCun"
+   ],
+   "abstract": "A latent world model for planning needs two properties: latent distances that smoothly track progress toward a goal (geometry), and task-relevant factors that remain decodable from the latent representation (content). Common approaches prevent representation collapse with a stop-gradient (SG) target or a distributional regularizer, but we find that both often yield poor latent geometry. In this paper, we introduce sliced variance regularization (SVReg), which imposes a variance floor on latent projections along random directions. SVReg learns a smooth map of the agent's state. Its latent trajectories are smooth, and its latent distances track progress in navigation and reaching. These geometric benefits, however, can come with a tradeoff in content. SVReg can discard slowly changing, hard-to-predict factors, such as the pose of a manipulated object, that SG variants tend to preserve. To address this tradeoff, we propose Slow SVReg, which favors slowly changing factors with a slowness term and a gated residual predictor. It keeps these factors and improves planning. This simple recipe has the highest planning success in the hard settings of five visual control tasks, and it learns latent maps from first-person mazes and city walks.",
+   "comment": "34 pages",
+   "journal_ref": "",
+   "doi": ""
+  }
+ ]
+}
