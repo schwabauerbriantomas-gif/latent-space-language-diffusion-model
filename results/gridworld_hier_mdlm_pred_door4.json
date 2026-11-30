@@ -1,0 +1,59 @@
+{
+ "args": {
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_head_door4.pt",
+  "env": "door",
+  "distractor_tp": 0.05,
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "path_w": 0.3,
+  "variants": "jepa_hier_sym_exp,jepa_hier_sym",
+  "tag": "mdlm_pred_door4",
+  "seed": 0,
+  "diag": false
+ },
+ "params": {
+  "E (frozen MDLM backbone)": 955776,
+  "P": 396928
+ },
+ "loss": [
+  7.3108,
+  6.9901,
+  7.1078,
+  7.1071,
+  7.0027,
+  6.7113
+ ],
+ "heldout_imagination_L1": [
+  0.074,
+  0.104,
+  0.145,
+  0.139
+ ],
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.0,
+  "mean_steps": 25.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 27.2,
+  "by_bucket": {
+   "long(>=10)": "0/76",
+   "mid(5-9)": "0/22",
+   "short(<=4)": "0/2"
+  },
+  "mean_subgoal_gain_bfs": -7.621
+ },
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.0,
+  "mean_steps": 25.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 21.5,
+  "by_bucket": {
+   "long(>=10)": "0/76",
+   "mid(5-9)": "0/22",
+   "short(<=4)": "0/2"
+  },
+  "mean_subgoal_gain_bfs": -7.001
+ }
+}

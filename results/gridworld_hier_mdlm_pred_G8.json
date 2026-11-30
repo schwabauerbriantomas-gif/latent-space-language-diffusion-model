@@ -1,0 +1,59 @@
+{
+ "args": {
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_G8.pt",
+  "env": "fourroom",
+  "distractor_tp": 0.05,
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "path_w": 0.3,
+  "variants": "jepa_hier_sym_exp,jepa_hier_sym",
+  "tag": "mdlm_pred_G8",
+  "seed": 0,
+  "diag": false
+ },
+ "params": {
+  "E (frozen MDLM backbone)": 955648,
+  "P": 396928
+ },
+ "loss": [
+  3.8667,
+  2.8566,
+  1.7409,
+  1.6041,
+  1.2746,
+  1.0858
+ ],
+ "heldout_imagination_L1": [
+  0.934,
+  0.895,
+  0.9,
+  0.828
+ ],
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.88,
+  "mean_steps": 8.3,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 20.1,
+  "by_bucket": {
+   "long(>=10)": "7/10",
+   "mid(5-9)": "43/52",
+   "short(<=4)": "38/38"
+  },
+  "mean_subgoal_gain_bfs": 0.196
+ },
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.94,
+  "mean_steps": 7.4,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 14.0,
+  "by_bucket": {
+   "long(>=10)": "9/10",
+   "mid(5-9)": "47/52",
+   "short(<=4)": "38/38"
+  },
+  "mean_subgoal_gain_bfs": 0.376
+ }
+}

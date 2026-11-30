@@ -382,3 +382,24 @@ Forwards por decisión: JEPA 10 · cabeza 1500 · tokens 7500. Imaginación held
 - **En Push la parte "exacta por construcción" deja de ser trivial**: la caja la predice el modelo y se re-inserta en el frame; un error suyo se propaga igual que en el decode. En Door la regla llave→puerta se le da a los dos planners como conocimiento determinista.
 
 **Límites**: gridworld 8×8 con el mismo backbone; no AntMaze (dinámica continua), no imágenes; la lectura ‖z−g‖ sigue en 35 % (9.6). Los números de Push/Door son de UN entrenamiento por modelo (las tres corridas son de FourRoom tp05).
+
+## 9.8 El MDLM como encoder de un predictor latente estilo H-JEPA (30-nov; `scripts/gridworld_hier_mdlm_pred.py`)
+
+**Pregunta**: ¿sirve el backbone del MDLM (entrenado por difusión enmascarada + cabeza rodante conjunta) como el encoder E de H-JEPA, con un predictor latente P(z_t, a_t) → z_{t+1} y planificación enteramente en el espacio latente (10 forwards por decisión, sin construir frames)?
+
+**Diseño**: el backbone queda **congelado**; z_t = estado oculto medio del frame t en el régimen de la cabeza (3 frames de historia visibles, 3 enmascarados, t_in = 192/576, acción neutra) o, como control, en la interfaz de JEPA (un frame, t = 0). Encima se entrena solo P (MLP 0,8M, residual) + sonda lineal con las pérdidas de JEPA (MSE a z_{t+1} congelado + CE de la sonda, 1 paso y 3 desenrollados; 3000 steps sobre latentes cacheados, ~1 min). Planificación: el harness de H-JEPA sin cambios (`run_policy` de `gridworld_hier_jepa2.py`).
+
+**Resultados** (100 configs; éxito · pasos; sonda = celda del agente leída de P(z_t, a_t)):
+
+| backbone congelado | régimen de E | sonda @1 / @3 | imaginación held-out t+1..t+4 | FourRoom tp05 | FourRoom tp35 | Push | Door |
+|---|---|---|---|---|---|---|---|
+| G8 (difusión + cabeza conjunta) | 1 frame (JEPA) | 91 % / 95 % | 0,93 · 0,90 · 0,90 · 0,83 | 94 % · 7,4 (argmax); 88 % E[costo] | — | — | 0 % (sonda 8 %) |
+| G8 | 3 frames (cabeza) | **100 % / 100 %** | 1,000 ×4 | **100 % · 6,0** (ambas lecturas) | **100 % · 6,0** (E[costo]); 99 % · 6,2 (argmax) | 32 % · 23,8 (argmax); 0 % E[costo] | **100 % · 12,0** (argmax); 99 % E[costo] |
+| E3_seed1 (solo difusión) | 1 frame (JEPA) | 58 % / 59 % | 0,50 · 0,45 · 0,49 · 0,31 | 47 % (argmax); 38 % | — | — | — |
+| E3_seed1 | 3 frames (cabeza) | 31 % / 33 % | 0,29 · 0,25 · 0,27 · 0,21 | 25 % (argmax); 20 % | — | — | — |
+
+**Lectura**
+- **Sí**: con el backbone entrenado con la cabeza conjunta, el MDLM es un encoder utilizable para un predictor latente: FourRoom y Door a 100 % con 10 forwards por decisión (el roll con cabeza necesita 1500; JEPA 10). El predictor + sonda se entrenan en un minuto sobre latentes cacheados.
+- **La difusión sola no produce un latente predecible**: con el backbone solo-tokens la sonda lineal sobre z_t da 1,6 % y tras el predictor 31 % → 20–25 % de planificación. Es el entrenamiento conjunto con la cabeza (que obliga al estado pooleado a codificar la posición) el que convierte a z en un estado; el objetivo de JEPA hace lo mismo por su cuenta.
+- **El régimen del encoder importa**: en la interfaz de JEPA (un frame, t = 0) el latente del MDLM pierde el estado (sonda sobre z_t: 33 % FourRoom, 6 % Door); en su régimen de 3 frames, 100 %. La representación del MDLM depende del contexto y de t_in; la de JEPA es una función pura del frame.
+- **Push: el techo es del enfoque, no del encoder de JEPA**: el predictor latente sobre el MDLM repite 32 % (argmax) / 0 % (E[costo]) con imaginación del agente 99–100 %: la lectura por sonda lineal en el espacio latente no maneja un costo no suave (99 en estados inalcanzables) ni los errores de la caja; el roll con frames construidos y re-encoding (87 %) sigue siendo la mejor variante para Push.

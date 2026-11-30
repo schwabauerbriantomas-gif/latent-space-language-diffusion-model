@@ -48,10 +48,14 @@ M["jepa"] = {"fourroom": jepa("gridworld_hier_jepa_hier2_seed1_pw"), "tp35": jep
 e3_f = [hier(rj(n)) for n in ("gridworld_hier_E3_planner2v_anneal_agentw10_pw_exp", "gridworld_hier_E3_seed1_pw_exp", "gridworld_hier_E3_seed2_pw_exp")]
 M["tok"] = {"fourroom": dict(succ=None, rng=[x["succ"] for x in e3_f if x], steps=sum(x["steps"] for x in e3_f if x) / max(1, len([x for x in e3_f if x])), opt=6.4, fwd=7500.0, bucket={}) if any(e3_f) else None,
             "tp35": hier(rj("gridworld_hier_E3_tp35_pw_exp")), "push": hier(rj("gridworld_hier_E3_push2_pw_exp")), "door": hier(rj("gridworld_hier_E3_door4_pw_exp"))}
+M["pred"] = {"fourroom": jepa("gridworld_hier_mdlm_pred3_G8"), "tp35": jepa("gridworld_hier_mdlm_pred3_tp35"), "push": jepa("gridworld_hier_mdlm_pred3_push2", "jepa_hier_sym"), "door": jepa("gridworld_hier_mdlm_pred3_door4")}   # MDLM backbone FROZEN + JEPA-style latent predictor (gridworld_hier_mdlm_pred.py, --ctx 3); push: argmax readout (0 % with E[costo])
+M["pred"]["push"]["e_cost"] = jepa("gridworld_hier_mdlm_pred3_push2", "jepa_hier_sym_exp")["succ"] if M["pred"]["push"] else None
 ACC = {"head": {"fourroom": last_acc("gridworld_hier_G8_seed1", "head-acc")}, "jepa": {}, "tok": {}}
 ACC["head"]["push"] = last_acc("gridworld_hier_head_push2_train", "head-acc"); ACC["head"]["door"] = last_acc("gridworld_hier_head_door4_train", "head-acc"); ACC["head"]["tp35"] = 1.0   # measured post hoc with the saved checkpoint (the train log was overwritten by a killed re-run): 600/600 steps from the closed-loop context regime, 65/150 states with a distractor (scratch/diag_tp35_acc.py)
+ACC["pred"] = {}
 for _, t in ENVS:                       # JEPA: held-out imagination accuracy at 1 step (probe argmax on the predicted latent), from the eval JSON
     d = M["jepa"].get(t); ACC["jepa"][t] = (d["imag"][0] if d and d.get("imag") else None)
+    d = M["pred"].get(t); ACC["pred"][t] = (d["imag"][0] if d and d.get("imag") else None)
 
 def cell(m, env):
     d = M[m].get(env)
@@ -61,17 +65,17 @@ def cell(m, env):
 
 # ------------------------------------------------------------------ page 1: table + qualitative comparison
 fig = plt.figure(figsize=(16.5, 11.7))
-fig.text(0.5, 0.965, "H-JEPA vs MDLM + cabeza rodante vs MDLM por tokens — en los casos de uso de H-JEPA", ha="center", fontsize=17, weight="bold")
+fig.text(0.5, 0.965, "H-JEPA vs MDLM + cabeza rodante vs MDLM congelado + predictor latente vs MDLM por tokens — en los casos de uso de H-JEPA", ha="center", fontsize=16, weight="bold")
 fig.text(0.5, 0.935, "Mismo planner (jerárquico 3+3, k=3, término de camino 0,3), 100 configs por entorno, mismo presupuesto. Pasos óptimos = distancia exacta (BFS; Push: BFS en el espacio conjunto agente+caja; Door: BFS pasando por la llave).",
          ha="center", fontsize=9.5, color="#444")
 ax = fig.add_axes([0.03, 0.50, 0.60, 0.40]); ax.axis("off")
-rows = ["H-JEPA (sonda + pw 0,3)", "MDLM + cabeza rodante", "MDLM tokens (decode)"]
+rows = ["H-JEPA (sonda + pw 0,3)", "MDLM + cabeza rodante (roll)", "MDLM congelado + predictor latente", "MDLM tokens (decode)"]
 cols = ["Método"] + [n for n, _ in ENVS]
 tbl = []
 for i, r in enumerate(rows):
-    tbl.append([r, cell(["jepa", "head", "tok"][i], "fourroom"), cell(["jepa", "head", "tok"][i], "tp35"), cell(["jepa", "head", "tok"][i], "push"), cell(["jepa", "head", "tok"][i], "door")])
+    tbl.append([r] + [cell(["jepa", "head", "pred", "tok"][i], e) for e in ("fourroom", "tp35", "push", "door")])
 t = ax.table(cellText=tbl, colLabels=cols, loc="center", cellLoc="center", colWidths=[0.28, 0.18, 0.18, 0.18, 0.18])
-t.auto_set_font_size(False); t.set_fontsize(10); t.scale(1, 2.6)
+t.auto_set_font_size(False); t.set_fontsize(9.5); t.scale(1, 2.0)
 for (r, c), cl in t.get_celld().items():
     cl.set_edgecolor("#bbb")
     if r == 0: cl.set_facecolor("#003E2D"); cl.set_text_props(color="white", weight="bold")
@@ -81,6 +85,7 @@ ax.set_title("Éxito (pasos medios) por entorno — MDLM tokens en FourRoom tp05
 opts = []
 for n, e in ENVS:
     o = next((M[m][e]["opt"] for m in ("head", "jepa", "tok") if M[m].get(e) and M[m][e].get("opt")), None)
+    if o is None and M["pred"].get(e): o = None
     opts.append(f"{o:.1f}" if o else "—")
 fig.text(0.05, 0.495, "Pasos óptimos (distancia exacta):  " + "   ·   ".join(f"{n} {o}" for (n, _), o in zip(ENVS, opts)), fontsize=9.5, color="#003E2D")
 
@@ -102,7 +107,7 @@ for (r, c), cl in t2.get_celld().items():
 ax2.set_title("Comparación cualitativa", fontsize=11, pad=14)
 
 # lower half: per-env bars
-methods = [("jepa", "H-JEPA", "#5F9937"), ("head", "MDLM+cabeza", "#003E2D"), ("tok", "tokens", "#C58B2A")]
+methods = [("jepa", "H-JEPA", "#5F9937"), ("head", "MDLM+cabeza", "#003E2D"), ("pred", "MDLM+pred.", "#2A6F9E"), ("tok", "tokens", "#C58B2A")]
 for i, (n, e) in enumerate(ENVS):
     a = fig.add_axes([0.04 + i * 0.24, 0.07, 0.21, 0.33])
     vals, labels, colors = [], [], []
@@ -116,9 +121,9 @@ for i, (n, e) in enumerate(ENVS):
     o = opts[i]
     a.set_ylim(0, 112); a.set_xticks(range(len(labels))); a.set_xticklabels(labels, fontsize=7.5)
     a.set_ylabel("éxito %"); a.set_title(f"{n}   (óptimo {o} pasos)", fontsize=10.5, weight="bold"); a.grid(axis="y", alpha=0.3)
-    accs = [f"cabeza {100*ACC['head'][e]:.1f} %/paso" if ACC["head"].get(e) else "", f"JEPA {100*ACC['jepa'][e]:.1f} %/paso (held-out)" if ACC["jepa"].get(e) else ""]
+    accs = [f"cabeza {100*ACC['head'][e]:.1f} %/paso" if ACC["head"].get(e) else "", f"JEPA {100*ACC['jepa'][e]:.1f} %/paso (held-out)" if ACC["jepa"].get(e) else "", f"MDLM+pred. {100*ACC['pred'][e]:.1f} %/paso" if ACC["pred"].get(e) else ""]
     a.text(0.02, 0.95, " · ".join(x for x in accs if x), transform=a.transAxes, fontsize=8, color="#555")
-fig.text(0.5, 0.012, textwrap.fill("Exactitud de la imaginación a 1 paso (en cada panel): cabeza = última época de entrenamiento (Push: agente+caja promediados); JEPA = sonda sobre el latente predicho en episodios held-out (solo agente). MDLM tokens = la receta E3 re-entrenada; en FourRoom tp05 se muestran las 3 corridas (rango 67–91 %). Push y Door: datos de entrenamiento v2 / v4 y harness corregido (página 2).", 190),
+fig.text(0.5, 0.012, textwrap.fill("Exactitud de la imaginación a 1 paso (en cada panel): cabeza = última época de entrenamiento (Push: agente+caja promediados); JEPA y MDLM+pred. = sonda lineal sobre el latente predicho en episodios held-out (solo agente). MDLM+pred. = el backbone del MDLM congelado + predictor latente entrenado encima (10 forwards por decisión; Push: lectura argmax). MDLM tokens = la receta E3 re-entrenada; en FourRoom tp05 se muestran las 3 corridas (rango 67–91 %). Push y Door: datos de entrenamiento v2 / v4 y harness corregido (página 2).", 190),
          ha="center", va="bottom", fontsize=8.2, color="#666")
 if QC_DPI: fig.savefig(OUT.replace(".pdf", "_p1.png"), dpi=QC_DPI)
 
@@ -146,13 +151,13 @@ boxes = [
 ]
 for i, (title, col, lines) in enumerate(boxes):
     x = 0.03 + i * 0.32
-    fig2.patches.append(FancyBboxPatch((x, 0.50), 0.30, 0.37, boxstyle="round,pad=0.012", transform=fig2.transFigure, facecolor="#f7f7f4", edgecolor=col, linewidth=2))
+    fig2.patches.append(FancyBboxPatch((x, 0.515), 0.30, 0.355, boxstyle="round,pad=0.012", transform=fig2.transFigure, facecolor="#f7f7f4", edgecolor=col, linewidth=2))
     fig2.text(x + 0.015, 0.852, title, fontsize=11.5, weight="bold", color=col)
     y = 0.826
     for l in lines:
         txt = textwrap.fill(l, 66); fig2.text(x + 0.015, y, "• " + txt, fontsize=8.4, va="top"); y -= 0.0132 * (txt.count("\n") + 1) + 0.014
-fig2.patches.append(FancyBboxPatch((0.03, 0.035), 0.94, 0.43, boxstyle="round,pad=0.012", transform=fig2.transFigure, facecolor="#fff8e6", edgecolor="#C58B2A", linewidth=2))
-fig2.text(0.045, 0.445, "Lectura honesta: qué pasó en cada caso y qué NO cubre esta tabla", fontsize=12, weight="bold", color="#8a5a00")
+fig2.patches.append(FancyBboxPatch((0.03, 0.03), 0.94, 0.465, boxstyle="round,pad=0.012", transform=fig2.transFigure, facecolor="#fff8e6", edgecolor="#C58B2A", linewidth=2))
+fig2.text(0.045, 0.472, "Lectura honesta: qué pasó en cada caso y qué NO cubre esta tabla", fontsize=12, weight="bold", color="#8a5a00")
 v1h, v1j, v2h = V1["head"], V1["jepa"], V1["head_push2_rollbug"]
 notes = [
     f"1. Cobertura de datos (medido). Push con datos 'solo empuje': cabeza {pct(v1h)} (29 % de pasos imaginados correctos fuera del régimen), JEPA {pct(v1j)}. Con mitad de caminatas libres, la misma arquitectura: cabeza {pct(H['push'])}, JEPA {pct(J['push'])}. La imaginación — de tokens o de latentes — es exacta solo donde los datos cubrieron la dinámica; eso no lo arregla ninguna arquitectura.",
@@ -161,10 +166,12 @@ notes = [
     "4. En Push la parte 'exacta por construcción' deja de ser trivial: la caja la predice el modelo (dos celdas por paso) y un error suyo se propiga igual que en el decode. En Door la regla llave→puerta se le da a los DOS planners como conocimiento determinista; lo que el modelo aprende es dónde está el agente.",
     "5. Techo verificado: con el modelo EXACTO el planner da 100 % en los tres entornos (Push 14,8 pasos = óptimo, Door 11,8 = óptimo). Solo configs resolubles en Push (una caja en el borde no llega a toda celda: la mitad de las combinaciones caja-destino son imposibles en FourRoom).",
     "6. Lo que esta tabla NO cubre: AntMaze del paper (dinámica continua, 8 acciones), imágenes, y el régimen de la lectura latente ‖z−g‖ (ya medido: 35 % en FourRoom). Todo es gridworld 8×8 con el mismo backbone de 0,9M como encoder de un frame; el distractor de tp35 es ignorado por ambas lecturas (solo leen la celda del agente).",
+    f"7. MDLM congelado + predictor latente (la 4ª fila): el backbone del MDLM (entrenado con la cabeza conjunta) queda fijo como encoder en SU régimen (3 frames de historia visibles, 3 enmascarados) y encima se entrena solo el predictor P(z, a) → z' + sonda lineal (3000 steps, 1 min sobre latentes cacheados). Resultado: sonda 100 % @1 y @3, imaginación held-out 1,000 en FourRoom y Door, planificación 100 % con 10 forwards por decisión (vs 1500 del roll): el MDLM SÍ sirve como encoder de un predictor latente estilo H-JEPA.",
+    f"8. Lo que NO funcionó de este experimento (medido): (a) con la interfaz de JEPA (un solo frame, t=0) el latente del MDLM pierde el estado: sonda lineal sobre z_t 33 % en FourRoom, 6 % en Door → tras el predictor 91 % / 8 % → 94 % / 0 %. (b) El backbone entrenado SOLO con difusión (sin cabeza) no produce un latente predecible: sonda 1,6 %, tras el predictor 31 %, 20–25 % de planificación. (c) En Push el predictor latente repite el techo de JEPA: 32 % (argmax) / 0 % (E[costo]) aunque la imaginación del agente sea 99–100 %: el límite es de la lectura por sonda lineal en el espacio latente con un costo no suave (99 en inalcanzables), no del encoder de JEPA.",
 ]
-y = 0.412
+y = 0.44
 for n in notes:
-    txt = textwrap.fill(n, 170); fig2.text(0.045, y, txt, fontsize=8.6, va="top"); y -= 0.0135 * (txt.count("\n") + 1) + 0.011
+    txt = textwrap.fill(n, 178); fig2.text(0.045, y, txt, fontsize=8.3, va="top"); y -= 0.0126 * (txt.count("\n") + 1) + 0.009
 with PdfPages(OUT) as pdf:
     pdf.savefig(fig, facecolor="white"); pdf.savefig(fig2, facecolor="white")
 if QC_DPI: fig2.savefig(OUT.replace(".pdf", "_p2.png"), dpi=QC_DPI)

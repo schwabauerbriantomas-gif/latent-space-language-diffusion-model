@@ -1,0 +1,57 @@
+{
+ "args": {
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_head_push2.pt",
+  "env": "push",
+  "distractor_tp": 0.05,
+  "steps": 3000,
+  "configs": 100,
+  "budget": 30,
+  "path_w": 0.3,
+  "variants": "jepa_hier_sym_exp,jepa_hier_sym",
+  "tag": "mdlm_pred_push2",
+  "seed": 0,
+  "diag": false
+ },
+ "params": {
+  "E (frozen MDLM backbone)": 955648,
+  "P": 396928
+ },
+ "loss": [
+  6.8936,
+  4.7021,
+  4.5543,
+  3.3901,
+  2.9349,
+  2.5537
+ ],
+ "heldout_imagination_L1": [
+  0.791,
+  0.738,
+  0.729,
+  0.664
+ ],
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.0,
+  "mean_steps": 30.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 68.6,
+  "by_bucket": {
+   "long(>=10)": "0/80",
+   "mid(5-9)": "0/18",
+   "short(<=4)": "0/2"
+  }
+ },
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.05,
+  "mean_steps": 28.8,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 66.1,
+  "by_bucket": {
+   "long(>=10)": "0/80",
+   "mid(5-9)": "4/18",
+   "short(<=4)": "1/2"
+  }
+ }
+}
