@@ -84,10 +84,7 @@ def main():
                 while i < len(lines) and lines[i].strip() != "": out.append(tex(lines[i].strip())); i += 1
                 out.append("\\end{abstract}"); continue
             h = re.sub(r"^\d+\s+", "", h)
-            if h.startswith("Appendix"):
-                # arXiv convention: appendices after the references, lettered by \appendix (A, B, ... in order)
-                if in_refs: out.append("\\end{thebibliography}"); in_refs = False; out.append("\\appendix")
-                out.append("\\section{" + tex(re.sub(r"^Appendix [A-Z] --- \\?", "", h)) + "}")
+            if h.startswith("Appendix"): out.append("\\section*{" + tex(h) + "}")   # moved after the references below (arXiv convention)
             elif h == "Acknowledgements": out.append("\\section*{" + tex(h) + "}")
             else: out.append("\\section{" + tex(h) + "}")
             i += 1; continue
@@ -103,6 +100,14 @@ def main():
         para.append(ln.strip()); i += 1
     flush()
     if in_refs: out.append("\\end{thebibliography}")
+    # appendices after the references (arXiv convention), lettered by \appendix in their original order (A, B, ...)
+    ia = next((k for k, o in enumerate(out) if o.startswith("\\section*{Appendix")), None)
+    ib = next((k for k, o in enumerate(out) if o.startswith("\\begin{thebibliography}")), None)
+    ie = next((k for k, o in enumerate(out) if o == "\\end{thebibliography}"), None)
+    if ia is not None and ib is not None and ia < ib:
+        appx = [re.sub(r"^\\section\*\{Appendix [A-Z] --- ", lambda m: "\\section{", o) if o.startswith("\\section*{Appendix") else o for o in out[ia:ib]]
+        out = out[:ia] + out[ib:ie + 1] + ["\\appendix"] + appx + out[ie + 1:]
+        print("appendices moved after the references:", sum(o.startswith("\\section{") for o in appx))
     out.append(r"\end{document}")
     out.append(r"\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}")   # arXiv pdflatex passes (Campbell's checklist)
     Path("paper/main.tex").write_text("\n".join(out))
