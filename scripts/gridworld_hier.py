@@ -45,55 +45,149 @@ ap.add_argument("--ctx-f", type=int, default=3, help="real frames of context (2.
 ap.add_argument("--H2", type=int, default=0, help="level-2 extension length in frames (0 = same as --H)")
 ap.add_argument("--commit", default="all", choices=["all", "final"], help="what level 2 sees of the level-1 chunk: all decoded frames or only the subgoal (t+H) frame")
 ap.add_argument("--time-one", action="store_true", help="time one hierarchical decision stage by stage and exit")
+ap.add_argument("--env", default="fourroom", choices=["fourroom", "push", "door"], help="fourroom: agent + distractor (H-JEPA FourRoomDistractors); push: the second entity is a BLOCK the agent pushes (Push-T analog: two entities whose state depends on the actions; goal = block on the GOAL cell); door: two rooms, a locked door that opens when the agent takes a KEY (slow state change: the dynamics themselves change)")
+ap.add_argument("--distractor-tp", type=float, default=0.05, help="per-step teleport probability of the distractor (H-JEPA's FourRoomDistractors tp35: 0.35)")
 args = ap.parse_args()
 torch.manual_seed(args.seed)
 DEV = "cuda"
 
-# ---------------------------------------------------------------- environment (identical to gridworld_wm.py)
+# ---------------------------------------------------------------- environment (fourroom identical to gridworld_wm.py; --env push|door add a second entity / a slow state change)
 G = 8
 PAD, MASK, BOS, EOS, UNK, EMPTY, WALL, AGENT, GOAL, DIST = range(10)
+KEY = 15                                                             # door env only
 ACT = {10: (-1, 0), 11: (1, 0), 12: (0, -1), 13: (0, 1), 14: (0, 0)}
-ACTS = list(ACT); V = 15
-WALLS = np.zeros((G, G), bool); WALLS[4, :] = True; WALLS[:, 4] = True
-for (r, c) in [(4, 2), (4, 6), (2, 4), (6, 4)]:
-    WALLS[r, c] = False
+ACTS = list(ACT); ENV = args.env; V = 16 if ENV == "door" else 15
+N_OUT = G * G * (2 if ENV == "push" else 1)                          # head / probe outputs: agent cell (+ block cell in push)
+WALLS = np.zeros((G, G), bool); DOOR = None
+if ENV == "door":
+    WALLS[:, 4] = True; DOOR = (3, 4); WALLS[DOOR] = True            # the ONLY crossing between the two rooms; locked (= wall) until the key is taken
+else:
+    WALLS[4, :] = True; WALLS[:, 4] = True
+    for (r, c) in [(4, 2), (4, 6), (2, 4), (6, 4)]:
+        WALLS[r, c] = False
 FREE = [(r, c) for r in range(G) for c in range(G) if not WALLS[r, c]]
+LEFT = [c for c in FREE if c[1] < 4]; RIGHT = [c for c in FREE if c[1] > 4]   # door env: the two rooms
+BFS_ALL = {}                                                         # BFS_ALL[src][dst]: shortest path with walls (door closed in the door env)
 
-def move(pos, a):
+def passable(cell, aux=None):
+    return (0 <= cell[0] < G and 0 <= cell[1] < G) and (not WALLS[cell] or (cell == DOOR and aux is not None and aux.get("open")))
+
+def move(pos, a, aux=None):
     dr, dc = ACT[a]; r, c = pos[0] + dr, pos[1] + dc
-    return (r, c) if (0 <= r < G and 0 <= c < G and not WALLS[r, c]) else pos
+    return (r, c) if passable((r, c), aux) else pos
 
-def render(agent, goal, distr):
-    f = np.full((G, G), EMPTY); f[WALLS] = WALL; f[goal] = GOAL
-    if distr is not None: f[distr] = DIST
+def bfs(src, open_door=False):
+    """Shortest-path distances from src with the walls; open_door=True treats the door as passable (the planner's belief once the key is taken)."""
+    d = {src: 0}; q = deque([src])
+    while q:
+        p_ = q.popleft()
+        for a in ACTS[:4]:
+            n = (p_[0] + ACT[a][0], p_[1] + ACT[a][1])
+            ok = 0 <= n[0] < G and 0 <= n[1] < G and (not WALLS[n] or (open_door and n == DOOR))
+            if ok and n not in d: d[n] = d[p_] + 1; q.append(n)
+    return d
+
+for _s in FREE: BFS_ALL[_s] = bfs(_s)
+
+PUSH_REV = None
+def push_rev():
+    """Reverse edges of the joint (agent, block) dynamics of the push env, built once (every joint state x action -> successor)."""
+    global PUSH_REV
+    if ENV != "push" or PUSH_REV is not None: return PUSH_REV
+    rev = {}
+    for ag in FREE:
+        for bl in FREE:
+            if bl == ag: continue
+            for a in ACTS[:4]:
+                p2, ax2 = step_env(ag, {"block": bl, "distr": None, "key": None, "open": False}, a)
+                if (p2, ax2["block"]) != (ag, bl): rev.setdefault((p2, ax2["block"]), []).append((ag, bl))
+    PUSH_REV = rev; return rev
+
+_PUSH_CACHE = {}
+def push_dist(goal):
+    """Exact optimal cost of the push task for this goal: number of agent steps to bring the block onto `goal`, by multi-source BFS over
+    the joint (agent, block) space with the reverse edges (sources: every state with block == goal). A TRUE distance, so Law C applies."""
+    if ENV != "push": return {}
+    if goal in _PUSH_CACHE: return _PUSH_CACHE[goal]
+    rev = push_rev(); d = {(ag, goal): 0 for ag in FREE if ag != goal}; q = deque(d.keys())
+    while q:
+        st = q.popleft()
+        for prev in rev.get(st, []):
+            if prev not in d: d[prev] = d[st] + 1; q.append(prev)
+    _PUSH_CACHE[goal] = d; return d
+
+def step_env(pos, aux, a):
+    """One environment step with the env-specific rules (aux: dict with block / key / open / distr)."""
+    aux = dict(aux); dr, dc = ACT[a]; tgt = (pos[0] + dr, pos[1] + dc); new = pos
+    if ENV == "push" and aux.get("block") == tgt:
+        b2 = (tgt[0] + dr, tgt[1] + dc)
+        if passable(b2, aux): aux["block"] = b2; new = tgt    # push: the block moves one cell further if that cell is free
+    elif passable(tgt, aux): new = tgt
+    if ENV == "door" and aux.get("key") == new: aux["key"] = None; aux["open"] = True   # taking the key opens the door
+    if ENV == "push" and new == aux.get("block"): new = pos   # cannot walk into the block without pushing it
+    return new, aux
+
+def render(agent, goal, distr=None, aux=None):
+    f = np.full((G, G), EMPTY); f[WALLS] = WALL
+    if ENV == "door" and aux is not None and aux.get("open"): f[DOOR] = EMPTY
+    f[goal] = GOAL
+    if aux is not None:
+        if aux.get("block") is not None: f[aux["block"]] = DIST
+        if aux.get("key") is not None: f[aux["key"]] = KEY
+        if aux.get("distr") is not None: f[aux["distr"]] = DIST
+    elif distr is not None: f[distr] = DIST
     f[agent] = AGENT
     return f.flatten()
 
-def bfs(src):
-    d = {src: 0}; q = deque([src])
-    while q:
-        p = q.popleft()
-        for a in ACTS[:4]:
-            n = move(p, a)
-            if n not in d:
-                d[n] = d[p] + 1; q.append(n)
-    return d
+def init_aux(rng, start, goal):
+    if ENV == "push":
+        b = FREE[rng.integers(len(FREE))]
+        while b in (start, goal): b = FREE[rng.integers(len(FREE))]
+        return {"block": b, "distr": None, "key": None, "open": False}
+    if ENV == "door":
+        k = LEFT[rng.integers(len(LEFT))]
+        while k == start: k = LEFT[rng.integers(len(LEFT))]
+        return {"block": None, "distr": None, "key": k, "open": False}
+    return {"block": None, "distr": FREE[rng.integers(len(FREE))], "key": None, "open": False}
 
-def episode(rng, T, start=None, goal=None):
-    start = start or FREE[rng.integers(len(FREE))]
-    goal = goal or FREE[rng.integers(len(FREE))]
-    while goal == start:
-        goal = FREE[rng.integers(len(FREE))]
-    distr = FREE[rng.integers(len(FREE))]
+def reached_goal(pos, aux, goal):
+    return (aux.get("block") == goal) if ENV == "push" else (pos == goal)
+
+def episode(rng, T, start=None, goal=None, aux=None):
+    """Random-walk training episode (50% random / 50% greedy toward the task-relevant entity in push and door, so that pushes / key pickups are in the data)."""
+    if ENV == "door":
+        start = start or LEFT[rng.integers(len(LEFT))]
+        goal = goal or RIGHT[rng.integers(len(RIGHT))]
+        if aux is not None and aux.get("open") and rng.random() < 0.5: goal = FREE[rng.integers(len(FREE))]   # open-door episodes: the goal is anywhere (it is just a walk)
+    else:
+        start = start or FREE[rng.integers(len(FREE))]
+        goal = goal or FREE[rng.integers(len(FREE))]
+        while goal == start: goal = FREE[rng.integers(len(FREE))]
+    aux = init_aux(rng, start, goal) if aux is None else dict(aux)
+    if ENV == "door" and aux is not None and rng.random() < 0.35:   # v4 data: 35% of the episodes start with the door already open in EITHER room (v2/v3 started them only in the right room: the head learned "door open -> agent in the right room" and predicted the agent's column in 5-7 wherever it was -> 6% / 2%)
+        start = FREE[rng.integers(len(FREE))]; aux = {"block": None, "distr": None, "key": None, "open": True}
+    push_focus = False
+    if ENV == "push":
+        push_focus = rng.random() < 0.5                             # v2 data: half the episodes are push-focused (block close, 80% greedy -> pushes), half are free random walks with the block anywhere (coverage of the approach / open-space motion the planner needs: v1 with push-focused data only -> 2% in eval, agent cell 29% right outside the training regime)
+        if push_focus:
+            for _ in range(30):
+                if bfs(aux["block"])[start] <= 4: break
+                aux["block"] = FREE[rng.integers(len(FREE))]
+            while aux["block"] in (start, goal): aux["block"] = FREE[rng.integers(len(FREE))]
     frames, acts, pos = [], [], start
     for t in range(T):
-        frames.append(render(pos, goal, distr))
-        if t == T - 1:
-            break
-        a = int(ACTS[rng.integers(5)]); acts.append(a); pos = move(pos, a)
-        if rng.random() < 0.05: distr = FREE[rng.integers(len(FREE))]
-        elif rng.random() < 0.7: distr = move(distr, ACTS[rng.integers(4)])
-    return np.array(frames), np.array(acts), start, goal
+        frames.append(render(pos, goal, aux=aux))
+        if t == T - 1: break
+        if rng.random() < ((0.8 if push_focus else 0.15) if ENV == "push" else 0.5):   # greedy toward the block (push) / the key then the goal (door)
+            tgt = aux["block"] if ENV == "push" else (aux["key"] if aux.get("key") is not None else goal)
+            if pos == tgt and ENV == "door": tgt = FREE[rng.integers(len(FREE))]   # v3 data: never sit on the target (the "post-key -> agent on the goal" shortcut made the head hallucinate the goal cell: door2 head 6%)
+            dm = bfs(tgt, open_door=bool(aux.get("open"))); a = min(ACTS[:4], key=lambda a_: (dm.get(move(pos, a_, aux), 99), rng.random()))
+        else: a = int(ACTS[rng.integers(5)])
+        acts.append(a); pos, aux = step_env(pos, aux, a)
+        if ENV == "fourroom":
+            if rng.random() < args.distractor_tp: aux["distr"] = FREE[rng.integers(len(FREE))]
+            elif rng.random() < 0.7: aux["distr"] = move(aux["distr"], ACTS[rng.integers(4)])
+    return np.array(frames), np.array(acts), start, goal, aux
 
 def seq_from(frames, acts):
     out = []
@@ -133,7 +227,7 @@ class DynHead(torch.nn.Module):
         self.mode = mode; self.act_emb = torch.nn.Embedding(V, 16)
         zin = {"mean": d, "cell": 2 * d}.get(mode, G * G * d)           # mean: frame mean (JEPA's z); cell: [agent-cell hidden, frame mean]; frame: all 64 cell hidden states
         hid = 512 if mode == "frame" else 256
-        self.net = torch.nn.Sequential(torch.nn.Linear(zin + 16, hid), torch.nn.GELU(), torch.nn.Linear(hid, G * G))
+        self.net = torch.nn.Sequential(torch.nn.Linear(zin + 16, hid), torch.nn.GELU(), torch.nn.Linear(hid, N_OUT))
     def forward(self, z, a):
         return self.net(torch.cat([z.float(), self.act_emb(a)], -1))
 
@@ -189,10 +283,14 @@ def train_mdlm(m, steps):
                 if not args.dyn_joint: z = z.detach()   # default: read-only head (--dyn-joint: backprop into the backbone)   # read-only head: joint backprop into the backbone wrecked the decode (held-out 0.45 at t+1)
                 a_tok = torch.gather(x, 1, j * 65 + 64)[:, 0][rows]
                 cell = (tgt_pos - (c + v)[:, 0] * 65).clamp(0, G * G - 1)[rows]
-                hlog = DYN(z, a_tok); hloss = F.cross_entropy(hlog, cell)
+                hlog = DYN(z, a_tok).view(-1, 2, G * G) if ENV == "push" else DYN(z, a_tok)
+                hloss = F.cross_entropy(hlog if ENV != "push" else hlog[:, 0], cell)
+                if ENV == "push":
+                    bpos = ((x == DIST) & (FIDX_T[None, :] == c + v)).float().argmax(-1); bcell = (bpos - (c + v)[:, 0] * 65).clamp(0, G * G - 1)
+                    hloss = hloss + F.cross_entropy(hlog[rows, 1], bcell[rows])
                 if not os.environ.get("GWH_HEAD_SEPARATE"): loss = loss + hloss
                 else: _ = (hopt.zero_grad(), hloss.backward(), hopt.step())   # GWH_HEAD_SEPARATE: the head trains in its own backward, never touching `loss`
-                head_acc.append(float((hlog.argmax(-1) == cell).float().mean().item()))
+                head_acc.append(float((hlog.argmax(-1) == cell).float().mean().item()) if ENV != "push" else 0.5 * (float((hlog[:, 0].argmax(-1) == cell).float().mean().item()) + float((hlog[:, 1].argmax(-1) == bcell[rows]).float().mean().item())))
         opt.zero_grad(); (hopt.zero_grad() if hopt is not None else None); loss.backward(); opt.step(); (hopt.step() if hopt is not None else None)
         if args.anneal > 0 and step > steps * (1 - args.anneal):
             frac = (steps - step) / (steps * args.anneal)
@@ -269,7 +367,8 @@ def roll_dyn(m, seq, lay, h0=0):
     Same contract as decode_ar with EXP: (sequence with frames h0..H-1 filled, distribution of the last frame, [n, H-h0, 64])."""
     with torch.no_grad():
         seq = seq.clone(); n, L = seq.shape; p_dyn = []
-        static = torch.where(seq[:, CELL_POS[0]] == AGENT, torch.full_like(seq[:, CELL_POS[0]], EMPTY), seq[:, CELL_POS[0]])   # walls/goal never move
+        f0 = seq[:, CELL_POS[0]]
+        static = torch.where((f0 == AGENT) | ((f0 == DIST) if ENV == "push" else torch.zeros_like(f0, dtype=torch.bool)), torch.full_like(f0, EMPTY), f0)   # walls/goal never move; in push the BLOCK is dynamic too (it is re-inserted at the predicted cell: leaving its frame-0 cell in `static` produced frames with two blocks and the agent token overwritten -> imagined cost 90 on the optimal chunk)
         ar = torch.arange(n, device=DEV)
         for h in range(h0, lay.H):
             f = lay.ctx_f + h - 1                                                # last visible frame (h=0: the last real frame)
@@ -279,8 +378,16 @@ def roll_dyn(m, seq, lay, h0=0):
             zf = hh[:, CELL_POS[f]].float(); zm = zf.mean(1)
             selj = FIDX_T[None, :L] == f; apos = ((seq == AGENT) & selj).float().argmax(-1)
             zin = zm if DYN.mode == "mean" else (torch.cat([zf[ar, apos], zm], -1) if DYN.mode == "cell" else zf.reshape(n, -1))
-            pr = DYN(zin, seq[:, f * 65 + 64]).float().softmax(-1); p_dyn.append(pr)
-            cells = static.clone(); cells[ar, pr.argmax(-1)] = AGENT; seq[:, CELL_POS[f + 1]] = cells   # construct frame f+1: static cells + the predicted agent (also the last one: level 2 reads it as a constructed frame, the same regime the head was trained in)
+            pr = DYN(zin, seq[:, f * 65 + 64]).float()
+            if ENV == "push": pr2 = pr.view(n, 2, G * G).softmax(-1); pr = pr2.reshape(n, -1); pa, pb = pr2[:, 0], pr2[:, 1]
+            else: pr = pr.softmax(-1); pa = pr
+            p_dyn.append(pr)
+            if ENV == "door":                                       # deterministic slow state change, exact by construction: reaching the KEY cell removes it and opens the door
+                hask = (static == KEY).any(-1); kc = (static == KEY).float().argmax(-1); hit = hask & (pa.argmax(-1) == kc)
+                if hit.any(): static[hit, kc[hit]] = EMPTY; static[hit, DOOR[0] * G + DOOR[1]] = EMPTY
+            cells = static.clone(); cells[ar, pa.argmax(-1)] = AGENT
+            if ENV == "push": cells[ar, pb.argmax(-1)] = DIST
+            seq[:, CELL_POS[f + 1]] = cells   # construct frame f+1: static cells + the predicted agent (+ block); also the last one: level 2 reads it as a constructed frame (the head's training regime)
         return seq, p_dyn[-1], torch.stack(p_dyn, 1)
 
 def _decode_ar(m, seq, lay, h0=0):
@@ -321,26 +428,79 @@ def _decode_ar(m, seq, lay, h0=0):
             zm = hf[:, sl].mean(1)
             zin = zm if DYN.mode == "mean" else (torch.cat([hf[torch.arange(seq.shape[0], device=DEV), ((seq == AGENT) & selj).float().argmax(-1)], zm], -1) if DYN.mode == "cell"
                    else hf[:, sl].reshape(seq.shape[0], -1))
-            pr = DYN(zin, a_tok).float().softmax(-1); p_dyn.append(pr)
+            pr = DYN(zin, a_tok).float()
+            pr = (pr.view(-1, 2, G * G).softmax(-1).reshape(seq.shape[0], -1) if ENV == "push" else pr.softmax(-1)); p_dyn.append(pr)
         if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of every decoded frame
             p_frames = []
             for kk in range(h0, lay.H):
                 if args.score == "dyn": p_frames.append(p_dyn[kk - h0])
                 else:
-                    pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]; p_frames.append(pr / pr.sum(-1, keepdim=True).clamp_min(1e-9))
+                    pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]; pr = pr / pr.sum(-1, keepdim=True).clamp_min(1e-9)
+                    if ENV == "push":
+                        pb = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., DIST]; pr = torch.cat([pr, pb / pb.sum(-1, keepdim=True).clamp_min(1e-9)], -1)
+                    p_frames.append(pr)
             p_frames = torch.stack(p_frames, 1); p_last = p_frames[:, -1]
     return (seq, p_last, p_frames) if EXP else seq
 
-def frame_cost_exp(p_agent, dist_goal):
-    """Expected BFS-to-goal over the model's distribution of the agent cell (p_agent: [n, 64], rows sum to 1)."""
+KEY_PENALTY = 3.0   # door env: a frame that still shows the KEY is 3 steps from "being able to cross" (go and take it first)
+
+def goal_cell(dist_goal):
+    return min(dist_goal, key=dist_goal.get)                          # the only cell at distance 0
+
+def _push_cost(block_cells, agent_cells, dist_goal):
+    """push: EXACT optimal cost push_dist(goal)[(agent, block)] (joint-space BFS); 99 if the block cannot reach the goal from there."""
+    PD = push_dist(goal_cell(dist_goal)); out = []
+    for b, a_ in zip(block_cells, agent_cells):
+        bp, ap = (int(b // G), int(b % G)), (int(a_ // G), int(a_ % G))
+        out.append(PD.get((ap, bp), 99))
+    return out
+
+def _door_cost(agent_cells, has_key, dist_goal, key_cells):
+    """door: with the key: BFS to the goal through the open door; without it: BFS to the key (door closed) + BFS key -> goal (door open): the true distance."""
+    out = []
+    for a_, hk, k in zip(agent_cells, has_key, key_cells):
+        ap = (int(a_ // G), int(a_ % G))
+        kc_ = (int(k // G), int(k % G))
+    out.append(dist_goal.get(ap, 99) if (not hk or kc_ not in BFS_ALL) else BFS_ALL[kc_].get(ap, 99) + dist_goal.get(kc_, 99))   # a decoded frame may put the KEY token on a non-free cell (seen: the door cell) -> no key there
+    return out
+
+def frame_cost_exp(p_agent, dist_goal, tokens=None):
+    """Expected BFS-to-goal over the model's distribution of the agent cell (p_agent: [n, 64], rows sum to 1).
+    push: p is [n, 128] = [agent | block]; cost = E_block[BFS(block->target)] + 0.5 * E_agent[BFS(agent->argmax block)].
+    door: + KEY_PENALTY if the frame still shows the KEY (tokens = the frame's 64 tokens)."""
+    p = p_agent.float()
+    if ENV == "push":
+        pa, pb = p[:, :G * G], p[:, G * G:]; PD = push_dist(goal_cell(dist_goal))
+        DP = torch.tensor([[PD.get(((ag // G, ag % G), (c // G, c % G)), 99) for c in range(G * G)] for ag in pa.argmax(-1).tolist()], device=DEV)
+        return (pb * DP).sum(-1)
+    if ENV == "door":
+        ag = p.argmax(-1).tolist(); hk = (tokens == KEY).any(-1).tolist() if tokens is not None else [False] * p.shape[0]
+        kc = (tokens == KEY).float().argmax(-1).tolist() if tokens is not None else [0] * p.shape[0]
+        cost = torch.tensor(_door_cost(ag, hk, dist_goal, kc), device=DEV, dtype=torch.float32)
+        D = torch.tensor([dist_goal.get((c // G, c % G), 99) for c in range(G * G)], device=DEV, dtype=torch.float32)
+        return torch.where(torch.tensor(hk, device=DEV), cost, (p * D[None, :]).sum(-1))     # key already taken: expected BFS over the agent distribution
     D = torch.tensor([dist_goal.get((c // G, c % G), 99) for c in range(G * G)], device=DEV, dtype=torch.float32)
-    return (p_agent.float() * D[None, :]).sum(-1)
+    return (p * D[None, :]).sum(-1)
 
 def frame_cost(frame_tokens, dist_goal):
     cells = (frame_tokens == AGENT).float().argmax(-1)
     has = (frame_tokens == AGENT).any(-1)
+    if ENV == "push":
+        blk = (frame_tokens == DIST).float().argmax(-1); has = has & (frame_tokens == DIST).any(-1)
+        cost = torch.tensor(_push_cost(blk.tolist(), cells.tolist(), dist_goal), device=DEV, dtype=torch.float32)
+        return torch.where(has, cost, torch.full_like(cost, 99.0))
+    if ENV == "door":
+        hk = (frame_tokens == KEY).any(-1).tolist(); kc = (frame_tokens == KEY).float().argmax(-1).tolist()
+        cost = torch.tensor(_door_cost(cells.tolist(), hk, dist_goal, kc), device=DEV, dtype=torch.float32)
+        return torch.where(has, cost, torch.full_like(cost, 99.0))
     cost = torch.tensor([dist_goal.get((int(c // G), int(c % G)), 99) for c in cells.tolist()], device=DEV, dtype=torch.float32)
     return torch.where(has, cost, torch.full_like(cost, 99.0))
+
+def d0_of(start, goal, aux):
+    """Initial difficulty of a config (bucket key): BFS to the goal; push: BFS(block->target) + 0.5 BFS(agent->block)."""
+    if ENV == "push": return push_dist(goal).get((start, aux["block"]), 99)
+    if ENV == "door": return bfs(goal, open_door=True)[start] if aux.get("key") is None else BFS_ALL[aux["key"]][start] + bfs(goal, open_door=True)[aux["key"]]
+    return bfs(goal, open_door=True)[start]
 
 # ---------------------------------------------------------------- closed-loop evaluation
 def time_one(m):
@@ -366,12 +526,13 @@ def run_policy(variant, m, cfgs):
     H2 = args.H2 or args.H
     lay1 = Layout(ctx_f, args.H); lay2 = Layout(ctx_f + (args.commit == "final"), args.H + H2 - (args.H if args.commit == "final" else 0))
     n_fwd = 0; succ = 0; steps_used = []; per_bucket = {}; subgoal_gain = []
-    for (start, goal) in cfgs:
+    for cfg in cfgs:
+        start, goal = cfg[0], cfg[1]
         tc = time.time()
         rng_e = np.random.default_rng(hash((start, goal)) % (2 ** 32))
-        frames, acts, pos = [render(start, goal, None)], [], start
-        distr = FREE[rng_e.integers(len(FREE))]; frames[0] = render(start, goal, distr)
-        dist_goal = bfs(goal); d0 = dist_goal[start]; reached = False
+        aux = dict(cfg[2]) if len(cfg) > 2 else init_aux(rng_e, start, goal)
+        frames, acts, pos = [render(start, goal, aux=aux)], [], start
+        dist_goal = bfs(goal, open_door=True); d0 = int(round(d0_of(start, goal, aux))); reached = False
         for s in range(args.budget):
             pad = max(0, ctx_f - len(frames))
             ctx_frames = ([frames[0]] * pad + frames)[-ctx_f:]
@@ -380,9 +541,10 @@ def run_policy(variant, m, cfgs):
             seq1 = build_batch(ctx, CANDS, lay1)
             dec1 = DEC(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * FWD_PER_FRAME
             if args.score in ("exp", "dyn"): dec1, p1, pf1 = dec1
-            cost1 = frame_cost_exp(p1, dist_goal) if args.score in ("exp", "dyn") else frame_cost(dec1[:, lay1.frame_slice(args.H - 1)], dist_goal)
+            fsl1 = lambda k: dec1[:, lay1.frame_slice(k)]
+            cost1 = frame_cost_exp(p1, dist_goal, fsl1(args.H - 1)) if args.score in ("exp", "dyn") else frame_cost(fsl1(args.H - 1), dist_goal)
             if args.path_w > 0:   # summed cost along the chunk: prefers trajectories that get close early and stay (breaks the detour ties)
-                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(args.H)))
+                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal, fsl1(k)) for k in range(pf1.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(fsl1(k), dist_goal) for k in range(args.H)))
             if variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
@@ -394,20 +556,32 @@ def run_policy(variant, m, cfgs):
                 seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
                 dec2 = DEC(m, seq2, lay2, h0=lay2.H - H2); n_fwd += seq2.shape[0] * H2 * FWD_PER_FRAME
                 if args.score in ("exp", "dyn"): dec2, p2, pf2 = dec2
-                base2 = frame_cost_exp(p2, dist_goal) if args.score in ("exp", "dyn") else frame_cost(dec2[:, lay2.frame_slice(lay2.H - 1)], dist_goal)
+                fsl2 = lambda k: dec2[:, lay2.frame_slice(k)]
+                base2 = frame_cost_exp(p2, dist_goal, fsl2(lay2.H - 1)) if args.score in ("exp", "dyn") else frame_cost(fsl2(lay2.H - 1), dist_goal)
                 if args.path_w > 0:
-                    base2 = base2 + args.path_w * (sum(frame_cost_exp(pf2[:, k], dist_goal) for k in range(pf2.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(dec2[:, lay2.frame_slice(k)], dist_goal) for k in range(lay2.H - H2, lay2.H)))
+                    base2 = base2 + args.path_w * (sum(frame_cost_exp(pf2[:, k], dist_goal, fsl2(k)) for k in range(pf2.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(fsl2(k), dist_goal) for k in range(lay2.H - H2, lay2.H)))
                 cost2 = base2 + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // CANDS.shape[0]]); i2 = best % CANDS.shape[0]
                 a = int(CANDS[i1, 0].item())                       # execute the FIRST action of the level-1 chunk (t+1), not of the t+4 chunk
-                subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))  # BFS(current) - BFS(imagined t+H): gain the planner EXPECTS in H steps (> H = over-optimistic imagination)
+                if ENV != "push": subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))  # BFS(current) - BFS(imagined t+H): gain the planner EXPECTS in H steps (> H = over-optimistic imagination)
             else:
                 a = int(CANDS[cost1.argmin().item(), 0].item())
-            acts.append(a); pos = move(pos, a)
-            if rng_e.random() < 0.05: distr = FREE[rng_e.integers(len(FREE))]
-            elif rng_e.random() < 0.7: distr = move(distr, ACTS[rng_e.integers(4)])
-            frames.append(render(pos, goal, distr))
-            if pos == goal:
+            if os.environ.get("GWH_TRACE"):                          # per-step trace of the chosen chunk: imagined vs true agent/block cells and costs
+                tr = []
+                for k in range(args.H):
+                    pk = pf1[i1, k].float(); ag_ = int(pk[:G * G].argmax().item()); bl_ = int(pk[G * G:].argmax().item()) if ENV == "push" else -1
+                    p_, a_ = pos, dict(aux)
+                    for aa in CANDS[i1, :k + 1].tolist(): p_, a_ = step_env(p_, a_, aa)
+                    tr.append((divmod(ag_, G), p_) if ENV != "push" else (divmod(ag_, G), p_, divmod(bl_, G), a_.get("block")))
+                p_, a_ = pos, dict(aux)
+                for aa in CANDS[i1].tolist(): p_, a_ = step_env(p_, a_, aa)
+                print(f"      step {s}: goal {goal} pos {pos} blk {aux.get('block')} key {aux.get('key')} open {aux.get('open')} true_cost {d0_of(pos, goal, aux)} imag_cost {float(cost1[i1]):.2f} exact_chunk_end_cost {d0_of(p_, goal, a_)} top3 {[round(float(c), 1) for c in cost1[top.indices].tolist()]} chunk {CANDS[i1].tolist()} imag/true per k {tr}", flush=True)
+            acts.append(a); pos, aux = step_env(pos, aux, a)
+            if ENV == "fourroom":
+                if rng_e.random() < args.distractor_tp: aux["distr"] = FREE[rng_e.integers(len(FREE))]
+                elif rng_e.random() < 0.7: aux["distr"] = move(aux["distr"], ACTS[rng_e.integers(4)])
+            frames.append(render(pos, goal, aux=aux))
+            if reached_goal(pos, aux, goal):
                 reached = True; break
         succ += reached; steps_used.append(len(acts))
         if args.verbose:
@@ -441,9 +615,15 @@ if args.time_one:
 rng_c = np.random.default_rng(123)
 cfgs = []
 while len(cfgs) < args.configs:
-    s_, g_ = FREE[rng_c.integers(len(FREE))], FREE[rng_c.integers(len(FREE))]
-    if s_ != g_: cfgs.append(((int(s_[0]), int(s_[1])), (int(g_[0]), int(g_[1]))))
-report["bfs_oracle_mean_steps"] = round(float(np.mean([bfs(g_)[s_] for s_, g_ in cfgs])), 1)
+    if ENV == "door":
+        s_, g_ = LEFT[rng_c.integers(len(LEFT))], RIGHT[rng_c.integers(len(RIGHT))]
+    else:
+        s_, g_ = FREE[rng_c.integers(len(FREE))], FREE[rng_c.integers(len(FREE))]
+    if s_ != g_:
+        aux0 = init_aux(rng_c, s_, g_)
+        if ENV == "push" and push_dist((int(g_[0]), int(g_[1]))).get(((int(s_[0]), int(s_[1])), aux0["block"]), 99) >= 99: continue   # only solvable pushes (a block on the border cannot reach every cell): the task ceiling stays 100 %
+        if ENV != "push" or aux0["block"] not in (s_, g_): cfgs.append(((int(s_[0]), int(s_[1])), (int(g_[0]), int(g_[1])), aux0))
+report["bfs_oracle_mean_steps"] = round(float(np.mean([d0_of(s_, g_, a_["block"] and a_ or a_) for (s_, g_, *rest) in cfgs for a_ in [rest[0] if rest else {"block": None, "key": None}]])), 1)
 for variant in args.variants.split(","):
     t0 = time.time(); report[variant] = run_policy(variant, mdlm, cfgs); report[variant]["eval_s"] = round(time.time() - t0)
     print(args.tag, variant, report[variant], flush=True)

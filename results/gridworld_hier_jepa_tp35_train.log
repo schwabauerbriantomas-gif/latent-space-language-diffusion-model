@@ -1,0 +1,9 @@
+training JEPA level 1 (stride 1, 3000 steps)...
+  jepa2(s1) step 500 loss 4.9462 probe-acc@1 0.375
+  jepa2(s1) step 1000 loss 1.4719 probe-acc@1 0.984
+  jepa2(s1) step 1500 loss 0.6986 probe-acc@1 1.000
+  jepa2(s1) step 2000 loss 0.5702 probe-acc@1 1.000
+  jepa2(s1) step 2500 loss 0.5201 probe-acc@1 1.000
+  jepa2(s1) step 3000 loss 0.4970 probe-acc@1 1.000
+  done in 215s
+training JEPA level 2 (stride 2, 3000 steps)...

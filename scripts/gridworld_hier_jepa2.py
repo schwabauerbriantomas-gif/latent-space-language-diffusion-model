@@ -26,13 +26,21 @@ _own.add_argument("--oracle", action="store_true", help="replace the model by th
 _own.add_argument("--trace", type=int, default=0, help="print the first N configs step by step")
 _own.add_argument("--seed", type=int, default=0, help="init seed of E/P/probe (run-to-run and seed robustness)")
 _own.add_argument("--path-w", type=float, default=0.0, help="weight of the summed per-step cost along the chunk (tie-breaker: arrive early, no detours)")
+_own.add_argument("--env", default="fourroom", choices=["fourroom", "push", "door"]); _own.add_argument("--distractor-tp", type=float, default=0.05)
 A = _own.parse_args()
 src = open(os.path.join(_repo, "scripts", "gridworld_hier.py")).read().split("# ---------------------------------------------------------------- closed-loop evaluation")[0]
-sys.argv = ["gridworld_hier.py", "--steps", "0"]
+sys.argv = ["gridworld_hier.py", "--steps", "0", "--env", A.env, "--distractor-tp", str(A.distractor_tp)]
 _ex = {"__name__": "gwh_prefix"}; exec(compile(src, "gridworld_hier.py", "exec"), _ex)
 import torch, torch.nn.functional as F
-G, T, DEV = _ex["G"], _ex["T"], _ex["DEV"]; X = _ex["X"]; AGENT = _ex["AGENT"]
+G, T, DEV = _ex["G"], _ex["T"], _ex["DEV"]; X = _ex["X"]; AGENT = _ex["AGENT"]; DIST, KEY, ENV, N_OUT = _ex["DIST"], _ex["KEY"], _ex["ENV"], _ex["N_OUT"]
 make_model, bfs, move, render, FREE, ACTS = _ex["make_model"], _ex["bfs"], _ex["move"], _ex["render"], _ex["FREE"], _ex["ACTS"]
+step_env, reached_goal, init_aux, d0_of, frame_cost_exp, KEY_PENALTY = _ex["step_env"], _ex["reached_goal"], _ex["init_aux"], _ex["d0_of"], _ex["frame_cost_exp"], _ex["KEY_PENALTY"]
+LEFT, RIGHT, BFS_ALL = _ex["LEFT"], _ex["RIGHT"], _ex["BFS_ALL"]
+pA = lambda logit: logit[:, :G * G]                                     # agent part of the probe output ([agent | block] in the push env)
+def probe_dist(logit):
+    """Probe distribution: in push the agent and block cells are softmaxed SEPARATELY (a joint softmax over 128 leaves the block ~1% of the mass -> expected cost ~0 for every chunk -> planner blind: 0%)."""
+    return torch.cat([logit[..., :G * G].softmax(-1), logit[..., G * G:].softmax(-1)], -1) if ENV == "push" else logit.softmax(-1)
+block_cell = lambda fr: (fr == DIST).float().argmax(-1)
 CANDS = _ex["CANDS"]
 bs = 64; D_MODEL = 128; A_ONEHOT = torch.eye(5, device=DEV)
 
@@ -60,7 +68,7 @@ def train_level(E, stride, steps, g):
     """Encoder shared by both levels (trained with level 1; level 2 trains its own copy so each level has its own latent, as H-JEPA)."""
     Ema = copy.deepcopy(E).eval(); [p.requires_grad_(False) for p in Ema.parameters()]
     P = Pred(stride).to(DEV); opt = torch.optim.AdamW(list(E.parameters()) + list(P.parameters()), lr=3e-4, weight_decay=0.01)
-    probe = torch.nn.Linear(D_MODEL, G * G).to(DEV); popt = torch.optim.AdamW(probe.parameters(), lr=3e-3); base_lr = 3e-4; hist = []
+    probe = torch.nn.Linear(D_MODEL, N_OUT).to(DEV); popt = torch.optim.AdamW(probe.parameters(), lr=3e-3); base_lr = 3e-4; hist = []
     for step in range(1, steps + 1):
         idx = torch.randint(0, X.shape[0], (bs,), device=DEV, generator=g); x = X[idx]
         j = torch.randint(0, T - stride * A.roll_train, (bs,), device=DEV, generator=g)
@@ -70,13 +78,15 @@ def train_level(E, stride, steps, g):
         loss = ((z1 - zt) ** 2).mean()                               # 1-step (stride) latent loss, actions sit between frames j..j+stride
         lv, lc = vicreg(z0); loss = loss + lv + 0.04 * lc
         cells = frame_cell(frame_gather(x, j + stride))
-        loss = loss + F.cross_entropy(probe(z1), cells)
+        loss = loss + F.cross_entropy(pA(probe(z1)), cells)
+        if ENV == "push": loss = loss + F.cross_entropy(probe(z1)[:, G * G:], block_cell(frame_gather(x, j + stride)))   # second probe output: the block's cell
         if A.roll_train > 1:                                          # unrolled loss: roll the predictor roll_train steps, compare with the reached frame
             zr = z0; jr = j
             for k in range(A.roll_train):
                 zr = P(zr, acts_between(x, jr, stride)); jr = jr + stride
             with torch.no_grad(): zt_k = encode(Ema, frame_gather(x, jr))
-            loss = loss + ((zr - zt_k) ** 2).mean() + F.cross_entropy(probe(zr), frame_cell(frame_gather(x, jr)))
+            loss = loss + ((zr - zt_k) ** 2).mean() + F.cross_entropy(pA(probe(zr)), frame_cell(frame_gather(x, jr)))
+            if ENV == "push": loss = loss + F.cross_entropy(probe(zr)[:, G * G:], block_cell(frame_gather(x, jr)))
         opt.zero_grad(); popt.zero_grad(); loss.backward(); opt.step(); popt.step()
         with torch.no_grad():
             for pe, pm in zip(Ema.parameters(), E.parameters()): pe.mul_(0.99).add_(pm.detach(), alpha=0.01)
@@ -84,7 +94,7 @@ def train_level(E, stride, steps, g):
             frac = (steps - step) / (steps * A.anneal_frac)
             for pg in opt.param_groups: pg["lr"] = base_lr * frac
         if step % 500 == 0:
-            with torch.no_grad(): acc = (probe(z1).argmax(-1) == cells).float().mean().item()
+            with torch.no_grad(): acc = (pA(probe(z1)).argmax(-1) == cells).float().mean().item()
             hist.append(round(loss.item(), 4)); print(f"  jepa2(s{stride}) step {step} loss {loss.item():.4f} probe-acc@1 {acc:.3f}", flush=True)
     return hist, Ema, P, probe
 
@@ -119,7 +129,7 @@ def heldout(E, P, probe, stride, cfgs):
     z = encode(E, frame(Xh, 4)); acts_all = torch.stack([Xh[:, f * 65 + 64] for f in range(4, T - 1)], 1)   # actions after frames 4..T-2
     out = []
     for k in range(1, (T - 1 - 4) // stride + 1):
-        z = P(z, acts_all[:, (k - 1) * stride:k * stride]); acc = (probe(z).argmax(-1) == frame_cell(frame(Xh, 4 + k * stride))).float().mean().item(); out.append(round(acc, 3))
+        z = P(z, acts_all[:, (k - 1) * stride:k * stride]); acc = (pA(probe(z)).argmax(-1) == frame_cell(frame(Xh, 4 + k * stride))).float().mean().item(); out.append(round(acc, 3))
     return out
 
 def run_policy(variant, L1, L2, cfgs):
@@ -127,17 +137,20 @@ def run_policy(variant, L1, L2, cfgs):
     readout = "latent" if variant.endswith("latent") else ("exp" if variant.endswith("exp") else "sym")
     E1, Ema1, P1, probe1 = L1; E2, Ema2, P2, probe2 = L2 if two else L1
     n_fwd = 0; succ = 0; steps_used = []; per_bucket = {}; t_dec = []; gains = []; diag_n = diag_ok = 0; diag_ent = []; diag_bfs_err = 0.0; diag6_n = diag6_ok = 0
-    for ci, (start, goal) in enumerate(cfgs):
+    for ci, cfg in enumerate(cfgs):
+        start, goal = cfg[0], cfg[1]
         rng_e = np.random.default_rng(hash((start, goal)) % (2 ** 32))
-        frames, acts, pos = [render(start, goal, None)], [], start
-        distr = FREE[rng_e.integers(len(FREE))]; frames[0] = render(start, goal, distr)
-        dist_goal = bfs(goal); d0 = dist_goal[start]; reached = False
+        aux = dict(cfg[2]) if len(cfg) > 2 else init_aux(rng_e, start, goal); distr = aux.get("distr")
+        frames, acts, pos = [render(start, goal, aux=aux)], [], start
+        dist_goal = bfs(goal, open_door=True); d0 = int(round(d0_of(start, goal, aux))); reached = False
+        key_idx = (aux["key"][0] * G + aux["key"][1]) if (ENV == "door" and aux.get("key") is not None) else -1
         D = torch.tensor([dist_goal.get((c // G, c % G), 99) for c in range(G * G)], device=DEV, dtype=torch.float32)
         for s in range(A.budget):
             t0 = time.time()
             fr_now = torch.tensor(frames[-1], dtype=torch.long, device=DEV)[None]
             z0 = encode(E1, fr_now); n_fwd += 1
-            g1 = encode(Ema1, torch.tensor(render(goal, goal, distr), dtype=torch.long, device=DEV)[None])[0] if readout == "latent" else None
+            gfr = lambda: render(goal, goal, aux={**aux, "block": goal} if ENV == "push" else aux)
+            g1 = encode(Ema1, torch.tensor(gfr(), dtype=torch.long, device=DEV)[None])[0] if readout == "latent" else None
             a1 = CANDS[:, 0]; a2 = CANDS[:, 1]; a3 = CANDS[:, 2]
             z = z0.expand(125, -1); zs = []; zs_true = []
             for k, ak in enumerate((a1, a2, a3)):
@@ -145,12 +158,19 @@ def run_policy(variant, L1, L2, cfgs):
                 if A.oracle or A.diag: zs_true.append(torch.tensor([true_cell(pos, CANDS[i, :k + 1].tolist()) for i in range(125)], device=DEV))
             z3 = zs[-1]
             def step_cost(z_list, zt_list, readout_, probe_, g_):
-                cs = []
+                cs = []; taken = torch.zeros(z_list[0].shape[0], dtype=torch.bool, device=DEV)
                 for k, zk in enumerate(z_list):
-                    if readout_ == "latent": cs.append(((zk - g_[None]) ** 2).sum(1))
+                    if readout_ == "latent": cs.append(((zk - g_[None]) ** 2).sum(1)); continue
+                    if A.oracle: pk = torch.eye(G * G, device=DEV)[zt_list[k]]; base = (pk * D[None]).sum(1)
                     else:
-                        pk = torch.eye(G * G, device=DEV)[zt_list[k]] if A.oracle else probe_(zk).softmax(-1)
-                        cs.append((pk * D[None]).sum(1) if readout_ == "exp" else D[pk.argmax(-1)])
+                        pk = probe_dist(probe_(zk))
+                        oh = torch.cat([F.one_hot(pA(pk).argmax(-1), G * G), F.one_hot(pk[:, G * G:].argmax(-1), G * G)], -1).float() if ENV == "push" else None
+                        base = (frame_cost_exp(pk, dist_goal) if readout_ == "exp" else (frame_cost_exp(oh, dist_goal) if ENV == "push" else D[pA(pk).argmax(-1)]))
+                    if key_idx >= 0:                                       # door env: true distance = BFS to the key (door closed) + BFS key -> goal (door open); the KEY counts as taken as soon as the imagined agent reaches its cell (deterministic rule, as in the MDLM roll)
+                        taken = taken | (pA(pk).argmax(-1) == key_idx); kp = (key_idx // G, key_idx % G)
+                        ag = pA(pk).argmax(-1).tolist(); Dkey = torch.tensor([BFS_ALL[kp].get((c // G, c % G), 99) for c in range(G * G)], device=DEV)
+                        base = torch.where(taken, base, Dkey[pA(pk).argmax(-1)] + dist_goal.get(kp, 99))
+                    cs.append(base)
                 return torch.stack(cs, 1)                                                     # [n, steps]
             C1 = step_cost(zs, zs_true, readout, probe1, g1); cost1 = C1[:, -1] + A.path_w * C1.sum(1)
             if A.diag:
@@ -158,7 +178,7 @@ def run_policy(variant, L1, L2, cfgs):
             if hierarchical:
                 top = cost1.topk(A.k_top, largest=False)
                 cands6 = torch.cat([torch.cat([CANDS[i][None].expand(125, -1), CANDS], 1) for i in top.indices.tolist()], 0)       # [375, 6]
-                g2 = encode(Ema2, torch.tensor(render(goal, goal, distr), dtype=torch.long, device=DEV)[None])[0] if readout == "latent" else None
+                g2 = encode(Ema2, torch.tensor(gfr(), dtype=torch.long, device=DEV)[None])[0] if readout == "latent" else None
                 if two:   # level 2: stride-2 predictor, 3 steps = 6 frames, from z0 (H-JEPA: top-down, each level from the current state)
                     acts2 = cands6.view(375, 3, 2); z = z0.expand(375, -1); zs6 = []
                     for k in range(3): z = P2(z, acts2[:, k]); zs6.append(z)
@@ -178,14 +198,16 @@ def run_policy(variant, L1, L2, cfgs):
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // 125]); a = int(CANDS[i1, 0].item())
             else:
                 a = int(CANDS[cost1.argmin().item(), 0].item())
-            gains.append(float(dist_goal[pos] - (cost1[i1] if hierarchical else cost1.min()).item()) if readout != "latent" else float("nan"))
+            gains.append(float(dist_goal[pos] - (cost1[i1] if hierarchical else cost1.min()).item()) if (readout != "latent" and ENV != "push") else float("nan"))
             t_dec.append(time.time() - t0)
             if ci < A.trace: print(f"    cfg{ci} step{s}: pos={pos} bfs={dist_goal[pos]} chosen={a} chunk1={[int(x) for x in CANDS[i1].tolist()] if hierarchical else None} cost1={[round(float(x),2) for x in cost1[top.indices].tolist()] if hierarchical else None} best2={round(float(cost2[best].item()),2) if hierarchical else None}", flush=True)
-            acts.append(a); pos = move(pos, a)
-            if rng_e.random() < 0.05: distr = FREE[rng_e.integers(len(FREE))]
-            elif rng_e.random() < 0.7: distr = move(distr, ACTS[rng_e.integers(4)])
-            frames.append(render(pos, goal, distr))
-            if pos == goal: reached = True; break
+            acts.append(a); pos, aux = step_env(pos, aux, a)
+            if ENV == "fourroom":
+                if rng_e.random() < A.distractor_tp: aux["distr"] = FREE[rng_e.integers(len(FREE))]
+                elif rng_e.random() < 0.7: aux["distr"] = move(aux["distr"], ACTS[rng_e.integers(4)])
+            if ENV == "door" and aux.get("key") is None: key_idx = -1
+            frames.append(render(pos, goal, aux=aux))
+            if reached_goal(pos, aux, goal): reached = True; break
         succ += reached; steps_used.append(len(acts))
         if A.trace: print(f"  cfg{ci} {start}->{goal} bfs={d0} reached={reached} steps={len(acts)} final_pos={pos}", flush=True)
         b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)"); per_bucket.setdefault(b, []).append(reached)
@@ -204,7 +226,7 @@ if A.load:
     ck = torch.load(A.load, map_location=DEV, weights_only=False); print("loaded", A.load)
     def restore(tag, stride):
         E = make_model(); E.load_state_dict(ck[tag]["E"]); Ema = make_model(); Ema.load_state_dict(ck[tag]["Ema"]); P = Pred(stride).to(DEV); P.load_state_dict(ck[tag]["P"])
-        pr = torch.nn.Linear(D_MODEL, G * G).to(DEV); pr.load_state_dict(ck[tag]["probe"]); return E, Ema, P, pr
+        pr = torch.nn.Linear(D_MODEL, N_OUT).to(DEV); pr.load_state_dict(ck[tag]["probe"]); return E, Ema, P, pr   # N_OUT: [agent | block] in the push env
     L1 = restore("L1", 1); L2 = restore("L2", 2) if "L2" in ck else L1
 else:
     g = torch.Generator(device=DEV).manual_seed(1)
@@ -217,8 +239,12 @@ else:
 report["params"] = {"E": sum(p.numel() for p in L1[0].parameters()), "P1": sum(p.numel() for p in L1[2].parameters()), "P2": sum(p.numel() for p in L2[2].parameters())}
 rng_c = np.random.default_rng(123); cfgs = []
 while len(cfgs) < A.configs:
-    s_, g_ = FREE[rng_c.integers(len(FREE))], FREE[rng_c.integers(len(FREE))]
-    if s_ != g_: cfgs.append(((int(s_[0]), int(s_[1])), (int(g_[0]), int(g_[1]))))
+    if ENV == "door": s_, g_ = LEFT[rng_c.integers(len(LEFT))], RIGHT[rng_c.integers(len(RIGHT))]
+    else: s_, g_ = FREE[rng_c.integers(len(FREE))], FREE[rng_c.integers(len(FREE))]
+    if s_ != g_:
+        aux0 = init_aux(rng_c, s_, g_)
+        if ENV == "push" and _ex["push_dist"]((int(g_[0]), int(g_[1]))).get(((int(s_[0]), int(s_[1])), aux0["block"]), 99) >= 99: continue   # only solvable pushes
+        if ENV != "push" or aux0["block"] not in (s_, g_): cfgs.append(((int(s_[0]), int(s_[1])), (int(g_[0]), int(g_[1])), aux0))
 report["heldout_imagination_L1"] = heldout(L1[0], L1[2], L1[3], 1, cfgs); print("held-out imagination (stride 1, t+1..t+4, agent cell):", report["heldout_imagination_L1"], flush=True)
 report["heldout_imagination_L2"] = heldout(L2[0], L2[2], L2[3], 2, cfgs); print("held-out imagination (stride 2, t+2..t+4):", report["heldout_imagination_L2"], flush=True)
 for v in A.variants.split(","): report[v] = run_policy(v, L1, L2, cfgs)
