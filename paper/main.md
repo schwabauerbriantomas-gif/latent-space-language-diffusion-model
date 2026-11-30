@@ -132,7 +132,7 @@ Of the three readouts the title poses, decoding is the only readout that must ge
 
 ## Acknowledgements
 
-Experiments ran on a single RTX 3090. The H-JEPA recipe (Zhang et al., 2026) was reimplemented in the authors' harness; no H-JEPA checkpoints or code were used.
+Experiments ran on a single RTX 3090. The H-JEPA recipe (Zhang et al., 2026) was reimplemented in the author's harness; no H-JEPA checkpoints or code were used.
 
 ## Appendix A — Verified planner laws (Lean 4, Mathlib)
 

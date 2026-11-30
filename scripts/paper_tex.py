@@ -11,7 +11,7 @@ from pathlib import Path
 ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
        "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
        "×": r"$\times$", "≥": r"$\geq$", "≤": r"$\leq$", "→": r"$\rightarrow$", "≈": r"$\approx$",
-       "·": r"$\cdot$", "—": "---", "–": "--", "§": r"\S{}", "’": "'", "“": "``", "”": "''", "±": r"$\pm$", "✓": "yes", "✗": "no"}
+       "·": r"$\cdot$", "—": "---", "–": "--", "§": r"\S{}", "’": "'", "“": "``", "”": "''", "±": r"$\pm$", "✓": "yes", "✗": "no", "⇒": r"$\Rightarrow$"}
 UNI = {"ø": '\\"o', "Ø": '\\"O', "ö": '\\"o', "ä": '\\"a', "ü": '\\"u', "é": '\\"e', "á": '\\"a', "í": '\\"i', "ó": '\\"o', "ú": '\\"u', "ñ": '\\"n', "ß": '\\ss{}'}
 
 
@@ -21,7 +21,9 @@ def tex(s):
     while i < len(s):
         c = s[i]
         if c == "`":  # code span -> \texttt
-            j = s.index("`", i + 1); out.append(r"\texttt{" + "".join(ESC.get(ch, ch) for ch in s[i + 1:j]) + "}"); i = j + 1; continue
+            j = s.index("`", i + 1); code = "".join(ESC.get(ch, ch) for ch in s[i + 1:j])
+            code = code.replace("\\_", "\\_\\allowbreak{}").replace("/", "/\\allowbreak{}").replace("-", "-\\allowbreak{}")   # break points inside long file names / flags
+            out.append(r"\texttt{" + code + "}"); i = j + 1; continue
         if c == "*" and i + 1 < len(s) and s[i + 1] == "*":
             j = s.index("**", i + 2); out.append(r"\textbf{" + tex(s[i + 2:j]) + "}"); i = j + 2; continue
         if c == "*":
@@ -31,37 +33,41 @@ def tex(s):
     return "".join(out)
 
 
-def table(rows):
+def table(rows, cap="Results"):
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows if not re.match(r"^\|[-| ]+\|$", r.strip())]
-    n = len(cells[0]); colspec = "l" + "r" * (n - 1)
-    if n == 7: colspec = "lllrrrr"
+    n = len(cells[0]); cells = [r + [""] * (n - len(r)) for r in cells]
+    # proportional wrapping columns (no overfull boxes): width share = max cell length per column, min 6 %
+    w = [max(len(r[c]) for r in cells) for c in range(n)]
+    # width shares: floor of 11 % per column (keeps short headers such as 'fwd / decision' on one line), remainder proportional to max cell length
+    avail = (469.0 - 6 * n - 6) / 469.0; floor = 0.11 * avail; rest = avail - floor * n
+    wsum = float(sum(w)); shares = [floor + rest * x / wsum for x in w]
+    colspec = "".join(r">{\raggedright\arraybackslash}p{%.3f\textwidth}" % x for x in shares)
     body = []
     for k, r in enumerate(cells):
-        r = r + [""] * (n - len(r))
         body.append(" & ".join(tex(c) for c in r) + r" \\")
         if k == 0: body.append(r"\hline")
-    cap = "Planning results" if n == 6 else "Probe results"
-    return ("\\begin{table*}[t]\\centering\\footnotesize\n\\begin{tabular}{" + colspec + "}\n\\hline\n" + "\n".join(body) + "\n\\hline\n\\end{tabular}\n"
-            "\\caption{" + cap + ". See the text for the full caption.}\n\\end{table*}\n")
+    return ("\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}\n\\begin{tabular}{@{}" + colspec + "@{}}\n\\hline\n" + "\n".join(body) + "\n\\hline\n\\end{tabular}\n"
+            "\\caption{" + tex(cap) + "}\n\\end{table*}\n")
 
 
 def main():
     lines = Path("paper/main.md").read_text().split("\n")
-    out = [r"\documentclass[11pt]{article}", r"\usepackage[margin=1in]{geometry}", r"\usepackage{booktabs,amsmath,amssymb,hyperref,url}",
+    out = [r"\documentclass[11pt]{article}", r"\usepackage[margin=1in]{geometry}", r"\usepackage{booktabs,amsmath,amssymb,array,hyperref,url,xurl}", r"\setlength{\emergencystretch}{2em}",
            r"\usepackage{graphicx}", r"\title{" , None, r"}", r"\author{Anonymous}", r"\date{Draft v1, 30 November 2026}", r"\begin{document}", r"\maketitle"]
     title = lines[0][2:].strip() if lines[0].startswith("# ") else "Untitled"
-    out[5] = tex(title)
-    i = 1; in_refs = False; in_tab = False; tab_rows = []; para = []
+    out[out.index(None)] = tex(title)
+    i = 1; in_refs = False; in_tab = False; tab_rows = []; para = []; pending_cap = [""]
     def flush():
         if para:
             out.append(tex(" ".join(para)) + "\n"); para.clear()
     while i < len(lines):
         ln = lines[i]
-        if ln.startswith("*Draft v1"): i += 1; continue          # italic production note: dropped from the LaTeX
+        if ln.startswith("*Draft"): i += 1; continue           # italic production note: dropped from the LaTeX
+        if ln.startswith("**Table"): pending_cap[0] = ln; i += 1; continue   # '**Table N.** caption' paragraph -> caption of the next table
         if ln.startswith("|"):
             tab_rows.append(ln); in_tab = True; i += 1
             if i >= len(lines) or not lines[i].startswith("|"):
-                flush(); out.append(table(tab_rows)); tab_rows = []; in_tab = False
+                flush(); cap = re.sub(r"^\*\*Table \d+\.\*\*\s*", "", pending_cap[0]) or "Results"; out.append(table(tab_rows, cap)); pending_cap[0] = ""; tab_rows = []; in_tab = False
             continue
         if ln.startswith("# References") or ln.startswith("## References"):
             flush(); in_refs = True; out.append("\\begin{thebibliography}{99}"); i += 1; continue
