@@ -14,7 +14,8 @@ def mdlm_pw(tag, sc, fn):
     p = os.path.join(R, "results", f"gridworld_hier_{tag}_pw_{sc}.json"); return json.load(open(p))["hier"] if os.path.exists(p) else None
 M_base_arg_pw = mdlm_pw("v4t", "argmax", None); M_base_exp_pw = mdlm_pw("v4t", "exp", None); M_F_pw = mdlm_pw("F_anneal_agentw10", "exp", None); M_E3_pw = mdlm_pw("E3_planner2v_anneal_agentw10", "exp", None)
 def rj(n): p_ = os.path.join(R, "results", n); return json.load(open(p_))["hier"] if os.path.exists(p_) else None
-M_G8_pw = rj("gridworld_hier_G8_roll_pw0.3_run0.json"); M_G8_nopw = rj("gridworld_hier_G8_roll_pw0.0.json")   # MDLM + rollable dynamics head (Laws C/D)
+def rj2(a, b): return rj(a) or rj(b)                                              # prefer the v2 roll (constructed frame also at the chunk's last step)
+M_G8_pw = rj2("gridworld_hier_G8v2_run0_roll_pw0.3.json", "gridworld_hier_G8_roll_pw0.3_run0.json"); M_G8_nopw = rj2("gridworld_hier_G8v2_run0_roll_pw0.0.json", "gridworld_hier_G8_roll_pw0.0.json")   # MDLM + rollable dynamics head (Laws C/D)
 M_G7_pw = rj("gridworld_hier_G7_roll_pw0.3.json"); M_G7_nopw = rj("gridworld_hier_G7_roll_pw0.0.json")          # same head trained outside the roll regime
 GREEN, BLUE, ORANGE, RED, GRAY, INK = "#2f7d4f", "#2b5f8a", "#d9822b", "#b23a3a", "#6b6b6b", "#1f2a30"
 fig = plt.figure(figsize=(8.27, 11.69)); pdf = matplotlib.backends.backend_pdf.PdfPages(os.path.join(S, "mdlm_vs_hjepa.pdf"))
@@ -48,7 +49,7 @@ for k, (vals, ttl) in enumerate(((vals0, "B · Planner original (costo = BFS del
     ax = fig.add_axes([0.08, (0.46 if k == 0 else 0.24), 0.86, 0.14])
     xs = range(len(names)); ax.bar(xs, [100 * v for v in vals], color=cols, width=0.7)
     for x, v in zip(xs, vals): ax.text(x, 100 * v + 2, f"{100 * v:.0f}" if (x < 8 or v > 0) else "–", ha="center", fontsize=8.5, weight="bold", color=INK)
-    ax.axhline(100, color=GRAY, lw=0.8, ls="--"); ax.text(len(names) - 0.5, 101, "oráculo 100 %", fontsize=7.5, color=GRAY, ha="right")
+    ax.axhline(100, color=GRAY, lw=0.8, ls="--"); ax.text(-0.45, 101, "oráculo 100 %", fontsize=7.5, color=GRAY, ha="left")
     ax.set_xticks(list(xs)); ax.set_xticklabels(names, fontsize=7.5); ax.set_ylim(0, 112); ax.set_ylabel("éxito (%)"); ax.grid(axis="y", alpha=0.3)
     ax.set_title(ttl, fontsize=10, weight="bold", loc="left")
 # ---- text boxes
@@ -63,6 +64,7 @@ box(fig.add_axes([0.05, 0.055, 0.9, 0.135]), "El hallazgo: el cuello estaba en e
     "(11 de 17 fracasos terminaban a una celda). El término de camino Σ BFS(frame) resuelve los empates de forma pareja para los dos modelos: el oráculo pasa a 100 % en pasos óptimos.", fs=8.5)
 fig.text(0.05, 0.045, "\n".join(textwrap.wrap("Lectura: el latente del JEPA codifica la posición perfectamente (sonda 100 %) pero su costo latente es plano lejos del goal (0/13 largo aun con empates resueltos); la jerarquía no cambia nada (33-34 % plano vs jerárquico). MDLM base argmax 57 → 76 % con el término de camino; E3 esperado 88 → 86 %: ya resolvía los empates por su cuenta.", 118)), fontsize=8, color=GRAY, va="top")
 g8 = M_G8_pw or {}
+fig.savefig(os.path.join(S, "hjepa_page-1.png"), dpi=int(os.environ.get("QC_DPI", 72)))
 fig.text(0.05, 0.012, "MDLM + cabeza rodable: el backbone deja de decodificar tokens; z = estado oculto medio del frame + acción → celda del agente en t+1 (una pasada por paso, 5× menos forwards). Página 2: cómo se llegó y qué hay que verificar.", fontsize=8, color=RED, va="bottom")
 pdf.savefig(fig)
 # ======================= page 2: how the MDLM was made rollable, and the robustness caveats
@@ -98,14 +100,23 @@ box(fig.add_axes([0.52, 0.455, 0.43, 0.215]), "Las dos leyes (formal/PlannerLaws
     "C · greedy_path_optimal: con acción 'quedarse' y distancia d al goal, todo chunk que minimice d(final) + w·Σ d(paso), w>0, empieza bajando d en 1 — para todo horizonte. Corolario: llega en d(s₀) pasos exactos. Con w=0 'ida–vuelta–ida' empata con 'ida–quedarse': el 44 % del oráculo.\n"
     "D · rollout_exact: un modelo exacto en cada transición imagina todo exacto ⇒ sus costos imaginados son los reales ⇒ la ley C le aplica al planner. La cabeza entrenada en su régimen cumple la hipótesis (320 transiciones, error 0); el decode de tokens no (2 %).", fs=8)
 # --- robustness box
-rep_txt = "· recetas MDLM (sin cabeza) re-entrenadas 6 veces: imaginación t+1..t+6 entre 0,82 y 0,997 — la corrida del 88 % fue el caso alto; la pérdida baja en dos cuencas (~0,07 y ~0,13 a los 2000 pasos) y eso decide la decodificación.\n"
-for nm, lab in (("seed1", "otra semilla"), ("rep0", "misma semilla, repetida")):
-    r_ = rj(f"gridworld_hier_G8_{nm}_roll_pw0.3.json")
-    rep_txt += f"· cabeza rodable, {lab}: " + (f"{100 * r_['success']:.0f} % ({r_['by_bucket']['short(<=4)']} · {r_['by_bucket']['mid(5-9)']} · {r_['by_bucket']['long(>=10)']}, {r_['mean_steps']} pasos)" if r_ else "en curso al cerrar este PDF") + ".\n"
+rec_txt = "· recetas MDLM por tokens (sin cabeza) re-entrenadas 6 veces: imaginación t+1..t+6 entre 0,82 y 0,997 — la corrida del 88 % fue el caso alto; la pérdida baja en dos cuencas (~0,07 y ~0,13 a los 2000 pasos) y eso decide la decodificación.\n"
+rep_txt = "· cabeza rodable, 3 entrenamientos (original · otra semilla · misma semilla repetida): "
+for nm in ("run0", "seed1", "rep0"):
+    r_ = g8 if nm == "run0" else rj2(f"gridworld_hier_G8v2_{nm}_roll_pw0.3.json", f"gridworld_hier_G8_{nm}_roll_pw0.3.json")
+    rep_txt += (f"{100 * r_['success']:.0f} % ({r_['by_bucket']['long(>=10)']} largo, {r_['mean_steps']} pasos)" if r_ else "en curso") + ("  ·  " if nm != "rep0" else ".\n")
 for sd in (1, 2):
     r_ = rj(f"gridworld_hier_E3_seed{sd}_pw_exp.json")
-    rep_txt += f"· E3 por tokens, re-entrenamiento semilla {sd} (cuenco bajo): " + (f"{100 * r_['success']:.0f} % ({r_['by_bucket']['long(>=10)']} largo)" if r_ else "en curso") + ".\n"
-box(fig.add_axes([0.05, 0.19, 0.9, 0.25]), "Lo que hay que decir en voz baja: la varianza", rep_txt.rstrip("\n") + "\nRegla: todo número de MDLM en este entorno se reporta con sus repeticiones; el JEPA se mide igual (ver su fila en la página 1).", fs=8, fc="#fff4e5", ec="#d9822b")
-fig.text(0.05, 0.17, "\n".join(textwrap.wrap("Costo: la cabeza rodable hace 1 forward por paso imaginado (1500 forwards por decisión) contra 5 del decode (7500). Lo que se pierde: el modelo ya no genera el frame completo para planificar; sigue pudiendo hacerlo (el decode queda intacto en C) pero el planner no lo usa. En FourRoom los muros y el goal no se mueven, así que el frame construido es exacto y la única fuente de error es la cabeza — exactamente la hipótesis de la ley D.", 120)), fontsize=8, color=GRAY, va="top")
+    rep_txt += f"· E3 por tokens, re-entrenamiento semilla {sd}: " + (f"{100 * r_['success']:.0f} % ({r_['by_bucket']['long(>=10)']} largo, {r_['mean_steps']} pasos)" if r_ else "en curso") + ".\n"
+rep_txt += rec_txt + "→ el MDLM por tokens, misma receta, mismo planner: 67–91 % según la corrida (original 86). La cabeza rodable no depende de esa cuenca.\n"
+for sd in (1, 2):
+    p_ = os.path.join(R, "results", f"gridworld_hier_jepa_hier2_seed{sd}_pw.json")
+    if os.path.exists(p_):
+        rj_ = json.load(open(p_)); v = rj_.get("jepa_hier_sym", {}); hi = rj_.get("heldout_imagination_L1") or []
+        rep_txt += f"· JEPA re-entrenado, semilla {sd}: sonda+E[BFS] " + (f"{100 * v['success']:.0f} % ({v['by_bucket']['long(>=10)']} largo, {v['mean_steps']} pasos)" if v else "sin evaluar") + f" · imaginación t+1..t+4 {sum(hi) / len(hi):.3f}" + ".\n"
+    else:
+        rep_txt += f"· JEPA re-entrenado, semilla {sd}: en curso al cerrar este PDF.\n"
+box(fig.add_axes([0.05, 0.165, 0.9, 0.275]), "Lo que hay que decir en voz baja: la varianza", rep_txt.rstrip("\n") + "\nRegla: todo número en este entorno se reporta con sus re-entrenamientos (100 configs cada uno).", fs=8, fc="#fff4e5", ec="#d9822b")
+fig.text(0.05, 0.145, "\n".join(textwrap.wrap("Costo: la cabeza rodable hace 1 forward por paso imaginado (1500 forwards por decisión) contra 5 del decode (7500). Lo que se pierde: el modelo ya no genera el frame completo para planificar; sigue pudiendo hacerlo (el decode queda intacto en C) pero el planner no lo usa. En FourRoom los muros y el goal no se mueven, así que el frame construido es exacto y la única fuente de error es la cabeza — exactamente la hipótesis de la ley D.", 120)), fontsize=8, color=GRAY, va="top")
 fig.text(0.05, 0.03, "\n".join(textwrap.wrap("Archivo: formal/PlannerLaws.lean (lake env lean: 0 errores, axiomas propext/Classical.choice/Quot.sound). Scripts: scripts/gridworld_hier.py (--dyn-head mean --dyn-joint --dyn-fullmask; --score dyn --dyn-roll).", 120)), fontsize=7.5, color=GRAY, va="top")
 pdf.savefig(fig); pdf.close(); fig.savefig(os.path.join(S, "hjepa_page-2.png"), dpi=int(os.environ.get("QC_DPI", 72))); print("page ->", os.path.join(S, "mdlm_vs_hjepa.pdf"))

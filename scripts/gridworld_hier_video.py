@@ -18,6 +18,8 @@ ap.add_argument("--fps", type=int, default=4); ap.add_argument("--rounds", type=
 ap.add_argument("--k-top", type=int, default=3); ap.add_argument("--subgoal-w", type=float, default=0.3)
 ap.add_argument("--budget", type=int, default=25); ap.add_argument("--stage", default="data", choices=["data", "render"])
 ap.add_argument("--no-t", action="store_true")
+ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"]); ap.add_argument("--path-w", type=float, default=0.0)
+ap.add_argument("--caption", default=None, help="first suptitle line (which model)"); ap.add_argument("--dyn-roll", action="store_true"); ap.add_argument("--dyn-head", default=None, help="cell|mean|frame (mode of the loaded dynamics head)")
 args = ap.parse_args()
 
 G = 8; PAD, MASK, BOS, EOS, UNK, EMPTY, WALL, AGENT, GOAL, DIST = range(10)
@@ -62,7 +64,7 @@ if args.stage == "render":
         draw(ax0, st["real"], st["title"], arrows=[(a, tuple(p), c) for a, p, c in st["arrows"]], ring=tuple(st["ring"]) if st.get("ring") else None)
         for i in range(4):
             ax = fig.add_subplot(2, 4, 5 + i); draw(ax, st["imag"][i], st["labels"][i], agent_color="#d6336c")
-        fig.suptitle("MDLM como world model JERÁRQUICO (estilo H-JEPA, FourRoom de tokens)\n"
+        fig.suptitle((args.caption or "MDLM como world model JERÁRQUICO (estilo H-JEPA, FourRoom de tokens)") + "\n"
                      "nivel 1: imagina t+3 para 125 chunks de 3 acciones · nivel 2: extiende los 3 mejores hasta t+6 · se ejecuta la 1ª acción",
                      fontsize=8, y=0.995)
         fig.text(0.5, 0.045, "azul = agente real · verde = goal · naranja = distractor que se teletransporta · rosa = agente IMAGINADO", ha="center", fontsize=7)
@@ -78,33 +80,43 @@ sys.path.insert(0, os.path.join(REPO, "src"))
 # reuse env + data + Layout/build_batch/decode_ar/frame_cost from gridworld_hier.py (everything before the closed-loop eval)
 src = open(os.path.join(REPO, "scripts", "gridworld_hier.py")).read().split("# ---------------------------------------------------------------- closed-loop evaluation")[0]
 sys.argv = ["gridworld_hier.py", "--steps", "0", "--rounds-ar", str(args.rounds), "--k-top", str(args.k_top),
-            "--subgoal-w", str(args.subgoal_w)] + (["--no-t"] if args.no_t else [])
+            "--subgoal-w", str(args.subgoal_w), "--score", args.score, "--path-w", str(args.path_w)] + (["--no-t"] if args.no_t else []) + (["--dyn-head", args.dyn_head] if args.dyn_head else [])
 _exec = {"__name__": "gwh"}
 exec(compile(src, "gridworld_hier.py", "exec"), _exec)
 DEV = "cuda"; Layout = _exec["Layout"]; build_batch = _exec["build_batch"]; decode_ar = _exec["decode_ar"]; frame_cost = _exec["frame_cost"]
+frame_cost_exp = _exec["frame_cost_exp"]; ROLL = args.score == "dyn" and args.dyn_roll
+DEC = _exec["roll_dyn"] if ROLL else decode_ar; FWD_PER_FRAME = 1 if ROLL else (args.rounds + 1)   # same choice as run_policy
 move = _exec["move"]; render_frame = _exec["render"]; bfs = _exec["bfs"]; seq_from = _exec["seq_from"]; CANDS = _exec["CANDS"]
 H = 3; CTX_F = 3
 lay1, lay2 = Layout(CTX_F, H), Layout(CTX_F, 2 * H)
 
 m = _exec["make_model"]()
-m.load_state_dict(torch.load(args.models, map_location=DEV, weights_only=False)["mdlm"], strict=True); m.eval()
+_ck = torch.load(args.models, map_location=DEV, weights_only=False)
+m.load_state_dict(_ck["mdlm"], strict=True); m.eval()
+if _exec.get("DYN") is not None: _exec["DYN"].load_state_dict(_ck["head"]); _exec["DYN"].eval()
 
 def plan(ctx, dist_goal):
     seq1 = build_batch(ctx, CANDS, lay1)
-    dec1 = decode_ar(m, seq1, lay1)
-    cost1 = frame_cost(dec1[:, lay1.frame_slice(H - 1)], dist_goal)
+    dec1 = DEC(m, seq1, lay1)
+    EXP = args.score in ("exp", "dyn")
+    if EXP: dec1, p1, pf1 = dec1
+    cost1 = frame_cost_exp(p1, dist_goal) if EXP else frame_cost(dec1[:, lay1.frame_slice(H - 1)], dist_goal)
+    if args.path_w > 0: cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if EXP else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(H)))
     top = cost1.topk(args.k_top, largest=False)
     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)
     seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
-    dec2 = decode_ar(m, seq2, lay2, h0=H)
-    cost2 = frame_cost(dec2[:, lay2.frame_slice(2 * H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
+    dec2 = DEC(m, seq2, lay2, h0=H)
+    if EXP: dec2, p2, pf2 = dec2
+    cost2 = (frame_cost_exp(p2, dist_goal) if EXP else frame_cost(dec2[:, lay2.frame_slice(2 * H - 1)], dist_goal))
+    if args.path_w > 0: cost2 = cost2 + args.path_w * (sum(frame_cost_exp(pf2[:, k], dist_goal) for k in range(pf2.shape[1])) if EXP else sum(frame_cost(dec2[:, lay2.frame_slice(H + k)], dist_goal) for k in range(H)))
+    cost2 = cost2 + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0)
     best = int(cost2.argmin().item()); i1 = best // CANDS.shape[0]
     order1 = cost1.argsort()
     return {"c1": CANDS[int(top.indices[i1])].tolist(), "c2": CANDS[best % CANDS.shape[0]].tolist(),
             "subgoal": dec1[int(top.indices[i1]), lay1.frame_slice(H - 1)].cpu().tolist(), "cost1": float(cost1[int(top.indices[i1])]),
             "final": dec2[best, lay2.frame_slice(2 * H - 1)].cpu().tolist(), "cost2": float(cost2[best]),
             "alts": [(dec1[int(order1[j]), lay1.frame_slice(H - 1)].cpu().tolist(), CANDS[int(order1[j])].tolist(), float(cost1[int(order1[j])])) for j in (1, 2)],
-            "n_fwd": int(CANDS.shape[0] * H * (args.rounds + 1) + seq2.shape[0] * H * (args.rounds + 1))}
+            "n_fwd": int(CANDS.shape[0] * H * FWD_PER_FRAME + seq2.shape[0] * H * FWD_PER_FRAME)}
 
 def cell_of(frame):
     c = int((np.array(frame) == AGENT).argmax()); return (c // G, c % G)

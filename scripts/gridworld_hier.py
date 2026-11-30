@@ -280,8 +280,7 @@ def roll_dyn(m, seq, lay, h0=0):
             selj = FIDX_T[None, :L] == f; apos = ((seq == AGENT) & selj).float().argmax(-1)
             zin = zm if DYN.mode == "mean" else (torch.cat([zf[ar, apos], zm], -1) if DYN.mode == "cell" else zf.reshape(n, -1))
             pr = DYN(zin, seq[:, f * 65 + 64]).float().softmax(-1); p_dyn.append(pr)
-            if h < lay.H - 1:                                                    # construct frame f+1: static cells + the predicted agent
-                cells = static.clone(); cells[ar, pr.argmax(-1)] = AGENT; seq[:, CELL_POS[f + 1]] = cells
+            cells = static.clone(); cells[ar, pr.argmax(-1)] = AGENT; seq[:, CELL_POS[f + 1]] = cells   # construct frame f+1: static cells + the predicted agent (also the last one: level 2 reads it as a constructed frame, the same regime the head was trained in)
         return seq, p_dyn[-1], torch.stack(p_dyn, 1)
 
 def _decode_ar(m, seq, lay, h0=0):

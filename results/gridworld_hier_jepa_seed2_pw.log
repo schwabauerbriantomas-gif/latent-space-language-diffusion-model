@@ -1,0 +1,7 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_hier_seed2.pt
+held-out imagination (stride 1, t+1..t+4, agent cell): [1.0, 1.0, 1.0, 1.0]
+held-out imagination (stride 2, t+2..t+4): [0.375, 0.281]
+jepa_hier_sym {"variant": "jepa_hier_sym", "success": 1.0, "mean_steps": 6.4, "fwd_per_step": 10.0, "ms_per_step": 20.5, "by_bucket": {"long(>=10)": "13/13", "mid(5-9)": "60/60", "short(<=4)": "27/27"}, "mean_subgoal_gain_bfs": 0.274}
+jepa_hier_sym_exp {"variant": "jepa_hier_sym_exp", "success": 0.99, "mean_steps": 6.6, "fwd_per_step": 10.0, "ms_per_step": 17.5, "by_bucket": {"long(>=10)": "13/13", "mid(5-9)": "60/60", "short(<=4)": "26/27"}, "mean_subgoal_gain_bfs": 0.277}
+jepa_hier_latent {"variant": "jepa_hier_latent", "success": 0.34, "mean_steps": 17.8, "fwd_per_step": 10.0, "ms_per_step": 45.2, "by_bucket": {"long(>=10)": "0/13", "mid(5-9)": "10/60", "short(<=4)": "24/27"}}
+wrote /mnt/d/latent-space-language-diffusion-model/results/gridworld_hier_jepa_hier2_seed2_pw.json
