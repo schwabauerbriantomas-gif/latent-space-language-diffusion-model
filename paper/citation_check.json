@@ -1,9 +1,9 @@
 {
- "main_words": 6384,
- "prose_words": 5955,
+ "main_words": 6422,
+ "prose_words": 5961,
  "sections": [
   [
-   39,
+   43,
    "# Reading a Masked Diffusion Language Model as a"
   ],
   [
@@ -23,15 +23,15 @@
    "## 3 Setting"
   ],
   [
-   1150,
+   1182,
    "## 4 What makes the hidden state a state"
   ],
   [
-   1151,
+   1156,
    "## 5 Planning from the latent"
   ],
   [
-   630,
+   631,
    "## 6 Why Push fails and what fixes it"
   ],
   [
@@ -47,7 +47,7 @@
    "## Acknowledgements"
   ],
   [
-   236,
+   244,
    "## Appendix A \u2014 Verified planner laws (Lean 4, M"
   ],
   [

@@ -25,27 +25,31 @@ The independent evaluator round 2 is a separate artifact (`paper/phase6b_review_
 | 17 | 21 Sec. 8 looseness | ✓ |
 | 18 | 22 terminology/precision | ✓ |
 | 19 | 23 JEPA encoder specified | ✓ |
-| 20 | 24 Sec. 5 lead sentence | ✓ |
-| 21 | 12 format nits | ✓ |
-| 22 | 13 APA overrides | ✓ |
-| 23 | 14 acronyms expanded | ✓ |
-| 24 | 15 'exactly' removed | ✓ |
-| 25 | 16 scoring rule / set identity in Abstract | ✓ |
-| 26 | 17 z_t range | ✓ |
-| 27 | a Abstract vs Table 1 | ✓ |
-| 28 | f tp05 decode cell same-set | ✓ |
-| 29 | g citations resolve | ✓ |
-| 30 | num decode tp35 | ✓ |
-| 31 | num decode push | ✓ |
-| 32 | num decode door | ✓ |
-| 33 | num head push | ✓ |
-| 34 | num head door | ✓ |
-| 35 | num head tp05 (same-set) | ✓ |
-| 36 | num jepa tp05 (same-set) | ✓ |
-| 37 | num jepa push argmax | ✓ |
-| 38 | num jepa door | ✓ |
-| 39 | num pred push argmax | ✓ |
-| 40 | num pred door greedy | ✓ |
-| 41 | num pred tp35 greedy | ✓ |
+| 20 | 25 one format for imagination accuracies | ✓ |
+| 21 | 26 App. A Push bound per planner | ✓ |
+| 22 | 27 'sharper' hedged | ✓ |
+| 23 | 28 wall-clock ledger cited | ✓ |
+| 24 | 24 Sec. 5 lead sentence | ✓ |
+| 25 | 12 format nits | ✓ |
+| 26 | 13 APA overrides | ✓ |
+| 27 | 14 acronyms expanded | ✓ |
+| 28 | 15 'exactly' removed | ✓ |
+| 29 | 16 scoring rule / set identity in Abstract | ✓ |
+| 30 | 17 z_t range | ✓ |
+| 31 | a Abstract vs Table 1 | ✓ |
+| 32 | f tp05 decode cell same-set | ✓ |
+| 33 | g citations resolve | ✓ |
+| 34 | num decode tp35 | ✓ |
+| 35 | num decode push | ✓ |
+| 36 | num decode door | ✓ |
+| 37 | num head push | ✓ |
+| 38 | num head door | ✓ |
+| 39 | num head tp05 (same-set) | ✓ |
+| 40 | num jepa tp05 (same-set) | ✓ |
+| 41 | num jepa push argmax | ✓ |
+| 42 | num jepa door | ✓ |
+| 43 | num pred push argmax | ✓ |
+| 44 | num pred door greedy | ✓ |
+| 45 | num pred tp35 greedy | ✓ |
 
-Longest main-text paragraph: 240 words. Main-text words: prose 5955 (table rows excluded), 6384 with table rows. Failures: none.
+Longest main-text paragraph: 240 words. Main-text words: prose 5961 (table rows excluded), 6422 with table rows. Failures: none.
