@@ -84,7 +84,11 @@ def main():
                 while i < len(lines) and lines[i].strip() != "": out.append(tex(lines[i].strip())); i += 1
                 out.append("\\end{abstract}"); continue
             h = re.sub(r"^\d+\s+", "", h)
-            if h.startswith("Appendix") or h == "Acknowledgements": out.append("\\section*{" + tex(h) + "}")
+            if h.startswith("Appendix"):
+                # arXiv convention: appendices after the references, lettered by \appendix (A, B, ... in order)
+                if in_refs: out.append("\\end{thebibliography}"); in_refs = False; out.append("\\appendix")
+                out.append("\\section{" + tex(re.sub(r"^Appendix [A-Z] --- \\?", "", h)) + "}")
+            elif h == "Acknowledgements": out.append("\\section*{" + tex(h) + "}")
             else: out.append("\\section{" + tex(h) + "}")
             i += 1; continue
         if ln.startswith("### "):
@@ -100,6 +104,7 @@ def main():
     flush()
     if in_refs: out.append("\\end{thebibliography}")
     out.append(r"\end{document}")
+    out.append(r"\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}")   # arXiv pdflatex passes (Campbell's checklist)
     Path("paper/main.tex").write_text("\n".join(out))
     print("wrote paper/main.tex:", len("\n".join(out).split()), "tokens;", "bibitems:", sum(1 for o in out if o.startswith("\\bibitem")))
 
