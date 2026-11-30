@@ -29,10 +29,13 @@ missing = sorted(c for c in cits if c not in valid and not re.match(r".* (Table|
 unused = sorted(k for k, v in labels.items() if v not in cits)
 # word counts per section
 counts = [(len(q.split()), q.split("\n", 1)[0][:48]) for q in re.split(r"\n(?=## )", body)]
+def _prose(txt):  # word count excluding table rows (lines starting with '|')
+    return len(" ".join(l for l in txt.split("\n") if not l.startswith("|")).split())
 main_words = sum(w for w, t in counts if not t.startswith("## Appendix") and "Acknowledgements" not in t and not t.startswith("## Abstract") and not t.startswith("# "))
+prose_words = sum(_prose(q) for q in re.split(r"\n(?=## )", body) if not q.startswith("## Appendix") and "Acknowledgements" not in q[:30] and not q.startswith("## Abstract") and not q.startswith("# "))
 print("sections:", counts)
-print("main-text words (excl. appendices/acknowledgements):", main_words)
+print("main-text words (excl. appendices/acknowledgements):", main_words, "| prose only (table rows excluded):", prose_words)
 print("in-text labels:", len(cits), "| missing reference entries:", missing)
 print("unused references:", unused)
-json.dump({"main_words": main_words, "sections": counts, "missing": missing, "unused": unused, "n_intext": len(cits)}, open(P / "citation_check.json", "w"), indent=1)
+json.dump({"main_words": main_words, "prose_words": prose_words, "sections": counts, "missing": missing, "unused": unused, "n_intext": len(cits)}, open(P / "citation_check.json", "w"), indent=1)
 sys.exit(1 if missing else 0)

@@ -29,3 +29,25 @@
 ## Writer Decision
 
 F3 is triggered → `writer_decision = revise_in_phase_4b` was executed once (round 1 revision: §2 −110 words, §3 −93, §7 −28). D5 remains `warn` after the revision; no mandatory dimension is below pass, so no escalation tag is required. The draft is handed to Phase 5a (citation compliance) with D5 flagged for the evaluator: the per-section reallocation (§2 and §3 larger, §5 smaller than planned) is a declared deviation, not an unresolved gap.
+
+## Round 2 (after Phase 6b: evaluator `request_revision`, D3 block + D2/D1/D4/D5 warn)
+
+All 17 findings of `paper/phase6b_review.md` addressed; several had already been caught by the independent claims audit (`docs/paper_audit_2026-11-30.md`, commit `451a60d`):
+
+| Finding | Fix |
+|---|---|
+| 1 [block] Abstract "1.6 % after a latent predictor" | Rewritten: probe on z_t 1.6 %, after P 31 %, held-out 21–29 %; "16–36 % in every regime" → "never exceeds 35.9 %"; §1 scoped to 15.6–35.9 % (3-frame) / 6.2–32.8 % (1-frame). |
+| 2 provenance at claim site | §1 (i) now carries 30 queries / 188 records / 75 sources / 30 Nov 2026. |
+| 3 forward counts derived | §3: 125×3×5 + 375×3×5 = 7,500; (125+375)×3 = 1,500; 1+3+6 = 10; repeated in Appendix D. |
+| 4 budget / path weight / beam justified | §3 Protocol: budget ≥ 2× longest optimal path; w and beam inherited unchanged for every method; 5³ lookahead + 375 extensions. |
+| 5 hyperparameters | Appendix D "Optimisers and schedules" (AdamW 3e-4, wd, batch 64×9 frames, 3,000/6,000 steps, probe 3e-3, EMA 0.99, VICReg, decay schedule). |
+| 6 gridworld scale engaged | §7 new paragraph: capacity/compression is what 8×8 cannot test. |
+| 7 table coverage overstated | §4 sentence corrected. |
+| 8 "Roll" missing from Conclusion | §8 now answers the three-way question explicitly. |
+| 9 331-word paragraph | Split into "Remedies and independent checks". |
+| 10 dangling figure | Appendix C sentence now points to `docs/mdlm_vs_hjepa_envs.pdf`. |
+| 11 "1.3 %" source | Cited to the per-step traces (`GWH_TRACE=1`, Appendix B). |
+| 12–17 format nits | "100.0 %" → "100 %"; "~750×" → "750×"; MDLM defined once; JEPA/BFS expanded at first use; "exactly" removed; "under expected-cost scoring" added; same-set statement updated (tp05 row closed by re-evaluation, audit A7). |
+| 13 reference rendering | `APA_OVERRIDES` in `scripts/paper_refs.py`: "Xiang, K., & Liu, Q.", "Casado Noguerales, R."; list sorted by label surname. |
+
+Scores after round 2: D1 pass · D2 pass · D3 pass (declared deviation on F2 wording carried from round 1) · D4 **pass** — 5,785 words prose (table rows excluded; 6,189 with table rows, +12.5 %), declared · D5 warn (per-section overruns in §2/§3/§7 remain, declared) · D6 pass · D7 pass. Failure conditions: F3 only (D5). Writer decision: hand to evaluator round 2.

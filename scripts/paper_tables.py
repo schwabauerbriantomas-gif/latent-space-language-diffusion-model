@@ -62,7 +62,7 @@ def main():
     e3_v2 = hier(rj("gridworld_hier_E3_tp05_v2set_pw_exp"))
     M["decode"]["fourroom"] = dict(succ=None, seeds=[x["succ"] for x in e3_f if x], steps=sum(x["steps"] for x in e3_f if x) / max(1, len([x for x in e3_f if x])), fwd=7500.0) if any(e3_f) else None
     if e3_v2 and M["decode"]["fourroom"]:
-        M["decode"]["fourroom"].update(succ=e3_v2["succ"], steps=e3_v2["steps"], opt=e3_v2.get("opt"), bucket=e3_v2.get("bucket"), seeds_other_set=M["decode"]["fourroom"]["seeds"], steps_other_set=M["decode"]["fourroom"]["steps"])
+        M["decode"]["fourroom"].update(succ=e3_v2["succ"], steps=e3_v2["steps"], opt=e3_v2.get("opt"), bucket=e3_v2.get("bucket"), seeds_other_set=[x["succ"] for x in e3_f[1:] if x], steps_other_set=sum(x["steps"] for x in e3_f[1:] if x) / max(1, len([x for x in e3_f[1:] if x])))
     M["decode"].update({"tp35": hier(rj("gridworld_hier_E3_tp35_pw_exp")), "push": hier(rj("gridworld_hier_E3_push2_pw_exp")), "door": hier(rj("gridworld_hier_E3_door4_pw_exp"))})
     M["roll_head"] = {"fourroom": hier(rj("gridworld_hier_G8_roll_pw0.3_v2set")), "tp35": hier(rj("gridworld_hier_head_tp35_roll_pw0.3")),
                       "push": hier(rj("gridworld_hier_head_push2v2_roll_pw0.3")), "door": hier(rj("gridworld_hier_head_door4_roll_pw0.3"))}

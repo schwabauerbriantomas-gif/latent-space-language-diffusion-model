@@ -2,14 +2,25 @@
  "planning": {
   "decode": {
    "fourroom": {
-    "succ": null,
+    "succ": 82.0,
     "seeds": [
      86.0,
      67.0,
      83.0
     ],
-    "steps": 10.433333333333334,
-    "fwd": 7500.0
+    "steps": 9.0,
+    "fwd": 7500.0,
+    "opt": 6.0,
+    "bucket": {
+     "long(>=10)": "3/10",
+     "mid(5-9)": "41/52",
+     "short(<=4)": "38/38"
+    },
+    "seeds_other_set": [
+     67.0,
+     83.0
+    ],
+    "steps_other_set": 11.25
    },
    "tp35": {
     "succ": 60.0,

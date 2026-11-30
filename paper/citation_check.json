@@ -1,44 +1,45 @@
 {
- "main_words": 6031,
+ "main_words": 6189,
+ "prose_words": 5785,
  "sections": [
   [
    39,
    "# Reading a Masked Diffusion Language Model as a"
   ],
   [
-   256,
+   286,
    "## Abstract"
   ],
   [
-   696,
+   710,
    "## 1 Introduction"
   ],
   [
-   991,
+   995,
    "## 2 Related work"
   ],
   [
-   668,
+   780,
    "## 3 Setting"
   ],
   [
-   1217,
+   1142,
    "## 4 What makes the hidden state a state"
   ],
   [
-   1043,
+   1069,
    "## 5 Planning from the latent"
   ],
   [
-   582,
+   575,
    "## 6 Why Push fails and what fixes it"
   ],
   [
-   595,
+   629,
    "## 7 Limitations and threats to validity"
   ],
   [
-   239,
+   289,
    "## 8 Conclusion"
   ],
   [
@@ -54,11 +55,11 @@
    "## Appendix B \u2014 Harness and bug ledger"
   ],
   [
-   75,
+   79,
    "## Appendix C \u2014 Result files"
   ],
   [
-   136,
+   266,
    "## Appendix D \u2014 Reproducibility"
   ]
  ],

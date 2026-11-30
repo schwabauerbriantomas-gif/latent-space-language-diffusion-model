@@ -26,6 +26,11 @@ OVERRIDES = {  # arXiv Atom names in family-first order / compound surnames: lab
 }
 
 
+APA_OVERRIDES = {  # arXiv Atom stores these names given-first / with a compound surname: APA string fixed by hand
+    "xiang2026subgoals": "Xiang, K., & Liu, Q.", "casado2026binary": "Casado Noguerales, R.",
+}
+
+
 def load():
     c = {}
     for f in ["candidates.json", "raw/arxiv_title_lookup.json", "raw/arxiv_missing_meta.json"]:
@@ -70,8 +75,8 @@ def main():
             labels[k] = f"{who} ({yr}{sfx})"
     (OUT / "cite_keys.json").write_text(json.dumps(labels, indent=1))
     rows = []
-    for k in sorted(CITED, key=lambda k: (meta[k]["e"]["authors"][0].split()[-1].lower(), meta[k]["year"], meta[k]["e"]["title"])):
-        e = meta[k]["e"]; au, _ = apa_authors(e)
+    for k in sorted(CITED, key=lambda k: (labels[k].split()[0].lower(), meta[k]["year"], meta[k]["e"]["title"])):
+        e = meta[k]["e"]; au, _ = apa_authors(e); au = APA_OVERRIDES.get(k, au)
         sfx = labels[k][labels[k].find("(") + 1:-1]
         v = ver.get(k, {})
         venue = (e.get("comment") or "").strip()
