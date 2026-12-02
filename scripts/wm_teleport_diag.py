@@ -80,11 +80,10 @@ def analyse(path):
 
 
 if __name__ == "__main__":
+    import glob
     res = {}
-    for name in ("decode_fourroom", "rolled_head_fourroom", "rolled_head_fourroom_seed1"):
-        p = os.path.join(REPO, "checkpoints", "worldmodel", "demos", f"{name}.json")
-        if os.path.exists(p):
-            res[name] = analyse(p)
+    for p in sorted(glob.glob(os.path.join(REPO, "checkpoints", "worldmodel", "demos", "*.json"))):   # every demo JSON incl. the --agent-mask ones (*_am)
+        res[os.path.basename(p)[:-5]] = analyse(p)
     json.dump(res, open(os.path.join(REPO, "results", "wm_teleport_diag.json"), "w"), indent=1)
     for k, r in res.items():
         print(f"{k:28s} decisions {r['decisions']:3d} | teleports {r['teleports']:3d}/{r['transitions']} = {100 * r['teleport_rate']:.0f}% "

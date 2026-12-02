@@ -27,6 +27,7 @@ ap.add_argument("--no-t", action="store_true")
 ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"]); ap.add_argument("--path-w", type=float, default=0.0)
 ap.add_argument("--caption", default=None, help="first suptitle line (which model)")
 ap.add_argument("--dyn-roll", action="store_true"); ap.add_argument("--dyn-head", default=None, help="cell|mean|frame (mode of the loaded dynamics head)")
+ap.add_argument("--agent-mask", action="store_true", help="teleport mask in the decode (gridworld_hier.py --agent-mask): the imagined agent can only move to a reachable cell")
 ap.add_argument("--frames", default="scratch/gwh_v2_frames", help="render: directory for the PNG frames")
 args = ap.parse_args()
 
@@ -190,7 +191,7 @@ from collections import deque
 sys.path.insert(0, os.path.join(REPO, "src"))
 src = open(os.path.join(REPO, "scripts", "gridworld_hier.py")).read().split("# ---------------------------------------------------------------- closed-loop evaluation")[0]
 sys.argv = ["gridworld_hier.py", "--steps", "0", "--rounds-ar", str(args.rounds), "--k-top", str(args.k_top),
-            "--subgoal-w", str(args.subgoal_w), "--score", args.score, "--path-w", str(args.path_w)] + (["--no-t"] if args.no_t else []) + (["--dyn-head", args.dyn_head] if args.dyn_head else [])
+            "--subgoal-w", str(args.subgoal_w), "--score", args.score, "--path-w", str(args.path_w)] + (["--no-t"] if args.no_t else []) + (["--dyn-head", args.dyn_head] if args.dyn_head else []) + (["--agent-mask"] if args.agent_mask else [])
 _exec = {"__name__": "gwh", "__file__": os.path.join(REPO, "scripts", "gridworld_hier.py")}
 exec(compile(src, "gridworld_hier.py", "exec"), _exec)
 DEV = "cuda"; Layout = _exec["Layout"]; build_batch = _exec["build_batch"]; decode_ar = _exec["decode_ar"]; frame_cost = _exec["frame_cost"]

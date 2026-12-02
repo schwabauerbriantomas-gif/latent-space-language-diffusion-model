@@ -37,6 +37,7 @@ ap.add_argument("--dyn-fullmask", action="store_true", help="train with frame j+
 ap.add_argument("--dyn-roll", action="store_true", help="plan with the rollable head (constructed frames, 1 forward per step) instead of the token decode")
 ap.add_argument("--dyn-head", nargs="?", const="cell", default=None, help="[cell|frame] train a dynamics head: pooled hidden state of frame t + action token -> agent cell of frame t+1 (the JEPA-style rollable predictor, on the MDLM backbone)")
 ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
+ap.add_argument("--agent-mask", action="store_true", help="teleport mask: in every decoded future frame the agent cell is restricted to the cells physically reachable in one step from the agent cell of the previous frame (the cell itself + the free neighbours; the door cell once the KEY is gone in the door env) — an imagined jump is impossible. Applies to the confidence unmasking, to the final argmax and to the --score exp distribution of every decoded frame.")
 ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
 ap.add_argument("--anneal", type=float, default=0.0, help="linear LR decay to 0 over the last fraction of steps (0 = constant LR, original)")
@@ -341,6 +342,23 @@ class Layout:
 
 CANDS = torch.tensor([[a, b, c] for a in ACTS for b in ACTS for c in ACTS], device=DEV)   # [125, 3]
 BAN = (PAD, MASK, BOS, EOS, UNK) + tuple(ACT)
+WALL_T = torch.tensor(WALLS.reshape(-1), device=DEV); DOOR_T = (DOOR[0] * G + DOOR[1]) if DOOR is not None else -1
+_ROFFS = torch.tensor([0, -G, G, -1, 1], device=DEV)                     # stay, up, down, left, right (cell indices)
+
+def reach_masks(pos, open_door=None):
+    """--agent-mask: [n, 64] bool of the agent cells physically reachable in ONE step from the agent cells pos [n]: the cell
+    itself + its free neighbours (a move against a wall leaves the agent in place). open_door [n] bool (door env): the door
+    cell is passable for those rows. The support of the dynamics, nothing more: WHERE the agent goes is still the model's."""
+    cand = pos[:, None] + _ROFFS[None, :]
+    ok = torch.ones_like(cand, dtype=torch.bool)
+    ok[:, 1] = pos // G > 0; ok[:, 2] = pos // G < G - 1; ok[:, 3] = pos % G > 0; ok[:, 4] = pos % G < G - 1   # no wrap at the borders
+    same = pos[:, None].expand_as(cand); cand = torch.where(ok, cand, same)
+    wall = WALL_T[cand].clone()
+    if ENV == "door" and open_door is not None:
+        wall = wall & ~(open_door[:, None] & (cand == DOOR_T))
+    cand = torch.where(wall, same, cand)
+    m = torch.zeros((pos.shape[0], G * G), dtype=torch.bool, device=DEV); m.scatter_(1, cand, True)
+    return m
 
 def build_batch(ctx, cands, lay, prefix=None):
     """prefix: [n_prefix, ctx_len + 3*65] already-decoded level-1 sequences (level 2), else None."""
@@ -399,8 +417,15 @@ def _decode_ar(m, seq, lay, h0=0):
     if seq.shape[0] > args.chunk:
         parts = [_decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
         return (torch.cat([q[0] for q in parts]), torch.cat([q[1] for q in parts]), torch.cat([q[2] for q in parts])) if EXP else torch.cat(parts)
-    seq = seq.clone(); p_last = None; p_dyn = []
+    seq = seq.clone(); p_last = None; p_dyn = []; reach = {}
+    if args.agent_mask:
+        selp = (lay.fidx == lay.ctx_f - 1)[None, :]; last_pos = (((seq == AGENT) & selp).float().argmax(-1) - (lay.ctx_f - 1) * 65).clamp(0, G * G - 1)   # agent CELL index of the last real frame (sequence position - frame start)
     for h in range(h0, lay.H):
+        sl = lay.frame_slice(h)
+        if args.agent_mask:                                     # reachable set of frame h from the agent of frame h-1 (real, or decoded in the previous iteration)
+            fprev = lay.ctx_f + h - 1; selp = (lay.fidx == fprev)[None, :]; hasp = ((seq == AGENT) & selp).any(-1)
+            last_pos = torch.where(hasp, (((seq == AGENT) & selp).float().argmax(-1) - fprev * 65).clamp(0, G * G - 1), last_pos)   # cell index = position - fprev*65 (context and future frames alike)
+            reach[h] = reach_masks(last_pos, (hasp & ~((seq == KEY) & selp).any(-1)) if ENV == "door" else None)
         mp = (lay.fidx == lay.ctx_f + h)[None, :].expand_as(seq).clone()
         later = ((lay.fidx >= lay.ctx_f + h + 1) & (lay.fidx >= lay.ctx_f))[None, :].expand_as(seq)
         t_in = torch.full((seq.shape[0],), float((lay.H - h) * 64) / (T * 64), device=DEV)
@@ -413,6 +438,7 @@ def _decode_ar(m, seq, lay, h0=0):
             logits = F.linear(hh.float(), m.token_emb.weight.float())
             probs = logits.softmax(-1)
             for tok in BAN: probs[..., tok] = 0.0
+            if args.agent_mask: probs[:, sl, AGENT] = torch.where(reach[h], probs[:, sl, AGENT], torch.zeros_like(probs[:, sl, AGENT]))   # no agent outside the reachable set
             conf, arg = probs.max(-1); conf = conf.masked_fill(~mp, -1.0)
             seq = torch.where(mp, arg, seq)
             k = max(int(mp.sum(1).float().mean().item() / (args.rounds_ar - r)), 1)
@@ -421,6 +447,7 @@ def _decode_ar(m, seq, lay, h0=0):
             hh = m(torch.where(mp | later, MASK, seq), t_in, return_pre_proj=True)
         logits = F.linear(hh.float(), m.token_emb.weight.float())
         for tok in BAN: logits[..., tok] = float("-inf")
+        if args.agent_mask: logits[:, sl, AGENT] = torch.where(reach[h], logits[:, sl, AGENT], torch.full_like(logits[:, sl, AGENT], float("-inf")))
         seq = torch.where(mp, logits.argmax(-1), seq)
         if args.score == "dyn":                                # dynamics head: pooled hidden state of frame h-1 + action token -> agent cell of frame h
             sl = slice((lay.ctx_f + h - 1) * 65, (lay.ctx_f + h - 1) * 65 + 64); a_tok = seq[:, lay.ctx_len + h * 65]
@@ -435,7 +462,9 @@ def _decode_ar(m, seq, lay, h0=0):
             for kk in range(h0, lay.H):
                 if args.score == "dyn": p_frames.append(p_dyn[kk - h0])
                 else:
-                    pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]; pr = pr / pr.sum(-1, keepdim=True).clamp_min(1e-9)
+                    pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]
+                    if args.agent_mask: pr = torch.where(reach[kk], pr, torch.zeros_like(pr))   # the planner's expectation never runs through a teleport
+                    pr = pr / pr.sum(-1, keepdim=True).clamp_min(1e-9)
                     if ENV == "push":
                         pb = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., DIST]; pr = torch.cat([pr, pb / pb.sum(-1, keepdim=True).clamp_min(1e-9)], -1)
                     p_frames.append(pr)
@@ -588,7 +617,7 @@ def run_policy(variant, m, cfgs):
             print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
         b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)")
         per_bucket.setdefault(b, []).append(reached)
-    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score, "path_w": args.path_w,
+    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score, "path_w": args.path_w, "agent_mask": bool(args.agent_mask),
            "success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
            "fwd_per_step": round(n_fwd / sum(steps_used), 1),
            "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}
