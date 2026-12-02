@@ -8,7 +8,7 @@ assert s.count("\\author{Anonymous}") == 1 and s.count("\\date{Draft v1, 30 Nove
 s = s.replace("\\author{Anonymous}", "\\author{Brian Tomas Schwabauer}")
 s = s.replace("\\date{Draft v1, 30 November 2026}", "\\date{Draft v2, 2 December 2026}")
 # drop the internal draft note (first \emph{Draft ...} paragraph) and put the artifact URLs in its place
-urls = ("\\noindent\\small Code, checkpoints, results and the bug ledger:\\par\\noindent\\small\\url{https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model};\\par"
+urls = ("\\noindent\\small Code, result files and the bug ledger:\\par\\noindent\\small\\url{https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model};\\par"
         "\\noindent\\small model card: \\url{https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model}.\\par\\medskip\n")
 m = re.search(r"\\emph\{Draft v2 .*?\}\n", s, re.S)            # internal pipeline note, if the converter left it
 if m: s = s[:m.start()] + urls + s[m.end():]

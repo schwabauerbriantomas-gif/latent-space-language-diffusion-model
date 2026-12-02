@@ -11,7 +11,7 @@
 - **Title:** Reading a Masked Diffusion Language Model as a World Model: Decode, Roll, or Predict in Latent Space?
 - **Authors:** `Brian Tomas Schwabauer` — ONLY the name (decided 2026-12-02: full name, same as the README BibTeX and ORCID). Leave affiliation empty (arXiv accepts an author with no affiliation; the `(independent researcher; no affiliation)` in older versions was a note, not text to paste). It is identical to `\author{}` in `main.tex`.
 - **Abstract:** copy the `abstract` field of `submission_metadata.json`. It is **ASCII only** (1569 chars / 257 words; arXiv's hard limit is 1920 chars and the form rejects any non-ASCII character with *Bad character(s)* — em dashes, `×`, `→` were converted to `---`, `$\times$`, `$\rightarrow$`). Content identical to the PDF abstract.
-- **Comments:** 15 pages, 2 tables. Code, checkpoints, results and a bug ledger are public (GitHub); model card on Hugging Face. Draft v2 after three rounds of internal adversarial review.
+- **Comments:** 15 pages, 2 tables. Code, result files and the bug ledger are public (GitHub); checkpoints are not distributed (backbones retrain in minutes with the released scripts). Model card on Hugging Face. Draft v2 after three rounds of internal adversarial review.
 - **Primary category:** cs.LG (Machine Learning)
 - **Cross-lists:** cs.AI (Artificial Intelligence); cs.CL (Computation and Language)
 - **License:** see "License" below. Per version, irrevocable once announced; a later replacement version may carry a different license (arXiv help, *Can I change the license on a work?*).
