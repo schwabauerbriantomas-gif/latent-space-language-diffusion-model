@@ -38,7 +38,17 @@ Same backbone, same planner, three ways of reading the model, compared against a
 
 📄 [PDF (LaTeX build)](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model/blob/main/arxiv/main.pdf) · [arXiv package](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model/tree/main/arxiv) · [Markdown](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model/blob/main/paper/main.md) · [tables as JSON](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model/blob/main/paper/results_table.json)
 
-**Reference checkpoints** (retrained from the released scripts on 2026-12-02 — the exact weights behind the paper's tables were not kept) are published under `worldmodel/` once the retraining chain completes; their re-evaluated numbers are reported next to the paper's in [`results/wm_retrain_r2_summary.json`](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model/blob/main/scripts/wm_retrain_summary.py), never in place of them.
+**Reference checkpoints, training data and demos** are published here under [`worldmodel/`](https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model/tree/main/worldmodel) — every world model, head, JEPA baseline and latent predictor of Tables 1–2, retrained from the released scripts on 2026-12-02 with the arguments recorded in the paper's result files (the exact weights behind the tables were not kept; re-training lands in different loss basins, so the [folder README](https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model/blob/main/worldmodel/README.md) shows the paper's number next to each retrained checkpoint's own, same planner, same 100 configuration sets):
+
+- **Replicates exactly**: JEPA (FourRoom 100 % in 6.0 steps at three seeds and with 35 % distractors, Door 99–100 %, Push 0 % by expected cost), the latent predictor on the frozen joint-head backbone (100 / 99 / 100 % and 0–2 % in Push), the rolled head in FourRoom (100 % / 6.0 at three seeds).
+- **Varies between retrainings, as the paper documents**: decoded-observation planning in FourRoom 66–81 % (paper 67–83 %); the rolled head in Push (44 %) and Door (73 %) on the first retraining against 87 % / 100 % in the paper — those two rows had n = 1; seeds 1–2 of the three backbones below the paper are being added.
+- `worldmodel/data/`: the exact training episode pool of every backbone (uint8 npz, deterministic from environment + seed; random/greedy walks of the simulator, not oracle demonstrations).
+- `worldmodel/demos/`: three episodes (short / mid / long) per video — the real frame, the 6-step plan and the imagined frames of the chosen trajectory next to the two best alternatives.
+
+<video src="https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model/resolve/main/worldmodel/demos/rolled_head_fourroom.mp4" controls width="480"></video>
+<video src="https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model/resolve/main/worldmodel/demos/decode_fourroom.mp4" controls width="480"></video>
+
+Receipts: [`results/wm_retrain_r2_summary.json`](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model/blob/main/results/wm_retrain_r2_summary.json) and the `*_r2` result files in the GitHub repository; the chains are `scripts/wm_retrain_chain.sh`, `wm_retrain_chain2.sh` and `wm_demos_chain.sh`.
 
 The text was drafted and revised with LLM-based agents; the author designed the study, ran the experiments, verified every number against the result files and takes full responsibility for the content (paper, Acknowledgements).
 

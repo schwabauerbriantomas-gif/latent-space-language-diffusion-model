@@ -1,0 +1,19 @@
+[22:10:54Z] ===== wm_demos_chain: retrain chain finished, GPU free =====
+[22:10:54Z] START export_pools
+[22:13:04Z] END   export_pools — exit 0
+[22:13:04Z] START demo_rolled_head_fourroom_data
+[22:13:22Z] END   demo_rolled_head_fourroom_data — exit 0
+[22:13:22Z] START demo_rolled_head_fourroom_render
+[22:13:47Z] END   demo_rolled_head_fourroom_render — exit 0
+[22:13:47Z] START demo_decode_fourroom_data
+[22:14:57Z] END   demo_decode_fourroom_data — exit 0
+[22:14:57Z] START demo_decode_fourroom_render
+[22:15:25Z] END   demo_decode_fourroom_render — exit 0
+[22:15:25Z] START demo_rolled_head_fourroom_seed1_data
+[22:15:44Z] END   demo_rolled_head_fourroom_seed1_data — exit 0
+[22:15:44Z] START demo_rolled_head_fourroom_seed1_render
+[22:15:55Z] END   demo_rolled_head_fourroom_seed1_render — exit 0
+-rwxrwxrwx 1 schwabauer schwabauer 108504 Dec  2 22:15 checkpoints/worldmodel/demos/decode_fourroom.mp4
+-rwxrwxrwx 1 schwabauer schwabauer 101986 Dec  2 22:13 checkpoints/worldmodel/demos/rolled_head_fourroom.mp4
+-rwxrwxrwx 1 schwabauer schwabauer 102386 Dec  2 22:15 checkpoints/worldmodel/demos/rolled_head_fourroom_seed1.mp4
+[22:15:56Z] ===== WM_DEMOS_DONE =====

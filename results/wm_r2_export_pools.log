@@ -1,0 +1,13 @@
+train_pool_tp05_seed0.npz: (20000, 584) 1023 KB  (env=fourroom tp=0.05 seed=0 T=9)
+train_pool_tp05_seed1.npz: (20000, 584) 1025 KB  (env=fourroom tp=0.05 seed=1 T=9)
+train_pool_tp05_seed2.npz: (20000, 584) 1023 KB  (env=fourroom tp=0.05 seed=2 T=9)
+train_pool_tp35_seed0.npz: (20000, 584) 1079 KB  (env=fourroom tp=0.35 seed=0 T=9)
+train_pool_push2_seed0.npz: (20000, 584) 776 KB  (env=push tp=0.05 seed=0 T=9)
+train_pool_door4_seed0.npz: (20000, 584) 809 KB  (env=door tp=0.05 seed=0 T=9)
+train_pool_tp35_seed1.npz: (20000, 584) 1080 KB  (env=fourroom tp=0.35 seed=1 T=9)
+train_pool_tp35_seed2.npz: (20000, 584) 1080 KB  (env=fourroom tp=0.35 seed=2 T=9)
+train_pool_push2_seed1.npz: (20000, 584) 774 KB  (env=push tp=0.05 seed=1 T=9)
+train_pool_push2_seed2.npz: (20000, 584) 773 KB  (env=push tp=0.05 seed=2 T=9)
+train_pool_door4_seed1.npz: (20000, 584) 809 KB  (env=door tp=0.05 seed=1 T=9)
+train_pool_door4_seed2.npz: (20000, 584) 809 KB  (env=door tp=0.05 seed=2 T=9)
+POOLS_DONE
