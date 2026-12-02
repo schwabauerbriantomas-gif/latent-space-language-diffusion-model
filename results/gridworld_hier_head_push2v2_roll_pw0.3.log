@@ -1,0 +1,4 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_head_push2.pt
+loaded dynamics head
+head_push2v2_roll_pw0.3 hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'dyn', 'path_w': 0.3, 'success': 0.87, 'mean_steps': 17.0, 'fwd_per_step': 1500.0, 'by_bucket': {'long(>=10)': '69/80', 'mid(5-9)': '16/18', 'short(<=4)': '2/2'}, 'eval_s': 399}
+saved results/gridworld_hier_head_push2v2_roll_pw0.3.json

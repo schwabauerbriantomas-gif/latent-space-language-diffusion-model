@@ -1,0 +1,31 @@
+{
+ "ckpt": "checkpoints/r3_loss_best.pt",
+ "step": 20000,
+ "data": "data/train_tokens_v6_128.npy",
+ "n_val": 57648,
+ "ce_vs_u": {
+  "0.05": 1.8135,
+  "0.1": 1.922,
+  "0.2": 2.2515,
+  "0.3": 2.6522,
+  "0.5": 3.6007,
+  "0.7": 4.8111,
+  "0.8": 5.5278,
+  "0.9": 6.3217,
+  "0.95": 6.8046,
+  "0.99": 7.2467,
+  "1.0": 7.3708
+ },
+ "ce_t0.5": 3.6007,
+ "ppl_t0.5": 36.62,
+ "elbo_hat_nats": 3.8054,
+ "elbo_hat_ppl": 44.9,
+ "eos_cf": {
+  "n_eos_masked": 71,
+  "top1_eos_correct": 0,
+  "acc": 0.0,
+  "mean_neglogp_eos": 12.018,
+  "ce_nonspecial_when_all_masked": 3.8073
+ },
+ "seconds": 11.5
+}

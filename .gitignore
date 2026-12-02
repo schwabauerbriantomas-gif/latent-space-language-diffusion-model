@@ -28,6 +28,15 @@ results/*.pt
 .idea/
 *.swp
 
+# Separate (private) project — never publish from this repository
+doomwm/
+scripts/doom_*.py
+results/doom_*
+research/doom_*/
+checkpoints/doom_real/
+_vizdoom/
+_vizdoom.ini
+
 # Virtual environments
 venv/
 .venv/
@@ -45,3 +54,7 @@ hf_model_v4/model.safetensors
 results/sudoku/*.pt
 results/sudoku/*.npz
 checkpoints/*.pt
+
+# binary checkpoints (any depth): never via git -- HF for public ones
+checkpoints/**/
+.lake/

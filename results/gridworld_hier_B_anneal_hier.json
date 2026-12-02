@@ -1,0 +1,49 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 100,
+  "budget": 25,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "B_anneal_hier",
+  "out": "",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_B_anneal.pt",
+  "verbose": false,
+  "chunk": 125,
+  "mask_mode": "train",
+  "anneal": 0.0,
+  "dyn_w": 1.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "bfs_oracle_mean_steps": 6.4,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.46,
+  "mean_steps": 17.0,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "3/13",
+   "mid(5-9)": "23/60",
+   "short(<=4)": "20/27"
+  },
+  "mean_subgoal_gain_bfs": 3.981,
+  "eval_s": 1768
+ }
+}

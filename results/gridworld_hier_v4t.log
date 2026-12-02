@@ -1,0 +1,13 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.1229
+  mdlm step 1000 loss 0.1000
+  mdlm step 1500 loss 0.1326
+  mdlm step 2000 loss 0.0979
+  mdlm step 2500 loss 0.0871
+  mdlm step 3000 loss 0.0885
+  diag: 1-step-ahead agent cell argmax hit=0.922
+  diag: 3-step-ahead agent cell argmax hit=0.326
+v4t flat_c5 {'success': 0.3, 'mean_steps': 19.7, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '1/13', 'mid(5-9)': '16/60', 'short(<=4)': '13/27'}, 'eval_s': 663}
+v4t flat {'success': 0.3, 'mean_steps': 20.3, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '2/13', 'mid(5-9)': '14/60', 'short(<=4)': '14/27'}, 'eval_s': 548}
+v4t hier {'success': 0.04, 'mean_steps': 24.2, 'fwd_per_step': 7500.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '2/60', 'short(<=4)': '2/27'}, 'mean_subgoal_gain_bfs': -1.83, 'eval_s': 2729}
+saved results/gridworld_hier_v4t.json

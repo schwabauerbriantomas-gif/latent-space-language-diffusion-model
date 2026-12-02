@@ -1,0 +1,60 @@
+{
+ "args": {
+  "variants": "jepa_hier_sym,jepa_flat_sym",
+  "steps": 3000,
+  "configs": 30,
+  "budget": 25,
+  "tag": "oracle_pw",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_hier.pt",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "diag": false,
+  "oracle": true,
+  "trace": 0,
+  "path_w": 0.3,
+  "anneal_frac": 0.3
+ },
+ "params": {
+  "E": 955648,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "heldout_imagination_L2": [
+  0.365,
+  0.275
+ ],
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 1.0,
+  "mean_steps": 6.7,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 268.4,
+  "by_bucket": {
+   "long(>=10)": "6/6",
+   "mid(5-9)": "17/17",
+   "short(<=4)": "7/7"
+  },
+  "mean_subgoal_gain_bfs": 0.21
+ },
+ "jepa_flat_sym": {
+  "variant": "jepa_flat_sym",
+  "success": 1.0,
+  "mean_steps": 6.7,
+  "fwd_per_step": 4.0,
+  "ms_per_step": 52.3,
+  "by_bucket": {
+   "long(>=10)": "6/6",
+   "mid(5-9)": "17/17",
+   "short(<=4)": "7/7"
+  },
+  "mean_subgoal_gain_bfs": 0.21
+ }
+}

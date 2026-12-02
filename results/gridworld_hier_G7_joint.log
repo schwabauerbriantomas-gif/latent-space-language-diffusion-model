@@ -1,0 +1,13 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.4548  head-acc 0.0299
+  mdlm step 1000 loss 0.2728  head-acc 0.0346
+  mdlm step 1500 loss 0.1608  head-acc 0.1847
+  mdlm step 2000 loss 0.1907  head-acc 0.4499
+  mdlm step 2500 loss 0.1830  head-acc 0.7419
+  mdlm step 3000 loss 0.1717  head-acc 0.9687
+  diag: 1-step-ahead agent cell argmax hit=0.336
+  diag: 3-step-ahead agent cell argmax hit=0.172
+  held-out pipeline agent-cell hit (ctx 4) t+1..t+5: 0.338 0.268 0.201 0.139 0.105  (mean 0.210)
+  held-out pipeline agent-cell hit (ctx 3) t+1..t+6: 0.350 0.268 0.156 0.152 0.102 0.070  (mean 0.183)
+G7_joint none {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'argmax', 'path_w': 0.0, 'success': 0.0, 'mean_steps': 1.0, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '0/1'}, 'eval_s': 0}
+saved results/gridworld_hier_G7_joint.json

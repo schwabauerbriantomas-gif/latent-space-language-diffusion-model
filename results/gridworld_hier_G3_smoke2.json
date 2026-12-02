@@ -1,0 +1,60 @@
+{
+ "args": {
+  "steps": 30,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 1,
+  "budget": 3,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "none",
+  "no_t": false,
+  "tag": "G3_smoke2",
+  "out": "",
+  "save": "",
+  "load": "",
+  "verbose": false,
+  "chunk": 125,
+  "path_w": 0.0,
+  "dyn_head": false,
+  "score": "argmax",
+  "T": 9,
+  "mask_mode": "planner2",
+  "anneal": 0.3,
+  "dyn_w": 10.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "params": 955648,
+ "mdlm_loss": [
+  "diag1step_hit=0.021",
+  "diag3step_hit=0.025",
+  "heldout_pipeline_hit_ctx4=0.029/0.025/0.033/0.021/0.021",
+  "heldout_pipeline_hit_ctx3=0.027/0.029/0.025/0.033/0.021/0.021"
+ ],
+ "mdlm_train_s": 9,
+ "bfs_oracle_mean_steps": 11.0,
+ "none": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "score": "argmax",
+  "path_w": 0.0,
+  "success": 0.0,
+  "mean_steps": 3.0,
+  "fwd_per_step": 1875.0,
+  "by_bucket": {
+   "long(>=10)": "0/1"
+  },
+  "eval_s": 1
+ }
+}

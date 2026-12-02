@@ -1,0 +1,3 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_v4t.pt
+v4t_fixed hier {'success': 0.57, 'mean_steps': 15.1, 'fwd_per_step': 7500.0, 'by_bucket': {'long(>=10)': '4/13', 'mid(5-9)': '30/60', 'short(<=4)': '23/27'}, 'mean_subgoal_gain_bfs': -4.227, 'eval_s': 3100}
+saved results/gridworld_hier_v4t_fixed.json

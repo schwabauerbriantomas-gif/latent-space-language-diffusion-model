@@ -1,0 +1,13 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_G6.pt
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 395, in <module>
+    if DYN is not None and ck.get("head"): DYN.load_state_dict(ck["head"]); print("loaded dynamics head")
+                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/schwabauer/.venvs/embed-server/lib/python3.14/site-packages/torch/nn/modules/module.py", line 2643, in load_state_dict
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Error(s) in loading state_dict for DynHead:
+	size mismatch for net.0.weight: copying a param with shape torch.Size([512, 8208]) from checkpoint, the shape in current model is torch.Size([256, 272]).
+	size mismatch for net.0.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([256]).
+	size mismatch for net.2.weight: copying a param with shape torch.Size([64, 512]) from checkpoint, the shape in current model is torch.Size([64, 256]).

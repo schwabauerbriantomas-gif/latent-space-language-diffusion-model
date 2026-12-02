@@ -1,0 +1,50 @@
+{
+ "args": {
+  "variants": "jepa_hier_sym_exp",
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "tag": "jepa_door_pw",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_door.pt",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "diag": false,
+  "oracle": false,
+  "trace": 0,
+  "seed": 0,
+  "path_w": 0.3,
+  "env": "door",
+  "distractor_tp": 0.05,
+  "anneal_frac": 0.3
+ },
+ "params": {
+  "E": 955776,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  1.0,
+  0.996,
+  0.994,
+  0.986
+ ],
+ "heldout_imagination_L2": [
+  0.279,
+  0.213
+ ],
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.25,
+  "mean_steps": 21.5,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 28.2,
+  "by_bucket": {
+   "long(>=10)": "15/76",
+   "mid(5-9)": "8/22",
+   "short(<=4)": "2/2"
+  },
+  "mean_subgoal_gain_bfs": -4.386
+ }
+}

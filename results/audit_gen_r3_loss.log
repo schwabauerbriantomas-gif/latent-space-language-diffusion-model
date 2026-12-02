@@ -1,0 +1,65 @@
+
+=== config C: sampler=v5 wrap=False T=0.7 steps=64 ===
+    gen 25/100 (41s)
+    gen 50/100 (81s)
+    gen 75/100 (120s)
+    gen 100/100 (158s)
+S1 ...
+S2 ...
+Loading weights:   0%|          | 0/436 [00:00<?, ?it/s]Loading weights:   0%|          | 2/436 [00:01<05:48,  1.24it/s]Loading weights:   2%|▏         | 10/436 [00:02<01:41,  4.19it/s]Loading weights:   3%|▎         | 12/436 [00:04<02:32,  2.78it/s]Loading weights:   5%|▌         | 22/436 [00:12<04:25,  1.56it/s]Loading weights:   8%|▊         | 34/436 [00:15<02:54,  2.30it/s]Loading weights:   8%|▊         | 36/436 [00:15<02:45,  2.42it/s]Loading weights:   8%|▊         | 37/436 [00:15<02:37,  2.53it/s]Loading weights:   9%|▊         | 38/436 [00:17<03:25,  1.94it/s]Loading weights:  11%|█         | 46/436 [00:25<05:04,  1.28it/s]Loading weights:  13%|█▎        | 58/436 [00:29<03:20,  1.89it/s]Loading weights:  16%|█▌        | 70/436 [00:33<02:45,  2.21it/s]Loading weights:  17%|█▋        | 72/436 [00:34<02:52,  2.12it/s]Loading weights:  19%|█▉        | 84/436 [00:36<01:49,  3.22it/s]Loading weights:  20%|█▉        | 86/436 [00:36<01:44,  3.36it/s]Loading weights:  22%|██▏       | 94/436 [00:38<01:34,  3.63it/s]Loading weights:  22%|██▏       | 96/436 [00:40<02:00,  2.82it/s]Loading weights:  24%|██▍       | 106/436 [00:41<01:23,  3.94it/s]Loading weights:  27%|██▋       | 118/436 [00:44<01:14,  4.27it/s]Loading weights:  28%|██▊       | 120/436 [00:48<02:16,  2.31it/s]Loading weights:  35%|███▌      | 154/436 [00:49<00:42,  6.61it/s]Loading weights:  36%|███▌      | 156/436 [00:52<00:58,  4.80it/s]Loading weights:  38%|███▊      | 166/436 [00:55<01:05,  4.13it/s]Loading weights:  38%|███▊      | 167/436 [00:56<01:09,  3.89it/s]Loading weights:  41%|████      | 178/436 [01:01<01:27,  2.94it/s]Loading weights:  41%|████▏     | 180/436 [01:02<01:36,  2.66it/s]Loading weights:  46%|████▋     | 202/436 [01:04<00:46,  5.00it/s]Loading weights:  47%|████▋     | 204/436 [01:05<00:49,  4.72it/s]Loading weights:  49%|████▉     | 214/436 [01:06<00:42,  5.17it/s]Loading weights:  50%|████▉     | 216/436 [01:08<00:57,  3.86it/s]Loading weights:  50%|█████     | 218/436 [01:10<01:07,  3.23it/s]Loading weights:  53%|█████▎    | 230/436 [01:12<00:52,  3.91it/s]Loading weights:  55%|█████▍    | 238/436 [01:15<00:55,  3.60it/s]Loading weights:  57%|█████▋    | 250/436 [01:17<00:42,  4.33it/s]Loading weights:  61%|██████    | 264/436 [01:17<00:25,  6.82it/s]Loading weights:  63%|██████▎   | 274/436 [01:20<00:29,  5.42it/s]Loading weights:  63%|██████▎   | 276/436 [01:21<00:34,  4.69it/s]Loading weights:  66%|██████▌   | 286/436 [01:22<00:28,  5.23it/s]Loading weights:  66%|██████▌   | 288/436 [01:26<00:50,  2.91it/s]Loading weights:  71%|███████   | 310/436 [01:28<00:25,  5.01it/s]Loading weights:  72%|███████▏  | 312/436 [01:29<00:25,  4.81it/s]Loading weights:  74%|███████▍  | 322/436 [01:30<00:21,  5.41it/s]Loading weights:  75%|███████▍  | 326/436 [01:32<00:23,  4.60it/s]Loading weights:  77%|███████▋  | 334/436 [01:34<00:23,  4.26it/s]Loading weights:  77%|███████▋  | 336/436 [01:35<00:25,  4.00it/s]Loading weights:  79%|███████▉  | 346/436 [01:37<00:22,  3.93it/s]Loading weights:  80%|███████▉  | 348/436 [01:46<01:00,  1.46it/s]Loading weights:  83%|████████▎ | 360/436 [01:46<00:27,  2.75it/s]Loading weights:  85%|████████▍ | 370/436 [01:49<00:22,  2.93it/s]Loading weights:  85%|████████▌ | 372/436 [01:49<00:20,  3.06it/s]Loading weights:  88%|████████▊ | 382/436 [01:51<00:15,  3.60it/s]Loading weights:  90%|█████████ | 394/436 [01:53<00:09,  4.29it/s]Loading weights:  91%|█████████ | 396/436 [01:56<00:12,  3.20it/s]Loading weights:  93%|█████████▎| 406/436 [01:56<00:05,  5.11it/s]Loading weights:  94%|█████████▍| 410/436 [02:00<00:08,  2.93it/s]Loading weights:  97%|█████████▋| 422/436 [02:00<00:02,  4.78it/s]Loading weights:  99%|█████████▊| 430/436 [02:02<00:01,  4.44it/s]Loading weights: 100%|██████████| 436/436 [02:09<00:00,  2.21it/s]Loading weights: 100%|██████████| 436/436 [02:09<00:00,  3.36it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/292 [00:00<00:03, 77.33it/s]Loading weights:   6%|▌         | 17/292 [00:00<00:05, 47.97it/s]Loading weights:   8%|▊         | 23/292 [00:00<00:07, 37.82it/s]Loading weights:  12%|█▏        | 36/292 [00:00<00:04, 60.78it/s]Loading weights:  17%|█▋        | 49/292 [00:00<00:03, 72.40it/s]Loading weights:  22%|██▏       | 65/292 [00:00<00:02, 92.99it/s]Loading weights:  30%|███       | 88/292 [00:01<00:01, 119.29it/s]Loading weights:  36%|███▌      | 104/292 [00:01<00:01, 128.25it/s]Loading weights:  41%|████      | 120/292 [00:01<00:01, 134.30it/s]Loading weights:  46%|████▌     | 135/292 [00:01<00:01, 134.43it/s]Loading weights:  52%|█████▏    | 153/292 [00:01<00:00, 146.44it/s]Loading weights:  60%|█████▉    | 174/292 [00:01<00:00, 162.74it/s]Loading weights:  68%|██████▊   | 200/292 [00:01<00:00, 190.32it/s]Loading weights:  75%|███████▌  | 220/292 [00:01<00:00, 178.07it/s]Loading weights: 100%|██████████| 292/292 [00:01<00:00, 156.46it/s]
+S4 ...
+S6 ...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6753.41it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: textattack/roberta-base-CoLA
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{
+ "tag": "gen_r3_loss_C",
+ "ckpt": "checkpoints/r3_loss_best.pt",
+ "sampler": "v5",
+ "prompt_wrapped": false,
+ "temp": 0.7,
+ "steps": 64,
+ "seed": 42,
+ "n_with_eos": 0,
+ "S1_degeneration": {
+  "rep2": 0.17765762930820198,
+  "rep3": 0.08592521302486807,
+  "rep4": 0.05206773476937956,
+  "longest_run": 2.09,
+  "distinct2": 0.8223423706917982,
+  "distinct3": 0.9140747869751319,
+  "entropy": 4.9332840263607975,
+  "zipf": 0.6616513983613572,
+  "self_bleu4": 0.005386372160988453
+ },
+ "S2_genppl": {
+  "gpt2-large": {
+   "samples_ppl": 56.46,
+   "refs_ppl": 27.16,
+   "ratio_samples_over_refs": 2.079
+  },
+  "EleutherAI/pythia-1.4b": {
+   "samples_ppl": 49.64,
+   "refs_ppl": 21.03,
+   "ratio_samples_over_refs": 2.36
+  }
+ },
+ "S4_drift": {
+  "drift_slope_mean": -0.1122,
+  "final_sim_mean": 0.5788,
+  "n": 81
+ },
+ "S6_cola": 0.5026,
+ "S6_cola_refs": 0.753
+}
+  > Hardness and Conductivity of Die Forged ZYK530 Magnesium Alloy Keywords:heat treatment, die forged ZYK530 Mg alloy, hardness, conductivity The relationship among the microstructure, hardness and hardn
+  > S.P.I.R.E. Level 5 Blackline Master, Third Edition School Specialty Shipping Policy Items Shipped Within the Contiguous 48 United States - Item Ships Free with your homework. - APA copy - Gu- Bucket f
+  > List of publications on a keyword: «trading company» Otsenka vliianiia faktorov vneshnei sredy na torgovuiu organizatsiiuBook ChapterManagement Problems in Socio-Economic Systems: Theory, Methodology,

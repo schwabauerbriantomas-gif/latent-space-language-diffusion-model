@@ -1,0 +1,31 @@
+{
+ "ckpt": "checkpoints/r1_fixed_best.pt",
+ "step": 20000,
+ "data": "data/train_tokens_v6_128.npy",
+ "n_val": 57648,
+ "ce_vs_u": {
+  "0.05": 1.8414,
+  "0.1": 1.9538,
+  "0.2": 2.2874,
+  "0.3": 2.6853,
+  "0.5": 3.6179,
+  "0.7": 4.8233,
+  "0.8": 5.5301,
+  "0.9": 6.3299,
+  "0.95": 6.8107,
+  "0.99": 7.2514,
+  "1.0": 7.3677
+ },
+ "ce_t0.5": 3.6179,
+ "ppl_t0.5": 37.26,
+ "elbo_hat_nats": 3.8235,
+ "elbo_hat_ppl": 45.8,
+ "eos_cf": {
+  "n_eos_masked": 71,
+  "top1_eos_correct": 42,
+  "acc": 0.5915,
+  "mean_neglogp_eos": 3.743,
+  "ce_nonspecial_when_all_masked": 4.9015
+ },
+ "seconds": 16.6
+}

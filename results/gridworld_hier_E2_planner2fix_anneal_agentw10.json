@@ -1,0 +1,62 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 1,
+  "budget": 1,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "E2_planner2fix_anneal_agentw10",
+  "out": "",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_E2_planner2fix_anneal_agentw10.pt",
+  "load": "",
+  "verbose": false,
+  "chunk": 125,
+  "T": 9,
+  "mask_mode": "planner2",
+  "anneal": 0.3,
+  "dyn_w": 10.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "params": 955648,
+ "mdlm_loss": [
+  0.182,
+  0.1604,
+  0.1409,
+  0.0882,
+  0.0872,
+  0.0681,
+  "diag1step_hit=0.289",
+  "diag3step_hit=0.334",
+  "heldout_pipeline_hit_ctx4=0.215/0.166/0.203/0.182/0.182",
+  "heldout_pipeline_hit_ctx3=0.041/0.055/0.037/0.049/0.043/0.043"
+ ],
+ "mdlm_train_s": 141,
+ "bfs_oracle_mean_steps": 11.0,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.0,
+  "mean_steps": 1.0,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "0/1"
+  },
+  "mean_subgoal_gain_bfs": 11.0,
+  "eval_s": 1
+ }
+}

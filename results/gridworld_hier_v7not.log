@@ -1,0 +1,10 @@
+training mdlm (v7 no-t)...
+  mdlm step 500 loss 0.1435
+  mdlm step 1000 loss 0.1053
+  mdlm step 1500 loss 0.0952
+  mdlm step 2000 loss 0.1054
+  mdlm step 2500 loss 0.0899
+  mdlm step 3000 loss 0.0997
+  diag: 1-step-ahead agent cell argmax hit=0.551
+  diag: 3-step-ahead agent cell argmax hit=0.115
+v7not flat {'success': 0.04, 'mean_steps': 24.2, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '0/13', 'mid(5-9)': '1/60', 'short(<=4)': '3/27'}, 'eval_s': 465}

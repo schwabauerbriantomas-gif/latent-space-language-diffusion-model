@@ -1,0 +1,5 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.1367
+  mdlm step 1000 loss 0.1306
+  mdlm step 1500 loss 0.1035
+  mdlm step 2000 loss 0.0697

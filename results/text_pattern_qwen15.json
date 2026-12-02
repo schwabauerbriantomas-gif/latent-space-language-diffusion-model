@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "n": 300,
+ "baseline": {
+  "exact": 0.043333333333333335,
+  "parsed": 1.0
+ },
+ "init": {
+  "exact": 0.02666666666666667
+ },
+ "verify_bo8": {
+  "exact": 0.23333333333333334
+ },
+ "refine": {
+  "n_retried": 200,
+  "fixed": 3,
+  "fixed_rate": 0.015,
+  "total_exact_after": 0.05333333333333334
+ }
+}

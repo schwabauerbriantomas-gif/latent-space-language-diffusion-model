@@ -1,0 +1,50 @@
+{
+ "args": {
+  "variants": "jepa_hier_sym_exp",
+  "steps": 60,
+  "configs": 2,
+  "budget": 6,
+  "tag": "smoke_j_door",
+  "save": "",
+  "load": "",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "diag": false,
+  "oracle": false,
+  "trace": 0,
+  "seed": 0,
+  "path_w": 0.3,
+  "env": "door",
+  "distractor_tp": 0.05,
+  "anneal_frac": 0.3
+ },
+ "loss_L1": [],
+ "loss_L2": [],
+ "params": {
+  "E": 955776,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  0.039,
+  0.064,
+  0.082,
+  0.066
+ ],
+ "heldout_imagination_L2": [
+  0.045,
+  0.043
+ ],
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.0,
+  "mean_steps": 6.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 30.8,
+  "by_bucket": {
+   "long(>=10)": "0/2"
+  },
+  "mean_subgoal_gain_bfs": -12.303
+ }
+}

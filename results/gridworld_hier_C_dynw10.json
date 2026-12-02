@@ -1,0 +1,60 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 1,
+  "budget": 1,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "C_dynw10",
+  "out": "",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_C_dynw10.pt",
+  "load": "",
+  "verbose": false,
+  "chunk": 125,
+  "mask_mode": "train",
+  "anneal": 0.0,
+  "dyn_w": 10.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "params": 955648,
+ "mdlm_loss": [
+  0.3105,
+  0.2907,
+  0.2704,
+  0.2578,
+  0.2315,
+  0.2313,
+  "diag1step_hit=0.830",
+  "diag3step_hit=0.893",
+  "heldout_pipeline_hit=0.623/0.520/0.445/0.371"
+ ],
+ "mdlm_train_s": 130,
+ "bfs_oracle_mean_steps": 11.0,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.0,
+  "mean_steps": 1.0,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "0/1"
+  },
+  "mean_subgoal_gain_bfs": 3.0,
+  "eval_s": 1
+ }
+}

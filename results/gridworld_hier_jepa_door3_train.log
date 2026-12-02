@@ -1,0 +1,21 @@
+training JEPA level 1 (stride 1, 3000 steps)...
+  jepa2(s1) step 500 loss 4.9454 probe-acc@1 0.422
+  jepa2(s1) step 1000 loss 1.2041 probe-acc@1 1.000
+  jepa2(s1) step 1500 loss 0.8530 probe-acc@1 1.000
+  jepa2(s1) step 2000 loss 0.6102 probe-acc@1 1.000
+  jepa2(s1) step 2500 loss 0.4872 probe-acc@1 1.000
+  jepa2(s1) step 3000 loss 0.5146 probe-acc@1 1.000
+  done in 208s
+training JEPA level 2 (stride 2, 3000 steps)...
+  jepa2(s2) step 500 loss 5.9000 probe-acc@1 0.250
+  jepa2(s2) step 1000 loss 5.0493 probe-acc@1 0.312
+  jepa2(s2) step 1500 loss 5.0335 probe-acc@1 0.250
+  jepa2(s2) step 2000 loss 4.9255 probe-acc@1 0.281
+  jepa2(s2) step 2500 loss 4.8442 probe-acc@1 0.312
+  jepa2(s2) step 3000 loss 4.8933 probe-acc@1 0.312
+  done in 209s
+saved /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_door3.pt
+held-out imagination (stride 1, t+1..t+4, agent cell): [1.0, 1.0, 1.0, 1.0]
+held-out imagination (stride 2, t+2..t+4): [0.303, 0.215]
+jepa_hier_sym {"variant": "jepa_hier_sym", "success": 0.0, "mean_steps": 1.0, "fwd_per_step": 10.0, "ms_per_step": 152.9, "by_bucket": {"long(>=10)": "0/1"}, "mean_subgoal_gain_bfs": 1.0}
+wrote /mnt/d/latent-space-language-diffusion-model/results/gridworld_hier_jepa_door3_train.json

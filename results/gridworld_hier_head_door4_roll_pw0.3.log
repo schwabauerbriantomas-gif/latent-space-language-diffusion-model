@@ -1,0 +1,4 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_head_door4.pt
+loaded dynamics head
+head_door4_roll_pw0.3 hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'dyn', 'path_w': 0.3, 'success': 1.0, 'mean_steps': 14.0, 'fwd_per_step': 1500.0, 'by_bucket': {'long(>=10)': '76/76', 'mid(5-9)': '22/22', 'short(<=4)': '2/2'}, 'mean_subgoal_gain_bfs': -3.251, 'eval_s': 275}
+saved results/gridworld_hier_head_door4_roll_pw0.3.json

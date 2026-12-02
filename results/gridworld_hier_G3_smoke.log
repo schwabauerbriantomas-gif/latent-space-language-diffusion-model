@@ -1,0 +1,9 @@
+training mdlm (v4 with t)...
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 380, in <module>
+    report["mdlm_loss"] = train_mdlm(mdlm, args.steps); report["mdlm_train_s"] = round(time.time() - t0)
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 173, in train_mdlm
+    a_tok = torch.gather(x, 1, (j * 65 + 64)[:, None])[:, 0]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Index tensor must have the same number of dimensions as input tensor

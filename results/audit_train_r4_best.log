@@ -1,0 +1,28 @@
+======================================================================
+TRAINING MDLM v4-arch — recipe r4_best
+======================================================================
+{'epochs': 3, 'max_steps': 20000, 'batch_size': 32, 'accum': 4, 'lr': 0.0003, 'seq_len': 128, 'dropout': 0.0, 't_dist': 'uniform', 'mask_specials': False, 'mask_pad_input': False, 'no_wd_1d': True, 'no_compile': False, 'compile_mode': 'max-autotune-no-cudagraphs', 'checkpointing': False, 'val_frac': 0.05, 'eval_t': 0.5, 'eval_every': 1000, 'seed': 42, 'data': 'data/train_tokens_v6_128.npy', 'tag': 'r4_best'}
+  Data: data/train_tokens_v6_128.npy -> 1,152,966 windows x 128
+  Held-out: 57,648 windows (first 5%, contiguous)
+  Model: 182,795,264 (182.8M) dropout=0.0
+  Epochs: 3, micro-batch: 32, accum: 4 -> opt steps: 20,000 (epoch = 8,557)
+  torch.compile (max-autotune-no-cudagraphs) ...
+    compiled in 29s
+  AdamW groups: decay=182,730,752 nodecay=64,512
+  protect_ids (train) = [0, 2, 3]  t-dist = uniform
+  [16:21:01 E1 O100] loss=7.5541 avg=7.9442 lr=1.91e-05 0.34 opt/s 5,642 tok/s VRAM=5.2GB
+  [16:21:33 E1 O200] loss=7.3765 avg=7.6844 lr=3.96e-05 0.62 opt/s 10,140 tok/s VRAM=5.2GB
+  [16:22:06 E1 O300] loss=7.2142 avg=7.5699 lr=7.15e-05 0.84 opt/s 13,799 tok/s VRAM=5.2GB
+  [16:22:40 E1 O400] loss=7.1198 avg=7.4757 lr=1.12e-04 1.03 opt/s 16,832 tok/s VRAM=5.2GB
+  [16:23:13 E1 O500] loss=6.8070 avg=7.3771 lr=1.56e-04 1.18 opt/s 19,377 tok/s VRAM=5.2GB
+  [16:24:03 E1 O600] loss=6.6631 avg=7.2700 lr=2.01e-04 1.27 opt/s 20,813 tok/s VRAM=5.2GB
+  [16:24:36 E1 O700] loss=6.5023 avg=7.1688 lr=2.41e-04 1.38 opt/s 22,653 tok/s VRAM=5.2GB
+  [16:25:10 E1 O800] loss=6.3675 avg=7.0742 lr=2.73e-04 1.48 opt/s 24,297 tok/s VRAM=5.2GB
+  [16:25:47 E1 O900] loss=6.2485 avg=6.9890 lr=2.93e-04 1.56 opt/s 25,565 tok/s VRAM=5.2GB
+  [16:26:20 E1 O1,000] loss=6.0307 avg=6.9125 lr=3.00e-04 1.64 opt/s 26,858 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=5.6228 PPL=276.6 (step 1,000)
+      [0] b-lailin are a separate views that.
+Every gre on a way of one. a combination of a one of of the source, we rely on the product, but the way 
+      [1] a lot of a. The fwnately to hold and exclusge fun forms of the book.ring andations the they are hand of theial them, and,ines the, and rid o
+/home/schwabauer/.hermes/tools/python-3.14.7+20260901-linux-x64/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-3b_8e0md'}
+  warnings.warn(

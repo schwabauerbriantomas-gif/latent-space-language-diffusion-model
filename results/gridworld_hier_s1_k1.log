@@ -1,0 +1,3 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_v4t.pt
+s1_k1 hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 1, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'success': 0.25, 'mean_steps': 22.0, 'fwd_per_step': 3750.0, 'by_bucket': {'long(>=10)': '1/6', 'mid(5-9)': '8/27', 'short(<=4)': '1/7'}, 'mean_subgoal_gain_bfs': 4.24, 'eval_s': 474}
+saved results/gridworld_hier_s1_k1.json

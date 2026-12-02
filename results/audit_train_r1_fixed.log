@@ -1,0 +1,369 @@
+======================================================================
+TRAINING MDLM v4-arch — recipe r1_fixed
+======================================================================
+{'epochs': 3, 'max_steps': 20000, 'batch_size': 32, 'accum': 4, 'lr': 0.0003, 'seq_len': 128, 'dropout': 0.0, 't_dist': 'uniform', 'mask_specials': True, 'no_wd_1d': True, 'no_compile': False, 'compile_mode': 'max-autotune-no-cudagraphs', 'checkpointing': False, 'val_frac': 0.05, 'eval_t': 0.5, 'eval_every': 1000, 'seed': 42, 'data': 'data/train_tokens_v6_128.npy', 'tag': 'r1_fixed'}
+  Data: data/train_tokens_v6_128.npy -> 1,152,966 windows x 128
+  Held-out: 57,648 windows (first 5%, contiguous)
+  Model: 182,795,264 (182.8M) dropout=0.0
+  Epochs: 3, micro-batch: 32, accum: 4 -> opt steps: 20,000 (epoch = 8,557)
+  torch.compile (max-autotune-no-cudagraphs) ...
+    compiled in 3s
+  AdamW groups: decay=182,730,752 nodecay=64,512
+  protect_ids (train) = [0]  t-dist = uniform
+  [00:09:27 E1 O100] loss=7.5512 avg=7.9449 lr=1.91e-05 1.16 opt/s 18,977 tok/s VRAM=5.2GB
+  [00:10:01 E1 O200] loss=7.3450 avg=7.6789 lr=3.96e-05 1.66 opt/s 27,176 tok/s VRAM=5.2GB
+  [00:10:35 E1 O300] loss=7.1875 avg=7.5563 lr=7.15e-05 1.94 opt/s 31,819 tok/s VRAM=5.2GB
+  [00:11:09 E1 O400] loss=7.0898 avg=7.4597 lr=1.12e-04 2.12 opt/s 34,813 tok/s VRAM=5.2GB
+  [00:11:43 E1 O500] loss=6.7760 avg=7.3587 lr=1.56e-04 2.25 opt/s 36,818 tok/s VRAM=5.2GB
+  [00:12:17 E1 O600] loss=6.6437 avg=7.2505 lr=2.01e-04 2.34 opt/s 38,339 tok/s VRAM=5.2GB
+  [00:12:51 E1 O700] loss=6.4840 avg=7.1490 lr=2.41e-04 2.41 opt/s 39,480 tok/s VRAM=5.2GB
+  [00:13:33 E1 O800] loss=6.3460 avg=7.0547 lr=2.73e-04 2.41 opt/s 39,443 tok/s VRAM=5.2GB
+  [00:14:17 E1 O900] loss=6.2467 avg=6.9701 lr=2.93e-04 2.39 opt/s 39,141 tok/s VRAM=5.2GB
+  [00:14:53 E1 O1,000] loss=6.0197 avg=6.8942 lr=3.00e-04 2.42 opt/s 39,702 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=5.6542 PPL=285.5 (step 1,000)
+      [0] the end of the same surface of the end of the top of the surface.
+The top of the end of one of the the end of the end of the end of the the 
+      [1] the effects of the world. The event is one of the effects of the soil and the end of the end of the end of the end of the body. Therefore, t
+  [00:17:33 E1 O1,100] loss=6.0379 avg=6.8257 lr=3.00e-04 1.92 opt/s 31,470 tok/s VRAM=5.2GB
+  [00:18:06 E1 O1,200] loss=6.0113 avg=6.7617 lr=3.00e-04 1.98 opt/s 32,450 tok/s VRAM=5.2GB
+  [00:18:38 E1 O1,300] loss=5.9612 avg=6.7013 lr=3.00e-04 2.04 opt/s 33,385 tok/s VRAM=5.2GB
+  [00:19:12 E1 O1,400] loss=5.9974 avg=6.6466 lr=3.00e-04 2.08 opt/s 34,138 tok/s VRAM=5.2GB
+  [00:20:03 E1 O1,500] loss=5.7571 avg=6.5943 lr=2.99e-04 2.08 opt/s 34,026 tok/s VRAM=5.2GB
+  [00:20:42 E1 O1,600] loss=5.5251 avg=6.5446 lr=2.99e-04 2.10 opt/s 34,409 tok/s VRAM=5.2GB
+  [00:21:20 E1 O1,700] loss=5.9074 avg=6.4999 lr=2.99e-04 2.13 opt/s 34,821 tok/s VRAM=5.2GB
+  [00:22:00 E1 O1,800] loss=5.6660 avg=6.4572 lr=2.99e-04 2.14 opt/s 35,140 tok/s VRAM=5.2GB
+  [00:22:39 E1 O1,900] loss=5.7252 avg=6.4177 lr=2.98e-04 2.16 opt/s 35,427 tok/s VRAM=5.2GB
+  [00:23:17 E1 O2,000] loss=5.5932 avg=6.3805 lr=2.98e-04 2.18 opt/s 35,745 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.9167 PPL=136.5 (step 2,000)
+      [0] Date - Date::
+Publication Date: Date.
+-Publication Date:
+- Date::Publication Date: Date: 2009|
+-Publication Date: Date:5.
+-Publication Date:
+      [1] .0.0.
+- 1.22.5.
+- 0.5.
+-- 1.5.4.
+- 1.7..2.
+-- 1.5.
+- 1..2.
+- 81.
+- 1.5.2.
+- 1.2.
+- 1.2.
+
+- 03.
+- 1.52.
+- 0..0.
+- Paper 1.7.1.5.
+-- 1.5.
+-.3.
+  [00:24:09 E1 O2,100] loss=5.6456 avg=6.3461 lr=2.98e-04 2.17 opt/s 35,535 tok/s VRAM=5.2GB
+  [00:24:47 E1 O2,200] loss=5.7053 avg=6.3143 lr=2.97e-04 2.18 opt/s 35,795 tok/s VRAM=5.2GB
+  [00:25:21 E1 O2,300] loss=5.8178 avg=6.2838 lr=2.97e-04 2.21 opt/s 36,212 tok/s VRAM=5.2GB
+  [00:25:53 E1 O2,400] loss=5.8015 avg=6.2548 lr=2.96e-04 2.24 opt/s 36,649 tok/s VRAM=5.2GB
+  [00:26:27 E1 O2,500] loss=5.5546 avg=6.2277 lr=2.95e-04 2.26 opt/s 37,015 tok/s VRAM=5.2GB
+  [00:27:08 E1 O2,600] loss=5.4751 avg=6.2001 lr=2.95e-04 2.26 opt/s 37,105 tok/s VRAM=5.2GB
+  [00:27:51 E1 O2,700] loss=5.4696 avg=6.1760 lr=2.94e-04 2.27 opt/s 37,139 tok/s VRAM=5.2GB
+  [00:28:33 E1 O2,800] loss=5.5039 avg=6.1527 lr=2.93e-04 2.27 opt/s 37,225 tok/s VRAM=5.2GB
+  [00:29:12 E1 O2,900] loss=5.6359 avg=6.1311 lr=2.93e-04 2.28 opt/s 37,359 tok/s VRAM=5.2GB
+  [00:29:49 E1 O3,000] loss=5.5145 avg=6.1098 lr=2.92e-04 2.29 opt/s 37,545 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.6388 PPL=103.4 (step 3,000)
+      [0] the object the object of the object.
+- To determine the object of the object of the object or object.
+- To the the the object of the object 
+      [1] 1.2.2.
+3.
+2.
+2.
+2..
+3.2.
+2.2.2...2.
+2.2.2..2..2.2.
+3.
+2..
+2.
+2.
+3.2.
+3.2.2.2.2.
+3.2.2.2.2.1.
+2.
+2.2.2.
+3.3.2..2.
+3.52.
+2.
+2.2..
+  [00:31:12 E1 O3,100] loss=5.6223 avg=6.0894 lr=2.91e-04 2.23 opt/s 36,509 tok/s VRAM=5.2GB
+  [00:31:48 E1 O3,200] loss=5.3219 avg=6.0699 lr=2.90e-04 2.24 opt/s 36,726 tok/s VRAM=5.2GB
+  [00:32:24 E1 O3,300] loss=5.4401 avg=6.0516 lr=2.89e-04 2.25 opt/s 36,931 tok/s VRAM=5.2GB
+  [00:32:59 E1 O3,400] loss=5.1723 avg=6.0335 lr=2.88e-04 2.27 opt/s 37,180 tok/s VRAM=5.2GB
+  [00:33:33 E1 O3,500] loss=5.4464 avg=6.0165 lr=2.87e-04 2.28 opt/s 37,425 tok/s VRAM=5.2GB
+  [00:34:06 E1 O3,600] loss=5.2863 avg=6.0000 lr=2.86e-04 2.30 opt/s 37,667 tok/s VRAM=5.2GB
+  [00:34:40 E1 O3,700] loss=5.2681 avg=5.9840 lr=2.85e-04 2.31 opt/s 37,898 tok/s VRAM=5.2GB
+  [00:35:14 E1 O3,800] loss=5.5692 avg=5.9686 lr=2.84e-04 2.33 opt/s 38,122 tok/s VRAM=5.2GB
+  [00:35:46 E1 O3,900] loss=5.3449 avg=5.9540 lr=2.83e-04 2.34 opt/s 38,370 tok/s VRAM=5.2GB
+  [00:36:19 E1 O4,000] loss=5.2070 avg=5.9395 lr=2.82e-04 2.35 opt/s 38,577 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.4729 PPL=87.6 (step 4,000)
+      [0] , and the development of the organization of the organization of the organization. The purpose of the organization is the development of the
+      [1] the system of the system. The system is to address the development of the system the system, and the development of the system system of the
+  [00:37:22 E1 O4,100] loss=5.5532 avg=5.9259 lr=2.81e-04 2.33 opt/s 38,137 tok/s VRAM=5.2GB
+  [00:37:56 E1 O4,200] loss=5.4295 avg=5.9130 lr=2.79e-04 2.34 opt/s 38,318 tok/s VRAM=5.2GB
+  [00:38:30 E1 O4,300] loss=5.2024 avg=5.8997 lr=2.78e-04 2.35 opt/s 38,507 tok/s VRAM=5.2GB
+  [00:39:05 E1 O4,400] loss=5.5041 avg=5.8874 lr=2.77e-04 2.36 opt/s 38,668 tok/s VRAM=5.2GB
+  [00:39:38 E1 O4,500] loss=5.4502 avg=5.8754 lr=2.76e-04 2.37 opt/s 38,847 tok/s VRAM=5.2GB
+  [00:40:12 E1 O4,600] loss=5.4002 avg=5.8639 lr=2.74e-04 2.38 opt/s 39,023 tok/s VRAM=5.2GB
+  [00:40:45 E1 O4,700] loss=5.4157 avg=5.8529 lr=2.73e-04 2.39 opt/s 39,190 tok/s VRAM=5.2GB
+  [00:41:19 E1 O4,800] loss=5.1125 avg=5.8419 lr=2.71e-04 2.40 opt/s 39,352 tok/s VRAM=5.2GB
+  [00:41:52 E1 O4,900] loss=5.3799 avg=5.8311 lr=2.70e-04 2.41 opt/s 39,510 tok/s VRAM=5.2GB
+  [00:42:26 E1 O5,000] loss=5.2555 avg=5.8205 lr=2.68e-04 2.42 opt/s 39,662 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.3431 PPL=76.9 (step 5,000)
+      [0] the earth the earth, and the development of the life of the rest of the earth,, of the earth, and the, and the other earth, the surface of t
+      [1] the system, the system of the system of the system, the system of operations, and the end of the system, the system of the system, the end o
+  [00:43:17 E1 O5,100] loss=5.2567 avg=5.8102 lr=2.67e-04 2.41 opt/s 39,484 tok/s VRAM=5.2GB
+  [00:43:50 E1 O5,200] loss=5.0994 avg=5.8001 lr=2.65e-04 2.42 opt/s 39,629 tok/s VRAM=5.2GB
+  [00:44:24 E1 O5,300] loss=5.3566 avg=5.7901 lr=2.64e-04 2.43 opt/s 39,771 tok/s VRAM=5.2GB
+  [00:44:57 E1 O5,400] loss=5.2782 avg=5.7806 lr=2.62e-04 2.44 opt/s 39,908 tok/s VRAM=5.2GB
+  [00:45:31 E1 O5,500] loss=5.1692 avg=5.7712 lr=2.60e-04 2.44 opt/s 40,040 tok/s VRAM=5.2GB
+  [00:46:04 E1 O5,600] loss=5.4063 avg=5.7622 lr=2.59e-04 2.45 opt/s 40,170 tok/s VRAM=5.2GB
+  [00:46:38 E1 O5,700] loss=5.1549 avg=5.7528 lr=2.57e-04 2.46 opt/s 40,297 tok/s VRAM=5.2GB
+  [00:47:12 E1 O5,800] loss=5.4037 avg=5.7439 lr=2.55e-04 2.47 opt/s 40,417 tok/s VRAM=5.2GB
+  [00:47:45 E1 O5,900] loss=5.3085 avg=5.7356 lr=2.53e-04 2.47 opt/s 40,536 tok/s VRAM=5.2GB
+  [00:48:19 E1 O6,000] loss=5.0889 avg=5.7268 lr=2.52e-04 2.48 opt/s 40,652 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.2273 PPL=68.5 (step 6,000)
+      [0] . The purpose of this is is the nature of the nature of the nature and the nature of the nature of the earth. In the context of the nature, 
+      [1] . The earth of the earth earth, the the earth of which the earth of the earth, of the earth,, the earth of the earth of the earth and the ea
+  [00:49:03 E1 O6,100] loss=5.0469 avg=5.7189 lr=2.50e-04 2.48 opt/s 40,578 tok/s VRAM=5.2GB
+  [00:49:37 E1 O6,200] loss=5.1396 avg=5.7113 lr=2.48e-04 2.48 opt/s 40,690 tok/s VRAM=5.2GB
+  [00:50:11 E1 O6,300] loss=5.1881 avg=5.7033 lr=2.46e-04 2.49 opt/s 40,787 tok/s VRAM=5.2GB
+  [00:50:45 E1 O6,400] loss=5.3007 avg=5.6955 lr=2.44e-04 2.50 opt/s 40,893 tok/s VRAM=5.2GB
+  [00:51:18 E1 O6,500] loss=5.1067 avg=5.6879 lr=2.42e-04 2.50 opt/s 40,998 tok/s VRAM=5.2GB
+  [00:51:51 E1 O6,600] loss=5.0245 avg=5.6802 lr=2.40e-04 2.51 opt/s 41,100 tok/s VRAM=5.2GB
+  [00:52:25 E1 O6,700] loss=5.1367 avg=5.6733 lr=2.38e-04 2.51 opt/s 41,197 tok/s VRAM=5.2GB
+  [00:52:58 E1 O6,800] loss=5.2345 avg=5.6663 lr=2.36e-04 2.52 opt/s 41,294 tok/s VRAM=5.2GB
+  [00:53:32 E1 O6,900] loss=5.1491 avg=5.6589 lr=2.34e-04 2.53 opt/s 41,383 tok/s VRAM=5.2GB
+  [00:54:07 E1 O7,000] loss=5.2759 avg=5.6520 lr=2.32e-04 2.53 opt/s 41,458 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.1429 PPL=63.0 (step 7,000)
+      [0] the One of the energy is the energy of the energy of energy and the energy of the energy of the energy. The energy of the energy, the energy
+      [1] body.
+- is the function of the body of the body.
+- It is the body of the body and located in the parts of the body.
+- It is of the body.
+- I
+  [00:55:02 E1 O7,100] loss=5.0628 avg=5.6451 lr=2.30e-04 2.52 opt/s 41,224 tok/s VRAM=5.2GB
+  [00:55:36 E1 O7,200] loss=5.1716 avg=5.6384 lr=2.28e-04 2.52 opt/s 41,307 tok/s VRAM=5.2GB
+  [00:56:14 E1 O7,300] loss=5.0387 avg=5.6319 lr=2.26e-04 2.52 opt/s 41,336 tok/s VRAM=5.2GB
+  [00:56:53 E1 O7,400] loss=4.8970 avg=5.6256 lr=2.24e-04 2.52 opt/s 41,340 tok/s VRAM=5.2GB
+  [00:57:29 E1 O7,500] loss=4.8675 avg=5.6195 lr=2.21e-04 2.53 opt/s 41,398 tok/s VRAM=5.2GB
+  [00:58:05 E1 O7,600] loss=5.0918 avg=5.6136 lr=2.19e-04 2.53 opt/s 41,444 tok/s VRAM=5.2GB
+  [00:58:41 E1 O7,700] loss=5.4761 avg=5.6073 lr=2.17e-04 2.53 opt/s 41,497 tok/s VRAM=5.2GB
+  [00:59:15 E1 O7,800] loss=5.2711 avg=5.6012 lr=2.15e-04 2.54 opt/s 41,565 tok/s VRAM=5.2GB
+  [00:59:51 E1 O7,900] loss=4.9644 avg=5.5954 lr=2.12e-04 2.54 opt/s 41,612 tok/s VRAM=5.2GB
+  [01:00:27 E1 O8,000] loss=5.0721 avg=5.5896 lr=2.10e-04 2.54 opt/s 41,661 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.0657 PPL=58.3 (step 8,000)
+      [0] , fish, and more, and health services.
+- Foods, Food, Food, fish, fish,,,,, fish, fish, fish,, and,, fish,,,,, fish,,,, fish,,,, fish,, fish
+      [1] obesity, obesity, obesity,,,,,, and disease, health, obesity,, obesity,,, obesity,,, health, health, obesity,, obesity,,,,,, obesity, obesit
+  [01:01:14 E1 O8,100] loss=5.1471 avg=5.5841 lr=2.08e-04 2.54 opt/s 41,550 tok/s VRAM=5.2GB
+  [01:01:49 E1 O8,200] loss=5.4881 avg=5.5781 lr=2.06e-04 2.54 opt/s 41,618 tok/s VRAM=5.2GB
+  [01:02:24 E1 O8,300] loss=4.9269 avg=5.5726 lr=2.03e-04 2.54 opt/s 41,662 tok/s VRAM=5.2GB
+  [01:03:01 E1 O8,400] loss=5.1574 avg=5.5669 lr=2.01e-04 2.55 opt/s 41,698 tok/s VRAM=5.2GB
+  [01:03:36 E1 O8,500] loss=4.8999 avg=5.5614 lr=1.99e-04 2.55 opt/s 41,745 tok/s VRAM=5.2GB
+  [01:04:14 E2 O8,600] loss=4.9179 avg=5.5561 lr=1.96e-04 2.55 opt/s 41,769 tok/s VRAM=5.2GB
+  [01:04:50 E2 O8,700] loss=5.0092 avg=5.5509 lr=1.94e-04 2.55 opt/s 41,806 tok/s VRAM=5.2GB
+  [01:05:26 E2 O8,800] loss=5.1456 avg=5.5455 lr=1.92e-04 2.55 opt/s 41,838 tok/s VRAM=5.2GB
+  [01:06:04 E2 O8,900] loss=4.7805 avg=5.5403 lr=1.89e-04 2.56 opt/s 41,862 tok/s VRAM=5.2GB
+  [01:06:41 E2 O9,000] loss=5.0349 avg=5.5349 lr=1.87e-04 2.56 opt/s 41,888 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.9809 PPL=53.6 (step 9,000)
+      [0] , physical, physical, physical, physical, physical, physical, physical, and physical,.
+- Physical,,, physical,,, physical,, physical, physic
+      [1] , and, e.g. e.g..
+. The earth of the earth, earth of the earth, and the earth of the earth. In the earth of the earth, the earth of the eart
+  [01:07:28 E2 O9,100] loss=5.0079 avg=5.5296 lr=1.84e-04 2.55 opt/s 41,790 tok/s VRAM=5.2GB
+  [01:08:04 E2 O9,200] loss=5.0479 avg=5.5244 lr=1.82e-04 2.55 opt/s 41,828 tok/s VRAM=5.2GB
+  [01:08:41 E2 O9,300] loss=5.0779 avg=5.5191 lr=1.80e-04 2.55 opt/s 41,853 tok/s VRAM=5.2GB
+  [01:09:18 E2 O9,400] loss=5.0900 avg=5.5138 lr=1.77e-04 2.56 opt/s 41,877 tok/s VRAM=5.2GB
+  [01:09:55 E2 O9,500] loss=5.0782 avg=5.5089 lr=1.75e-04 2.56 opt/s 41,901 tok/s VRAM=5.2GB
+  [01:10:32 E2 O9,600] loss=5.2021 avg=5.5041 lr=1.72e-04 2.56 opt/s 41,921 tok/s VRAM=5.2GB
+  [01:11:10 E2 O9,700] loss=4.9058 avg=5.4992 lr=1.70e-04 2.56 opt/s 41,934 tok/s VRAM=5.2GB
+  [01:11:47 E2 O9,800] loss=4.8630 avg=5.4947 lr=1.67e-04 2.56 opt/s 41,956 tok/s VRAM=5.2GB
+  [01:12:24 E2 O9,900] loss=4.9028 avg=5.4899 lr=1.65e-04 2.56 opt/s 41,978 tok/s VRAM=5.2GB
+  [01:13:01 E2 O10,000] loss=5.1299 avg=5.4854 lr=1.62e-04 2.56 opt/s 42,001 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.9161 PPL=50.2 (step 10,000)
+      [0] , the rest of the body, the body part of the body and the rest of the rest of the rest of the body. In the body, the rest of the rest of the
+      [1] . The body of the body is the rest of the rest of the body and the rest of the body, the body, the rest of the body and the main organs of t
+  [01:13:49 E2 O10,100] loss=5.2805 avg=5.4810 lr=1.60e-04 2.56 opt/s 41,912 tok/s VRAM=5.2GB
+  [01:14:29 E2 O10,200] loss=4.9770 avg=5.4766 lr=1.57e-04 2.56 opt/s 41,900 tok/s VRAM=5.2GB
+  [01:15:08 E2 O10,300] loss=5.0393 avg=5.4721 lr=1.55e-04 2.56 opt/s 41,898 tok/s VRAM=5.2GB
+  [01:15:47 E2 O10,400] loss=4.6499 avg=5.4675 lr=1.52e-04 2.56 opt/s 41,903 tok/s VRAM=5.2GB
+  [01:16:27 E2 O10,500] loss=4.9737 avg=5.4632 lr=1.50e-04 2.56 opt/s 41,893 tok/s VRAM=5.2GB
+  [01:17:06 E2 O10,600] loss=4.7997 avg=5.4591 lr=1.47e-04 2.56 opt/s 41,891 tok/s VRAM=5.2GB
+  [01:17:45 E2 O10,700] loss=5.1550 avg=5.4549 lr=1.45e-04 2.56 opt/s 41,891 tok/s VRAM=5.2GB
+  [01:18:23 E2 O10,800] loss=5.2100 avg=5.4506 lr=1.43e-04 2.56 opt/s 41,907 tok/s VRAM=5.2GB
+  [01:19:02 E2 O10,900] loss=5.1370 avg=5.4467 lr=1.40e-04 2.56 opt/s 41,909 tok/s VRAM=5.2GB
+  [01:19:41 E2 O11,000] loss=4.8007 avg=5.4425 lr=1.38e-04 2.56 opt/s 41,907 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.8583 PPL=47.4 (step 11,000)
+      [0] . The earth of the earth is the earth of the earth of the earth, the longest of the earth, the earth of the earth, the earth of the earth an
+      [1] the end of the end. The end end of the end of the end of the end is at to the the end of the end end. The end of the end of the end is place
+  [01:20:29 E2 O11,100] loss=4.8562 avg=5.4384 lr=1.35e-04 2.55 opt/s 41,823 tok/s VRAM=5.2GB
+  [01:21:08 E2 O11,200] loss=5.0737 avg=5.4343 lr=1.33e-04 2.55 opt/s 41,824 tok/s VRAM=5.2GB
+  [01:21:46 E2 O11,300] loss=4.9718 avg=5.4304 lr=1.30e-04 2.55 opt/s 41,832 tok/s VRAM=5.2GB
+  [01:22:24 E2 O11,400] loss=4.9269 avg=5.4265 lr=1.28e-04 2.55 opt/s 41,847 tok/s VRAM=5.2GB
+  [01:23:00 E2 O11,500] loss=5.0043 avg=5.4225 lr=1.25e-04 2.56 opt/s 41,876 tok/s VRAM=5.2GB
+  [01:23:37 E2 O11,600] loss=5.0576 avg=5.4184 lr=1.23e-04 2.56 opt/s 41,891 tok/s VRAM=5.2GB
+  [01:24:15 E2 O11,700] loss=4.8062 avg=5.4146 lr=1.20e-04 2.56 opt/s 41,907 tok/s VRAM=5.2GB
+  [01:24:52 E2 O11,800] loss=4.9636 avg=5.4111 lr=1.18e-04 2.56 opt/s 41,921 tok/s VRAM=5.2GB
+  [01:25:30 E2 O11,900] loss=4.7125 avg=5.4071 lr=1.16e-04 2.56 opt/s 41,936 tok/s VRAM=5.2GB
+  [01:26:05 E2 O12,000] loss=4.9297 avg=5.4031 lr=1.13e-04 2.56 opt/s 41,966 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.8075 PPL=45.0 (step 12,000)
+      [0] . The part of the part is the part of the part of the part of the part and the the part of the part. The part is the part of the part of whi
+      [1] ,,,, and,,,,,,,,, and, and,,,,,,,,,,,,,,,,,,,,,,,,,,, and,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+  [01:26:50 E2 O12,100] loss=5.0155 avg=5.3995 lr=1.11e-04 2.56 opt/s 41,917 tok/s VRAM=5.2GB
+  [01:27:27 E2 O12,200] loss=5.0685 avg=5.3957 lr=1.08e-04 2.56 opt/s 41,930 tok/s VRAM=5.2GB
+  [01:28:05 E2 O12,300] loss=4.9215 avg=5.3920 lr=1.06e-04 2.56 opt/s 41,944 tok/s VRAM=5.2GB
+  [01:28:41 E2 O12,400] loss=5.0172 avg=5.3885 lr=1.04e-04 2.56 opt/s 41,972 tok/s VRAM=5.2GB
+  [01:29:18 E2 O12,500] loss=5.1808 avg=5.3849 lr=1.01e-04 2.56 opt/s 41,984 tok/s VRAM=5.2GB
+  [01:29:56 E2 O12,600] loss=5.0207 avg=5.3815 lr=9.89e-05 2.56 opt/s 41,997 tok/s VRAM=5.2GB
+  [01:30:33 E2 O12,700] loss=4.8678 avg=5.3779 lr=9.66e-05 2.56 opt/s 42,009 tok/s VRAM=5.2GB
+  [01:31:10 E2 O12,800] loss=5.1645 avg=5.3746 lr=9.43e-05 2.57 opt/s 42,032 tok/s VRAM=5.2GB
+  [01:31:50 E2 O12,900] loss=5.1740 avg=5.3712 lr=9.20e-05 2.56 opt/s 42,021 tok/s VRAM=5.2GB
+  [01:32:31 E2 O13,000] loss=5.0519 avg=5.3680 lr=8.97e-05 2.56 opt/s 42,008 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.7600 PPL=42.9 (step 13,000)
+      [0] , religion,, religion, and other humanities.
+- Health,, physical, religion, religion, religion,,, health, religion, religion, religion, reli
+      [1] ,, health, health, mental,,, health, and wellbeing.
+- Health, physical, physical,, health,, physical,, physical, mental,, and, physical, and
+  [01:33:19 E2 O13,100] loss=4.9946 avg=5.3645 lr=8.75e-05 2.56 opt/s 41,928 tok/s VRAM=5.2GB
+  [01:34:00 E2 O13,200] loss=4.8163 avg=5.3611 lr=8.52e-05 2.56 opt/s 41,913 tok/s VRAM=5.2GB
+  [01:34:41 E2 O13,300] loss=4.7277 avg=5.3579 lr=8.30e-05 2.56 opt/s 41,900 tok/s VRAM=5.2GB
+  [01:35:20 E2 O13,400] loss=4.8361 avg=5.3546 lr=8.08e-05 2.56 opt/s 41,898 tok/s VRAM=5.2GB
+  [01:36:02 E2 O13,500] loss=4.9296 avg=5.3513 lr=7.86e-05 2.56 opt/s 41,878 tok/s VRAM=5.2GB
+  [01:36:43 E2 O13,600] loss=5.2317 avg=5.3483 lr=7.64e-05 2.56 opt/s 41,863 tok/s VRAM=5.2GB
+  [01:37:22 E2 O13,700] loss=4.8551 avg=5.3452 lr=7.43e-05 2.56 opt/s 41,868 tok/s VRAM=5.2GB
+  [01:38:00 E2 O13,800] loss=4.9358 avg=5.3420 lr=7.21e-05 2.56 opt/s 41,874 tok/s VRAM=5.2GB
+  [01:38:38 E2 O13,900] loss=4.8463 avg=5.3389 lr=7.00e-05 2.56 opt/s 41,882 tok/s VRAM=5.2GB
+  [01:39:18 E2 O14,000] loss=5.1323 avg=5.3359 lr=6.79e-05 2.56 opt/s 41,878 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.7173 PPL=41.2 (step 14,000)
+      [0] the earth of the earth.
+- the earth of the earth of earth.
+- the earth of the earth of the earth.
+- the earth of the earth.
+- the earth of t
+      [1] the body of which the body of the body the purpose of the body of the body and the purpose of the body to be the body of the body.
+The body 
+  [01:40:06 E2 O14,100] loss=4.8771 avg=5.3326 lr=6.59e-05 2.55 opt/s 41,809 tok/s VRAM=5.2GB
+  [01:40:44 E2 O14,200] loss=4.9521 avg=5.3295 lr=6.38e-05 2.55 opt/s 41,817 tok/s VRAM=5.2GB
+  [01:41:21 E2 O14,300] loss=4.9359 avg=5.3264 lr=6.18e-05 2.55 opt/s 41,830 tok/s VRAM=5.2GB
+  [01:41:57 E2 O14,400] loss=4.5209 avg=5.3236 lr=5.98e-05 2.55 opt/s 41,854 tok/s VRAM=5.2GB
+  [01:42:35 E2 O14,500] loss=4.7983 avg=5.3205 lr=5.78e-05 2.56 opt/s 41,866 tok/s VRAM=5.2GB
+  [01:43:12 E2 O14,600] loss=4.8352 avg=5.3176 lr=5.59e-05 2.56 opt/s 41,877 tok/s VRAM=5.2GB
+  [01:43:50 E2 O14,700] loss=4.9501 avg=5.3147 lr=5.40e-05 2.56 opt/s 41,890 tok/s VRAM=5.2GB
+  [01:44:28 E2 O14,800] loss=4.8673 avg=5.3117 lr=5.21e-05 2.56 opt/s 41,897 tok/s VRAM=5.2GB
+  [01:45:05 E2 O14,900] loss=4.9408 avg=5.3087 lr=5.02e-05 2.56 opt/s 41,915 tok/s VRAM=5.2GB
+  [01:45:45 E2 O15,000] loss=4.9618 avg=5.3057 lr=4.84e-05 2.56 opt/s 41,908 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6864 PPL=39.9 (step 15,000)
+      [0] the Theology of the study of the study of the study of the theology of the study of the study of the study of the study of the study of the 
+      [1] the study of theologyology, the study of theologyology, the study of theology, the study of the theology of the theology of theology and the
+  [01:46:33 E2 O15,100] loss=4.9280 avg=5.3029 lr=4.66e-05 2.55 opt/s 41,845 tok/s VRAM=5.2GB
+  [01:47:08 E2 O15,200] loss=5.1243 avg=5.3000 lr=4.48e-05 2.56 opt/s 41,872 tok/s VRAM=5.2GB
+  [01:47:45 E2 O15,300] loss=4.9278 avg=5.2973 lr=4.30e-05 2.56 opt/s 41,885 tok/s VRAM=5.2GB
+  [01:48:23 E2 O15,400] loss=5.2116 avg=5.2945 lr=4.13e-05 2.56 opt/s 41,897 tok/s VRAM=5.2GB
+  [01:49:00 E2 O15,500] loss=4.8139 avg=5.2916 lr=3.96e-05 2.56 opt/s 41,911 tok/s VRAM=5.2GB
+  [01:49:37 E2 O15,600] loss=4.8883 avg=5.2890 lr=3.80e-05 2.56 opt/s 41,923 tok/s VRAM=5.2GB
+  [01:50:13 E2 O15,700] loss=4.5385 avg=5.2863 lr=3.63e-05 2.56 opt/s 41,942 tok/s VRAM=5.2GB
+  [01:50:51 E2 O15,800] loss=4.9977 avg=5.2835 lr=3.47e-05 2.56 opt/s 41,953 tok/s VRAM=5.2GB
+  [01:51:28 E2 O15,900] loss=4.8643 avg=5.2810 lr=3.32e-05 2.56 opt/s 41,966 tok/s VRAM=5.2GB
+  [01:52:06 E2 O16,000] loss=4.9244 avg=5.2785 lr=3.16e-05 2.56 opt/s 41,973 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6589 PPL=38.8 (step 16,000)
+      [0] theology of the earth.
+The study of the study of theology, including the theology of theology, and the study of theology of theology of the 
+      [1] . The purpose of the book is to understand the parts of the body and the parts of the parts of the body. The purpose of the body of the book
+  [01:52:54 E2 O16,100] loss=4.9959 avg=5.2759 lr=3.01e-05 2.56 opt/s 41,910 tok/s VRAM=5.2GB
+  [01:53:31 E2 O16,200] loss=4.7723 avg=5.2735 lr=2.86e-05 2.56 opt/s 41,924 tok/s VRAM=5.2GB
+  [01:54:09 E2 O16,300] loss=4.9344 avg=5.2710 lr=2.72e-05 2.56 opt/s 41,933 tok/s VRAM=5.2GB
+  [01:54:47 E2 O16,400] loss=4.6649 avg=5.2684 lr=2.58e-05 2.56 opt/s 41,943 tok/s VRAM=5.2GB
+  [01:55:23 E2 O16,500] loss=4.9793 avg=5.2659 lr=2.44e-05 2.56 opt/s 41,961 tok/s VRAM=5.2GB
+  [01:56:00 E2 O16,600] loss=4.8594 avg=5.2634 lr=2.31e-05 2.56 opt/s 41,971 tok/s VRAM=5.2GB
+  [01:56:37 E2 O16,700] loss=5.0323 avg=5.2610 lr=2.18e-05 2.56 opt/s 41,985 tok/s VRAM=5.2GB
+  [01:57:14 E2 O16,800] loss=5.1758 avg=5.2587 lr=2.05e-05 2.56 opt/s 41,997 tok/s VRAM=5.2GB
+  [01:57:54 E2 O16,900] loss=4.8977 avg=5.2561 lr=1.93e-05 2.56 opt/s 41,995 tok/s VRAM=5.2GB
+  [01:58:36 E2 O17,000] loss=5.1946 avg=5.2538 lr=1.81e-05 2.56 opt/s 41,975 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6367 PPL=38.0 (step 17,000)
+      [0] body, the body of the body of the body of the body, and the body of the body of the body, the body of the body of the body of the human body
+      [1] . At the end of the end end, the end of the end is the end of the end end of the end end of the end. At the end of the the end end, at the e
+  [01:59:27 E2 O17,100] loss=4.7959 avg=5.2516 lr=1.69e-05 2.56 opt/s 41,900 tok/s VRAM=5.2GB
+  [02:00:09 E3 O17,200] loss=4.6633 avg=5.2492 lr=1.58e-05 2.56 opt/s 41,881 tok/s VRAM=5.2GB
+  [02:00:50 E3 O17,300] loss=4.7319 avg=5.2469 lr=1.47e-05 2.56 opt/s 41,872 tok/s VRAM=5.2GB
+  [02:01:28 E3 O17,400] loss=4.7198 avg=5.2446 lr=1.36e-05 2.56 opt/s 41,875 tok/s VRAM=5.2GB
+  [02:02:09 E3 O17,500] loss=4.8606 avg=5.2422 lr=1.26e-05 2.56 opt/s 41,868 tok/s VRAM=5.2GB
+  [02:02:49 E3 O17,600] loss=4.8790 avg=5.2398 lr=1.16e-05 2.56 opt/s 41,862 tok/s VRAM=5.2GB
+  [02:03:28 E3 O17,700] loss=4.9491 avg=5.2376 lr=1.07e-05 2.55 opt/s 41,858 tok/s VRAM=5.2GB
+  [02:04:06 E3 O17,800] loss=4.7177 avg=5.2351 lr=9.81e-06 2.56 opt/s 41,867 tok/s VRAM=5.2GB
+  [02:04:45 E3 O17,900] loss=5.0636 avg=5.2328 lr=8.94e-06 2.56 opt/s 41,867 tok/s VRAM=5.2GB
+  [02:05:26 E3 O18,000] loss=4.7959 avg=5.2304 lr=8.12e-06 2.55 opt/s 41,858 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6259 PPL=37.6 (step 18,000)
+      [0] . The body of the body of the whole body of the body of the body of the body of the body of the body of the body of the body of the body. Th
+      [1] the rest of the body.
+The is the rest of the body, including the rest of the body, and the rest of the body, and the the rest of the the bod
+  [02:06:18 E3 O18,100] loss=4.9770 avg=5.2280 lr=7.34e-06 2.55 opt/s 41,783 tok/s VRAM=5.2GB
+  [02:07:00 E3 O18,200] loss=4.7785 avg=5.2257 lr=6.59e-06 2.55 opt/s 41,764 tok/s VRAM=5.2GB
+  [02:07:41 E3 O18,300] loss=5.0047 avg=5.2235 lr=5.88e-06 2.55 opt/s 41,754 tok/s VRAM=5.2GB
+  [02:08:23 E3 O18,400] loss=4.7456 avg=5.2213 lr=5.21e-06 2.55 opt/s 41,737 tok/s VRAM=5.2GB
+  [02:09:06 E3 O18,500] loss=4.6058 avg=5.2194 lr=4.59e-06 2.55 opt/s 41,720 tok/s VRAM=5.2GB
+  [02:09:45 E3 O18,600] loss=4.5844 avg=5.2174 lr=4.00e-06 2.55 opt/s 41,721 tok/s VRAM=5.2GB
+  [02:10:26 E3 O18,700] loss=4.9975 avg=5.2154 lr=3.45e-06 2.55 opt/s 41,708 tok/s VRAM=5.2GB
+  [02:11:07 E3 O18,800] loss=4.7839 avg=5.2133 lr=2.94e-06 2.55 opt/s 41,698 tok/s VRAM=5.2GB
+  [02:11:46 E3 O18,900] loss=4.8521 avg=5.2113 lr=2.47e-06 2.55 opt/s 41,700 tok/s VRAM=5.2GB
+  [02:12:29 E3 O19,000] loss=4.8155 avg=5.2091 lr=2.04e-06 2.54 opt/s 41,678 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6191 PPL=37.3 (step 19,000)
+      [0] the nature of the earth, the nature of the earth, the nature of all the elements of the earth, the nature of the earth, the nature of the ea
+      [1] theology of theology, theology of the theology of theology, and the way theology of theologyology,, theology of theology of the theology of 
+  [02:13:18 E3 O19,100] loss=4.9888 avg=5.2071 lr=1.66e-06 2.54 opt/s 41,624 tok/s VRAM=5.2GB
+  [02:13:59 E3 O19,200] loss=4.7415 avg=5.2050 lr=1.31e-06 2.54 opt/s 41,619 tok/s VRAM=5.2GB
+  [02:14:40 E3 O19,300] loss=4.8909 avg=5.2029 lr=1.00e-06 2.54 opt/s 41,608 tok/s VRAM=5.2GB
+  [02:15:19 E3 O19,400] loss=4.9127 avg=5.2010 lr=7.36e-07 2.54 opt/s 41,609 tok/s VRAM=5.2GB
+  [02:16:01 E3 O19,500] loss=5.0070 avg=5.1991 lr=5.11e-07 2.54 opt/s 41,598 tok/s VRAM=5.2GB
+  [02:16:42 E3 O19,600] loss=4.6654 avg=5.1972 lr=3.28e-07 2.54 opt/s 41,588 tok/s VRAM=5.2GB
+  [02:17:21 E3 O19,700] loss=4.8852 avg=5.1954 lr=1.84e-07 2.54 opt/s 41,592 tok/s VRAM=5.2GB
+  [02:18:01 E3 O19,800] loss=4.8116 avg=5.1936 lr=8.24e-08 2.54 opt/s 41,585 tok/s VRAM=5.2GB
+  [02:18:55 E3 O19,900] loss=5.0629 avg=5.1917 lr=2.13e-08 2.53 opt/s 41,509 tok/s VRAM=5.2GB
+  [02:19:42 E3 O20,000] loss=5.0068 avg=5.1899 lr=1.20e-09 2.53 opt/s 41,469 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6179 PPL=37.3 (step 20,000)
+      [0] . What is the purpose of the human body?
+The main part of the human body is the the body of the body and parts of the body and the body of t
+      [1] . The focus of the book is the theology, the study and study of theology, and the study of the theology, and the study of theology. The book
+
+======================================================================
+DONE r1_fixed: 132.1 min, 20,000 opt steps, best val CE 3.6179 (PPL 37.3), peak VRAM 5.2 GB
+Traceback (most recent call last):
+  File "/home/schwabauer/.venvs/embed-server/lib/python3.14/site-packages/torch/serialization.py", line 1003, in save
+    _save(
+    ~~~~~^
+        obj,
+        ^^^^
+    ...<3 lines>...
+        _disable_byteorder_record,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/schwabauer/.venvs/embed-server/lib/python3.14/site-packages/torch/serialization.py", line 1312, in _save
+    zip_file.write_record(name, storage, num_bytes)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: basic_ios::clear: iostream error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/train_v5.py", line 251, in <module>
+    ap.add_argument("--data", default=str(REPO / "data" / "train_tokens_v4_128.npy"))
+    ^^^^^^^^^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/train_v5.py", line 214, in train
+    if opt_step >= total_optimizer_steps:
+        done = True; break
+  File "/home/schwabauer/.venvs/embed-server/lib/python3.14/site-packages/torch/serialization.py", line 1002, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/schwabauer/.venvs/embed-server/lib/python3.14/site-packages/torch/serialization.py", line 834, in __exit__
+    self.file_like.write_end_of_file()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: [enforce fail at inline_container.cc:672] . unexpected pos 535072960 vs 535072848

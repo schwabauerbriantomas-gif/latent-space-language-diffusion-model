@@ -1,0 +1,63 @@
+{
+ "args": {
+  "variants": "jepa_hier_sym",
+  "steps": 3000,
+  "configs": 1,
+  "budget": 1,
+  "tag": "jepa_push2_train",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_push2.pt",
+  "load": "",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "diag": false,
+  "oracle": false,
+  "trace": 0,
+  "seed": 0,
+  "path_w": 0.0,
+  "env": "push",
+  "distractor_tp": 0.05,
+  "anneal_frac": 0.3
+ },
+ "loss_L1": [
+  7.3577,
+  3.6313,
+  2.5252,
+  1.397,
+  0.9296,
+  0.7041
+ ],
+ "loss_L2": [
+  9.146,
+  6.5686,
+  5.8664,
+  5.0957,
+  4.9495,
+  4.3194
+ ],
+ "params": {
+  "E": 955648,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  0.998,
+  0.99,
+  0.975,
+  0.961
+ ],
+ "heldout_imagination_L2": [
+  0.518,
+  0.469
+ ],
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.0,
+  "mean_steps": 1.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 131.9,
+  "by_bucket": {
+   "long(>=10)": "0/1"
+  }
+ }
+}

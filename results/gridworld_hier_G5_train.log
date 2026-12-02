@@ -1,0 +1,11 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 3.6084  head-acc 0.0367
+  mdlm step 1000 loss 2.4946  head-acc 0.2074
+  mdlm step 1500 loss 1.9717  head-acc 0.3538
+  mdlm step 2000 loss 1.6934  head-acc 0.4165
+  mdlm step 2500 loss 1.8275  head-acc 0.4643
+  mdlm step 3000 loss 1.6694  head-acc 0.5117
+  diag: 1-step-ahead agent cell argmax hit=0.598
+  diag: 3-step-ahead agent cell argmax hit=0.369
+  held-out pipeline agent-cell hit (ctx 4) t+1..t+5: 0.447 0.197 0.207 0.158 0.152  (mean 0.232)
+  held-out pipeline agent-cell hit (ctx 3) t+1..t+6: 0.422 0.260 0.193 0.148 0.154 0.121  (mean 0.216)

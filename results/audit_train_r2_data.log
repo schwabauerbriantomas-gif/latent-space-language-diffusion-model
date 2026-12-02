@@ -1,0 +1,340 @@
+======================================================================
+TRAINING MDLM v4-arch — recipe r2_data
+======================================================================
+{'epochs': 3, 'max_steps': 20000, 'batch_size': 32, 'accum': 4, 'lr': 0.0003, 'seq_len': 128, 'dropout': 0.1, 't_dist': 'logitnormal', 'mask_specials': False, 'no_wd_1d': False, 'no_compile': False, 'compile_mode': 'max-autotune-no-cudagraphs', 'checkpointing': False, 'val_frac': 0.05, 'eval_t': 0.5, 'eval_every': 1000, 'seed': 42, 'data': 'data/train_tokens_v6_128.npy', 'tag': 'r2_data'}
+  Data: data/train_tokens_v6_128.npy -> 1,152,966 windows x 128
+  Held-out: 57,648 windows (first 5%, contiguous)
+  Model: 182,795,264 (182.8M) dropout=0.1
+  Epochs: 3, micro-batch: 32, accum: 4 -> opt steps: 20,000 (epoch = 8,557)
+  torch.compile (max-autotune-no-cudagraphs) ...
+    compiled in 12s
+  protect_ids (train) = [0, 2, 3]  t-dist = logitnormal
+  [03:27:04 E1 O100] loss=7.5732 avg=7.9426 lr=1.91e-05 0.43 opt/s 7,064 tok/s VRAM=5.2GB
+  [03:27:38 E1 O200] loss=7.3823 avg=7.6809 lr=3.96e-05 0.75 opt/s 12,287 tok/s VRAM=5.2GB
+  [03:28:13 E1 O300] loss=7.1534 avg=7.5538 lr=7.15e-05 1.00 opt/s 16,306 tok/s VRAM=5.2GB
+  [03:28:47 E1 O400] loss=6.9657 avg=7.4381 lr=1.12e-04 1.19 opt/s 19,518 tok/s VRAM=5.2GB
+  [03:29:22 E1 O500] loss=6.6632 avg=7.3138 lr=1.56e-04 1.35 opt/s 22,144 tok/s VRAM=5.2GB
+  [03:29:57 E1 O600] loss=6.4124 avg=7.1824 lr=2.01e-04 1.48 opt/s 24,223 tok/s VRAM=5.2GB
+  [03:30:36 E1 O700] loss=6.1529 avg=7.0591 lr=2.41e-04 1.58 opt/s 25,832 tok/s VRAM=5.2GB
+  [03:31:11 E1 O800] loss=6.0959 avg=6.9465 lr=2.73e-04 1.67 opt/s 27,312 tok/s VRAM=5.2GB
+  [03:31:50 E1 O900] loss=5.9679 avg=6.8448 lr=2.93e-04 1.74 opt/s 28,438 tok/s VRAM=5.2GB
+  [03:32:28 E1 O1,000] loss=5.7528 avg=6.7504 lr=3.00e-04 1.80 opt/s 29,443 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=5.5309 PPL=252.4 (step 1,000)
+      [0] vus), and not have the comperior of the; non. They are able to move from the other or, of years time it, or more than two patients., respect
+      [1] b
+- Worked:
+- 2 Science reads
+-- New Plan: 2 (e.e
+- Examples C-209.
+- Alre and pubdated:
+- Practice list passages
+- Personal meetings, and f
+  [03:34:08 E1 O1,100] loss=5.7736 avg=6.6619 lr=3.00e-04 1.67 opt/s 27,441 tok/s VRAM=5.2GB
+  [03:34:44 E1 O1,200] loss=5.6988 avg=6.5785 lr=3.00e-04 1.73 opt/s 28,396 tok/s VRAM=5.2GB
+  [03:35:22 E1 O1,300] loss=5.6325 avg=6.5012 lr=3.00e-04 1.78 opt/s 29,168 tok/s VRAM=5.2GB
+  [03:36:00 E1 O1,400] loss=5.3773 avg=6.4306 lr=3.00e-04 1.82 opt/s 29,864 tok/s VRAM=5.2GB
+  [03:36:38 E1 O1,500] loss=5.5011 avg=6.3654 lr=2.99e-04 1.86 opt/s 30,490 tok/s VRAM=5.2GB
+  [03:37:15 E1 O1,600] loss=5.3599 avg=6.3044 lr=2.99e-04 1.90 opt/s 31,066 tok/s VRAM=5.2GB
+  [03:37:51 E1 O1,700] loss=5.3009 avg=6.2487 lr=2.99e-04 1.93 opt/s 31,660 tok/s VRAM=5.2GB
+  [03:38:29 E1 O1,800] loss=5.2144 avg=6.1964 lr=2.99e-04 1.96 opt/s 32,136 tok/s VRAM=5.2GB
+  [03:39:07 E1 O1,900] loss=5.2125 avg=6.1483 lr=2.98e-04 1.99 opt/s 32,572 tok/s VRAM=5.2GB
+  [03:39:45 E1 O2,000] loss=5.2139 avg=6.1032 lr=2.98e-04 2.01 opt/s 32,982 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.7793 PPL=119.0 (step 2,000)
+      [0] of the plant.
+A deservative is the structure of the soil by that most commonly, the panc of plants. the plant of the choice of known as the 
+      [1] a week.
+In some case,, it is that I to understand it to make the first of the second text that. I think I use an answer to I do to answer to
+  [03:40:34 E1 O2,100] loss=5.1474 avg=6.0609 lr=2.98e-04 2.01 opt/s 32,999 tok/s VRAM=5.2GB
+  [03:41:12 E1 O2,200] loss=5.0879 avg=6.0204 lr=2.97e-04 2.04 opt/s 33,360 tok/s VRAM=5.2GB
+  [03:41:48 E1 O2,300] loss=5.1181 avg=5.9821 lr=2.97e-04 2.06 opt/s 33,757 tok/s VRAM=5.2GB
+  [03:42:26 E1 O2,400] loss=4.9557 avg=5.9461 lr=2.96e-04 2.08 opt/s 34,069 tok/s VRAM=5.2GB
+  [03:43:04 E1 O2,500] loss=5.1816 avg=5.9115 lr=2.95e-04 2.10 opt/s 34,359 tok/s VRAM=5.2GB
+  [03:43:44 E1 O2,600] loss=5.0151 avg=5.8792 lr=2.95e-04 2.11 opt/s 34,575 tok/s VRAM=5.2GB
+  [03:44:22 E1 O2,700] loss=4.9753 avg=5.8489 lr=2.94e-04 2.12 opt/s 34,809 tok/s VRAM=5.2GB
+  [03:45:00 E1 O2,800] loss=5.0999 avg=5.8198 lr=2.93e-04 2.14 opt/s 35,050 tok/s VRAM=5.2GB
+  [03:45:39 E1 O2,900] loss=5.2269 avg=5.7919 lr=2.93e-04 2.15 opt/s 35,273 tok/s VRAM=5.2GB
+  [03:46:15 E1 O3,000] loss=4.7520 avg=5.7651 lr=2.92e-04 2.17 opt/s 35,539 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.4845 PPL=88.6 (step 3,000)
+      [0] gland. in conclusion, of the first child body is to from the situation of the child itself.
+When it is important, for life, it is important 
+      [1] and its development., as well as the as a potential to to assist children and their and child at all time...Testive capacity to be an integr
+  [03:46:58 E1 O3,100] loss=5.0264 avg=5.7399 lr=2.91e-04 2.17 opt/s 35,614 tok/s VRAM=5.2GB
+  [03:47:31 E1 O3,200] loss=4.7939 avg=5.7153 lr=2.90e-04 2.19 opt/s 35,920 tok/s VRAM=5.2GB
+  [03:48:05 E1 O3,300] loss=4.9653 avg=5.6923 lr=2.89e-04 2.21 opt/s 36,208 tok/s VRAM=5.2GB
+  [03:48:39 E1 O3,400] loss=4.9728 avg=5.6698 lr=2.88e-04 2.23 opt/s 36,479 tok/s VRAM=5.2GB
+  [03:49:12 E1 O3,500] loss=4.7490 avg=5.6481 lr=2.87e-04 2.24 opt/s 36,744 tok/s VRAM=5.2GB
+  [03:49:46 E1 O3,600] loss=4.8399 avg=5.6276 lr=2.86e-04 2.26 opt/s 36,984 tok/s VRAM=5.2GB
+  [03:50:20 E1 O3,700] loss=4.8277 avg=5.6076 lr=2.85e-04 2.27 opt/s 37,219 tok/s VRAM=5.2GB
+  [03:50:54 E1 O3,800] loss=4.9035 avg=5.5889 lr=2.84e-04 2.29 opt/s 37,456 tok/s VRAM=5.2GB
+  [03:51:25 E1 O3,900] loss=5.0367 avg=5.5705 lr=2.83e-04 2.30 opt/s 37,730 tok/s VRAM=5.2GB
+  [03:51:59 E1 O4,000] loss=4.9710 avg=5.5520 lr=2.82e-04 2.32 opt/s 37,947 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.3024 PPL=73.9 (step 4,000)
+      [0] at the center of the page.
+A type ofist this is a shaft, a this of it is a part of the, and can be a member of the toes of the object that c
+      [1] implementation and relevance-based testing.
+The objective of this paper is is to investigate the development of of multiple- in--based-based
+  [03:52:42 E1 O4,100] loss=4.8903 avg=5.5348 lr=2.81e-04 2.32 opt/s 37,939 tok/s VRAM=5.2GB
+  [03:53:16 E1 O4,200] loss=4.7901 avg=5.5182 lr=2.79e-04 2.33 opt/s 38,140 tok/s VRAM=5.2GB
+  [03:53:49 E1 O4,300] loss=5.0553 avg=5.5021 lr=2.78e-04 2.34 opt/s 38,336 tok/s VRAM=5.2GB
+  [03:54:23 E1 O4,400] loss=4.8178 avg=5.4863 lr=2.77e-04 2.35 opt/s 38,525 tok/s VRAM=5.2GB
+  [03:54:56 E1 O4,500] loss=4.7862 avg=5.4709 lr=2.76e-04 2.36 opt/s 38,708 tok/s VRAM=5.2GB
+  [03:55:28 E1 O4,600] loss=4.8857 avg=5.4560 lr=2.74e-04 2.38 opt/s 38,925 tok/s VRAM=5.2GB
+  [03:56:01 E1 O4,700] loss=4.8784 avg=5.4419 lr=2.73e-04 2.39 opt/s 39,093 tok/s VRAM=5.2GB
+  [03:56:35 E1 O4,800] loss=4.7714 avg=5.4277 lr=2.71e-04 2.40 opt/s 39,254 tok/s VRAM=5.2GB
+  [03:57:10 E1 O4,900] loss=4.7234 avg=5.4141 lr=2.70e-04 2.40 opt/s 39,384 tok/s VRAM=5.2GB
+  [03:57:44 E1 O5,000] loss=4.5366 avg=5.4005 lr=2.68e-04 2.41 opt/s 39,534 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.1733 PPL=64.9 (step 5,000)
+      [0] of gnae.
+Subject: E-mailed:
+Journal: Abstract:
+Publication Date: December Date:
+Journal:: Date:
+Citationifier
+Publication Date::00:30:00:0
+J
+      [1] the classroom.
+- Focus on the importance of, and use the world of.
+- Understand the goals and responsibilities.
+- Focus on the importance of
+  [03:58:28 E1 O5,100] loss=4.7794 avg=5.3877 lr=2.67e-04 2.41 opt/s 39,475 tok/s VRAM=5.2GB
+  [03:59:00 E1 O5,200] loss=4.5963 avg=5.3749 lr=2.65e-04 2.42 opt/s 39,658 tok/s VRAM=5.2GB
+  [03:59:34 E1 O5,300] loss=4.8111 avg=5.3624 lr=2.64e-04 2.43 opt/s 39,796 tok/s VRAM=5.2GB
+  [04:00:07 E1 O5,400] loss=4.7824 avg=5.3503 lr=2.62e-04 2.44 opt/s 39,929 tok/s VRAM=5.2GB
+  [04:00:42 E1 O5,500] loss=4.8594 avg=5.3386 lr=2.60e-04 2.44 opt/s 40,051 tok/s VRAM=5.2GB
+  [04:01:17 E1 O5,600] loss=4.8004 avg=5.3273 lr=2.59e-04 2.45 opt/s 40,139 tok/s VRAM=5.2GB
+  [04:01:53 E1 O5,700] loss=4.4449 avg=5.3162 lr=2.57e-04 2.46 opt/s 40,223 tok/s VRAM=5.2GB
+  [04:02:28 E1 O5,800] loss=4.6976 avg=5.3049 lr=2.55e-04 2.46 opt/s 40,321 tok/s VRAM=5.2GB
+  [04:03:03 E1 O5,900] loss=4.5557 avg=5.2944 lr=2.53e-04 2.47 opt/s 40,426 tok/s VRAM=5.2GB
+  [04:03:37 E1 O6,000] loss=4.9442 avg=5.2839 lr=2.52e-04 2.47 opt/s 40,530 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=4.0665 PPL=58.3 (step 6,000)
+      [0] the distance of the future, and the answer is that it does not to be a lot of time to charge in the future. Using this method, it can that t
+      [1] , Miamilay is the to take a care with your doctor and the the with medicine,.- It is doesn’t contain the vitamin E, Vitamin M,, iron, Vitami
+  [04:04:27 E1 O6,100] loss=4.5776 avg=5.2736 lr=2.50e-04 2.46 opt/s 40,369 tok/s VRAM=5.2GB
+  [04:05:05 E1 O6,200] loss=4.6336 avg=5.2635 lr=2.48e-04 2.47 opt/s 40,412 tok/s VRAM=5.2GB
+  [04:05:41 E1 O6,300] loss=4.8824 avg=5.2538 lr=2.46e-04 2.47 opt/s 40,487 tok/s VRAM=5.2GB
+  [04:06:18 E1 O6,400] loss=4.4713 avg=5.2441 lr=2.44e-04 2.47 opt/s 40,535 tok/s VRAM=5.2GB
+  [04:06:57 E1 O6,500] loss=4.5904 avg=5.2348 lr=2.42e-04 2.48 opt/s 40,567 tok/s VRAM=5.2GB
+  [04:07:36 E1 O6,600] loss=4.5938 avg=5.2254 lr=2.40e-04 2.48 opt/s 40,590 tok/s VRAM=5.2GB
+  [04:08:14 E1 O6,700] loss=4.4583 avg=5.2164 lr=2.38e-04 2.48 opt/s 40,621 tok/s VRAM=5.2GB
+  [04:09:16 E1 O6,800] loss=4.7441 avg=5.2076 lr=2.36e-04 2.46 opt/s 40,296 tok/s VRAM=5.2GB
+  [04:10:23 E1 O6,900] loss=4.4633 avg=5.1986 lr=2.34e-04 2.44 opt/s 39,931 tok/s VRAM=5.2GB
+  [04:11:33 E1 O7,000] loss=4.6108 avg=5.1902 lr=2.32e-04 2.41 opt/s 39,535 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.9793 PPL=53.5 (step 7,000)
+      [0] in the thesis. This is important that the correction law, the numbers of the factors of thection are determined by the number of the correct
+      [1] to an event in such a real event. the researchers, we were able to study,, develop, and develop an so-called symba of various elements that.
+  [04:12:52 E1 O7,100] loss=4.5416 avg=5.1820 lr=2.30e-04 2.38 opt/s 39,035 tok/s VRAM=5.2GB
+  [04:14:06 E1 O7,200] loss=4.5777 avg=5.1736 lr=2.28e-04 2.36 opt/s 38,624 tok/s VRAM=5.2GB
+  [04:15:17 E1 O7,300] loss=4.4527 avg=5.1656 lr=2.26e-04 2.34 opt/s 38,263 tok/s VRAM=5.2GB
+  [04:16:15 E1 O7,400] loss=4.6222 avg=5.1576 lr=2.24e-04 2.32 opt/s 38,083 tok/s VRAM=5.2GB
+  [04:16:53 E1 O7,500] loss=4.5697 avg=5.1498 lr=2.21e-04 2.33 opt/s 38,145 tok/s VRAM=5.2GB
+  [04:17:31 E1 O7,600] loss=4.4881 avg=5.1422 lr=2.19e-04 2.33 opt/s 38,203 tok/s VRAM=5.2GB
+  [04:18:09 E1 O7,700] loss=4.4894 avg=5.1349 lr=2.17e-04 2.34 opt/s 38,262 tok/s VRAM=5.2GB
+  [04:18:44 E1 O7,800] loss=4.6330 avg=5.1274 lr=2.15e-04 2.34 opt/s 38,344 tok/s VRAM=5.2GB
+  [04:19:23 E1 O7,900] loss=4.4915 avg=5.1201 lr=2.12e-04 2.34 opt/s 38,391 tok/s VRAM=5.2GB
+  [04:20:01 E1 O8,000] loss=4.5218 avg=5.1128 lr=2.10e-04 2.35 opt/s 38,439 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.9029 PPL=49.5 (step 8,000)
+      [0] ian floor, and the boat is not inflated by the boat
+ the boat is theat is also the bo aat,. In a bo bo, the bo boat is bo bo bo bo bo bo bo 
+      [1] ly of the sun, and can be upright at empty. of the above, many people plued home or a wearer in. in the sun, and on the sun ended in the day
+  [04:20:46 E1 O8,100] loss=4.4845 avg=5.1058 lr=2.08e-04 2.34 opt/s 38,414 tok/s VRAM=5.2GB
+  [04:21:24 E1 O8,200] loss=4.4686 avg=5.0987 lr=2.06e-04 2.35 opt/s 38,466 tok/s VRAM=5.2GB
+  [04:22:03 E1 O8,300] loss=4.4078 avg=5.0916 lr=2.03e-04 2.35 opt/s 38,512 tok/s VRAM=5.2GB
+  [04:22:41 E1 O8,400] loss=4.3622 avg=5.0848 lr=2.01e-04 2.35 opt/s 38,558 tok/s VRAM=5.2GB
+  [04:23:17 E1 O8,500] loss=4.6424 avg=5.0781 lr=1.99e-04 2.36 opt/s 38,629 tok/s VRAM=5.2GB
+  [04:23:55 E2 O8,600] loss=4.5829 avg=5.0711 lr=1.96e-04 2.36 opt/s 38,673 tok/s VRAM=5.2GB
+  [04:24:33 E2 O8,700] loss=4.5184 avg=5.0644 lr=1.94e-04 2.36 opt/s 38,721 tok/s VRAM=5.2GB
+  [04:25:11 E2 O8,800] loss=4.4927 avg=5.0577 lr=1.92e-04 2.37 opt/s 38,767 tok/s VRAM=5.2GB
+  [04:25:46 E2 O8,900] loss=4.4918 avg=5.0512 lr=1.89e-04 2.37 opt/s 38,836 tok/s VRAM=5.2GB
+  [04:26:24 E2 O9,000] loss=4.3424 avg=5.0450 lr=1.87e-04 2.37 opt/s 38,881 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.8385 PPL=46.5 (step 9,000)
+      [0] - Ward of of the risk of a working condition and the risk of damage, exc, and fall.
+Further information, the use of the product has been col
+      [1] not, of the time.
+- About the day, if the have been set,, of course will about 100%.
+- The day of the year going to on the and then pace the
+  [04:27:09 E2 O9,100] loss=4.3191 avg=5.0389 lr=1.84e-04 2.37 opt/s 38,853 tok/s VRAM=5.2GB
+  [04:27:47 E2 O9,200] loss=4.3770 avg=5.0326 lr=1.82e-04 2.37 opt/s 38,897 tok/s VRAM=5.2GB
+  [04:28:22 E2 O9,300] loss=4.3779 avg=5.0263 lr=1.80e-04 2.38 opt/s 38,962 tok/s VRAM=5.2GB
+  [04:29:00 E2 O9,400] loss=4.6596 avg=5.0203 lr=1.77e-04 2.38 opt/s 39,003 tok/s VRAM=5.2GB
+  [04:29:38 E2 O9,500] loss=4.7498 avg=5.0144 lr=1.75e-04 2.38 opt/s 39,042 tok/s VRAM=5.2GB
+  [04:30:16 E2 O9,600] loss=4.4738 avg=5.0084 lr=1.72e-04 2.39 opt/s 39,085 tok/s VRAM=5.2GB
+  [04:30:49 E2 O9,700] loss=4.4665 avg=5.0027 lr=1.70e-04 2.39 opt/s 39,172 tok/s VRAM=5.2GB
+  [04:31:24 E2 O9,800] loss=4.4072 avg=4.9967 lr=1.67e-04 2.39 opt/s 39,236 tok/s VRAM=5.2GB
+  [04:31:59 E2 O9,900] loss=4.4211 avg=4.9912 lr=1.65e-04 2.40 opt/s 39,298 tok/s VRAM=5.2GB
+  [04:32:34 E2 O10,000] loss=4.4236 avg=4.9858 lr=1.62e-04 2.40 opt/s 39,360 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.7829 PPL=43.9 (step 10,000)
+      [0] with the aim of forumat actions, we on the implementation ofing improved Center-,C the initiativen and the operative of B.S. initiatives, in
+      [1] that will help be discussed in the context of a number of questions. provide the correct answers to the toes they will be asked for the answ
+  [04:33:19 E2 O10,100] loss=4.5239 avg=4.9805 lr=1.60e-04 2.40 opt/s 39,333 tok/s VRAM=5.2GB
+  [04:33:52 E2 O10,200] loss=4.3506 avg=4.9749 lr=1.57e-04 2.41 opt/s 39,408 tok/s VRAM=5.2GB
+  [04:34:28 E2 O10,300] loss=4.4296 avg=4.9694 lr=1.55e-04 2.41 opt/s 39,464 tok/s VRAM=5.2GB
+  [04:35:03 E2 O10,400] loss=4.4021 avg=4.9640 lr=1.52e-04 2.41 opt/s 39,519 tok/s VRAM=5.2GB
+  [04:35:39 E2 O10,500] loss=4.4543 avg=4.9587 lr=1.50e-04 2.42 opt/s 39,573 tok/s VRAM=5.2GB
+  [04:36:14 E2 O10,600] loss=4.3266 avg=4.9533 lr=1.47e-04 2.42 opt/s 39,629 tok/s VRAM=5.2GB
+  [04:36:49 E2 O10,700] loss=4.6511 avg=4.9482 lr=1.45e-04 2.42 opt/s 39,684 tok/s VRAM=5.2GB
+  [04:37:22 E2 O10,800] loss=4.2737 avg=4.9432 lr=1.43e-04 2.43 opt/s 39,758 tok/s VRAM=5.2GB
+  [04:37:58 E2 O10,900] loss=4.5360 avg=4.9381 lr=1.40e-04 2.43 opt/s 39,805 tok/s VRAM=5.2GB
+  [04:38:35 E2 O11,000] loss=4.3167 avg=4.9331 lr=1.38e-04 2.43 opt/s 39,841 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.7371 PPL=42.0 (step 11,000)
+      [0] .
+The.S.S. Constitution was created in the hands of the United States with the Constitution of the United Kingdom of the world. to LDW the C
+      [1] helps in the spread of health conditions.
+ and during the therapy level
+ to increase the the-short of to the toes
+- throughout the lungs.
+ Y
+  [04:39:24 E2 O11,100] loss=4.3859 avg=4.9281 lr=1.35e-04 2.43 opt/s 39,770 tok/s VRAM=5.2GB
+  [04:40:00 E2 O11,200] loss=4.3401 avg=4.9234 lr=1.33e-04 2.43 opt/s 39,820 tok/s VRAM=5.2GB
+  [04:40:35 E2 O11,300] loss=4.2914 avg=4.9185 lr=1.30e-04 2.43 opt/s 39,870 tok/s VRAM=5.2GB
+  [04:41:10 E2 O11,400] loss=4.3296 avg=4.9138 lr=1.28e-04 2.44 opt/s 39,919 tok/s VRAM=5.2GB
+  [04:41:46 E2 O11,500] loss=4.3076 avg=4.9090 lr=1.25e-04 2.44 opt/s 39,968 tok/s VRAM=5.2GB
+  [04:42:21 E2 O11,600] loss=4.4880 avg=4.9042 lr=1.23e-04 2.44 opt/s 40,014 tok/s VRAM=5.2GB
+  [04:42:55 E2 O11,700] loss=4.5102 avg=4.8996 lr=1.20e-04 2.45 opt/s 40,078 tok/s VRAM=5.2GB
+  [04:43:30 E2 O11,800] loss=4.1870 avg=4.8949 lr=1.18e-04 2.45 opt/s 40,121 tok/s VRAM=5.2GB
+  [04:44:06 E2 O11,900] loss=4.4673 avg=4.8903 lr=1.16e-04 2.45 opt/s 40,166 tok/s VRAM=5.2GB
+  [04:44:41 E2 O12,000] loss=4.5291 avg=4.8858 lr=1.13e-04 2.45 opt/s 40,214 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6790 PPL=39.6 (step 12,000)
+      [0] of the relationship is thelied by the third of and of that of the relationship. Some of the are discussed:
+- The relationship of the relatio
+      [1] of the term.
+In this world of writing we, we can we letters, from pairs and translation into letters, Word and numbers and numbers, and how 
+  [04:45:25 E2 O12,100] loss=4.2552 avg=4.8814 lr=1.11e-04 2.45 opt/s 40,187 tok/s VRAM=5.2GB
+  [04:45:57 E2 O12,200] loss=4.4540 avg=4.8772 lr=1.08e-04 2.46 opt/s 40,252 tok/s VRAM=5.2GB
+  [04:46:33 E2 O12,300] loss=4.2532 avg=4.8728 lr=1.06e-04 2.46 opt/s 40,297 tok/s VRAM=5.2GB
+  [04:47:08 E2 O12,400] loss=4.1069 avg=4.8687 lr=1.04e-04 2.46 opt/s 40,341 tok/s VRAM=5.2GB
+  [04:47:43 E2 O12,500] loss=4.1563 avg=4.8643 lr=1.01e-04 2.46 opt/s 40,384 tok/s VRAM=5.2GB
+  [04:48:18 E2 O12,600] loss=4.4665 avg=4.8601 lr=9.89e-05 2.47 opt/s 40,428 tok/s VRAM=5.2GB
+  [04:48:53 E2 O12,700] loss=4.2790 avg=4.8559 lr=9.66e-05 2.47 opt/s 40,470 tok/s VRAM=5.2GB
+  [04:49:27 E2 O12,800] loss=4.2815 avg=4.8518 lr=9.43e-05 2.47 opt/s 40,520 tok/s VRAM=5.2GB
+  [04:49:58 E2 O12,900] loss=4.1140 avg=4.8477 lr=9.20e-05 2.48 opt/s 40,592 tok/s VRAM=5.2GB
+  [04:50:32 E2 O13,000] loss=4.4059 avg=4.8437 lr=8.97e-05 2.48 opt/s 40,645 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6398 PPL=38.1 (step 13,000)
+      [0] - What is the name of the survivor.
+- What of the survivors died in the future
+- How to do the theorors die? The answer? the this question i
+      [1] which is why only the children will born the children is born if they will come in the..
+All the parents are the toddler born at birth in ye
+  [04:51:12 E2 O13,100] loss=4.4280 avg=4.8396 lr=8.75e-05 2.48 opt/s 40,649 tok/s VRAM=5.2GB
+  [04:51:45 E2 O13,200] loss=4.2242 avg=4.8357 lr=8.52e-05 2.48 opt/s 40,701 tok/s VRAM=5.2GB
+  [04:52:19 E2 O13,300] loss=4.1686 avg=4.8318 lr=8.30e-05 2.49 opt/s 40,752 tok/s VRAM=5.2GB
+  [04:52:52 E2 O13,400] loss=4.2752 avg=4.8280 lr=8.08e-05 2.49 opt/s 40,803 tok/s VRAM=5.2GB
+  [04:53:26 E2 O13,500] loss=4.2103 avg=4.8240 lr=7.86e-05 2.49 opt/s 40,851 tok/s VRAM=5.2GB
+  [04:53:59 E2 O13,600] loss=4.2140 avg=4.8202 lr=7.64e-05 2.50 opt/s 40,901 tok/s VRAM=5.2GB
+  [04:54:31 E2 O13,700] loss=4.3565 avg=4.8163 lr=7.43e-05 2.50 opt/s 40,968 tok/s VRAM=5.2GB
+  [04:55:04 E2 O13,800] loss=4.2726 avg=4.8125 lr=7.21e-05 2.50 opt/s 41,016 tok/s VRAM=5.2GB
+  [04:55:37 E2 O13,900] loss=4.2095 avg=4.8087 lr=7.00e-05 2.51 opt/s 41,064 tok/s VRAM=5.2GB
+  [04:56:11 E2 O14,000] loss=4.3721 avg=4.8051 lr=6.79e-05 2.51 opt/s 41,111 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.6073 PPL=36.9 (step 14,000)
+      [0] .
+-.. In 1..
+7... In.. 1. 1.
+-.. In 1..
+a. In.. 1.
+-.. In c.. In.. 1. 1..
+a. In In.. 1..
+.. In A.. 1. 1
+a. In.. 1. 1. 1.
+a.. In.... 1. In A.
+      [1] the energy of the optimal atomic atom.
+Joinn to be absolutely cur physicists who have't really studied. The energy of the atom is that it is
+  [04:56:54 E2 O14,100] loss=4.2401 avg=4.8015 lr=6.59e-05 2.51 opt/s 41,088 tok/s VRAM=5.2GB
+  [04:57:27 E2 O14,200] loss=4.3603 avg=4.7980 lr=6.38e-05 2.51 opt/s 41,135 tok/s VRAM=5.2GB
+  [04:58:01 E2 O14,300] loss=4.5668 avg=4.7943 lr=6.18e-05 2.51 opt/s 41,181 tok/s VRAM=5.2GB
+  [04:58:32 E2 O14,400] loss=4.4812 avg=4.7908 lr=5.98e-05 2.52 opt/s 41,242 tok/s VRAM=5.2GB
+  [04:59:06 E2 O14,500] loss=4.3248 avg=4.7872 lr=5.78e-05 2.52 opt/s 41,286 tok/s VRAM=5.2GB
+  [04:59:40 E2 O14,600] loss=4.2684 avg=4.7837 lr=5.59e-05 2.52 opt/s 41,327 tok/s VRAM=5.2GB
+  [05:00:13 E2 O14,700] loss=4.3585 avg=4.7801 lr=5.40e-05 2.52 opt/s 41,369 tok/s VRAM=5.2GB
+  [05:00:49 E2 O14,800] loss=4.4333 avg=4.7767 lr=5.21e-05 2.53 opt/s 41,401 tok/s VRAM=5.2GB
+  [05:01:23 E2 O14,900] loss=4.2340 avg=4.7732 lr=5.02e-05 2.53 opt/s 41,437 tok/s VRAM=5.2GB
+  [05:01:56 E2 O15,000] loss=4.2351 avg=4.7699 lr=4.84e-05 2.53 opt/s 41,479 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.5655 PPL=35.4 (step 15,000)
+      [0] and can also be used for the boring.
+- Triging and Banking
+
+- About 1,000 food
+
+- 500 Bills
+ between $1 and500
+200m.00 $2,00
+The number of b
+      [1] , which also focuses on the activities of early and early childhood.
+- In the context of school-making with the high quality study of we liv
+  [05:02:37 E2 O15,100] loss=4.2930 avg=4.7664 lr=4.66e-05 2.53 opt/s 41,474 tok/s VRAM=5.2GB
+  [05:03:10 E2 O15,200] loss=4.0740 avg=4.7631 lr=4.48e-05 2.53 opt/s 41,516 tok/s VRAM=5.2GB
+  [05:03:44 E2 O15,300] loss=4.5240 avg=4.7599 lr=4.30e-05 2.54 opt/s 41,557 tok/s VRAM=5.2GB
+  [05:04:17 E2 O15,400] loss=4.3066 avg=4.7565 lr=4.13e-05 2.54 opt/s 41,595 tok/s VRAM=5.2GB
+  [05:04:51 E2 O15,500] loss=4.1382 avg=4.7532 lr=3.96e-05 2.54 opt/s 41,635 tok/s VRAM=5.2GB
+  [05:05:25 E2 O15,600] loss=4.4109 avg=4.7499 lr=3.80e-05 2.54 opt/s 41,673 tok/s VRAM=5.2GB
+  [05:05:58 E2 O15,700] loss=3.8569 avg=4.7467 lr=3.63e-05 2.55 opt/s 41,712 tok/s VRAM=5.2GB
+  [05:06:32 E2 O15,800] loss=4.2592 avg=4.7434 lr=3.47e-05 2.55 opt/s 41,751 tok/s VRAM=5.2GB
+  [05:07:03 E2 O15,900] loss=4.1894 avg=4.7402 lr=3.32e-05 2.55 opt/s 41,806 tok/s VRAM=5.2GB
+  [05:07:36 E2 O16,000] loss=4.2309 avg=4.7372 lr=3.16e-05 2.55 opt/s 41,844 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.5418 PPL=34.5 (step 16,000)
+      [0] determined by the total access point of the game, which is the potential factor. The result of this is the factor of of to which is the fact
+      [1] , and the aperity of the absence ofby
+-.1. a form of of e.g. the absence of.
+-... be, of from consisting of e.g. a quality of, as of e
+-... 
+  [05:08:17 E2 O16,100] loss=4.0213 avg=4.7341 lr=3.01e-05 2.55 opt/s 41,833 tok/s VRAM=5.2GB
+  [05:08:51 E2 O16,200] loss=4.2957 avg=4.7310 lr=2.86e-05 2.56 opt/s 41,870 tok/s VRAM=5.2GB
+  [05:09:24 E2 O16,300] loss=4.0481 avg=4.7279 lr=2.72e-05 2.56 opt/s 41,906 tok/s VRAM=5.2GB
+  [05:09:58 E2 O16,400] loss=4.0692 avg=4.7248 lr=2.58e-05 2.56 opt/s 41,942 tok/s VRAM=5.2GB
+  [05:10:31 E2 O16,500] loss=4.1237 avg=4.7218 lr=2.44e-05 2.56 opt/s 41,978 tok/s VRAM=5.2GB
+  [05:11:05 E2 O16,600] loss=4.2399 avg=4.7189 lr=2.31e-05 2.56 opt/s 42,014 tok/s VRAM=5.2GB
+  [05:11:36 E2 O16,700] loss=4.2910 avg=4.7158 lr=2.18e-05 2.57 opt/s 42,065 tok/s VRAM=5.2GB
+  [05:12:10 E2 O16,800] loss=4.0496 avg=4.7130 lr=2.05e-05 2.57 opt/s 42,100 tok/s VRAM=5.2GB
+  [05:12:43 E2 O16,900] loss=4.1943 avg=4.7102 lr=1.93e-05 2.57 opt/s 42,135 tok/s VRAM=5.2GB
+  [05:13:17 E2 O17,000] loss=4.4005 avg=4.7073 lr=1.81e-05 2.57 opt/s 42,170 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.5242 PPL=33.9 (step 17,000)
+      [0] the input Li-Meter. It also minimizes the the switching DBM operation of the power-ins and switches.
+- Can you switch the switch-ins and swi
+      [1] , were similar to a population. of the. The population. seen rese the use of of the population and the population of the first century. In p
+  [05:13:58 E2 O17,100] loss=4.3010 avg=4.7045 lr=1.69e-05 2.57 opt/s 42,155 tok/s VRAM=5.2GB
+  [05:14:32 E3 O17,200] loss=4.1485 avg=4.7015 lr=1.58e-05 2.57 opt/s 42,187 tok/s VRAM=5.2GB
+  [05:15:05 E3 O17,300] loss=4.0792 avg=4.6986 lr=1.47e-05 2.58 opt/s 42,221 tok/s VRAM=5.2GB
+  [05:15:36 E3 O17,400] loss=4.0723 avg=4.6958 lr=1.36e-05 2.58 opt/s 42,269 tok/s VRAM=5.2GB
+  [05:16:10 E3 O17,500] loss=4.1885 avg=4.6929 lr=1.26e-05 2.58 opt/s 42,301 tok/s VRAM=5.2GB
+  [05:16:43 E3 O17,600] loss=4.2051 avg=4.6901 lr=1.16e-05 2.58 opt/s 42,334 tok/s VRAM=5.2GB
+  [05:17:17 E3 O17,700] loss=4.0532 avg=4.6873 lr=1.07e-05 2.59 opt/s 42,366 tok/s VRAM=5.2GB
+  [05:17:50 E3 O17,800] loss=4.2112 avg=4.6845 lr=9.81e-06 2.59 opt/s 42,397 tok/s VRAM=5.2GB
+  [05:18:24 E3 O17,900] loss=4.2161 avg=4.6819 lr=8.94e-06 2.59 opt/s 42,429 tok/s VRAM=5.2GB
+  [05:18:57 E3 O18,000] loss=4.1760 avg=4.6791 lr=8.12e-06 2.59 opt/s 42,460 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.5104 PPL=33.5 (step 18,000)
+      [0] thon Essey dissertation addresses the importance ofining following the issue the subject of of, as and the issue of the issue,, theing among
+      [1] of the nurved portions which are not ordered by the the lands of the region. For However, during the day the nurse of the Lumbra was is give
+  [05:19:36 E3 O18,100] loss=4.3073 avg=4.6765 lr=7.34e-06 2.59 opt/s 42,457 tok/s VRAM=5.2GB
+  [05:20:10 E3 O18,200] loss=4.3143 avg=4.6738 lr=6.59e-06 2.59 opt/s 42,488 tok/s VRAM=5.2GB
+  [05:20:43 E3 O18,300] loss=4.0178 avg=4.6711 lr=5.88e-06 2.60 opt/s 42,519 tok/s VRAM=5.2GB
+  [05:21:17 E3 O18,400] loss=4.2284 avg=4.6686 lr=5.21e-06 2.60 opt/s 42,548 tok/s VRAM=5.2GB
+  [05:21:50 E3 O18,500] loss=4.2801 avg=4.6662 lr=4.59e-06 2.60 opt/s 42,577 tok/s VRAM=5.2GB
+  [05:22:24 E3 O18,600] loss=4.2689 avg=4.6637 lr=4.00e-06 2.60 opt/s 42,606 tok/s VRAM=5.2GB
+  [05:22:58 E3 O18,700] loss=4.2551 avg=4.6612 lr=3.45e-06 2.60 opt/s 42,635 tok/s VRAM=5.2GB
+  [05:23:31 E3 O18,800] loss=4.4094 avg=4.6587 lr=2.94e-06 2.60 opt/s 42,663 tok/s VRAM=5.2GB
+  [05:24:05 E3 O18,900] loss=4.0979 avg=4.6562 lr=2.47e-06 2.61 opt/s 42,692 tok/s VRAM=5.2GB
+  [05:24:38 E3 O19,000] loss=4.1906 avg=4.6539 lr=2.04e-06 2.61 opt/s 42,721 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.5052 PPL=33.3 (step 19,000)
+      [0] ant – in the way a person is has had gone away and his way..
+Both cl of of the, or of which,, of or .,, or, defined as and of,, as, or or ou
+      [1] UCOR and XORE S
+NERM). TheS. of English,
+NERA. : English(optional) English.
+The following of the and isotations of the bankomatic group of E
+  [05:25:18 E3 O19,100] loss=4.0827 avg=4.6515 lr=1.66e-06 2.61 opt/s 42,714 tok/s VRAM=5.2GB
+  [05:25:51 E3 O19,200] loss=4.2974 avg=4.6491 lr=1.31e-06 2.61 opt/s 42,743 tok/s VRAM=5.2GB
+  [05:26:25 E3 O19,300] loss=4.1618 avg=4.6467 lr=1.00e-06 2.61 opt/s 42,770 tok/s VRAM=5.2GB
+  [05:26:58 E3 O19,400] loss=3.6946 avg=4.6443 lr=7.36e-07 2.61 opt/s 42,798 tok/s VRAM=5.2GB
+  [05:27:32 E3 O19,500] loss=4.4426 avg=4.6420 lr=5.11e-07 2.61 opt/s 42,824 tok/s VRAM=5.2GB
+  [05:28:05 E3 O19,600] loss=4.0671 avg=4.6398 lr=3.28e-07 2.62 opt/s 42,852 tok/s VRAM=5.2GB
+  [05:28:39 E3 O19,700] loss=4.1281 avg=4.6375 lr=1.84e-07 2.62 opt/s 42,878 tok/s VRAM=5.2GB
+  [05:29:10 E3 O19,800] loss=3.9819 avg=4.6353 lr=8.24e-08 2.62 opt/s 42,919 tok/s VRAM=5.2GB
+  [05:29:44 E3 O19,900] loss=4.1979 avg=4.6332 lr=2.13e-08 2.62 opt/s 42,946 tok/s VRAM=5.2GB
+  [05:30:17 E3 O20,000] loss=4.1400 avg=4.6310 lr=1.20e-09 2.62 opt/s 42,972 tok/s VRAM=5.2GB
+    -> val CE@t=0.5=3.5044 PPL=33.3 (step 20,000)
+      [0] 4.
+-. d. of M.S.L.E.C.A.L.A..V. 1. of A.L.A.D.. or...
+-. 1. the. of A.A.. n.is,iform... L. the. for training, training, and training.
+-. dan
+      [1] urrence-indicate to detectens CPR, and the presence of, if known, the Canon blade was quite. This census was due to in in wasotope removing 
+
+======================================================================
+DONE r2_data: 127.2 min, 20,000 opt steps, best val CE 3.5044 (PPL 33.3), peak VRAM 5.2 GB

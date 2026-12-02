@@ -1,0 +1,14 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_E3_planner2v_anneal_agentw10.pt
+training mdlm (v4 with t on a loaded backbone)...
+  mdlm step 500 loss 0.0561  head-acc 0.3463
+  mdlm step 1000 loss 0.0496  head-acc 0.5053
+  mdlm step 1500 loss 0.0376  head-acc 0.6696
+  mdlm step 2000 loss 0.0462  head-acc 0.8239
+  mdlm step 2500 loss 0.0543  head-acc 0.8661
+  mdlm step 3000 loss 0.0487  head-acc 0.8708
+  diag: 1-step-ahead agent cell argmax hit=0.986
+  diag: 3-step-ahead agent cell argmax hit=0.781
+  held-out pipeline agent-cell hit (ctx 4) t+1..t+5: 0.998 0.998 0.998 0.996 0.996  (mean 0.997)
+  held-out pipeline agent-cell hit (ctx 3) t+1..t+6: 0.988 0.977 0.977 0.982 0.980 0.980  (mean 0.981)
+G6_posthoc none {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'argmax', 'path_w': 0.0, 'success': 0.0, 'mean_steps': 1.0, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '0/1'}, 'eval_s': 0}
+saved results/gridworld_hier_G6_posthoc.json

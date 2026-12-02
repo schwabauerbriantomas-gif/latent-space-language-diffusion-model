@@ -1,0 +1,60 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 1,
+  "budget": 1,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "ABC_all",
+  "out": "",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_ABC_all.pt",
+  "load": "",
+  "verbose": false,
+  "chunk": 125,
+  "mask_mode": "planner",
+  "anneal": 0.3,
+  "dyn_w": 10.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "params": 955648,
+ "mdlm_loss": [
+  0.2961,
+  0.2841,
+  0.1834,
+  0.1403,
+  0.1437,
+  0.1289,
+  "diag1step_hit=1.000",
+  "diag3step_hit=0.891",
+  "heldout_pipeline_hit=0.990/0.930/0.854/0.570"
+ ],
+ "mdlm_train_s": 118,
+ "bfs_oracle_mean_steps": 11.0,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.0,
+  "mean_steps": 1.0,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "0/1"
+  },
+  "mean_subgoal_gain_bfs": 6.0,
+  "eval_s": 1
+ }
+}

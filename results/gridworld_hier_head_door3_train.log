@@ -1,0 +1,31 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.5963  head-acc 0.1552
+  mdlm step 1000 loss 0.6315  head-acc 0.6355
+  mdlm step 1500 loss 0.4534  head-acc 0.8625
+  mdlm step 2000 loss 0.2282  head-acc 0.9803
+  mdlm step 2500 loss 0.1970  head-acc 0.9930
+  mdlm step 3000 loss 0.1486  head-acc 0.9927
+  mdlm step 3500 loss 0.1401  head-acc 0.9701
+  mdlm step 4000 loss 0.1079  head-acc 0.9986
+  mdlm step 4500 loss 0.1028  head-acc 0.9966
+  mdlm step 5000 loss 0.1103  head-acc 0.9998
+  mdlm step 5500 loss 0.0970  head-acc 0.9998
+  mdlm step 6000 loss 0.0970  head-acc 0.9999
+  diag: 1-step-ahead agent cell argmax hit=0.988
+  diag: 3-step-ahead agent cell argmax hit=0.682
+  held-out pipeline agent-cell hit (ctx 4) t+1..t+5: 0.877 0.596 0.449 0.354 0.236  (mean 0.502)
+  held-out pipeline agent-cell hit (ctx 3) t+1..t+6: 0.910 0.666 0.496 0.365 0.312 0.250  (mean 0.500)
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 626, in <module>
+    t0 = time.time(); report[variant] = run_policy(variant, mdlm, cfgs); report[variant]["eval_s"] = round(time.time() - t0)
+                                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 543, in run_policy
+    cost1 = frame_cost_exp(p1, dist_goal, fsl1(args.H - 1)) if args.score in ("exp", "dyn") else frame_cost(fsl1(args.H - 1), dist_goal)
+                                                                                                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 492, in frame_cost
+    cost = torch.tensor(_door_cost(cells.tolist(), hk, dist_goal, kc), device=DEV, dtype=torch.float32)
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_hier.py", line 462, in _door_cost
+    out.append(dist_goal.get(ap, 99) if not hk else BFS_ALL[(int(k // G), int(k % G))].get(ap, 99) + dist_goal.get((int(k // G), int(k % G)), 99))
+                                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: (3, 4)

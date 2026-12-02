@@ -1,0 +1,70 @@
+{
+ "args": {
+  "variants": "jepa_hier_sym,jepa_hier_sym_exp",
+  "steps": 3000,
+  "configs": 30,
+  "budget": 25,
+  "tag": "diag",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwj2_hier.pt",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "diag": true,
+  "oracle": false,
+  "anneal_frac": 0.3
+ },
+ "params": {
+  "E": 955648,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "heldout_imagination_L2": [
+  0.365,
+  0.275
+ ],
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.467,
+  "mean_steps": 16.7,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 63.1,
+  "by_bucket": {
+   "long(>=10)": "3/6",
+   "mid(5-9)": "9/17",
+   "short(<=4)": "2/7"
+  },
+  "mean_subgoal_gain_bfs": 1.834,
+  "diag": {
+   "pred_cell_acc@3": 1.0,
+   "pred_cell_acc@6": 1.0,
+   "mean_softmax_entropy": 0.027,
+   "mean_abs_BFS_error_per_cand": 0.0
+  }
+ },
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.267,
+  "mean_steps": 19.9,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 63.2,
+  "by_bucket": {
+   "long(>=10)": "1/6",
+   "mid(5-9)": "5/17",
+   "short(<=4)": "2/7"
+  },
+  "mean_subgoal_gain_bfs": 1.89,
+  "diag": {
+   "pred_cell_acc@3": 1.0,
+   "pred_cell_acc@6": 1.0,
+   "mean_softmax_entropy": 0.027,
+   "mean_abs_BFS_error_per_cand": 0.0
+  }
+ }
+}

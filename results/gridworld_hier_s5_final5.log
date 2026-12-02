@@ -1,0 +1,3 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_v4t.pt
+s5_final5 hier {'ctx_f': 3, 'H': 3, 'H2': 5, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'final', 'rounds_ar': 4, 'success': 0.5, 'mean_steps': 16.9, 'fwd_per_step': 11250.0, 'by_bucket': {'long(>=10)': '1/6', 'mid(5-9)': '15/27', 'short(<=4)': '4/7'}, 'mean_subgoal_gain_bfs': 4.176, 'eval_s': 1136}
+saved results/gridworld_hier_s5_final5.json

@@ -1,0 +1,49 @@
+{
+ "args": {
+  "steps": 3000,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 100,
+  "budget": 25,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "A_plannerMask_hier",
+  "out": "",
+  "save": "",
+  "load": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_A_plannerMask.pt",
+  "verbose": false,
+  "chunk": 125,
+  "mask_mode": "train",
+  "anneal": 0.0,
+  "dyn_w": 1.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "bfs_oracle_mean_steps": 6.4,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "success": 0.05,
+  "mean_steps": 24.0,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "0/13",
+   "mid(5-9)": "1/60",
+   "short(<=4)": "4/27"
+  },
+  "mean_subgoal_gain_bfs": 1.81,
+  "eval_s": 2503
+ }
+}

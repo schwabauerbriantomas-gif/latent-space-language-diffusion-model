@@ -1,0 +1,61 @@
+{
+ "args": {
+  "steps": 300,
+  "bs": 64,
+  "n_traj": 20000,
+  "configs": 1,
+  "budget": 3,
+  "H": 3,
+  "rounds_ar": 4,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "seed": 0,
+  "variants": "hier",
+  "no_t": false,
+  "tag": "G4_smoke",
+  "out": "",
+  "save": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_G4_smoke.pt",
+  "load": "",
+  "verbose": false,
+  "chunk": 125,
+  "path_w": 0.3,
+  "dyn_head": true,
+  "score": "dyn",
+  "T": 9,
+  "mask_mode": "planner2",
+  "anneal": 0.3,
+  "dyn_w": 10.0,
+  "ctx_f": 3,
+  "H2": 0,
+  "commit": "all",
+  "time_one": false
+ },
+ "params": 955648,
+ "mdlm_loss": [
+  "diag1step_hit=0.189",
+  "diag3step_hit=0.129",
+  "heldout_pipeline_hit_ctx4=0.174/0.150/0.117/0.100/0.076",
+  "heldout_pipeline_hit_ctx3=0.174/0.184/0.119/0.104/0.090/0.057"
+ ],
+ "mdlm_train_s": 21,
+ "bfs_oracle_mean_steps": 11.0,
+ "hier": {
+  "ctx_f": 3,
+  "H": 3,
+  "H2": 3,
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "commit": "all",
+  "rounds_ar": 4,
+  "score": "dyn",
+  "path_w": 0.3,
+  "success": 0.0,
+  "mean_steps": 3.0,
+  "fwd_per_step": 7500.0,
+  "by_bucket": {
+   "long(>=10)": "0/1"
+  },
+  "mean_subgoal_gain_bfs": -0.321,
+  "eval_s": 3
+ }
+}

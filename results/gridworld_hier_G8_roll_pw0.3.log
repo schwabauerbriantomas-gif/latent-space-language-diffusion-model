@@ -1,0 +1,4 @@
+loaded /home/schwabauer/.hermes/profiles/deepharness/cache/scratch/gwh_G8.pt
+loaded dynamics head
+G8_roll_pw0.3 hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'dyn', 'path_w': 0.3, 'success': 1.0, 'mean_steps': 6.4, 'fwd_per_step': 1500.0, 'by_bucket': {'long(>=10)': '13/13', 'mid(5-9)': '60/60', 'short(<=4)': '27/27'}, 'mean_subgoal_gain_bfs': 0.073, 'eval_s': 119}
+saved results/gridworld_hier_G8_roll_pw0.3.json

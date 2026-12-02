@@ -1,0 +1,40 @@
+/mnt/d/latent-space-language-diffusion-model/scripts/eval_stories.py:38: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  bt = torch.from_numpy(np.ascontiguousarray(arr[i * bs:(i + 1) * bs])).long().to(DEV)
+ts_mdlm_s1: 28.9M params, CE on ts_valid_256.npy = 1.4681 (PPL 4.34, kind=mdlm)
+  gen 10/60 (50s)
+  gen 20/60 (89s)
+  gen 30/60 (136s)
+  gen 40/60 (218s)
+  gen 50/60 (287s)
+  gen 60/60 (360s)
+  S1 done: {"rep2": 0.07450996932505836, "rep3": 0.02609406913034227, "rep4": 0.008761603274856117, "longest_run": 1.105263157894737, "distinct2": 0.9254900306749416, "distinct3": 0.9739059308696577, "entropy": 4.87012431326235, "zipf": 0.47230959011564017, "self_bleu4": 0.20402389247806213}
+{
+ "tag": "ts_mdlm_s1",
+ "kind": "mdlm",
+ "ckpt": "/home/schwabauer/.hermes/profiles/deepharness/cache/scratch/ck_ts_mdlm.pt",
+ "params": 28861952,
+ "ce": 1.4681,
+ "ppl": 4.34,
+ "steps": 128,
+ "temp": 0.7,
+ "seed": 42,
+ "n_prompts": 60,
+ "n_with_eos": 58,
+ "mean_words": 63.4,
+ "S1_degeneration": {
+  "rep2": 0.07450996932505836,
+  "rep3": 0.02609406913034227,
+  "rep4": 0.008761603274856117,
+  "longest_run": 1.105263157894737,
+  "distinct2": 0.9254900306749416,
+  "distinct3": 0.9739059308696577,
+  "entropy": 4.87012431326235,
+  "zipf": 0.47230959011564017,
+  "self_bleu4": 0.20402389247806213
+ }
+}
+  > Once upon a time, Sara found a red ball. It was a big red ball. She loved to play with it. One day, she took her red ball outside to play. She played with the red ball all day long. She was happy she. The red ball was happy too.
+  > Timmy was very happy today because she had a teddy bear. The teddy bear was soft and soft. Mia and Timmy played with the teddy bear all day. They had so much fun.
+  > One sunny morning, Anna woke up early and saw a little boat in the garden. She was amazed and said it was a beautiful day. She took the boat to the garden and went to to play with her friends in the sunshine. They spent the boat day ever, and it was shining in the sun. Anna smiled and said hello “bb
+  > Emma and her best friend went to the park to play with a new book. They were very happy and excited to play together. They read the book together and had a lot of fun.
+  > It was a cold day, but Sara wanted to go outside and play. She put on her shoes and ran to school. She hugged her mom and dad. She felt happy and tired.
