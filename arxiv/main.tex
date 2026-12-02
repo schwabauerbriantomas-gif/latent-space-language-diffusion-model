@@ -6,8 +6,8 @@
 \title{
 Reading a Masked Diffusion Language Model as a World Model: Decode, Roll, or Predict in Latent Space?
 }
-\author{Brian Schwabauer}
-\date{Draft v2, 30 November 2026}
+\author{Brian Tomas Schwabauer}
+\date{Draft v2, 2 December 2026}
 \begin{document}
 \maketitle
 \noindent\small Code, checkpoints, results and the bug ledger:\par\noindent\small\url{https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model};\par\noindent\small model card: \url{https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model}.\par\medskip
@@ -142,6 +142,8 @@ Of the three readouts the title poses, decoding is the only readout that must ge
 
 \section*{Acknowledgements}
 Experiments ran on a single RTX 3090. The H-JEPA recipe (Zhang et al., 2026) was reimplemented in the author's harness; no H-JEPA checkpoints or code were used.
+
+Generative AI language tools (LLM-based agents) were used to draft and revise the text, to run the internal adversarial review rounds, and to generate the tables from the result files; the author designed the study, ran the experiments, verified every number against the result files and takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{ang2026adaptivewam} Ang, S., Yang, Y., \& Wang, Y. (2026). Adaptive-WAM: Quality-Guided Early-Exit Planning from Intermediate Video-Diffusion Features. arXiv:2608.06008.

@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 s = Path("paper/main.tex").read_text()
 assert s.count("\\author{Anonymous}") == 1 and s.count("\\date{Draft v1, 30 November 2026}") == 1
-s = s.replace("\\author{Anonymous}", "\\author{Brian Schwabauer}")
-s = s.replace("\\date{Draft v1, 30 November 2026}", "\\date{Draft v2, 30 November 2026}")
+s = s.replace("\\author{Anonymous}", "\\author{Brian Tomas Schwabauer}")
+s = s.replace("\\date{Draft v1, 30 November 2026}", "\\date{Draft v2, 2 December 2026}")
 # drop the internal draft note (first \emph{Draft ...} paragraph) and put the artifact URLs in its place
 urls = ("\\noindent\\small Code, checkpoints, results and the bug ledger:\\par\\noindent\\small\\url{https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model};\\par"
         "\\noindent\\small model card: \\url{https://huggingface.co/brianschwabauer/latent-space-language-diffusion-model}.\\par\\medskip\n")
