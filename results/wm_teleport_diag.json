@@ -1,0 +1,125 @@
+{
+ "decode_fourroom": {
+  "file": "checkpoints/worldmodel/demos/decode_fourroom.json",
+  "decisions": 52,
+  "transitions": 312,
+  "teleports": 67,
+  "moves": 144,
+  "stays": 101,
+  "teleports_by_step": [
+   19,
+   43,
+   3,
+   1,
+   0,
+   1
+  ],
+  "consistent_with_actions": 47,
+  "teleport_gain_hist": {
+   "7": 25,
+   "4": 20,
+   "0": 2,
+   "2": 1,
+   "-1": 19
+  },
+  "teleports_goalward": 46,
+  "longest_identical_decision_run": 19,
+  "episodes": {
+   "CORTO": {
+    "decisions": 2,
+    "teleports": 0,
+    "transitions": 12
+   },
+   "MEDIO": {
+    "decisions": 25,
+    "teleports": 25,
+    "transitions": 150
+   },
+   "LARGO": {
+    "decisions": 25,
+    "teleports": 42,
+    "transitions": 150
+   }
+  },
+  "teleport_rate": 0.21474358974358973,
+  "consistency_rate": 0.15064102564102563
+ },
+ "rolled_head_fourroom": {
+  "file": "checkpoints/worldmodel/demos/rolled_head_fourroom.json",
+  "decisions": 22,
+  "transitions": 132,
+  "teleports": 0,
+  "moves": 93,
+  "stays": 39,
+  "teleports_by_step": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "consistent_with_actions": 132,
+  "teleport_gain_hist": {},
+  "teleports_goalward": 0,
+  "longest_identical_decision_run": 1,
+  "episodes": {
+   "CORTO": {
+    "decisions": 2,
+    "teleports": 0,
+    "transitions": 12
+   },
+   "MEDIO": {
+    "decisions": 9,
+    "teleports": 0,
+    "transitions": 54
+   },
+   "LARGO": {
+    "decisions": 11,
+    "teleports": 0,
+    "transitions": 66
+   }
+  },
+  "teleport_rate": 0.0,
+  "consistency_rate": 1.0
+ },
+ "rolled_head_fourroom_seed1": {
+  "file": "checkpoints/worldmodel/demos/rolled_head_fourroom_seed1.json",
+  "decisions": 22,
+  "transitions": 132,
+  "teleports": 0,
+  "moves": 93,
+  "stays": 39,
+  "teleports_by_step": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "consistent_with_actions": 118,
+  "teleport_gain_hist": {},
+  "teleports_goalward": 0,
+  "longest_identical_decision_run": 1,
+  "episodes": {
+   "CORTO": {
+    "decisions": 2,
+    "teleports": 0,
+    "transitions": 12
+   },
+   "MEDIO": {
+    "decisions": 9,
+    "teleports": 0,
+    "transitions": 54
+   },
+   "LARGO": {
+    "decisions": 11,
+    "teleports": 0,
+    "transitions": 66
+   }
+  },
+  "teleport_rate": 0.0,
+  "consistency_rate": 0.8939393939393939
+ }
+}
