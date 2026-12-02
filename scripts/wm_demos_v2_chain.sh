@@ -19,7 +19,7 @@ run() {  # run <name> <cmd...>
   return $rc
 }
 
-while ! grep -q "WM_RETRAIN_CHAIN2_DONE" "$LOG" 2>/dev/null; do sleep 60; done
+while [ -z "$SKIP_WAIT" ] && ! grep -q "WM_RETRAIN_CHAIN2_DONE" "$LOG" 2>/dev/null; do sleep 60; done   # SKIP_WAIT=1 -> run now
 echo "[$(date -u +%H:%M:%SZ)] ===== wm_demos_v2_chain: retrain chain 2 finished, GPU free ====="
 mkdir -p $CK/demos
 
