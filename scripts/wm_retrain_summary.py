@@ -27,8 +27,15 @@ PAPER = {  # retrained tag -> (paper json, variant key inside it)
     "E3_tp05_s1_r2_pw_exp": ("results/gridworld_hier_E3_seed1_pw_exp.json", None),
     "E3_tp05_s2_r2_pw_exp": ("results/gridworld_hier_E3_seed2_pw_exp.json", None),
     "E3_tp35_r2_pw_exp": ("results/gridworld_hier_E3_tp35_pw_exp.json", None),
+    "E3_tp35_s1_r2_pw_exp": ("results/gridworld_hier_E3_tp35_pw_exp.json", None),
+    "E3_tp35_s2_r2_pw_exp": ("results/gridworld_hier_E3_tp35_pw_exp.json", None),
     "E3_push2_r2_pw_exp": ("results/gridworld_hier_E3_push2_pw_exp.json", None),
     "E3_door4_r2_pw_exp": ("results/gridworld_hier_E3_door4_pw_exp.json", None),
+    # chain 2 (seeds of the three rows whose first retraining came out below the paper)
+    "head_push2_s1_r2_roll_pw0.3": ("results/gridworld_hier_head_push2v2_roll_pw0.3.json", None),
+    "head_push2_s2_r2_roll_pw0.3": ("results/gridworld_hier_head_push2v2_roll_pw0.3.json", None),
+    "head_door4_s1_r2_roll_pw0.3": ("results/gridworld_hier_head_door4_roll_pw0.3.json", None),
+    "head_door4_s2_r2_roll_pw0.3": ("results/gridworld_hier_head_door4_roll_pw0.3.json", None),
 }
 
 

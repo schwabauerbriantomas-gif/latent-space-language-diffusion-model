@@ -24,6 +24,10 @@ SRC = open(os.path.join(REPO, "scripts", "gridworld_hier.py")).read().split(
 POOLS = [
     ("tp05", "fourroom", 0.05, 0), ("tp05", "fourroom", 0.05, 1), ("tp05", "fourroom", 0.05, 2),
     ("tp35", "fourroom", 0.35, 0), ("push2", "push", 0.05, 0), ("door4", "door", 0.05, 0),
+    # chain 2 seeds
+    ("tp35", "fourroom", 0.35, 1), ("tp35", "fourroom", 0.35, 2),
+    ("push2", "push", 0.05, 1), ("push2", "push", 0.05, 2),
+    ("door4", "door", 0.05, 1), ("door4", "door", 0.05, 2),
 ]
 git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
 
