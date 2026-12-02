@@ -96,11 +96,17 @@ if args.stage == "render":
             if k2 <= k_done:
                 continue
             lab = str(k1) if k1 == k2 else f"{k1}-{k2}"
-            small = (list(c) == list(pos)) or (k1 != k2)   # back on the agent's cell or several steps on one cell: smaller disc
-            rr, dx, dy, fs = (0.16, 0.24, 0.24, 5.5) if list(c) == list(pos) else ((0.24, 0.5, 0.5, 6.5) if small else (0.21, 0.5, 0.5, 7.5))
-            ax.add_patch(Circle((c[1] + dx, c[0] + dy), rr, facecolor=L1C if lvl == 1 else L2C, edgecolor="white", lw=1.0, zorder=6))
-            ax.text(c[1] + dx, c[0] + dy, lab, ha="center", va="center", fontsize=fs, color="white", fontweight="bold", zorder=7)
+            if list(c) == list(pos):       # back on the agent's cell: a small disc in the corner, clear of the agent disc (r 0.30)
+                ax.add_patch(Circle((c[1] + 0.17, c[0] + 0.17), 0.13, facecolor=L1C if lvl == 1 else L2C, edgecolor="white", lw=0.8, zorder=9.5))
+                ax.text(c[1] + 0.17, c[0] + 0.17, lab, ha="center", va="center", fontsize=4.8, color="white", fontweight="bold", zorder=9.6)
+                continue
+            small = (k1 != k2)             # several steps on one cell: slightly larger disc for the range label
+            rr, fs = (0.24, 6.5) if small else (0.21, 7.5)
+            ax.add_patch(Circle((c[1] + 0.5, c[0] + 0.5), rr, facecolor=L1C if lvl == 1 else L2C, edgecolor="white", lw=1.0, zorder=6))
+            ax.text(c[1] + 0.5, c[0] + 0.5, lab, ha="center", va="center", fontsize=fs, color="white", fontweight="bold", zorder=7)
         for c, k, a in ov.get("ghosts") or []:   # imagined agent along the rollout (current step opaque, trail translucent)
+            if a < 0.9 and list(c) == list(pos):   # a trail ghost on the agent's current cell adds nothing under the agent disc
+                continue
             agent_disc(ax, c, color=GHOSTC, r=0.30 if a >= 0.9 else 0.22, alpha=a, z=6.5 if a < 0.9 else 8)
             ax.text(c[1] + 0.5, c[0] + 0.5, str(k), ha="center", va="center", fontsize=8 if a >= 0.9 else 6.5, color="white", fontweight="bold", zorder=8, alpha=min(1, a + 0.3))
         if kind == "exec":                         # execution frame: ring around the real agent when the imagined t+1 was right
@@ -285,7 +291,7 @@ for (start, goal, d0, kind) in episodes:
             lvl = 1 if k_ < H else 2
             txt = head + ["", f"paso imaginado t+{k_ + 1} de {len(pl['imag_frames'])} · {'nivel 1' if lvl == 1 else 'nivel 2'}",
                           f"acción imaginada: {ANAME[int((pl['c1'] + pl['c2'])[k_])]}",
-                          f"agente imaginado en {c_}", f"BFS al goal desde ahí: {int(dist_goal[c_[0]][c_[1]])}",
+                          f"agente imaginado en {c_}", f"BFS al goal desde ahí: {int(dist_goal[tuple(c_)])}",
                           "", f"BFS(t+3) = {pl['cost1']:.0f}   BFS(t+6) = {pl['final_bfs']:.0f}"]
             frames.append(dict(common, kind="imag", step=step, pos=[int(pos[0]), int(pos[1])], real=frames_real[-1].tolist(),
                                real_title=f"MUNDO REAL · imaginando t+{k_ + 1} · fantasma en {tuple(c_)}",
