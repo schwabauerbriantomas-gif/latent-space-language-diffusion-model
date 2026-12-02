@@ -1,0 +1,17 @@
+[23:00:18Z] ===== wm_demos_v2_chain: SKIP_WAIT set — running alongside chain 2 by explicit request; GPU stage starts =====
+[23:00:19Z] START demo2_rolled_head_fourroom_data
+[23:00:47Z] END   demo2_rolled_head_fourroom_data — exit 0
+[23:00:47Z] START demo2_rolled_head_fourroom_render
+[23:03:00Z] END   demo2_rolled_head_fourroom_render — exit 0
+[23:03:00Z] START demo2_decode_fourroom_data
+[23:04:54Z] END   demo2_decode_fourroom_data — exit 0
+[23:04:54Z] START demo2_decode_fourroom_render
+[23:09:46Z] END   demo2_decode_fourroom_render — exit 0
+[23:09:46Z] START demo2_rolled_head_fourroom_seed1_data
+[23:10:08Z] END   demo2_rolled_head_fourroom_seed1_data — exit 0
+[23:10:08Z] START demo2_rolled_head_fourroom_seed1_render
+[23:12:08Z] END   demo2_rolled_head_fourroom_seed1_render — exit 0
+-rwxrwxrwx 1 schwabauer schwabauer 1456155 Dec  2 23:09 checkpoints/worldmodel/demos/decode_fourroom.mp4
+-rwxrwxrwx 1 schwabauer schwabauer  706289 Dec  2 23:03 checkpoints/worldmodel/demos/rolled_head_fourroom.mp4
+-rwxrwxrwx 1 schwabauer schwabauer  706846 Dec  2 23:12 checkpoints/worldmodel/demos/rolled_head_fourroom_seed1.mp4
+[23:12:08Z] ===== WM_DEMOS_V2_DONE =====

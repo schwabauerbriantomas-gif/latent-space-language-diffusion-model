@@ -38,6 +38,10 @@ Success rate over 100 held-out configurations / mean steps to the goal (optimal 
 | `gwh_G8_tp35_r2.pt` | FourRoom, distractor 35 % | 0 | 100 % / 6.0 | 100 % / 6.0 | 0.667 |
 | `gwh_G8_push2_r2.pt` | Push | 0 | 87 % / 17.0 | 44 % / 23.5 | 0.622 |
 | `gwh_G8_door4_r2.pt` | Door | 0 | 100 % / 14.0 | 73 % / 16.5 | 0.341 |
+| `gwh_G8_push2_s1_r2.pt` | Push | 1 | 87 % / 17.0 | — | 0.515 |
+| `gwh_G8_push2_s2_r2.pt` | Push | 2 | 87 % / 17.0 | — | 0.232 |
+| `gwh_G8_door4_s1_r2.pt` | Door | 1 | 100 % / 14.0 | — | 0.415 |
+| `gwh_G8_door4_s2_r2.pt` | Door | 2 | 100 % / 14.0 | — | 0.820 |
 
 **Decoded observations — tokens-only backbone (gwh_E3_*.pt)**
 
@@ -47,6 +51,8 @@ Success rate over 100 held-out configurations / mean steps to the goal (optimal 
 | `gwh_E3_tp05_s1_r2.pt` | FourRoom, distractor 5 % | 1 | 67 % / 12.7 | 81 % / 9.5 | 0.945 |
 | `gwh_E3_tp05_s2_r2.pt` | FourRoom, distractor 5 % | 2 | 83 % / 9.8 | 66 % / 11.9 | 0.929 |
 | `gwh_E3_tp35_r2.pt` | FourRoom, distractor 35 % | 0 | 60 % / 13.1 | 15 % / 22.6 | 0.136 |
+| `gwh_E3_tp35_s1_r2.pt` | FourRoom, distractor 35 % | 1 | 60 % / 13.1 | — | 0.929 |
+| `gwh_E3_tp35_s2_r2.pt` | FourRoom, distractor 35 % | 2 | 60 % / 13.1 | — | 0.956 |
 | `gwh_E3_push2_r2.pt` | Push | 0 | 37 % / 24.7 | 58 % / 21.4 | 0.814 |
 | `gwh_E3_door4_r2.pt` | Door | 0 | 74 % / 15.4 | 69 % / 15.7 | 0.998 |
 
@@ -89,7 +95,7 @@ The paper's world models do not train on a stored dataset: `scripts/gridworld_hi
 
 ## Demos (`demos/`)
 
-Three episodes (short / mid / long) per video, FourRoom: the real frame, the 6-step plan and the imagined subgoal/final frames of the chosen trajectory next to the two best alternatives.
+Three episodes (short / mid / long, the same configurations in every video) of the hierarchical planner in FourRoom, rendered from the retrained checkpoints with `scripts/gridworld_hier_video2.py`. Per decision the video shows the 6-step plan as a numbered path on the real map (1–3 = level-1 chunk that is executed, 4–6 = level-2 extension, pink ring = imagined subgoal), then the imagined rollout step by step (ghost agent on the real map next to the full observation the model predicted for t+1…t+6), then the execution of the first action with a ✓/✗ against the imagined t+1 cell; each episode closes with its verdict, the forwards per decision and the t+1 hit count. The `.json` next to each video holds every frame's content (texts included). `rolled_head_fourroom*` = rolled joint head (seed 0 / seed 1, 1,500 forwards per decision); `decode_fourroom` = decoded observations from the tokens-only backbone (7,500 forwards per decision) — its medium and long episodes do not reach the goal within the budget even with a 25/25 correct t+1 imagination: that is the 71–82 % of the paper seen up close.
 
 ## Files
 
@@ -107,20 +113,26 @@ Three episodes (short / mid / long) per video, FourRoom: the real frame, the 6-s
 | `data/train_pool_tp35_seed0.npz` | 1.1 MB |
 | `data/train_pool_tp35_seed1.npz` | 1.1 MB |
 | `data/train_pool_tp35_seed2.npz` | 1.1 MB |
-| `demos/decode_fourroom.json` | 0.1 MB |
-| `demos/decode_fourroom.mp4` | 0.1 MB |
-| `demos/rolled_head_fourroom.json` | 0.0 MB |
-| `demos/rolled_head_fourroom.mp4` | 0.1 MB |
-| `demos/rolled_head_fourroom_seed1.json` | 0.0 MB |
-| `demos/rolled_head_fourroom_seed1.mp4` | 0.1 MB |
+| `demos/decode_fourroom.json` | 1.1 MB |
+| `demos/decode_fourroom.mp4` | 1.5 MB |
+| `demos/rolled_head_fourroom.json` | 0.4 MB |
+| `demos/rolled_head_fourroom.mp4` | 0.7 MB |
+| `demos/rolled_head_fourroom_seed1.json` | 0.4 MB |
+| `demos/rolled_head_fourroom_seed1.mp4` | 0.7 MB |
 | `gwh_E3_door4_r2.pt` | 3.8 MB |
 | `gwh_E3_push2_r2.pt` | 3.8 MB |
 | `gwh_E3_tp05_r2.pt` | 3.8 MB |
 | `gwh_E3_tp05_s1_r2.pt` | 3.8 MB |
 | `gwh_E3_tp05_s2_r2.pt` | 3.8 MB |
 | `gwh_E3_tp35_r2.pt` | 3.8 MB |
+| `gwh_E3_tp35_s1_r2.pt` | 3.8 MB |
+| `gwh_E3_tp35_s2_r2.pt` | 3.8 MB |
 | `gwh_G8_door4_r2.pt` | 4.1 MB |
+| `gwh_G8_door4_s1_r2.pt` | 4.1 MB |
+| `gwh_G8_door4_s2_r2.pt` | 4.1 MB |
 | `gwh_G8_push2_r2.pt` | 4.1 MB |
+| `gwh_G8_push2_s1_r2.pt` | 4.1 MB |
+| `gwh_G8_push2_s2_r2.pt` | 4.1 MB |
 | `gwh_G8_tp05_r2.pt` | 4.1 MB |
 | `gwh_G8_tp05_s1_r2.pt` | 4.1 MB |
 | `gwh_G8_tp35_r2.pt` | 4.1 MB |
