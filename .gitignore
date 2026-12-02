@@ -30,7 +30,7 @@ results/*.pt
 
 # Separate (private) project — never publish from this repository
 doomwm/
-scripts/doom_*.py
+scripts/doom_*
 results/doom_*
 research/doom_*/
 checkpoints/doom_real/
