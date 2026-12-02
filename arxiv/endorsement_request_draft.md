@@ -2,7 +2,9 @@
 
 **How it works.** arXiv e-mailed you a message with the endorsement code. Forward *that e-mail as is* (it carries the code and the endorsement link) to the endorser, with a short note. The endorser logs in to arXiv, clicks the link, confirms that the submission is appropriate for cs.LG — nothing more: endorsement attests *appropriateness for the category*, not quality. One endorsement is enough; you can ask several people in parallel; a refusal has no cost.
 
-**Who qualifies.** Someone who submitted ≥ 3 papers to any cs.* category between 3 months and 5 years ago. On any arXiv abstract page, the link "Which of the authors of this article can endorse?" (bottom) lists exactly who. Prefer someone connected to you (colleague, collaborator, someone you exchanged issues/PRs with); otherwise, an author whose work you build on.
+**Who qualifies.** Someone who authored an arXiv-determined number of papers in the `cs` endorsement domain between 3 months and 5 years ago (arXiv does not publish the threshold). On any arXiv abstract page, the link "Which authors of this paper are endorsers?" (bottom) lists exactly who. Prefer someone connected to you (colleague, collaborator, someone you exchanged issues/PRs with); otherwise, an author whose work you build on.
+
+**Policy since 2026-01-21:** an institutional e-mail alone no longer qualifies a new submitter; personal endorsement by an established author in the domain is the only path for an independent researcher, and arXiv staff cannot waive it (blog.arxiv.org/2026/01/21/attention-authors-updated-endorsement-policy). One positive endorsement per endorsement domain; `cs` is one domain, so it covers the cs.LG primary and the cs.AI/cs.CL cross-lists.
 
 ## Candidates from your own reference list (closest priors — check who can endorse on each abstract page)
 

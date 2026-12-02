@@ -15,4 +15,10 @@ if m: s = s[:m.start()] + urls + s[m.end():]
 else:
     assert s.count("\\maketitle\n") == 1; s = s.replace("\\maketitle\n", "\\maketitle\n" + urls)
 assert "academic-paper" not in s and "Anonymous" not in s
-Path("arxiv").mkdir(exist_ok=True); Path("arxiv/main.tex").write_text(s); print("wrote arxiv/main.tex", len(s), "chars")
+# strip the citation-verification tags that scripts/paper_refs.py writes into references.md
+# ("[arXiv-ID yes $\cdot$ S2 degraded $\cdot$ OpenAlex matched]"): internal provenance, meaningless to a reader.
+tags = re.findall(r" \[arXiv-ID [^\]]*\]", s)
+s = re.sub(r" \[arXiv-ID [^\]]*\]", "", s)
+assert "[arXiv-ID" not in s
+Path("arxiv").mkdir(exist_ok=True); Path("arxiv/main.tex").write_text(s)
+print("wrote arxiv/main.tex", len(s), "chars;", len(tags), "verification tags removed")
