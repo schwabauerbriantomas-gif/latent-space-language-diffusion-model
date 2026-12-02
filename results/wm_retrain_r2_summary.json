@@ -1,0 +1,668 @@
+{
+ "note": "retrained reference checkpoints (2026-12-02) vs the paper's receipts; NOT the same weights",
+ "rows": [
+  {
+   "tag": "jepa_tp05_r2",
+   "paper_file": "results/gridworld_hier_jepa_tp05_v2set_pw.json",
+   "retrained_file": "results/gridworld_hier_jepa_tp05_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "jepa_tp05_s1_r2",
+   "paper_file": "results/gridworld_hier_jepa_hier2_seed1_pw.json",
+   "retrained_file": "results/gridworld_hier_jepa_tp05_s1_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_latent": {
+     "paper": [
+      0.35,
+      17.4
+     ],
+     "retrained": null
+    },
+    "jepa_hier_sym": {
+     "paper": [
+      1.0,
+      6.4
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      1.0,
+      6.4
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "jepa_tp05_s2_r2",
+   "paper_file": "results/gridworld_hier_jepa_hier2_seed2_pw.json",
+   "retrained_file": "results/gridworld_hier_jepa_tp05_s2_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_latent": {
+     "paper": [
+      0.34,
+      17.8
+     ],
+     "retrained": null
+    },
+    "jepa_hier_sym": {
+     "paper": [
+      1.0,
+      6.4
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.99,
+      6.6
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "jepa_tp35_r2",
+   "paper_file": "results/gridworld_hier_jepa_tp35_pw.json",
+   "retrained_file": "results/gridworld_hier_jepa_tp35_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": null,
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "jepa_push2_r2",
+   "paper_file": "results/gridworld_hier_jepa_push2v2_pw.json",
+   "retrained_file": "results/gridworld_hier_jepa_push2_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": null,
+     "retrained": [
+      0.26,
+      25.5
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.0,
+      30.0
+     ],
+     "retrained": [
+      0.0,
+      30.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "jepa_door4_r2",
+   "paper_file": "results/gridworld_hier_jepa_door4_pw.json",
+   "retrained_file": "results/gridworld_hier_jepa_door4_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": null,
+     "retrained": [
+      1.0,
+      12.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      1.0,
+      12.0
+     ],
+     "retrained": [
+      0.99,
+      12.2
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred3_tp05_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred3_G8.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred3_tp05_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred3_tp35_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred3_tp35.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred3_tp35_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      0.99,
+      6.2
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      0.99,
+      6.2
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred3_push2_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred3_push2.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred3_push2_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      0.32,
+      23.8
+     ],
+     "retrained": [
+      0.33,
+      24.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.0,
+      30.0
+     ],
+     "retrained": [
+      0.02,
+      29.6
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred3_door4_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred3_door4.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred3_door4_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      1.0,
+      12.0
+     ],
+     "retrained": [
+      1.0,
+      12.0
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.99,
+      12.2
+     ],
+     "retrained": [
+      1.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred3_E3s1_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred3_E3s1.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred3_E3s1_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      0.25,
+      20.8
+     ],
+     "retrained": [
+      0.32,
+      19.9
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.2,
+      21.4
+     ],
+     "retrained": [
+      0.18,
+      21.3
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred_tp05_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred_G8.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred_tp05_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      0.94,
+      7.4
+     ],
+     "retrained": [
+      0.94,
+      7.4
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.88,
+      8.3
+     ],
+     "retrained": [
+      0.9,
+      8.4
+     ]
+    }
+   }
+  },
+  {
+   "tag": "mdlm_pred_E3s1_r2",
+   "paper_file": "results/gridworld_hier_mdlm_pred_E3s1.json",
+   "retrained_file": "results/gridworld_hier_mdlm_pred_E3s1_r2.json",
+   "oracle": null,
+   "variants": {
+    "jepa_hier_sym": {
+     "paper": [
+      0.47,
+      17.7
+     ],
+     "retrained": [
+      0.41,
+      18.8
+     ]
+    },
+    "jepa_hier_sym_exp": {
+     "paper": [
+      0.38,
+      18.6
+     ],
+     "retrained": [
+      0.26,
+      20.4
+     ]
+    }
+   }
+  },
+  {
+   "tag": "head_tp05_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_G8_roll_pw0.3_v2set.json",
+   "retrained_file": "results/gridworld_hier_head_tp05_r2_roll_pw0.3.json",
+   "oracle": 6.0,
+   "variants": {
+    "hier": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "head_tp05_s1_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_G8_seed1_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_tp05_s1_r2_roll_pw0.3.json",
+   "oracle": 6.4,
+   "variants": {
+    "hier": {
+     "paper": [
+      1.0,
+      6.4
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "head_tp35_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_tp35_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_tp35_r2_roll_pw0.3.json",
+   "oracle": 6.0,
+   "variants": {
+    "hier": {
+     "paper": [
+      1.0,
+      6.0
+     ],
+     "retrained": [
+      1.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "tag": "head_push2_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_push2v2_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_push2_r2_roll_pw0.3.json",
+   "oracle": 15.2,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.87,
+      17.0
+     ],
+     "retrained": [
+      0.44,
+      23.5
+     ]
+    }
+   }
+  },
+  {
+   "tag": "head_door4_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_door4_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_door4_r2_roll_pw0.3.json",
+   "oracle": 12.0,
+   "variants": {
+    "hier": {
+     "paper": [
+      1.0,
+      14.0
+     ],
+     "retrained": [
+      0.73,
+      16.5
+     ]
+    }
+   }
+  },
+  {
+   "tag": "E3_tp05_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_tp05_v2set_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_tp05_r2_pw_exp.json",
+   "oracle": 6.0,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.82,
+      9.0
+     ],
+     "retrained": [
+      0.71,
+      11.1
+     ]
+    }
+   }
+  },
+  {
+   "tag": "E3_tp05_s1_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_seed1_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_tp05_s1_r2_pw_exp.json",
+   "oracle": 6.4,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.67,
+      12.7
+     ],
+     "retrained": [
+      0.81,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "tag": "E3_tp05_s2_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_seed2_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_tp05_s2_r2_pw_exp.json",
+   "oracle": 6.4,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.83,
+      9.8
+     ],
+     "retrained": [
+      0.66,
+      11.9
+     ]
+    }
+   }
+  },
+  {
+   "tag": "E3_tp35_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_tp35_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_tp35_r2_pw_exp.json",
+   "oracle": 6.0,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.6,
+      13.1
+     ],
+     "retrained": [
+      0.15,
+      22.6
+     ]
+    }
+   }
+  },
+  {
+   "tag": "E3_tp35_s1_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_tp35_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_tp35_s1_r2_pw_exp.json",
+   "oracle": 6.0,
+   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_E3_tp35_s1_r2_pw_exp.json'",
+   "variants": {
+    "hier": {
+     "paper": [
+      0.6,
+      13.1
+     ],
+     "retrained": null
+    }
+   }
+  },
+  {
+   "tag": "E3_tp35_s2_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_tp35_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_tp35_s2_r2_pw_exp.json",
+   "oracle": 6.0,
+   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_E3_tp35_s2_r2_pw_exp.json'",
+   "variants": {
+    "hier": {
+     "paper": [
+      0.6,
+      13.1
+     ],
+     "retrained": null
+    }
+   }
+  },
+  {
+   "tag": "E3_push2_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_push2_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_push2_r2_pw_exp.json",
+   "oracle": 15.2,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.37,
+      24.7
+     ],
+     "retrained": [
+      0.58,
+      21.4
+     ]
+    }
+   }
+  },
+  {
+   "tag": "E3_door4_r2_pw_exp",
+   "paper_file": "results/gridworld_hier_E3_door4_pw_exp.json",
+   "retrained_file": "results/gridworld_hier_E3_door4_r2_pw_exp.json",
+   "oracle": 12.0,
+   "variants": {
+    "hier": {
+     "paper": [
+      0.74,
+      15.4
+     ],
+     "retrained": [
+      0.69,
+      15.7
+     ]
+    }
+   }
+  },
+  {
+   "tag": "head_push2_s1_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_push2v2_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_push2_s1_r2_roll_pw0.3.json",
+   "oracle": 15.2,
+   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_push2_s1_r2_roll_pw0.3.json'",
+   "variants": {
+    "hier": {
+     "paper": [
+      0.87,
+      17.0
+     ],
+     "retrained": null
+    }
+   }
+  },
+  {
+   "tag": "head_push2_s2_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_push2v2_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_push2_s2_r2_roll_pw0.3.json",
+   "oracle": 15.2,
+   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_push2_s2_r2_roll_pw0.3.json'",
+   "variants": {
+    "hier": {
+     "paper": [
+      0.87,
+      17.0
+     ],
+     "retrained": null
+    }
+   }
+  },
+  {
+   "tag": "head_door4_s1_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_door4_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_door4_s1_r2_roll_pw0.3.json",
+   "oracle": 12.0,
+   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_door4_s1_r2_roll_pw0.3.json'",
+   "variants": {
+    "hier": {
+     "paper": [
+      1.0,
+      14.0
+     ],
+     "retrained": null
+    }
+   }
+  },
+  {
+   "tag": "head_door4_s2_r2_roll_pw0.3",
+   "paper_file": "results/gridworld_hier_head_door4_roll_pw0.3.json",
+   "retrained_file": "results/gridworld_hier_head_door4_s2_r2_roll_pw0.3.json",
+   "oracle": 12.0,
+   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_door4_s2_r2_roll_pw0.3.json'",
+   "variants": {
+    "hier": {
+     "paper": [
+      1.0,
+      14.0
+     ],
+     "retrained": null
+    }
+   }
+  }
+ ]
+}

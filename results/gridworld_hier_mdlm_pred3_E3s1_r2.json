@@ -1,0 +1,61 @@
+{
+ "args": {
+  "load": "checkpoints/worldmodel/gwh_E3_tp05_s1_r2.pt",
+  "env": "fourroom",
+  "distractor_tp": 0.05,
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "path_w": 0.3,
+  "variants": "jepa_hier_sym_exp,jepa_hier_sym",
+  "load_p": "",
+  "tag": "mdlm_pred3_E3s1_r2",
+  "seed": 0,
+  "diag": false,
+  "ctx": 3
+ },
+ "params": {
+  "E (frozen MDLM backbone)": 955648,
+  "P": 396928
+ },
+ "loss": [
+  6.365,
+  6.3371,
+  5.1095,
+  5.1524,
+  4.7119,
+  4.0747
+ ],
+ "heldout_imagination_L1": [
+  0.225,
+  0.262,
+  0.318,
+  0.307
+ ],
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 0.18,
+  "mean_steps": 21.3,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 22.1,
+  "by_bucket": {
+   "long(>=10)": "0/10",
+   "mid(5-9)": "4/52",
+   "short(<=4)": "14/38"
+  },
+  "mean_subgoal_gain_bfs": -1.284
+ },
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 0.32,
+  "mean_steps": 19.9,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 18.7,
+  "by_bucket": {
+   "long(>=10)": "0/10",
+   "mid(5-9)": "13/52",
+   "short(<=4)": "19/38"
+  },
+  "mean_subgoal_gain_bfs": 1.016
+ }
+}

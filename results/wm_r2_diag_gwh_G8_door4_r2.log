@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_wm_diag.py", line 20, in <module>
+    m = make_model(); m.load_state_dict(torch.load(a.model, map_location=DEV, weights_only=False)["mdlm"], strict=True); m.eval()
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/schwabauer/.venvs/embed-server/lib/python3.14/site-packages/torch/nn/modules/module.py", line 2643, in load_state_dict
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Error(s) in loading state_dict for MDLMBPEV4:
+	size mismatch for token_emb.weight: copying a param with shape torch.Size([16, 128]) from checkpoint, the shape in current model is torch.Size([15, 128]).

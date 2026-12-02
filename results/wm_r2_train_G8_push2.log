@@ -1,0 +1,19 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.3432  head-acc 0.0522
+  mdlm step 1000 loss 0.1539  head-acc 0.2003
+  mdlm step 1500 loss 0.1306  head-acc 0.5921
+  mdlm step 2000 loss 0.1101  head-acc 0.8417
+  mdlm step 2500 loss 0.0962  head-acc 0.9640
+  mdlm step 3000 loss 0.0729  head-acc 0.9812
+  mdlm step 3500 loss 0.0852  head-acc 0.9931
+  mdlm step 4000 loss 0.0560  head-acc 0.9944
+  mdlm step 4500 loss 0.0584  head-acc 0.9905
+  mdlm step 5000 loss 0.0564  head-acc 0.9984
+  mdlm step 5500 loss 0.0599  head-acc 0.9997
+  mdlm step 6000 loss 0.0377  head-acc 0.9999
+  diag: 1-step-ahead agent cell argmax hit=0.967
+  diag: 3-step-ahead agent cell argmax hit=0.381
+  held-out pipeline agent-cell hit (ctx 4) t+1..t+5: 0.855 0.734 0.609 0.533 0.494  (mean 0.645)
+  held-out pipeline agent-cell hit (ctx 3) t+1..t+6: 0.865 0.744 0.662 0.541 0.479 0.441  (mean 0.622)
+G8_push2_r2 none {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'argmax', 'path_w': 0.0, 'success': 0.0, 'mean_steps': 1.0, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '0/1'}, 'eval_s': 0}
+saved results/gridworld_hier_G8_push2_r2.json

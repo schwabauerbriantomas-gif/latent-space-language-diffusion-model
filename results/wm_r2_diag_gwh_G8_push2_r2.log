@@ -1,0 +1,22 @@
+model gwh_G8_push2_r2.pt  |  T=9 frames/seq  |  future frames 4..8
+regime                                    train  held-out
+planner: context intact, last 1 frames masked    0.963     0.982
+planner: context intact, last 2 frames masked    0.646     0.639
+planner: context intact, last 3 frames masked    0.336     0.322
+training: random mask rate t=0.1 (whole seq)    0.078     0.109
+training: random mask rate t=0.3 (whole seq)    0.148     0.203
+training: random mask rate t=0.5 (whole seq)    0.281     0.260
+training: random mask rate t=0.8 (whole seq)    0.219     0.209
+whole-frame token acc, 4 future frames masked    0.946     0.947
+Traceback (most recent call last):
+  File "/mnt/d/latent-space-language-diffusion-model/scripts/gridworld_wm_diag.py", line 58, in <module>
+    dec = _ex["decode_ar"](m, Xh[:512].clone(), _ex["Layout"](4, 4))
+  File "gridworld_hier.py", line 360, in decode_ar
+    return _decode_ar(m, seq, lay, h0)
+  File "gridworld_hier.py", line 400, in _decode_ar
+    parts = [_decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "gridworld_hier.py", line 404, in _decode_ar
+    mp = (lay.fidx == lay.ctx_f + h)[None, :].expand_as(seq).clone()
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+RuntimeError: The expanded size of the tensor (584) must match the existing size (519) at non-singleton dimension 1.  Target sizes: [125, 584].  Tensor sizes: [1, 519]

@@ -1,0 +1,11 @@
+cached latents: Z (7, 20000, 128) in 12s
+  step 500 loss 6.3650  probe-acc@1 0.078  @3(unrolled) 0.125  probe on z_t itself 0.062
+  step 1000 loss 6.3371  probe-acc@1 0.094  @3(unrolled) 0.188  probe on z_t itself 0.047
+  step 1500 loss 5.1095  probe-acc@1 0.188  @3(unrolled) 0.188  probe on z_t itself 0.031
+  step 2000 loss 5.1524  probe-acc@1 0.078  @3(unrolled) 0.172  probe on z_t itself 0.016
+  step 2500 loss 4.7119  probe-acc@1 0.203  @3(unrolled) 0.234  probe on z_t itself 0.047
+  step 3000 loss 4.0747  probe-acc@1 0.312  @3(unrolled) 0.391  probe on z_t itself 0.047
+held-out imagination (stride 1, t+1..t+4, agent cell): [0.225, 0.262, 0.318, 0.307]
+jepa_hier_sym_exp {"variant": "jepa_hier_sym_exp", "success": 0.18, "mean_steps": 21.3, "fwd_per_step": 10.0, "ms_per_step": 22.1, "by_bucket": {"long(>=10)": "0/10", "mid(5-9)": "4/52", "short(<=4)": "14/38"}, "mean_subgoal_gain_bfs": -1.284}
+jepa_hier_sym {"variant": "jepa_hier_sym", "success": 0.32, "mean_steps": 19.9, "fwd_per_step": 10.0, "ms_per_step": 18.7, "by_bucket": {"long(>=10)": "0/10", "mid(5-9)": "13/52", "short(<=4)": "19/38"}, "mean_subgoal_gain_bfs": 1.016}
+wrote /mnt/d/latent-space-language-diffusion-model/results/gridworld_hier_mdlm_pred3_E3s1_r2.json

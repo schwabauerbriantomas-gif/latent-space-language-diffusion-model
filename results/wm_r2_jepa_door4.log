@@ -1,0 +1,22 @@
+training JEPA level 1 (stride 1, 3000 steps)...
+  jepa2(s1) step 500 loss 2.6442 probe-acc@1 0.844
+  jepa2(s1) step 1000 loss 0.9775 probe-acc@1 1.000
+  jepa2(s1) step 1500 loss 0.7147 probe-acc@1 1.000
+  jepa2(s1) step 2000 loss 0.5849 probe-acc@1 1.000
+  jepa2(s1) step 2500 loss 0.5031 probe-acc@1 1.000
+  jepa2(s1) step 3000 loss 0.5221 probe-acc@1 1.000
+  done in 237s
+training JEPA level 2 (stride 2, 3000 steps)...
+  jepa2(s2) step 500 loss 6.1440 probe-acc@1 0.156
+  jepa2(s2) step 1000 loss 5.4240 probe-acc@1 0.266
+  jepa2(s2) step 1500 loss 5.1769 probe-acc@1 0.281
+  jepa2(s2) step 2000 loss 5.2145 probe-acc@1 0.266
+  jepa2(s2) step 2500 loss 5.2259 probe-acc@1 0.281
+  jepa2(s2) step 3000 loss 4.6083 probe-acc@1 0.391
+  done in 219s
+saved checkpoints/worldmodel/gwj2_door4_r2.pt
+held-out imagination (stride 1, t+1..t+4, agent cell): [1.0, 1.0, 1.0, 0.998]
+held-out imagination (stride 2, t+2..t+4): [0.275, 0.232]
+jepa_hier_sym {"variant": "jepa_hier_sym", "success": 1.0, "mean_steps": 12.0, "fwd_per_step": 10.0, "ms_per_step": 23.6, "by_bucket": {"long(>=10)": "76/76", "mid(5-9)": "22/22", "short(<=4)": "2/2"}, "mean_subgoal_gain_bfs": -2.988}
+jepa_hier_sym_exp {"variant": "jepa_hier_sym_exp", "success": 0.99, "mean_steps": 12.2, "fwd_per_step": 10.0, "ms_per_step": 31.7, "by_bucket": {"long(>=10)": "76/76", "mid(5-9)": "21/22", "short(<=4)": "2/2"}, "mean_subgoal_gain_bfs": -2.966}
+wrote /mnt/d/latent-space-language-diffusion-model/results/gridworld_hier_jepa_door4_r2.json

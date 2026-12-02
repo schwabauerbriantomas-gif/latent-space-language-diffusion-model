@@ -1,0 +1,3 @@
+loaded checkpoints/worldmodel/gwh_E3_tp05_s2_r2.pt
+E3_tp05_s2_r2_pw_exp hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'exp', 'path_w': 0.3, 'success': 0.66, 'mean_steps': 11.9, 'fwd_per_step': 7500.0, 'by_bucket': {'long(>=10)': '2/10', 'mid(5-9)': '26/52', 'short(<=4)': '38/38'}, 'mean_subgoal_gain_bfs': 3.681, 'eval_s': 1232}
+saved results/gridworld_hier_E3_tp05_s2_r2_pw_exp.json

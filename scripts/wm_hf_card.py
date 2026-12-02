@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Render the Hugging Face folder README of the world-model release (checkpoints/worldmodel/README.md) from the
+receipts only: results/wm_retrain_r2_summary.json (paper vs retrained planning numbers, written by
+wm_retrain_summary.py) and the held-out imagination proxy printed at the end of every retraining log
+(results/wm_r2_train_*.log). No number is typed by hand; re-run after every chain.
+
+Usage: python scripts/wm_hf_card.py  ->  checkpoints/worldmodel/README.md (+ prints it)"""
+import glob, json, os, re
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CK = os.path.join(REPO, "checkpoints", "worldmodel")
+S = json.load(open(os.path.join(REPO, "results", "wm_retrain_r2_summary.json")))
+rows = {r["tag"]: r for r in S["rows"]}
+
+ENV = {"tp05": "FourRoom, distractor 5 %", "tp35": "FourRoom, distractor 35 %", "push2": "Push", "door4": "Door"}
+
+
+def proxy(ckpt_tag):  # held-out pipeline agent-cell hit, ctx 3, mean — from the training log of that backbone
+    name = ckpt_tag.replace("gwh_", "").replace("_r2", "")
+    p = os.path.join(REPO, "results", f"wm_r2_train_{name}.log")
+    if not os.path.exists(p):
+        return None
+    m = re.findall(r"held-out pipeline agent-cell hit \(ctx 3\).*?\(mean ([0-9.]+)\)", open(p).read())
+    return f"{float(m[-1]):.3f}" if m else None
+
+
+def imagination(tag):  # heldout_imagination_L1[0] of the r2 report (predictors and JEPA print this instead of the proxy)
+    p = os.path.join(REPO, "results", f"gridworld_hier_{tag}.json")
+    if not os.path.exists(p):
+        return None
+    v = json.load(open(p)).get("heldout_imagination_L1")
+    return f"{v[0]:.3f}" if v else None
+
+
+def fmt(x):
+    return f"{100 * x[0]:.0f} % / {x[1]:.1f}" if x else "—"
+
+
+def env_seed(tag):
+    if "E3s1" in tag:                      # predictors trained on the tokens-only backbone E3 seed 1 (FourRoom 5 %)
+        return ENV["tp05"], 1
+    for k in ("tp05", "tp35", "push2", "door4"):
+        if k in tag:
+            m = re.search(r"_s(\d)_", tag)
+            return ENV[k], (int(m.group(1)) if m else 0)
+    return "?", "?"
+
+
+def table(title, prefix, ckpt_glob, variant, backbone=True):
+    out = [f"**{title}**\n", "| checkpoint | environment | seed | paper (success / steps) | retrained (success / steps) | held-out proxy (retrained) |",
+           "|---|---|---|---|---|---|"]
+    n = 0
+    for tag, r in rows.items():
+        if not tag.startswith(prefix) or "variants" not in r or variant not in r["variants"]:
+            continue
+        v = r["variants"][variant]
+        ck = ckpt_glob(tag)
+        if not os.path.exists(os.path.join(CK, ck)):
+            continue
+        e, s = env_seed(tag)
+        p = proxy(ck[:-3]) if backbone else imagination(tag)
+        out.append(f"| `{ck}` | {e} | {s} | {fmt(v['paper'])} | {fmt(v['retrained'])} | {p if p is not None else '—'} |")
+        n += 1
+    return ("\n".join(out) + "\n") if n else ""
+
+
+inventory = []
+for f in sorted(glob.glob(os.path.join(CK, "**", "*"), recursive=True)):
+    if os.path.isfile(f) and not f.endswith("README.md"):
+        inventory.append((os.path.relpath(f, CK), os.path.getsize(f)))
+
+doc = f"""---
+license: mit
+language:
+  - en
+tags:
+  - world-model
+  - masked-diffusion
+  - mdlm
+  - jepa
+  - planning
+  - gridworld
+library_name: pytorch
+---
+
+# Reference checkpoints — "Reading a Masked Diffusion Language Model as a World Model"
+
+Reference weights for the paper *Reading a Masked Diffusion Language Model as a World Model: Decode, Roll, or Predict in Latent Space?* (Brian Tomas Schwabauer, preprint 2026; code, result files and bug ledger: [GitHub](https://github.com/schwabauerbriantomas-gif/latent-space-language-diffusion-model)).
+
+**What these are.** Every world model, head, JEPA baseline and latent predictor of the paper's Tables 1–2, retrained on 2026-12-02 from the released scripts with the arguments recorded in the paper's result files (`results/*.json → args`). The exact weights behind the paper's tables were not kept; re-training does not reproduce them bit-for-bit (CUDA nondeterminism → different loss basins, paper Section 5), so each row below shows the paper's number next to the retrained checkpoint's own number, measured with the same planner, the same 100 configuration sets and the same budget. Nothing here replaces the paper's receipts; it sits next to them.
+
+**How to load.** All files are `torch.save` dictionaries loaded by `scripts/gridworld_hier.py`, `scripts/gridworld_hier_jepa2.py` or `scripts/gridworld_hier_mdlm_pred.py` with `--load <file>` (see the paper's Appendix D for the exact commands). E.g.
+
+```python
+import torch
+ck = torch.load("gwh_G8_tp05_r2.pt", map_location="cuda", weights_only=False)   # {{"mdlm": state_dict, "head": state_dict}}
+```
+
+## Planning success — paper vs retrained reference
+
+Success rate over 100 held-out configurations / mean steps to the goal (optimal is 6.0 in FourRoom, 12.0 in Door, environment-specific in Push). *Held-out proxy* = agent-cell accuracy of the imagined frames t+1…t+6 on held-out episodes (iterative decode), the quantity that separates the two training basins.
+
+{table("Rolled joint head — backbone + head (gwh_G8_*.pt)", "head_", lambda t: "gwh_" + t.split("_roll")[0].replace("head_", "G8_") + ".pt", "hier")}
+{table("Decoded observations — tokens-only backbone (gwh_E3_*.pt)", "E3_", lambda t: "gwh_" + t.replace("_pw_exp", "") + ".pt", "hier")}
+{table("Latent predictor on the frozen joint-head backbone (mdlm_pred*_r2.pt)", "mdlm_pred3_", lambda t: t + ".pt", "jepa_hier_sym_exp", backbone=False)}
+{table("Latent predictor on the frozen tokens-only backbone (mdlm_pred*_E3s1_r2.pt)", "mdlm_pred_E3s1", lambda t: t + ".pt", "jepa_hier_sym_exp", backbone=False)}
+{table("Latent predictor on the frozen joint-head backbone, 1-frame regime", "mdlm_pred_tp05", lambda t: t + ".pt", "jepa_hier_sym_exp", backbone=False)}
+{table("JEPA baseline trained from scratch (gwj2_*.pt)", "jepa_", lambda t: "gwj2_" + t.replace("jepa_", "").replace("_pw", "") + ".pt", "jepa_hier_sym_exp", backbone=False)}
+## Training data (`data/`)
+
+The paper's world models do not train on a stored dataset: `scripts/gridworld_hier.py` generates 20,000 episodes of the simulator at startup with the run's seed. `data/train_pool_<env>_seed<k>.npz` is exactly that pool (`tokens`, uint8, `[20000, 584]` = 9 frames × 64 cells + 8 action tokens), regenerated from `(env, distractor_tp, seed)` — the data behind each checkpoint above. They are random/greedy walks, **not** oracle demonstrations.
+
+## Demos (`demos/`)
+
+Three episodes (short / mid / long) per video, FourRoom: the real frame, the 6-step plan and the imagined subgoal/final frames of the chosen trajectory next to the two best alternatives.
+
+## Files
+
+| file | size |
+|---|---|
+""" + "\n".join(f"| `{a}` | {b / 1e6:.1f} MB |" for a, b in inventory) + f"""
+
+Generated by `scripts/wm_hf_card.py` from `results/wm_retrain_r2_summary.json` and the training logs — regenerate, never edit by hand. Retraining chains: `scripts/wm_retrain_chain.sh`, `scripts/wm_retrain_chain2.sh`, `scripts/wm_demos_chain.sh`.
+"""
+os.makedirs(CK, exist_ok=True)
+open(os.path.join(CK, "README.md"), "w").write(doc)
+print(doc)

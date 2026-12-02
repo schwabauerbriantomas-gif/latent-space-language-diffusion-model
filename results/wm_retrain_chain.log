@@ -1,0 +1,96 @@
+[17:09:00Z] ===== wm_retrain_chain: DESKTOP-KN6V3D4 2026-12-02 =====
+[17:09:00Z] START train_E3_tp05
+[17:12:50Z] END   train_E3_tp05 — exit 0
+[17:12:50Z] START train_E3_tp35
+[17:15:28Z] END   train_E3_tp35 — exit 0
+[17:15:28Z] START train_E3_push2
+[17:18:01Z] END   train_E3_push2 — exit 0
+[17:18:01Z] START train_E3_door4
+[17:20:21Z] END   train_E3_door4 — exit 0
+[17:20:21Z] START train_E3_tp05_s1
+[17:22:40Z] END   train_E3_tp05_s1 — exit 0
+[17:22:40Z] START train_E3_tp05_s2
+[17:25:08Z] END   train_E3_tp05_s2 — exit 0
+[17:25:08Z] START train_G8_tp05
+[17:30:18Z] END   train_G8_tp05 — exit 0
+[17:30:18Z] START train_G8_tp35
+[17:35:24Z] END   train_G8_tp35 — exit 0
+[17:35:24Z] START train_G8_push2
+[17:41:03Z] END   train_G8_push2 — exit 0
+[17:41:03Z] START train_G8_door4
+[17:46:02Z] END   train_G8_door4 — exit 0
+[17:46:02Z] START train_G8_tp05_s1
+[17:51:16Z] END   train_G8_tp05_s1 — exit 0
+[17:51:16Z] START jepa_tp05
+[17:59:04Z] END   jepa_tp05 — exit 0
+[17:59:04Z] START jepa_tp35
+[18:06:42Z] END   jepa_tp35 — exit 0
+[18:06:42Z] START jepa_push2
+[18:21:36Z] END   jepa_push2 — exit 0
+[18:21:36Z] START jepa_door4
+[18:30:32Z] END   jepa_door4 — exit 0
+[18:30:32Z] START jepa_tp05_s1
+[18:38:41Z] END   jepa_tp05_s1 — exit 0
+[18:38:41Z] START jepa_tp05_s2
+[18:46:44Z] END   jepa_tp05_s2 — exit 0
+[18:46:44Z] START pred_mdlm_pred3_tp05_r2
+[18:48:13Z] END   pred_mdlm_pred3_tp05_r2 — exit 0
+[18:48:13Z] START pred_mdlm_pred3_tp35_r2
+[18:49:41Z] END   pred_mdlm_pred3_tp35_r2 — exit 0
+[18:49:41Z] START pred_mdlm_pred3_push2_r2
+[18:57:22Z] END   pred_mdlm_pred3_push2_r2 — exit 0
+[18:57:22Z] START pred_mdlm_pred3_door4_r2
+[18:59:26Z] END   pred_mdlm_pred3_door4_r2 — exit 0
+[18:59:26Z] START pred_mdlm_pred_tp05_r2
+[19:00:52Z] END   pred_mdlm_pred_tp05_r2 — exit 0
+[19:00:52Z] START pred_mdlm_pred3_E3s1_r2
+[19:03:18Z] END   pred_mdlm_pred3_E3s1_r2 — exit 0
+[19:03:18Z] START pred_mdlm_pred_E3s1_r2
+[19:05:22Z] END   pred_mdlm_pred_E3s1_r2 — exit 0
+[19:05:22Z] START diag_gwh_E3_door4_r2
+[19:05:35Z] END   diag_gwh_E3_door4_r2 — exit 1
+[19:05:35Z] START diag_gwh_E3_push2_r2
+[19:05:51Z] END   diag_gwh_E3_push2_r2 — exit 1
+[19:05:51Z] START diag_gwh_E3_tp05_r2
+[19:06:05Z] END   diag_gwh_E3_tp05_r2 — exit 1
+[19:06:05Z] START diag_gwh_E3_tp05_s1_r2
+[19:06:20Z] END   diag_gwh_E3_tp05_s1_r2 — exit 1
+[19:06:20Z] START diag_gwh_E3_tp05_s2_r2
+[19:06:35Z] END   diag_gwh_E3_tp05_s2_r2 — exit 1
+[19:06:35Z] START diag_gwh_E3_tp35_r2
+[19:06:49Z] END   diag_gwh_E3_tp35_r2 — exit 1
+[19:06:49Z] START diag_gwh_G8_door4_r2
+[19:07:02Z] END   diag_gwh_G8_door4_r2 — exit 1
+[19:07:02Z] START diag_gwh_G8_push2_r2
+[19:07:17Z] END   diag_gwh_G8_push2_r2 — exit 1
+[19:07:17Z] START diag_gwh_G8_tp05_r2
+[19:07:32Z] END   diag_gwh_G8_tp05_r2 — exit 1
+[19:07:32Z] START diag_gwh_G8_tp05_s1_r2
+[19:07:46Z] END   diag_gwh_G8_tp05_s1_r2 — exit 1
+[19:07:46Z] START diag_gwh_G8_tp35_r2
+[19:08:01Z] END   diag_gwh_G8_tp35_r2 — exit 1
+[19:08:01Z] START eval_head_tp05_r2
+[19:10:06Z] END   eval_head_tp05_r2 — exit 0
+[19:10:06Z] START eval_head_tp35_r2
+[19:12:11Z] END   eval_head_tp35_r2 — exit 0
+[19:12:11Z] START eval_head_push2_r2
+[19:21:53Z] END   eval_head_push2_r2 — exit 0
+[19:21:53Z] START eval_head_door4_r2
+[19:27:30Z] END   eval_head_door4_r2 — exit 0
+[19:27:30Z] START eval_head_tp05_s1_r2
+[19:29:35Z] END   eval_head_tp05_s1_r2 — exit 0
+[19:29:35Z] START eval_E3_tp05_r2
+[19:48:39Z] END   eval_E3_tp05_r2 — exit 0
+[19:48:39Z] START eval_E3_tp35_r2
+[20:27:09Z] END   eval_E3_tp35_r2 — exit 0
+[20:27:09Z] START eval_E3_push2_r2
+[21:05:37Z] END   eval_E3_push2_r2 — exit 0
+[21:05:37Z] START eval_E3_door4_r2
+[21:32:37Z] END   eval_E3_door4_r2 — exit 0
+[21:32:37Z] START eval_E3_tp05_s1_r2
+[21:49:43Z] END   eval_E3_tp05_s1_r2 — exit 0
+[21:49:43Z] START eval_E3_tp05_s2_r2
+[22:10:29Z] END   eval_E3_tp05_s2_r2 — exit 0
+[22:10:29Z] START summary
+[22:10:30Z] END   summary — exit 0
+[22:10:30Z] ===== WM_RETRAIN_CHAIN_DONE =====

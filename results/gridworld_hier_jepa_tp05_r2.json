@@ -1,0 +1,79 @@
+{
+ "args": {
+  "variants": "jepa_hier_sym,jepa_hier_sym_exp",
+  "steps": 3000,
+  "configs": 100,
+  "budget": 25,
+  "tag": "jepa_tp05_r2",
+  "save": "checkpoints/worldmodel/gwj2_tp05_r2.pt",
+  "load": "",
+  "k_top": 3,
+  "subgoal_w": 0.3,
+  "roll_train": 3,
+  "diag": false,
+  "oracle": false,
+  "trace": 0,
+  "seed": 0,
+  "path_w": 0.3,
+  "env": "fourroom",
+  "distractor_tp": 0.05,
+  "anneal_frac": 0.3
+ },
+ "loss_L1": [
+  4.0314,
+  1.3272,
+  0.7673,
+  0.6472,
+  0.5369,
+  0.5041
+ ],
+ "loss_L2": [
+  6.3146,
+  5.3925,
+  5.4872,
+  5.377,
+  5.2005,
+  4.9241
+ ],
+ "params": {
+  "E": 955648,
+  "P1": 396928,
+  "P2": 399488
+ },
+ "heldout_imagination_L1": [
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "heldout_imagination_L2": [
+  0.32,
+  0.248
+ ],
+ "jepa_hier_sym": {
+  "variant": "jepa_hier_sym",
+  "success": 1.0,
+  "mean_steps": 6.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 22.5,
+  "by_bucket": {
+   "long(>=10)": "10/10",
+   "mid(5-9)": "52/52",
+   "short(<=4)": "38/38"
+  },
+  "mean_subgoal_gain_bfs": 0.33
+ },
+ "jepa_hier_sym_exp": {
+  "variant": "jepa_hier_sym_exp",
+  "success": 1.0,
+  "mean_steps": 6.0,
+  "fwd_per_step": 10.0,
+  "ms_per_step": 22.5,
+  "by_bucket": {
+   "long(>=10)": "10/10",
+   "mid(5-9)": "52/52",
+   "short(<=4)": "38/38"
+  },
+  "mean_subgoal_gain_bfs": 0.317
+ }
+}

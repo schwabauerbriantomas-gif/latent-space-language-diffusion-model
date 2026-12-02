@@ -1,0 +1,13 @@
+training mdlm (v4 with t)...
+  mdlm step 500 loss 0.1127
+  mdlm step 1000 loss 0.0921
+  mdlm step 1500 loss 0.0781
+  mdlm step 2000 loss 0.0822
+  mdlm step 2500 loss 0.0506
+  mdlm step 3000 loss 0.0288
+  diag: 1-step-ahead agent cell argmax hit=0.977
+  diag: 3-step-ahead agent cell argmax hit=0.678
+  held-out pipeline agent-cell hit (ctx 4) t+1..t+5: 0.904 0.887 0.869 0.861 0.854  (mean 0.875)
+  held-out pipeline agent-cell hit (ctx 3) t+1..t+6: 0.889 0.797 0.801 0.801 0.805 0.795  (mean 0.814)
+E3_push2_r2 none {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'argmax', 'path_w': 0.0, 'success': 0.0, 'mean_steps': 1.0, 'fwd_per_step': 1875.0, 'by_bucket': {'long(>=10)': '0/1'}, 'eval_s': 0}
+saved results/gridworld_hier_E3_push2_r2.json
