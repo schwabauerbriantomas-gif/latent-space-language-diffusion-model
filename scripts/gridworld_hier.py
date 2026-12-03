@@ -45,6 +45,7 @@ ap.add_argument("--T", type=int, default=9, help="frames per training sequence (
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
 ap.add_argument("--anneal", type=float, default=0.0, help="linear LR decay to 0 over the last fraction of steps (0 = constant LR, original)")
 ap.add_argument("--dyn-w", type=float, default=1.0, help="loss weight of the AGENT cell relative to the other cells (the distractor is partly random: weighting it x10 hurt, see C_dynw10)")
+ap.add_argument("--dist-w", type=float, default=1.0, help="loss weight of the DIST cell in Push (the block: a deterministic entity). Default 1.0 because in FourRoom DIST is the random distractor and weighting it hurt")
 ap.add_argument("--ctx-f", type=int, default=3, help="real frames of context (2..5)")
 ap.add_argument("--H2", type=int, default=0, help="level-2 extension length in frames (0 = same as --H)")
 ap.add_argument("--commit", default="all", choices=["all", "final"], help="what level 2 sees of the level-1 chunk: all decoded frames or only the subgoal (t+H) frame")
@@ -267,8 +268,10 @@ def train_mdlm(m, steps):
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             h = m(torch.where(mp, MASK, x), t_in, return_pre_proj=True)
         logits = F.linear(h[mp].float(), m.token_emb.weight.float())
-        if args.dyn_w != 1.0:
+        if args.dyn_w != 1.0 or args.dist_w != 1.0:
             w = torch.where(x[mp] == AGENT, args.dyn_w, 1.0)
+            if ENV == "push" and args.dist_w != 1.0:            # the Push block is a deterministic entity (unlike the FourRoom distractor): weight its cell too
+                w = torch.where(x[mp] == DIST, args.dist_w, w)
             loss = (F.cross_entropy(logits, x[mp], reduction="none") * w).sum() / w.sum()
         else:
             loss = F.cross_entropy(logits, x[mp])

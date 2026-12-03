@@ -1,0 +1,13 @@
+[03:08:30Z] train_E3_push2_s1
+[03:11:07Z] train_E3_push2_s1 exit 0
+[03:11:07Z] train_E3_push2_s2
+[03:13:45Z] train_E3_push2_s2 exit 0
+[03:13:45Z] train_E3_push2_s0_dw10
+[03:16:14Z] train_E3_push2_s0_dw10 exit 0
+[03:16:14Z] train_E3_push2_s1_dw10
+[03:18:59Z] train_E3_push2_s1_dw10 exit 0
+[03:18:59Z] train_E3_push2_s2_dw10
+[03:21:36Z] train_E3_push2_s2_dw10 exit 0
+[03:21:36Z] pushcond
+[03:26:07Z] pushcond exit 0
+[03:26:07Z] eval_E3_push2_s0

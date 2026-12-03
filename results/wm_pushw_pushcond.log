@@ -1,0 +1,46 @@
+1200 episodes, 3600 windows
+== checkpoints/worldmodel/gwh_E3_push2_r2.pt
+gridworld_hier.py:374: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  seq[:, :lay.ctx_len] = torch.tensor(ctx, device=DEV); h0 = 0
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 95.8%  PUSH 92.5%  no-push 96.2% | agent PUSH 73.2% | wrong-at-push 'stays' 22% | false pushes 3.3%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 92.4%  PUSH 72.2%  no-push 95.1% | agent PUSH 67.8% | wrong-at-push 'stays' 82% | false pushes 4.3%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 91.2%  PUSH 66.1%  no-push 94.1% | agent PUSH 65.1% | wrong-at-push 'stays' 81% | false pushes 5.3%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 90.1%  PUSH 60.3%  no-push 92.9% | agent PUSH 59.3% | wrong-at-push 'stays' 72% | false pushes 6.5%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 87.9%  PUSH 59.6%  no-push 90.2% | agent PUSH 57.9% | wrong-at-push 'stays' 58% | false pushes 9.1%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 85.5%  PUSH 50.7%  no-push 87.8% | agent PUSH 47.9% | wrong-at-push 'stays' 53% | false pushes 11.5%
+== checkpoints/worldmodel/gwh_E3_push2_s1_r2.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 89.8%  PUSH 63.6%  no-push 93.4% | agent PUSH 46.9% | wrong-at-push 'stays' 8% | false pushes 5.9%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 82.9%  PUSH 7.3%  no-push 93.0% | agent PUSH 3.1% | wrong-at-push 'stays' 80% | false pushes 6.2%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 80.9%  PUSH 4.3%  no-push 89.8% | agent PUSH 4.5% | wrong-at-push 'stays' 35% | false pushes 9.1%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 78.1%  PUSH 3.3%  no-push 85.1% | agent PUSH 0.7% | wrong-at-push 'stays' 34% | false pushes 13.7%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 74.9%  PUSH 2.8%  no-push 80.6% | agent PUSH 1.7% | wrong-at-push 'stays' 28% | false pushes 17.9%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 70.6%  PUSH 1.4%  no-push 75.1% | agent PUSH 1.4% | wrong-at-push 'stays' 33% | false pushes 23.4%
+== checkpoints/worldmodel/gwh_E3_push2_s2_r2.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 96.3%  PUSH 82.6%  no-push 98.1% | agent PUSH 86.4% | wrong-at-push 'stays' 3% | false pushes 1.7%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 94.1%  PUSH 73.6%  no-push 96.9% | agent PUSH 78.8% | wrong-at-push 'stays' 26% | false pushes 2.8%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 92.4%  PUSH 62.9%  no-push 95.8% | agent PUSH 70.9% | wrong-at-push 'stays' 41% | false pushes 3.8%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 90.0%  PUSH 50.5%  no-push 93.7% | agent PUSH 66.1% | wrong-at-push 'stays' 37% | false pushes 5.8%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 88.0%  PUSH 44.4%  no-push 91.5% | agent PUSH 61.8% | wrong-at-push 'stays' 35% | false pushes 7.9%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 85.4%  PUSH 42.5%  no-push 88.2% | agent PUSH 61.6% | wrong-at-push 'stays' 29% | false pushes 11.1%
+== checkpoints/worldmodel/gwh_E3_push2_s0_r2_dw10.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 97.5%  PUSH 99.8%  no-push 97.2% | agent PUSH 74.9% | wrong-at-push 'stays' 0% | false pushes 2.5%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 94.2%  PUSH 79.3%  no-push 96.2% | agent PUSH 61.6% | wrong-at-push 'stays' 98% | false pushes 3.4%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 93.0%  PUSH 68.3%  no-push 95.9% | agent PUSH 58.1% | wrong-at-push 'stays' 94% | false pushes 3.7%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 92.5%  PUSH 61.9%  no-push 95.3% | agent PUSH 52.4% | wrong-at-push 'stays' 86% | false pushes 4.3%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 91.4%  PUSH 57.9%  no-push 94.1% | agent PUSH 50.0% | wrong-at-push 'stays' 80% | false pushes 5.5%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 90.3%  PUSH 61.6%  no-push 92.2% | agent PUSH 46.6% | wrong-at-push 'stays' 68% | false pushes 7.3%
+== checkpoints/worldmodel/gwh_E3_push2_s1_r2_dw10.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 95.2%  PUSH 94.4%  no-push 95.3% | agent PUSH 30.3% | wrong-at-push 'stays' 92% | false pushes 4.2%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 84.9%  PUSH 8.7%  no-push 95.1% | agent PUSH 1.9% | wrong-at-push 'stays' 90% | false pushes 4.3%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 82.1%  PUSH 5.9%  no-push 91.0% | agent PUSH 3.2% | wrong-at-push 'stays' 35% | false pushes 8.1%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 79.7%  PUSH 3.3%  no-push 86.8% | agent PUSH 0.7% | wrong-at-push 'stays' 33% | false pushes 12.1%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 76.6%  PUSH 3.4%  no-push 82.4% | agent PUSH 2.8% | wrong-at-push 'stays' 28% | false pushes 16.2%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 73.2%  PUSH 2.7%  no-push 77.8% | agent PUSH 0.0% | wrong-at-push 'stays' 34% | false pushes 20.8%
+== checkpoints/worldmodel/gwh_E3_push2_s2_r2_dw10.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 97.9%  PUSH 95.8%  no-push 98.1% | agent PUSH 81.9% | wrong-at-push 'stays' 100% | false pushes 1.6%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 93.9%  PUSH 75.1%  no-push 96.4% | agent PUSH 64.5% | wrong-at-push 'stays' 96% | false pushes 3.2%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 90.8%  PUSH 51.7%  no-push 95.4% | agent PUSH 46.4% | wrong-at-push 'stays' 77% | false pushes 4.1%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 88.3%  PUSH 33.6%  no-push 93.4% | agent PUSH 30.0% | wrong-at-push 'stays' 55% | false pushes 6.0%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 86.5%  PUSH 27.5%  no-push 91.2% | agent PUSH 24.2% | wrong-at-push 'stays' 46% | false pushes 8.2%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 83.5%  PUSH 16.4%  no-push 87.8% | agent PUSH 13.7% | wrong-at-push 'stays' 44% | false pushes 11.4%
+saved results/wm_push_cond_decode_pushw.json
