@@ -1,0 +1,25 @@
+1200 episodes, 3600 windows
+== checkpoints/worldmodel/gwh_G8_push2_r2.pt
+gridworld_hier.py:371: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  seq[:, :lay.ctx_len] = torch.tensor(ctx, device=DEV); h0 = 0
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 100.0%  PUSH 99.8%  no-push 100.0% | agent PUSH 99.8% | wrong-at-push 'stays' 100% | false pushes 0.0%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 100.0%  PUSH 100.0%  no-push 100.0% | agent PUSH 100.0% | wrong-at-push 'stays' 0% | false pushes 0.0%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 99.9%  PUSH 100.0%  no-push 99.9% | agent PUSH 100.0% | wrong-at-push 'stays' 0% | false pushes 0.1%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 98.5%  PUSH 98.7%  no-push 98.5% | agent PUSH 96.7% | wrong-at-push 'stays' 75% | false pushes 1.4%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 97.8%  PUSH 97.8%  no-push 97.7% | agent PUSH 94.4% | wrong-at-push 'stays' 75% | false pushes 2.1%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 95.6%  PUSH 94.5%  no-push 95.7% | agent PUSH 86.3% | wrong-at-push 'stays' 75% | false pushes 4.1%
+== checkpoints/worldmodel/gwh_G8_push2_s1_r2.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 99.9%  PUSH 100.0%  no-push 99.9% | agent PUSH 100.0% | wrong-at-push 'stays' 0% | false pushes 0.1%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 99.9%  PUSH 99.8%  no-push 99.9% | agent PUSH 99.8% | wrong-at-push 'stays' 0% | false pushes 0.1%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 99.9%  PUSH 98.9%  no-push 100.0% | agent PUSH 98.9% | wrong-at-push 'stays' 50% | false pushes 0.0%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 99.8%  PUSH 98.7%  no-push 99.8% | agent PUSH 98.7% | wrong-at-push 'stays' 75% | false pushes 0.1%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 99.6%  PUSH 98.3%  no-push 99.7% | agent PUSH 98.3% | wrong-at-push 'stays' 100% | false pushes 0.2%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 99.5%  PUSH 98.6%  no-push 99.6% | agent PUSH 98.6% | wrong-at-push 'stays' 100% | false pushes 0.4%
+== checkpoints/worldmodel/gwh_G8_push2_s2_r2.pt
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 100.0%  PUSH 100.0%  no-push 100.0% | agent PUSH 100.0% | wrong-at-push 'stays' 0% | false pushes 0.0%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 100.0%  PUSH 100.0%  no-push 100.0% | agent PUSH 100.0% | wrong-at-push 'stays' 0% | false pushes 0.0%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 100.0%  PUSH 99.7%  no-push 100.0% | agent PUSH 99.7% | wrong-at-push 'stays' 100% | false pushes 0.0%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 98.7%  PUSH 99.3%  no-push 98.6% | agent PUSH 99.3% | wrong-at-push 'stays' 50% | false pushes 1.3%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 98.0%  PUSH 98.9%  no-push 97.9% | agent PUSH 98.9% | wrong-at-push 'stays' 50% | false pushes 1.9%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 96.1%  PUSH 98.6%  no-push 95.9% | agent PUSH 98.6% | wrong-at-push 'stays' 0% | false pushes 3.8%
+saved results/wm_push_cond_head.json

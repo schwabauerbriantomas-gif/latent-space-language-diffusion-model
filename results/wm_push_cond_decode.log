@@ -1,0 +1,11 @@
+1200 episodes, 3600 windows
+== checkpoints/worldmodel/gwh_E3_push2_r2.pt
+gridworld_hier.py:371: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  seq[:, :lay.ctx_len] = torch.tensor(ctx, device=DEV); h0 = 0
+   t+1: n=3600 pushes=426 (11.8%) | block acc all 95.8%  PUSH 92.5%  no-push 96.2% | agent PUSH 73.2% | wrong-at-push 'stays' 22% | false pushes 3.3%
+   t+2: n=3600 pushes=425 (11.8%) | block acc all 92.4%  PUSH 72.2%  no-push 95.1% | agent PUSH 67.8% | wrong-at-push 'stays' 82% | false pushes 4.3%
+   t+3: n=3600 pushes=375 (10.4%) | block acc all 91.2%  PUSH 66.1%  no-push 94.1% | agent PUSH 65.1% | wrong-at-push 'stays' 81% | false pushes 5.3%
+   t+4: n=3600 pushes=307 (8.5%) | block acc all 90.1%  PUSH 60.3%  no-push 92.9% | agent PUSH 59.3% | wrong-at-push 'stays' 72% | false pushes 6.5%
+   t+5: n=2400 pushes=178 (7.4%) | block acc all 87.9%  PUSH 59.6%  no-push 90.2% | agent PUSH 57.9% | wrong-at-push 'stays' 58% | false pushes 9.1%
+   t+6: n=1200 pushes=73 (6.1%) | block acc all 85.5%  PUSH 50.7%  no-push 87.8% | agent PUSH 47.9% | wrong-at-push 'stays' 53% | false pushes 11.5%
+saved results/wm_push_cond_decode.json
