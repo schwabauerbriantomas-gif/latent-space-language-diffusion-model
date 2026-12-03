@@ -40,6 +40,7 @@ ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"], h
 ap.add_argument("--agent-mask", action="store_true", help="teleport mask: in every decoded future frame the agent cell is restricted to the cells physically reachable in one step from the agent cell of the previous frame (the cell itself + the free neighbours; the door cell once the KEY is gone in the door env) — an imagined jump is impossible. Applies to the confidence unmasking, to the final argmax and to the --score exp distribution of every decoded frame.")
 ap.add_argument("--adaptive", action="store_true", help="adaptive horizon: level 1 imagines min(H, distance-to-goal) frames (nothing beyond the goal) and level 2 is skipped when a level-1 chunk already ends at the goal (last-frame cost <= --reach-eps): the forwards per decision shrink with the distance")
 ap.add_argument("--reach-eps", type=float, default=0.02, help="--adaptive: last-frame cost of a level-1 chunk counted as 'the goal is reached' (0 = exactly at the goal)")
+ap.add_argument("--commit-steps", type=int, default=1, help="actions of the chosen plan executed before replanning (1 = replan after every step, the paper's planner). Every executed step is checked against the imagined agent cell: a mismatch stops the sequence and the planner replans from the real position. Capped at the number of imagined frames (with --adaptive, fewer near the goal)")
 ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
 ap.add_argument("--anneal", type=float, default=0.0, help="linear LR decay to 0 over the last fraction of steps (0 = constant LR, original)")
@@ -558,7 +559,7 @@ def run_policy(variant, m, cfgs):
     ctx_f = 5 if variant == "flat_c5" else args.ctx_f
     H2 = args.H2 or args.H
     lay1 = Layout(ctx_f, args.H); lay2 = Layout(ctx_f + (args.commit == "final"), args.H + H2 - (args.H if args.commit == "final" else 0))
-    n_fwd = 0; succ = 0; steps_used = []; per_bucket = {}; subgoal_gain = []
+    n_fwd = 0; succ = 0; steps_used = []; per_bucket = {}; subgoal_gain = []; n_abort = 0
     for cfg in cfgs:
         start, goal = cfg[0], cfg[1]
         tc = time.time()
@@ -583,6 +584,7 @@ def run_policy(variant, m, cfgs):
             if variant == "hier" and args.adaptive and float(base1.min()) <= args.reach_eps:   # a level-1 chunk already ends at the goal: extending it cannot beat cost 0
                 i1 = int(cost1.argmin().item()); a = int(CANDS[i1, 0].item())
                 if ENV != "push": subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))
+                plan_actions = CANDS[i1].tolist()[:H1]; imag_cells = [divmod(int((fsl1(k)[i1, :G * G] == AGENT).float().argmax().item()), G) for k in range(H1)]   # only the imagined actions can be committed
             elif variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
@@ -602,8 +604,11 @@ def run_policy(variant, m, cfgs):
                 best = int(cost2.argmin().item()); i1 = int(top.indices[best // CANDS.shape[0]]); i2 = best % CANDS.shape[0]
                 a = int(CANDS[i1, 0].item())                       # execute the FIRST action of the level-1 chunk (t+1), not of the t+4 chunk
                 if ENV != "push": subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))  # BFS(current) - BFS(imagined t+H): gain the planner EXPECTS in H steps (> H = over-optimistic imagination)
+                plan_actions = CANDS[i1].tolist() + CANDS[i2].tolist()
+                imag_cells = [divmod(int((fsl1(k)[i1, :G * G] == AGENT).float().argmax().item()), G) for k in range(H1)] + [divmod(int((fsl2(k)[best, :G * G] == AGENT).float().argmax().item()), G) for k in range(lay2.H - H2, lay2.H)]
             else:
-                a = int(CANDS[cost1.argmin().item(), 0].item())
+                i1 = int(cost1.argmin().item()); a = int(CANDS[i1, 0].item())
+                plan_actions = CANDS[i1].tolist()[:H1]; imag_cells = [divmod(int((fsl1(k)[i1, :G * G] == AGENT).float().argmax().item()), G) for k in range(H1)]
             if os.environ.get("GWH_TRACE"):                          # per-step trace of the chosen chunk: imagined vs true agent/block cells and costs
                 tr = []
                 for k in range(pf1.shape[1]):
@@ -614,13 +619,18 @@ def run_policy(variant, m, cfgs):
                 p_, a_ = pos, dict(aux)
                 for aa in CANDS[i1].tolist(): p_, a_ = step_env(p_, a_, aa)
                 print(f"      step {s}: goal {goal} pos {pos} blk {aux.get('block')} key {aux.get('key')} open {aux.get('open')} true_cost {d0_of(pos, goal, aux)} imag_cost {float(cost1[i1]):.2f} exact_chunk_end_cost {d0_of(p_, goal, a_)} top3 {[round(float(c), 1) for c in cost1[top.indices].tolist()]} chunk {CANDS[i1].tolist()} imag/true per k {tr}", flush=True)
-            acts.append(a); pos, aux = step_env(pos, aux, a)
-            if ENV == "fourroom":
-                if rng_e.random() < args.distractor_tp: aux["distr"] = FREE[rng_e.integers(len(FREE))]
-                elif rng_e.random() < 0.7: aux["distr"] = move(aux["distr"], ACTS[rng_e.integers(4)])
-            frames.append(render(pos, goal, aux=aux))
-            if reached_goal(pos, aux, goal):
-                reached = True; break
+            k_c = max(1, min(args.commit_steps, len(plan_actions), len(imag_cells), args.budget - len(acts)))   # --commit-steps: execute the plan open loop, checking every step
+            for j in range(k_c):
+                a = int(plan_actions[j]); acts.append(a); pos, aux = step_env(pos, aux, a)
+                if ENV == "fourroom":
+                    if rng_e.random() < args.distractor_tp: aux["distr"] = FREE[rng_e.integers(len(FREE))]
+                    elif rng_e.random() < 0.7: aux["distr"] = move(aux["distr"], ACTS[rng_e.integers(4)])
+                frames.append(render(pos, goal, aux=aux))
+                if ENV != "push" and tuple(pos) != tuple(imag_cells[j]):   # the real agent is not where the plan imagined it: stop here and replan from the real position
+                    n_abort += 1; break
+                if reached_goal(pos, aux, goal):
+                    reached = True; break
+            if reached or len(acts) >= args.budget: break
         succ += reached; steps_used.append(len(acts))
         if args.verbose:
             print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
@@ -628,7 +638,7 @@ def run_policy(variant, m, cfgs):
         per_bucket.setdefault(b, []).append(reached)
     res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score, "path_w": args.path_w, "agent_mask": bool(args.agent_mask), "adaptive": bool(args.adaptive),
            "success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
-           "fwd_per_step": round(n_fwd / sum(steps_used), 1),
+           "fwd_per_step": round(n_fwd / sum(steps_used), 1), "commit_steps": args.commit_steps, "plan_aborts": n_abort,
            "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}
     if subgoal_gain:
         res["mean_subgoal_gain_bfs"] = round(float(np.mean(subgoal_gain)), 3)

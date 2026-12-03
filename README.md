@@ -29,7 +29,7 @@ Same backbone (0.96M-parameter MDLM over 8×8 gridworlds), same H-JEPA-style two
 
 - A JEPA-style **latent predictor on the frozen MDLM matches JEPA** in every configuration set at 10 network forwards per decision (750× fewer than decoding observations) — and inherits its ceiling in Push.
 - A linear probe shows that the **tokens-only objective leaves the agent's state unrecoverable** from the hidden state (1.6 %; 31.2 % after a latent predictor); a joint state-prediction head, or the visible-history-plus-masked-future regime, makes the predictor's output readable (100 %).
-- Small scale, single-seed tables, honest scope: a controlled measurement, not a method. Three-seed retrainings of the baselines that moved (rolled head in Push/Door, decode in tp35) and reference checkpoints are in Appendix D and on the Hugging Face model card. Planner selection laws verified in Lean 4/Mathlib ([`lean/`](lean/)); the bug ledger is in [`docs/`](docs/).
+- Small scale, single-seed tables, honest scope: a controlled measurement, not a method. Three-seed retrainings of the baselines that moved (rolled head in Push/Door, decode in tp35) and reference checkpoints are in Appendix D and on the Hugging Face model card. The decode arm's failures in FourRoom are imagined teleports (21 % of its imagined transitions); a one-step reachability mask takes it to 100 % at the three retrained seeds, and an adaptive horizon with committed execution cuts its cost (Section 5, videos `demos/decode_fourroom_am*.mp4` on the model card). Planner selection laws verified in Lean 4/Mathlib ([`lean/`](lean/)); the bug ledger is in [`docs/`](docs/).
 
 ## Release v4.1 (2026-10-19) — divergence root-caused and fixed
 
