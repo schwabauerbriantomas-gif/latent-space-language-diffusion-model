@@ -20,7 +20,7 @@ run() {  # run <name> <cmd...>
 }
 
 while [ -z "$SKIP_WAIT" ] && ! grep -q "WM_RETRAIN_CHAIN2_DONE" "$LOG" 2>/dev/null; do sleep 60; done   # SKIP_WAIT=1 -> run now
-echo "[$(date -u +%H:%M:%SZ)] ===== wm_demos_v2_chain: retrain chain 2 finished, GPU free ====="
+echo "[$(date -u +%H:%M:%SZ)] ===== wm_demos_v2_chain: ${SKIP_WAIT:+SKIP_WAIT set — running alongside chain 2 by explicit request; }GPU stage starts ====="
 mkdir -p $CK/demos
 
 vid() {  # vid <name> <planner args...>
