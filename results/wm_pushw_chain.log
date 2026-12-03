@@ -11,3 +11,14 @@
 [03:21:36Z] pushcond
 [03:26:07Z] pushcond exit 0
 [03:26:07Z] eval_E3_push2_s0
+[04:06:41Z] eval_E3_push2_s0 exit 0
+[04:06:41Z] eval_E3_push2_s1
+[05:00:04Z] eval_E3_push2_s1 exit 0
+[05:00:04Z] eval_E3_push2_s2
+[05:44:32Z] eval_E3_push2_s2 exit 0
+[05:44:32Z] eval_E3_push2_s0dw10
+[06:28:32Z] eval_E3_push2_s0dw10 exit 0
+[06:28:32Z] eval_E3_push2_s1dw10
+[07:22:03Z] eval_E3_push2_s1dw10 exit 0
+[07:22:03Z] eval_E3_push2_s2dw10
+[08:10:50Z] eval_E3_push2_s2dw10 exit 0

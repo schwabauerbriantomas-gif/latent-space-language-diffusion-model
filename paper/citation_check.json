@@ -1,6 +1,6 @@
 {
- "main_words": 7839,
- "prose_words": 7378,
+ "main_words": 7916,
+ "prose_words": 7455,
  "sections": [
   [
    43,
@@ -31,7 +31,7 @@
    "## 5 Planning from the latent"
   ],
   [
-   1058,
+   1135,
    "## 6 Why Push fails and what fixes it"
   ],
   [
@@ -59,7 +59,7 @@
    "## Appendix C \u2014 Result files"
   ],
   [
-   657,
+   707,
    "## Appendix D \u2014 Reproducibility"
   ]
  ],

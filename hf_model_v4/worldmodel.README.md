@@ -56,6 +56,19 @@ Success rate over 100 held-out configurations / mean steps to the goal (optimal 
 | `gwh_E3_push2_r2.pt` | Push | 0 | 37 % / 24.7 | 58 % / 21.4 | 0.814 |
 | `gwh_E3_door4_r2.pt` | Door | 0 | 74 % / 15.4 | 69 % / 15.7 | 0.998 |
 
+**Push, tokens-only backbones: the block cell weighted ×10 (`--dist-w 10`) against the E3 recipe**
+
+| checkpoint | seed | block cell in the token loss | planning (success / steps) | held-out proxy t+1 → t+6 | block on push steps t+1 → t+6 |
+|---|---|---|---|---|---|
+| `gwh_E3_push2_r2.pt` | 0 | ×1 | 58 % / 21.4 | 0.89 → 0.80 | 92 % → 51 % (min 51 %) |
+| `gwh_E3_push2_s1_r2.pt` | 1 | ×1 | 0 % / 30.0 | 0.36 → 0.21 | 64 % → 1 % (min 1 %) |
+| `gwh_E3_push2_s2_r2.pt` | 2 | ×1 | 34 % / 25.0 | 0.95 → 0.88 | 83 % → 42 % (min 42 %) |
+| `gwh_E3_push2_s0_r2_dw10.pt` | 0 | ×10 | 35 % / 24.6 | 0.94 → 0.81 | 100 % → 62 % (min 58 %) |
+| `gwh_E3_push2_s1_r2_dw10.pt` | 1 | ×10 | 0 % / 30.0 | 0.31 → 0.20 | 94 % → 3 % (min 3 %) |
+| `gwh_E3_push2_s2_r2_dw10.pt` | 2 | ×10 | 17 % / 27.2 | 0.71 → 0.37 | 96 % → 16 % (min 16 %) |
+
+Planning: the paper's decode protocol in Push (100 held-out configurations, budget 30, `--score exp --path-w 0.3`; the original paper backbone: 37 %). *Block on push steps*: held-out imagination of the block cell over the transitions in which the block moves (`scripts/wm_push_cond.py`, Section 6 of the paper); the rolled joint head (`gwh_G8_push2*_r2.pt`) scores 94.5–100 % on the same frames. Weighting the block cell does not restore push imagination and lowers planning success at the seeds that did not collapse; seed 1 is the weak-basin seed of Appendix D under both recipes.
+
 **Latent predictor on the frozen joint-head backbone (mdlm_pred*_r2.pt)**
 
 | checkpoint | environment | seed | paper (success / steps) | retrained (success / steps) | held-out proxy (retrained) |
@@ -125,6 +138,11 @@ Three episodes (short / mid / long, the same configurations in every video) of t
 | `demos/rolled_head_fourroom_seed1.mp4` | 0.7 MB |
 | `gwh_E3_door4_r2.pt` | 3.8 MB |
 | `gwh_E3_push2_r2.pt` | 3.8 MB |
+| `gwh_E3_push2_s0_r2_dw10.pt` | 3.8 MB |
+| `gwh_E3_push2_s1_r2.pt` | 3.8 MB |
+| `gwh_E3_push2_s1_r2_dw10.pt` | 3.8 MB |
+| `gwh_E3_push2_s2_r2.pt` | 3.8 MB |
+| `gwh_E3_push2_s2_r2_dw10.pt` | 3.8 MB |
 | `gwh_E3_tp05_r2.pt` | 3.8 MB |
 | `gwh_E3_tp05_s1_r2.pt` | 3.8 MB |
 | `gwh_E3_tp05_s2_r2.pt` | 3.8 MB |

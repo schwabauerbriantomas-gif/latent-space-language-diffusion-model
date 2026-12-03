@@ -64,6 +64,30 @@ def table(title, prefix, ckpt_glob, variant, backbone=True):
     return ("\n".join(out) + "\n") if n else ""
 
 
+def push_table():  # Push tokens-only backbones with and without the block cell weighted x10 (Section 6) — from the receipts only
+    out = ["**Push, tokens-only backbones: the block cell weighted ×10 (`--dist-w 10`) against the E3 recipe**\n",
+           "| checkpoint | seed | block cell in the token loss | planning (success / steps) | held-out proxy t+1 → t+6 | block on push steps t+1 → t+6 |",
+           "|---|---|---|---|---|---|"]
+    pc = json.load(open(os.path.join(REPO, "results", "wm_push_cond_decode_pushw.json")))["models"]
+    for ck, w, plan_tag in [("gwh_E3_push2_r2.pt", "×1", "E3_push2_r2_pw_exp"), ("gwh_E3_push2_s1_r2.pt", "×1", "E3_push2_s1_pw_exp"),
+                            ("gwh_E3_push2_s2_r2.pt", "×1", "E3_push2_s2_pw_exp"), ("gwh_E3_push2_s0_r2_dw10.pt", "×10", "E3_push2_s0dw10_pw_exp"),
+                            ("gwh_E3_push2_s1_r2_dw10.pt", "×10", "E3_push2_s1dw10_pw_exp"), ("gwh_E3_push2_s2_r2_dw10.pt", "×10", "E3_push2_s2dw10_pw_exp")]:
+        plan = os.path.join(REPO, "results", f"gridworld_hier_{plan_tag}.json")   # the receipt names of the two chains differ: explicit
+        train = os.path.join(REPO, "results", f"gridworld_hier_{ck[4:-3]}.json")
+        if not (os.path.exists(plan) and os.path.exists(train) and ck in pc):
+            continue
+        h = json.load(open(plan))["hier"]
+        last = json.load(open(train))["mdlm_loss"][-1]
+        prox = re.findall(r"heldout_pipeline_hit_ctx3=([0-9./]+)", last)
+        prox = prox[0].split("/") if prox else ["nan"]
+        seed = re.search(r"_s(\d)", ck[4:-3])
+        ks = sorted(pc[ck], key=int)
+        pp = [pc[ck][k]["block_acc_push"] for k in ks]
+        out.append(f"| `{ck}` | {seed.group(1) if seed else 0} | {w} | {100 * h['success']:.0f} % / {h['mean_steps']:.1f} | "
+                   f"{float(prox[0]):.2f} → {float(prox[-1]):.2f} | {100 * pp[0]:.0f} % → {100 * pp[-1]:.0f} % (min {100 * min(pp):.0f} %) |")
+    return "\n".join(out) + "\n\nPlanning: the paper's decode protocol in Push (100 held-out configurations, budget 30, `--score exp --path-w 0.3`; the original paper backbone: 37 %). *Block on push steps*: held-out imagination of the block cell over the transitions in which the block moves (`scripts/wm_push_cond.py`, Section 6 of the paper); the rolled joint head (`gwh_G8_push2*_r2.pt`) scores 94.5–100 % on the same frames. Weighting the block cell does not restore push imagination and lowers planning success at the seeds that did not collapse; seed 1 is the weak-basin seed of Appendix D under both recipes.\n"
+
+
 inventory = []
 for f in sorted(glob.glob(os.path.join(CK, "**", "*"), recursive=True)):
     if os.path.isfile(f) and not f.endswith("README.md"):
@@ -102,6 +126,7 @@ Success rate over 100 held-out configurations / mean steps to the goal (optimal 
 
 {table("Rolled joint head — backbone + head (gwh_G8_*.pt)", "head_", lambda t: "gwh_" + t.split("_roll")[0].replace("head_", "G8_") + ".pt", "hier")}
 {table("Decoded observations — tokens-only backbone (gwh_E3_*.pt)", "E3_", lambda t: "gwh_" + t.replace("_pw_exp", "") + ".pt", "hier")}
+{push_table()}
 {table("Latent predictor on the frozen joint-head backbone (mdlm_pred*_r2.pt)", "mdlm_pred3_", lambda t: t + ".pt", "jepa_hier_sym_exp", backbone=False)}
 {table("Latent predictor on the frozen tokens-only backbone (mdlm_pred*_E3s1_r2.pt)", "mdlm_pred_E3s1", lambda t: t + ".pt", "jepa_hier_sym_exp", backbone=False)}
 {table("Latent predictor on the frozen joint-head backbone, 1-frame regime", "mdlm_pred_tp05", lambda t: t + ".pt", "jepa_hier_sym_exp", backbone=False)}
