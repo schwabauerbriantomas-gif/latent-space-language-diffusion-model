@@ -1,6 +1,6 @@
 {
- "main_words": 7326,
- "prose_words": 6865,
+ "main_words": 7384,
+ "prose_words": 6923,
  "sections": [
   [
    43,
@@ -27,7 +27,7 @@
    "## 4 What makes the hidden state a state"
   ],
   [
-   1796,
+   1844,
    "## 5 Planning from the latent"
   ],
   [
@@ -39,7 +39,7 @@
    "## 7 Limitations and threats to validity"
   ],
   [
-   355,
+   365,
    "## 8 Conclusion"
   ],
   [
@@ -59,7 +59,7 @@
    "## Appendix C \u2014 Result files"
   ],
   [
-   547,
+   575,
    "## Appendix D \u2014 Reproducibility"
   ]
  ],
