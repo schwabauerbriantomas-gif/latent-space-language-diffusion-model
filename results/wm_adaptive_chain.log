@@ -1,0 +1,11 @@
+[00:48:21Z] SIGSTOP 11512 (Doom, other session)
+[00:48:24Z] START eval_E3_tp05_r2_am_ad
+[00:55:47Z] END   eval_E3_tp05_r2_am_ad — exit 0
+[00:55:47Z] START eval_E3_tp05_s1_r2_am_ad
+[01:02:20Z] END   eval_E3_tp05_s1_r2_am_ad — exit 0
+[01:02:20Z] START eval_E3_tp05_s2_r2_am_ad
+[01:08:40Z] END   eval_E3_tp05_s2_r2_am_ad — exit 0
+[01:08:40Z] START demo_decode_am_ad (data stage)
+[01:09:10Z] END   demo_decode_am_ad — exit 0
+[01:09:11Z] ===== WM_ADAPTIVE_DONE =====
+[01:09:11Z] SIGCONT 11512

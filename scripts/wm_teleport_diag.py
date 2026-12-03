@@ -50,9 +50,12 @@ def analyse(path):
         ep = [k for k in ("CORTO", "MEDIO", "LARGO") if k in f["ep_label"]][0]
         E = out["episodes"].setdefault(ep, {"decisions": 0, "teleports": 0, "transitions": 0})
         D = bfs(cell_of(f["real"], GOAL)); pos = tuple(f["pos"])
-        cells = [cell_of(g["right"]["frame"], AGENT) for g in fr[i + 1:i + 7]]
+        cells, j = [], i + 1                                                               # the imagined frames of THIS decision (adaptive: fewer than 6)
+        while j < len(fr) and fr[j]["kind"] == "imag":
+            cells.append(cell_of(fr[j]["right"]["frame"], AGENT)); j += 1
         c1 = [ANAME[x] for x in [t for t in f["text"] if t.startswith("chunk")][0].split(": ")[1].split()]
-        c2 = [ANAME[x] for x in [t for t in f["text"] if t.startswith("extensión")][0].split(": ")[1].split()]
+        ext = [t for t in f["text"] if t.startswith("extensión   t+")]                       # --adaptive: no extension when the goal is inside the chunk
+        c2 = [ANAME[x] for x in ext[0].split(": ")[1].split()] if ext else []
         exp, p = [], pos
         for a in c1 + c2:
             p = move(p, a); exp.append(p)

@@ -170,7 +170,7 @@ if args.stage == "render":
             fig.text(TEXT_X, y, line, fontsize=size, fontweight="bold" if bold else "normal", color=col, va="top", family="DejaVu Sans Mono")
             y -= 0.0275
         if fr.get("alts"):
-            fig.text(TEXT_X, 0.505, "alternativas de nivel 1 · t+3", fontsize=8.5, color="#555", va="top", family="DejaVu Sans Mono")
+            fig.text(TEXT_X, 0.505, f"alternativas de nivel 1 · t+{fr.get('alts_h', 3)}", fontsize=8.5, color="#555", va="top", family="DejaVu Sans Mono")
         for j, alt in enumerate(fr.get("alts") or []):
             ax_a = fig.add_axes(LAYOUT[f"alt{j}"]); grid(ax_a, alt["frame"], alt["label"], size=7.5)
             fa = np.array(alt["frame"]).reshape(G, G)
@@ -283,7 +283,8 @@ for (start, goal, d0, kind) in episodes:
         sub = cell_of(pl["sub"])
         bfs_now = int(dist_goal[pos])
         head = [f"{ep_label}", "", f"decisión {step + 1} / {args.budget}", f"BFS al goal ahora: {bfs_now}"]
-        cost_line = f"BFS(t+{len(pl['c1'])}) = {pl['cost1']:.0f}" + (f"   BFS(t+{nplan}) = {pl['final_bfs']:.0f}" if l2 else "")
+        h1 = H if l2 else nplan                                                                              # frame the level-1 cost refers to (t+3, or the adaptive horizon)
+        cost_line = f"BFS(t+{h1}) = {pl['cost1']:.0f}" + (f"   BFS(t+{nplan}) = {pl['final_bfs']:.0f}" if l2 else "")
         plan_txt = head + ["", f"chunk elegido t+1..t+{len(pl['c1'])}: {nm(pl['c1'])}",
                            (f"extensión   t+{len(pl['c1']) + 1}..t+{nplan}: {nm(l2)}" if l2 else "extensión:  —  nivel 2 OMITIDO: un chunk ya termina en el goal"),
                            cost_line, "", f"{n_fwd / max(1, step + 1):,.0f} forwards / decisión",
@@ -292,7 +293,7 @@ for (start, goal, d0, kind) in episodes:
         suptitle = [args.caption or "MDLM como world model JERÁRQUICO (estilo H-JEPA, FourRoom de tokens)",
                     ("nivel 1: imagina t+3 para 125 chunks de 3 acciones · nivel 2: extiende los 3 mejores hasta t+6 · se ejecuta la 1ª acción del mejor" if l2 else
                      f"nivel 1: imagina t+{len(pl['c1'])} (distancia al goal) para 125 chunks · nivel 2 OMITIDO: el goal ya está dentro del chunk · se ejecuta la 1ª acción del mejor")]
-        common = {"suptitle": suptitle, "ep_label": ep_label, "legend": LEGEND, "alts": alts, "goal": list(goal)}
+        common = {"suptitle": suptitle, "ep_label": ep_label, "legend": LEGEND, "alts": alts, "goal": list(goal), "alts_h": (H if l2 else nplan)}
         # frame 1: the plan
         frames.append(dict(common, kind="plan", step=step, pos=[int(pos[0]), int(pos[1])], real=frames_real[-1].tolist(),
                            real_title=f"MUNDO REAL · paso {step + 1} · plan de {nplan} paso{'s' if nplan > 1 else ''}",
