@@ -38,6 +38,8 @@ ap.add_argument("--dyn-roll", action="store_true", help="plan with the rollable 
 ap.add_argument("--dyn-head", nargs="?", const="cell", default=None, help="[cell|frame] train a dynamics head: pooled hidden state of frame t + action token -> agent cell of frame t+1 (the JEPA-style rollable predictor, on the MDLM backbone)")
 ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"], help="argmax: BFS of the decoded agent cell (original); exp: EXPECTED BFS under the model's own distribution of the agent cell in the scored frame (hallucinated cells weighted by their probability)")
 ap.add_argument("--agent-mask", action="store_true", help="teleport mask: in every decoded future frame the agent cell is restricted to the cells physically reachable in one step from the agent cell of the previous frame (the cell itself + the free neighbours; the door cell once the KEY is gone in the door env) — an imagined jump is impossible. Applies to the confidence unmasking, to the final argmax and to the --score exp distribution of every decoded frame.")
+ap.add_argument("--adaptive", action="store_true", help="adaptive horizon: level 1 imagines min(H, distance-to-goal) frames (nothing beyond the goal) and level 2 is skipped when a level-1 chunk already ends at the goal (last-frame cost <= --reach-eps): the forwards per decision shrink with the distance")
+ap.add_argument("--reach-eps", type=float, default=0.02, help="--adaptive: last-frame cost of a level-1 chunk counted as 'the goal is reached' (0 = exactly at the goal)")
 ap.add_argument("--T", type=int, default=9, help="frames per training sequence (9 = room for the planner's level-2 layout: 3 ctx + 6 future)")
 ap.add_argument("--mask-mode", default="train", choices=["train", "planner", "planner2"], help="train: random mask rate over the whole sequence (original); planner: context intact, last 1..4 future frames masked WHOLLY (breaks the iterative decode: the model never sees partial frames); planner2: context intact, last 1..4 future frames masked cell-wise with u ~ U(0,1) (what the 4-round unmasking actually shows the model)")
 ap.add_argument("--anneal", type=float, default=0.0, help="linear LR decay to 0 over the last fraction of steps (0 = constant LR, original)")
@@ -372,23 +374,24 @@ def build_batch(ctx, cands, lay, prefix=None):
         seq[:, lay.ctx_len + h * 65] = cands[:, h - h0]
     return seq
 
-def decode_ar(m, seq, lay, h0=0):
-    """Inference only: no graph is kept (the returned distributions used to retain every forward's activations)."""
+def decode_ar(m, seq, lay, h0=0, h_end=None):
+    """Inference only: no graph is kept (the returned distributions used to retain every forward's activations).
+    h_end: decode only frames h0..h_end-1 (--adaptive: nothing is imagined beyond the goal)."""
     with torch.no_grad():
-        return _decode_ar(m, seq, lay, h0)
+        return _decode_ar(m, seq, lay, h0, h_end)
 
-def roll_dyn(m, seq, lay, h0=0):
+def roll_dyn(m, seq, lay, h0=0, h_end=None):
     """Rollable dynamics head (Laws C/D): frames <= f visible (real, or constructed from the head's own predictions: the static
     walls/goal of frame 0 + the agent at the predicted cell), later frames masked -> ONE forward -> z = mean hidden over the 64 cells
     of frame f + action token f -> distribution of the agent over the 64 cells of frame f+1. No token decode: the imagined frames
     are exact by construction (only the agent moves in FourRoom), so the only error is the head's own (Law D hypothesis).
     Same contract as decode_ar with EXP: (sequence with frames h0..H-1 filled, distribution of the last frame, [n, H-h0, 64])."""
     with torch.no_grad():
-        seq = seq.clone(); n, L = seq.shape; p_dyn = []
+        seq = seq.clone(); n, L = seq.shape; p_dyn = []; h_end = h_end or lay.H
         f0 = seq[:, CELL_POS[0]]
         static = torch.where((f0 == AGENT) | ((f0 == DIST) if ENV == "push" else torch.zeros_like(f0, dtype=torch.bool)), torch.full_like(f0, EMPTY), f0)   # walls/goal never move; in push the BLOCK is dynamic too (it is re-inserted at the predicted cell: leaving its frame-0 cell in `static` produced frames with two blocks and the agent token overwritten -> imagined cost 90 on the optimal chunk)
         ar = torch.arange(n, device=DEV)
-        for h in range(h0, lay.H):
+        for h in range(h0, h_end):
             f = lay.ctx_f + h - 1                                                # last visible frame (h=0: the last real frame)
             mp = (FIDX_T[None, :L] > f) & FRAME_MASK_T[None, :L]; t_in = mp.sum(1).float() / (T * G * G)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
@@ -408,19 +411,20 @@ def roll_dyn(m, seq, lay, h0=0):
             seq[:, CELL_POS[f + 1]] = cells   # construct frame f+1: static cells + the predicted agent (+ block); also the last one: level 2 reads it as a constructed frame (the head's training regime)
         return seq, p_dyn[-1], torch.stack(p_dyn, 1)
 
-def _decode_ar(m, seq, lay, h0=0):
-    """Decode future frames h0..H-1 one by one (each with the committed earlier frames as context); returns the full
-    decoded sequence [n, L] with the frames h0.. filled (greedy argmax after rounds of confidence unmasking).
+def _decode_ar(m, seq, lay, h0=0, h_end=None):
+    """Decode future frames h0..h_end-1 one by one (each with the committed earlier frames as context; h_end defaults to
+    lay.H) and return the full decoded sequence [n, L] with the frames h0..h_end-1 filled (greedy argmax after rounds of
+    confidence unmasking); frames beyond h_end stay MASK.
     Rows are processed in chunks of --chunk: on this WSL box a [375, 584] batch made the host-side VRAM allocator thrash
     (dxg -12, 126 s vs 0.5 s for [125, 389]); same work in chunks of 125 runs at full speed."""
-    EXP = args.score in ("exp", "dyn")
+    EXP = args.score in ("exp", "dyn"); h_end = h_end or lay.H
     if seq.shape[0] > args.chunk:
-        parts = [_decode_ar(m, seq[i:i + args.chunk], lay, h0) for i in range(0, seq.shape[0], args.chunk)]
+        parts = [_decode_ar(m, seq[i:i + args.chunk], lay, h0, h_end) for i in range(0, seq.shape[0], args.chunk)]
         return (torch.cat([q[0] for q in parts]), torch.cat([q[1] for q in parts]), torch.cat([q[2] for q in parts])) if EXP else torch.cat(parts)
     seq = seq.clone(); p_last = None; p_dyn = []; reach = {}
     if args.agent_mask:
         selp = (lay.fidx == lay.ctx_f - 1)[None, :]; last_pos = (((seq == AGENT) & selp).float().argmax(-1) - (lay.ctx_f - 1) * 65).clamp(0, G * G - 1)   # agent CELL index of the last real frame (sequence position - frame start)
-    for h in range(h0, lay.H):
+    for h in range(h0, h_end):
         sl = lay.frame_slice(h)
         if args.agent_mask:                                     # reachable set of frame h from the agent of frame h-1 (real, or decoded in the previous iteration)
             fprev = lay.ctx_f + h - 1; selp = (lay.fidx == fprev)[None, :]; hasp = ((seq == AGENT) & selp).any(-1)
@@ -457,9 +461,9 @@ def _decode_ar(m, seq, lay, h0=0):
                    else hf[:, sl].reshape(seq.shape[0], -1))
             pr = DYN(zin, a_tok).float()
             pr = (pr.view(-1, 2, G * G).softmax(-1).reshape(seq.shape[0], -1) if ENV == "push" else pr.softmax(-1)); p_dyn.append(pr)
-        if EXP and h == lay.H - 1:                             # distribution of the agent over the 64 cells of every decoded frame
+        if EXP and h == h_end - 1:                             # distribution of the agent over the 64 cells of every decoded frame
             p_frames = []
-            for kk in range(h0, lay.H):
+            for kk in range(h0, h_end):
                 if args.score == "dyn": p_frames.append(p_dyn[kk - h0])
                 else:
                     pr = logits[:, lay.frame_slice(kk)].float().softmax(-1)[..., AGENT]
@@ -547,7 +551,7 @@ def time_one(m):
     tm("cost2", lambda: frame_cost(dec2[:, lay2.frame_slice(2 * args.H - 1)], dist_goal) + args.subgoal_w * cost1[top.indices].repeat_interleave(CANDS.shape[0], 0))
 
 ROLL = args.score == "dyn" and args.dyn_roll
-DEC = (lambda m_, s_, l_, h0=0: roll_dyn(m_, s_, l_, h0)) if ROLL else decode_ar
+DEC = (lambda m_, s_, l_, h0=0, h_end=None: roll_dyn(m_, s_, l_, h0, h_end)) if ROLL else decode_ar
 FWD_PER_FRAME = 1 if ROLL else (args.rounds_ar + 1)
 
 def run_policy(variant, m, cfgs):
@@ -568,13 +572,18 @@ def run_policy(variant, m, cfgs):
             ctx_acts = acts[-(ctx_f - 1):] if len(acts) >= ctx_f - 1 else ([14] * (ctx_f - 1 - len(acts)) + acts)
             ctx = seq_from(ctx_frames, ctx_acts)
             seq1 = build_batch(ctx, CANDS, lay1)
-            dec1 = DEC(m, seq1, lay1); n_fwd += CANDS.shape[0] * args.H * FWD_PER_FRAME
+            H1 = int(max(1, min(args.H, round(d0_of(pos, goal, aux))))) if args.adaptive else args.H   # --adaptive: imagine nothing beyond the goal
+            dec1 = DEC(m, seq1, lay1, 0, H1); n_fwd += CANDS.shape[0] * H1 * FWD_PER_FRAME
             if args.score in ("exp", "dyn"): dec1, p1, pf1 = dec1
             fsl1 = lambda k: dec1[:, lay1.frame_slice(k)]
-            cost1 = frame_cost_exp(p1, dist_goal, fsl1(args.H - 1)) if args.score in ("exp", "dyn") else frame_cost(fsl1(args.H - 1), dist_goal)
+            base1 = frame_cost_exp(p1, dist_goal, fsl1(H1 - 1)) if args.score in ("exp", "dyn") else frame_cost(fsl1(H1 - 1), dist_goal)
+            cost1 = base1
             if args.path_w > 0:   # summed cost along the chunk: prefers trajectories that get close early and stay (breaks the detour ties)
-                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal, fsl1(k)) for k in range(pf1.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(fsl1(k), dist_goal) for k in range(args.H)))
-            if variant == "hier":
+                cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal, fsl1(k)) for k in range(pf1.shape[1])) if args.score in ("exp", "dyn") else sum(frame_cost(fsl1(k), dist_goal) for k in range(H1)))
+            if variant == "hier" and args.adaptive and float(base1.min()) <= args.reach_eps:   # a level-1 chunk already ends at the goal: extending it cannot beat cost 0
+                i1 = int(cost1.argmin().item()); a = int(CANDS[i1, 0].item())
+                if ENV != "push": subgoal_gain.append(float(dist_goal[pos] - cost1[i1]))
+            elif variant == "hier":
                 top = cost1.topk(args.k_top, largest=False)
                 # level 2: commit the decoded level-1 frames of the kept chunks, extend each with 125 new chunks
                 if args.commit == "final":   # keep ctx + [action, subgoal frame t+H]; the intermediate imagined frames are dropped
@@ -597,7 +606,7 @@ def run_policy(variant, m, cfgs):
                 a = int(CANDS[cost1.argmin().item(), 0].item())
             if os.environ.get("GWH_TRACE"):                          # per-step trace of the chosen chunk: imagined vs true agent/block cells and costs
                 tr = []
-                for k in range(args.H):
+                for k in range(pf1.shape[1]):
                     pk = pf1[i1, k].float(); ag_ = int(pk[:G * G].argmax().item()); bl_ = int(pk[G * G:].argmax().item()) if ENV == "push" else -1
                     p_, a_ = pos, dict(aux)
                     for aa in CANDS[i1, :k + 1].tolist(): p_, a_ = step_env(p_, a_, aa)
@@ -617,7 +626,7 @@ def run_policy(variant, m, cfgs):
             print(f"    [{variant}] cfg {len(steps_used)}: d0={d0} reached={reached} steps={len(acts)} t={time.time()-tc:.1f}s", flush=True)
         b = "short(<=4)" if d0 <= 4 else ("mid(5-9)" if d0 <= 9 else "long(>=10)")
         per_bucket.setdefault(b, []).append(reached)
-    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score, "path_w": args.path_w, "agent_mask": bool(args.agent_mask),
+    res = {"ctx_f": ctx_f, "H": args.H, "H2": H2, "k_top": args.k_top, "subgoal_w": args.subgoal_w, "commit": args.commit, "rounds_ar": args.rounds_ar, "score": args.score, "path_w": args.path_w, "agent_mask": bool(args.agent_mask), "adaptive": bool(args.adaptive),
            "success": round(succ / len(cfgs), 3), "mean_steps": round(sum(steps_used) / len(steps_used), 1),
            "fwd_per_step": round(n_fwd / sum(steps_used), 1),
            "by_bucket": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(per_bucket.items())}}

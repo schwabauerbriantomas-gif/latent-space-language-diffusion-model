@@ -28,6 +28,7 @@ ap.add_argument("--score", default="argmax", choices=["argmax", "exp", "dyn"]); 
 ap.add_argument("--caption", default=None, help="first suptitle line (which model)")
 ap.add_argument("--dyn-roll", action="store_true"); ap.add_argument("--dyn-head", default=None, help="cell|mean|frame (mode of the loaded dynamics head)")
 ap.add_argument("--agent-mask", action="store_true", help="teleport mask in the decode (gridworld_hier.py --agent-mask): the imagined agent can only move to a reachable cell")
+ap.add_argument("--adaptive", action="store_true", help="adaptive horizon (gridworld_hier.py --adaptive): level 1 imagines min(3, distance-to-goal) frames and level 2 is skipped when a level-1 chunk already ends at the goal")
 ap.add_argument("--frames", default="scratch/gwh_v2_frames", help="render: directory for the PNG frames")
 args = ap.parse_args()
 
@@ -191,7 +192,7 @@ from collections import deque
 sys.path.insert(0, os.path.join(REPO, "src"))
 src = open(os.path.join(REPO, "scripts", "gridworld_hier.py")).read().split("# ---------------------------------------------------------------- closed-loop evaluation")[0]
 sys.argv = ["gridworld_hier.py", "--steps", "0", "--rounds-ar", str(args.rounds), "--k-top", str(args.k_top),
-            "--subgoal-w", str(args.subgoal_w), "--score", args.score, "--path-w", str(args.path_w)] + (["--no-t"] if args.no_t else []) + (["--dyn-head", args.dyn_head] if args.dyn_head else []) + (["--agent-mask"] if args.agent_mask else [])
+            "--subgoal-w", str(args.subgoal_w), "--score", args.score, "--path-w", str(args.path_w)] + (["--no-t"] if args.no_t else []) + (["--dyn-head", args.dyn_head] if args.dyn_head else []) + (["--agent-mask"] if args.agent_mask else []) + (["--adaptive"] if args.adaptive else [])
 _exec = {"__name__": "gwh", "__file__": os.path.join(REPO, "scripts", "gridworld_hier.py")}
 exec(compile(src, "gridworld_hier.py", "exec"), _exec)
 DEV = "cuda"; Layout = _exec["Layout"]; build_batch = _exec["build_batch"]; decode_ar = _exec["decode_ar"]; frame_cost = _exec["frame_cost"]
@@ -206,13 +207,21 @@ _ck = torch.load(args.models, map_location=DEV, weights_only=False)
 m.load_state_dict(_ck["mdlm"], strict=True); m.eval()
 if _exec.get("DYN") is not None: _exec["DYN"].load_state_dict(_ck["head"]); _exec["DYN"].eval()
 
-def plan(ctx, dist_goal):
+def plan(ctx, dist_goal, pos=None):
     seq1 = build_batch(ctx, CANDS, lay1)
-    dec1 = DEC(m, seq1, lay1)
+    H1 = int(max(1, min(H, int(dist_goal[tuple(pos)])))) if (args.adaptive and pos is not None) else H   # --adaptive: nothing beyond the goal
+    dec1 = DEC(m, seq1, lay1, 0, H1)
     EXP = args.score in ("exp", "dyn")
     if EXP: dec1, p1, pf1 = dec1
-    cost1 = frame_cost_exp(p1, dist_goal) if EXP else frame_cost(dec1[:, lay1.frame_slice(H - 1)], dist_goal)
-    if args.path_w > 0: cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if EXP else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(H)))
+    base1 = frame_cost_exp(p1, dist_goal) if EXP else frame_cost(dec1[:, lay1.frame_slice(H1 - 1)], dist_goal)
+    cost1 = base1
+    if args.path_w > 0: cost1 = cost1 + args.path_w * (sum(frame_cost_exp(pf1[:, k], dist_goal) for k in range(pf1.shape[1])) if EXP else sum(frame_cost(dec1[:, lay1.frame_slice(k)], dist_goal) for k in range(H1)))
+    if args.adaptive and float(base1.min()) <= 0.02:        # a level-1 chunk already ends at the goal: extending it cannot beat cost 0 -> no level 2
+        i1 = int(cost1.argmin().item()); order1 = cost1.argsort()
+        frames_l1 = [dec1[i1, lay1.frame_slice(k)].cpu().tolist() for k in range(H1)]
+        return {"c1": CANDS[i1].tolist(), "c2": [], "imag_frames": frames_l1, "sub": frames_l1[-1], "cost1": float(cost1[i1]), "final_bfs": float(base1[i1]),
+                "alts": [(dec1[int(order1[j]), lay1.frame_slice(H1 - 1)].cpu().tolist(), CANDS[int(order1[j])].tolist(), float(cost1[int(order1[j])])) for j in (1, 2)],
+                "n_fwd": int(CANDS.shape[0] * H1 * FWD_PER_FRAME), "skipped_l2": True}
     top = cost1.topk(args.k_top, largest=False)
     pref = dec1[top.indices].repeat_interleave(CANDS.shape[0], 0)
     seq2 = build_batch(None, CANDS.repeat(args.k_top, 1), lay2, prefix=pref)
@@ -231,7 +240,7 @@ def plan(ctx, dist_goal):
             "sub": dec1[int(top.indices[i1]), lay1.frame_slice(H - 1)].cpu().tolist(), "cost1": float(cost1[int(top.indices[i1])]),
             "final_bfs": float(cost2[best] - args.subgoal_w * cost1[int(top.indices[i1])]),
             "alts": [(dec1[int(order1[j]), lay1.frame_slice(H - 1)].cpu().tolist(), CANDS[int(order1[j])].tolist(), float(cost1[int(order1[j])])) for j in (1, 2)],
-            "n_fwd": int(CANDS.shape[0] * H * FWD_PER_FRAME + seq2.shape[0] * H * FWD_PER_FRAME)}
+            "n_fwd": int(CANDS.shape[0] * H * FWD_PER_FRAME + seq2.shape[0] * H * FWD_PER_FRAME), "skipped_l2": False}
 
 def cell_of(frame):
     c = int((np.array(frame) == AGENT).argmax()); return [c // G, c % G]
@@ -258,8 +267,9 @@ for (start, goal, d0, kind) in episodes:
     for step in range(args.budget):
         pad = max(0, CTX_F - len(frames_real)); ctx_frames = ([frames_real[0]] * pad + frames_real)[-CTX_F:]
         ctx_acts = acts[-(CTX_F - 1):] if len(acts) >= CTX_F - 1 else ([14] * (CTX_F - 1 - len(acts)) + acts)
-        pl = plan(seq_from(ctx_frames, ctx_acts), dist_goal); n_fwd += pl["n_fwd"]
+        pl = plan(seq_from(ctx_frames, ctx_acts), dist_goal, pos); n_fwd += pl["n_fwd"]
         a = int(pl["c1"][0])
+        nplan = len(pl["imag_frames"]); l2 = pl["c2"]                                    # imagined steps of this plan (adaptive: fewer near the goal, no level 2 once reached)
         # cells along the imagined trajectory (real map): pos -> c1 -> c2
         cells = []; p = pos
         for i, a_h in enumerate(pl["c1"] + pl["c2"]):
@@ -273,18 +283,21 @@ for (start, goal, d0, kind) in episodes:
         sub = cell_of(pl["sub"])
         bfs_now = int(dist_goal[pos])
         head = [f"{ep_label}", "", f"decisión {step + 1} / {args.budget}", f"BFS al goal ahora: {bfs_now}"]
-        plan_txt = head + ["", f"chunk elegido t+1..t+3: {nm(pl['c1'])}", f"extensión   t+4..t+6: {nm(pl['c2'])}",
-                           f"BFS(t+3) = {pl['cost1']:.0f}   BFS(t+6) = {pl['final_bfs']:.0f}", "",
-                           f"{n_fwd / max(1, step + 1):,.0f} forwards / decisión", "125 chunks × 3 → top 3 → 375 ext."]
+        cost_line = f"BFS(t+{len(pl['c1'])}) = {pl['cost1']:.0f}" + (f"   BFS(t+{nplan}) = {pl['final_bfs']:.0f}" if l2 else "")
+        plan_txt = head + ["", f"chunk elegido t+1..t+{len(pl['c1'])}: {nm(pl['c1'])}",
+                           (f"extensión   t+{len(pl['c1']) + 1}..t+{nplan}: {nm(l2)}" if l2 else "extensión:  —  nivel 2 OMITIDO: un chunk ya termina en el goal"),
+                           cost_line, "", f"{n_fwd / max(1, step + 1):,.0f} forwards / decisión",
+                           ("125 chunks × 3 → top 3 → 375 ext." if l2 else f"125 chunks × {len(pl['c1'])} frame(s) · sin nivel 2 · {pl['n_fwd']:,} forwards esta decisión")]
         alts = [{"frame": pl["alts"][j][0], "label": f"alt {j + 1} · BFS {pl['alts'][j][2]:.0f}\n{nm(pl['alts'][j][1])}"} for j in range(2)]
         suptitle = [args.caption or "MDLM como world model JERÁRQUICO (estilo H-JEPA, FourRoom de tokens)",
-                    "nivel 1: imagina t+3 para 125 chunks de 3 acciones · nivel 2: extiende los 3 mejores hasta t+6 · se ejecuta la 1ª acción del mejor"]
+                    ("nivel 1: imagina t+3 para 125 chunks de 3 acciones · nivel 2: extiende los 3 mejores hasta t+6 · se ejecuta la 1ª acción del mejor" if l2 else
+                     f"nivel 1: imagina t+{len(pl['c1'])} (distancia al goal) para 125 chunks · nivel 2 OMITIDO: el goal ya está dentro del chunk · se ejecuta la 1ª acción del mejor")]
         common = {"suptitle": suptitle, "ep_label": ep_label, "legend": LEGEND, "alts": alts, "goal": list(goal)}
         # frame 1: the plan
         frames.append(dict(common, kind="plan", step=step, pos=[int(pos[0]), int(pos[1])], real=frames_real[-1].tolist(),
-                           real_title=f"MUNDO REAL · paso {step + 1} · plan de 6 pasos",
+                           real_title=f"MUNDO REAL · paso {step + 1} · plan de {nplan} paso{'s' if nplan > 1 else ''}",
                            overlay={"path": path, "ring": sub, "trail": real_trail}, text=plan_txt, budget=args.budget,
-                           right={"frame": pl["imag_frames"][-1], "title": "IMAGINADO t+6 · final del plan"}))
+                           right={"frame": pl["imag_frames"][-1], "title": f"IMAGINADO t+{nplan} · final del plan"}))
         # frames 2-7: the imagined rollout, one imagined step per frame (the full plan stays visible, the steps already imagined become ghosts)
         for k_, fr_ in enumerate(pl["imag_frames"]):
             c_ = cell_of(fr_)
@@ -293,7 +306,7 @@ for (start, goal, d0, kind) in episodes:
             txt = head + ["", f"paso imaginado t+{k_ + 1} de {len(pl['imag_frames'])} · {'nivel 1' if lvl == 1 else 'nivel 2'}",
                           f"acción imaginada: {ANAME[int((pl['c1'] + pl['c2'])[k_])]}",
                           f"agente imaginado en {c_}", f"BFS al goal desde ahí: {int(dist_goal[tuple(c_)])}",
-                          "", f"BFS(t+3) = {pl['cost1']:.0f}   BFS(t+6) = {pl['final_bfs']:.0f}"]
+                          "", cost_line]
             frames.append(dict(common, kind="imag", step=step, pos=[int(pos[0]), int(pos[1])], real=frames_real[-1].tolist(),
                                real_title=f"MUNDO REAL · imaginando t+{k_ + 1} · fantasma en {tuple(c_)}",
                                overlay={"path": path, "ghosts": ghosts, "ring": sub, "trail": real_trail}, text=txt,
