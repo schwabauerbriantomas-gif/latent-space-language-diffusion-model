@@ -58,13 +58,19 @@ E3_tp05_s2_r2_pw_exp               hier                       0.83 / 9.8    0.66
                                    oracle mean steps: 6.4
 E3_tp35_r2_pw_exp                  hier                      0.60 / 13.1    0.15 / 22.6
                                    oracle mean steps: 6.0
-E3_tp35_s1_r2_pw_exp               (no retrained result: [Errno 2] No such file or directory: 'results/gridworld_hier_E3_tp35_s1_r2_pw_exp.json')
-E3_tp35_s2_r2_pw_exp               (no retrained result: [Errno 2] No such file or directory: 'results/gridworld_hier_E3_tp35_s2_r2_pw_exp.json')
+E3_tp35_s1_r2_pw_exp               hier                      0.60 / 13.1    0.64 / 12.0
+                                   oracle mean steps: 6.0
+E3_tp35_s2_r2_pw_exp               hier                      0.60 / 13.1    0.76 / 10.1
+                                   oracle mean steps: 6.0
 E3_push2_r2_pw_exp                 hier                      0.37 / 24.7    0.58 / 21.4
                                    oracle mean steps: 15.2
 E3_door4_r2_pw_exp                 hier                      0.74 / 15.4    0.69 / 15.7
                                    oracle mean steps: 12.0
-head_push2_s1_r2_roll_pw0.3        (no retrained result: [Errno 2] No such file or directory: 'results/gridworld_hier_head_push2_s1_r2_roll_pw0.3.json')
-head_push2_s2_r2_roll_pw0.3        (no retrained result: [Errno 2] No such file or directory: 'results/gridworld_hier_head_push2_s2_r2_roll_pw0.3.json')
-head_door4_s1_r2_roll_pw0.3        (no retrained result: [Errno 2] No such file or directory: 'results/gridworld_hier_head_door4_s1_r2_roll_pw0.3.json')
-head_door4_s2_r2_roll_pw0.3        (no retrained result: [Errno 2] No such file or directory: 'results/gridworld_hier_head_door4_s2_r2_roll_pw0.3.json')
+head_push2_s1_r2_roll_pw0.3        hier                      0.87 / 17.0    0.43 / 22.8
+                                   oracle mean steps: 15.2
+head_push2_s2_r2_roll_pw0.3        hier                      0.87 / 17.0    0.39 / 23.4
+                                   oracle mean steps: 15.2
+head_door4_s1_r2_roll_pw0.3        hier                      1.00 / 14.0    0.73 / 16.5
+                                   oracle mean steps: 12.0
+head_door4_s2_r2_roll_pw0.3        hier                      1.00 / 14.0    0.73 / 16.5
+                                   oracle mean steps: 12.0

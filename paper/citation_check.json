@@ -1,6 +1,6 @@
 {
- "main_words": 6422,
- "prose_words": 5961,
+ "main_words": 6577,
+ "prose_words": 6116,
  "sections": [
   [
    43,
@@ -35,7 +35,7 @@
    "## 6 Why Push fails and what fixes it"
   ],
   [
-   629,
+   784,
    "## 7 Limitations and threats to validity"
   ],
   [
@@ -43,7 +43,7 @@
    "## 8 Conclusion"
   ],
   [
-   29,
+   81,
    "## Acknowledgements"
   ],
   [
@@ -59,7 +59,7 @@
    "## Appendix C \u2014 Result files"
   ],
   [
-   266,
+   457,
    "## Appendix D \u2014 Reproducibility"
   ]
  ],

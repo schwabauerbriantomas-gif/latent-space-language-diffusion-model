@@ -38,10 +38,10 @@ Success rate over 100 held-out configurations / mean steps to the goal (optimal 
 | `gwh_G8_tp35_r2.pt` | FourRoom, distractor 35 % | 0 | 100 % / 6.0 | 100 % / 6.0 | 0.667 |
 | `gwh_G8_push2_r2.pt` | Push | 0 | 87 % / 17.0 | 44 % / 23.5 | 0.622 |
 | `gwh_G8_door4_r2.pt` | Door | 0 | 100 % / 14.0 | 73 % / 16.5 | 0.341 |
-| `gwh_G8_push2_s1_r2.pt` | Push | 1 | 87 % / 17.0 | — | 0.515 |
-| `gwh_G8_push2_s2_r2.pt` | Push | 2 | 87 % / 17.0 | — | 0.232 |
-| `gwh_G8_door4_s1_r2.pt` | Door | 1 | 100 % / 14.0 | — | 0.415 |
-| `gwh_G8_door4_s2_r2.pt` | Door | 2 | 100 % / 14.0 | — | 0.820 |
+| `gwh_G8_push2_s1_r2.pt` | Push | 1 | 87 % / 17.0 | 43 % / 22.8 | 0.515 |
+| `gwh_G8_push2_s2_r2.pt` | Push | 2 | 87 % / 17.0 | 39 % / 23.4 | 0.232 |
+| `gwh_G8_door4_s1_r2.pt` | Door | 1 | 100 % / 14.0 | 73 % / 16.5 | 0.415 |
+| `gwh_G8_door4_s2_r2.pt` | Door | 2 | 100 % / 14.0 | 73 % / 16.5 | 0.820 |
 
 **Decoded observations — tokens-only backbone (gwh_E3_*.pt)**
 
@@ -51,8 +51,8 @@ Success rate over 100 held-out configurations / mean steps to the goal (optimal 
 | `gwh_E3_tp05_s1_r2.pt` | FourRoom, distractor 5 % | 1 | 67 % / 12.7 | 81 % / 9.5 | 0.945 |
 | `gwh_E3_tp05_s2_r2.pt` | FourRoom, distractor 5 % | 2 | 83 % / 9.8 | 66 % / 11.9 | 0.929 |
 | `gwh_E3_tp35_r2.pt` | FourRoom, distractor 35 % | 0 | 60 % / 13.1 | 15 % / 22.6 | 0.136 |
-| `gwh_E3_tp35_s1_r2.pt` | FourRoom, distractor 35 % | 1 | 60 % / 13.1 | — | 0.929 |
-| `gwh_E3_tp35_s2_r2.pt` | FourRoom, distractor 35 % | 2 | 60 % / 13.1 | — | 0.956 |
+| `gwh_E3_tp35_s1_r2.pt` | FourRoom, distractor 35 % | 1 | 60 % / 13.1 | 64 % / 12.0 | 0.929 |
+| `gwh_E3_tp35_s2_r2.pt` | FourRoom, distractor 35 % | 2 | 60 % / 13.1 | 76 % / 10.1 | 0.956 |
 | `gwh_E3_push2_r2.pt` | Push | 0 | 37 % / 24.7 | 58 % / 21.4 | 0.814 |
 | `gwh_E3_door4_r2.pt` | Door | 0 | 74 % / 15.4 | 69 % / 15.7 | 0.998 |
 

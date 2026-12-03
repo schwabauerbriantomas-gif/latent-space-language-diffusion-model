@@ -1,0 +1,30 @@
+[22:15:59Z] ===== wm_retrain_chain2 (seeds): demos finished, GPU free =====
+[22:15:59Z] START train_E3_tp35_s1
+[22:18:39Z] END   train_E3_tp35_s1 — exit 0
+[22:18:39Z] START train_G8_push2_s1
+[22:23:57Z] END   train_G8_push2_s1 — exit 0
+[22:23:57Z] START train_G8_door4_s1
+[22:29:04Z] END   train_G8_door4_s1 — exit 0
+[22:29:04Z] START train_E3_tp35_s2
+[22:31:45Z] END   train_E3_tp35_s2 — exit 0
+[22:31:45Z] START train_G8_push2_s2
+[22:38:04Z] END   train_G8_push2_s2 — exit 0
+[22:38:04Z] START train_G8_door4_s2
+[22:43:57Z] END   train_G8_door4_s2 — exit 0
+[22:43:57Z] START export_pools
+[22:46:27Z] END   export_pools — exit 0
+[22:46:27Z] START eval_head_push2_s1_r2
+[22:57:09Z] END   eval_head_push2_s1_r2 — exit 0
+[22:57:09Z] START eval_head_door4_s1_r2
+[23:04:31Z] END   eval_head_door4_s1_r2 — exit 0
+[23:04:31Z] START eval_head_push2_s2_r2
+[23:15:22Z] END   eval_head_push2_s2_r2 — exit 0
+[23:15:22Z] START eval_head_door4_s2_r2
+[23:21:26Z] END   eval_head_door4_s2_r2 — exit 0
+[23:21:26Z] START eval_E3_tp35_s1_r2
+[23:42:23Z] END   eval_E3_tp35_s1_r2 — exit 0
+[23:42:23Z] START eval_E3_tp35_s2_r2
+[00:00:26Z] END   eval_E3_tp35_s2_r2 — exit 0
+[00:00:26Z] START summary
+[00:00:27Z] END   summary — exit 0
+[00:00:27Z] ===== WM_RETRAIN_CHAIN2_DONE =====

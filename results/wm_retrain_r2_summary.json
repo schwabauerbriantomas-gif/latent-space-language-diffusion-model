@@ -537,14 +537,16 @@
    "paper_file": "results/gridworld_hier_E3_tp35_pw_exp.json",
    "retrained_file": "results/gridworld_hier_E3_tp35_s1_r2_pw_exp.json",
    "oracle": 6.0,
-   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_E3_tp35_s1_r2_pw_exp.json'",
    "variants": {
     "hier": {
      "paper": [
       0.6,
       13.1
      ],
-     "retrained": null
+     "retrained": [
+      0.64,
+      12.0
+     ]
     }
    }
   },
@@ -553,14 +555,16 @@
    "paper_file": "results/gridworld_hier_E3_tp35_pw_exp.json",
    "retrained_file": "results/gridworld_hier_E3_tp35_s2_r2_pw_exp.json",
    "oracle": 6.0,
-   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_E3_tp35_s2_r2_pw_exp.json'",
    "variants": {
     "hier": {
      "paper": [
       0.6,
       13.1
      ],
-     "retrained": null
+     "retrained": [
+      0.76,
+      10.1
+     ]
     }
    }
   },
@@ -605,14 +609,16 @@
    "paper_file": "results/gridworld_hier_head_push2v2_roll_pw0.3.json",
    "retrained_file": "results/gridworld_hier_head_push2_s1_r2_roll_pw0.3.json",
    "oracle": 15.2,
-   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_push2_s1_r2_roll_pw0.3.json'",
    "variants": {
     "hier": {
      "paper": [
       0.87,
       17.0
      ],
-     "retrained": null
+     "retrained": [
+      0.43,
+      22.8
+     ]
     }
    }
   },
@@ -621,14 +627,16 @@
    "paper_file": "results/gridworld_hier_head_push2v2_roll_pw0.3.json",
    "retrained_file": "results/gridworld_hier_head_push2_s2_r2_roll_pw0.3.json",
    "oracle": 15.2,
-   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_push2_s2_r2_roll_pw0.3.json'",
    "variants": {
     "hier": {
      "paper": [
       0.87,
       17.0
      ],
-     "retrained": null
+     "retrained": [
+      0.39,
+      23.4
+     ]
     }
    }
   },
@@ -637,14 +645,16 @@
    "paper_file": "results/gridworld_hier_head_door4_roll_pw0.3.json",
    "retrained_file": "results/gridworld_hier_head_door4_s1_r2_roll_pw0.3.json",
    "oracle": 12.0,
-   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_door4_s1_r2_roll_pw0.3.json'",
    "variants": {
     "hier": {
      "paper": [
       1.0,
       14.0
      ],
-     "retrained": null
+     "retrained": [
+      0.73,
+      16.5
+     ]
     }
    }
   },
@@ -653,14 +663,16 @@
    "paper_file": "results/gridworld_hier_head_door4_roll_pw0.3.json",
    "retrained_file": "results/gridworld_hier_head_door4_s2_r2_roll_pw0.3.json",
    "oracle": 12.0,
-   "retrained_error": "[Errno 2] No such file or directory: 'results/gridworld_hier_head_door4_s2_r2_roll_pw0.3.json'",
    "variants": {
     "hier": {
      "paper": [
       1.0,
       14.0
      ],
-     "retrained": null
+     "retrained": [
+      0.73,
+      16.5
+     ]
     }
    }
   }

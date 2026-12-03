@@ -1,0 +1,4 @@
+loaded checkpoints/worldmodel/gwh_G8_door4_s1_r2.pt
+loaded dynamics head
+head_door4_s1_r2_roll_pw0.3 hier {'ctx_f': 3, 'H': 3, 'H2': 3, 'k_top': 3, 'subgoal_w': 0.3, 'commit': 'all', 'rounds_ar': 4, 'score': 'dyn', 'path_w': 0.3, 'success': 0.73, 'mean_steps': 16.5, 'fwd_per_step': 1500.0, 'by_bucket': {'long(>=10)': '51/76', 'mid(5-9)': '20/22', 'short(<=4)': '2/2'}, 'mean_subgoal_gain_bfs': -9.978, 'eval_s': 431}
+saved results/gridworld_hier_head_door4_s1_r2_roll_pw0.3.json

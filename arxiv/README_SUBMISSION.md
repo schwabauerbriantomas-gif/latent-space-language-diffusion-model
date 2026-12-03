@@ -11,7 +11,7 @@
 - **Title:** Reading a Masked Diffusion Language Model as a World Model: Decode, Roll, or Predict in Latent Space?
 - **Authors:** `Brian Tomas Schwabauer` — ONLY the name (decided 2026-12-02: full name, same as the README BibTeX and ORCID). Leave affiliation empty (arXiv accepts an author with no affiliation; the `(independent researcher; no affiliation)` in older versions was a note, not text to paste). It is identical to `\author{}` in `main.tex`.
 - **Abstract:** copy the `abstract` field of `submission_metadata.json`. It is **ASCII only** (1569 chars / 257 words; arXiv's hard limit is 1920 chars and the form rejects any non-ASCII character with *Bad character(s)* — em dashes, `×`, `→` were converted to `---`, `$\times$`, `$\rightarrow$`). Content identical to the PDF abstract.
-- **Comments:** 15 pages, 2 tables. Code, result files and the bug ledger are public (GitHub); checkpoints are not distributed (backbones retrain in minutes with the released scripts). Model card on Hugging Face. Draft v2 after three rounds of internal adversarial review.
+- **Comments:** 15 pages, 2 tables. Code, result files and the bug ledger are public (GitHub); reference checkpoints retrained from the recorded arguments (three seeds where the retraining disagreed with the tables) are on Hugging Face, and backbones retrain in minutes with the released scripts. Draft v2 after three rounds of internal adversarial review.
 - **Primary category:** cs.LG (Machine Learning)
 - **Cross-lists:** cs.AI (Artificial Intelligence); cs.CL (Computation and Language)
 - **License:** see "License" below. Per version, irrevocable once announced; a later replacement version may carry a different license (arXiv help, *Can I change the license on a work?*).
@@ -30,7 +30,7 @@
 
 ## Before you press submit (honest checklist)
 - Read the abstract once more: every number is a Table 1/2 cell; the Push margin is stated as 32 % vs 28 % (both under greedy scoring).
-- The paper is single-author and single-seed; the limitations section says so. Keep the same language in any post or README you write.
+- The paper is single-author; its tables are single-seed, the limitations section says so, and the three-seed retrainings of the baselines that moved are reported in Appendix D (rolled head in Push/Door, decode in tp35). Keep the same language in any post or README you write.
 - **License (decided 2026-12-02):** `arXiv.org perpetual, non-exclusive license` (default). Per version and irrevocable once announced; a later replacement version may switch to CC BY (the reverse is not possible). CC BY 4.0 would let anyone reuse with attribution.
 - **Generative-AI disclosure (arXiv moderation policy):** added 2026-12-02 to the Acknowledgements (arXiv requires authors to report any significant use of text-to-text generative AI, and the author takes full responsibility for the content): "Generative AI language tools (LLM-based agents) were used to draft and revise the text, to run the internal adversarial review rounds, and to generate the tables from the result files; the author designed the study, ran the experiments, verified every number against the result files and takes full responsibility for the content."
 - **Categories (confirmed 2026-12-02):** primary cs.LG; cross-lists cs.AI and cs.CL.
