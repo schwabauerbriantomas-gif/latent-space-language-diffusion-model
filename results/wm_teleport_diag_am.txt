@@ -1,0 +1,16 @@
+decode_fourroom              decisions  52 | teleports  67/312 = 21% (moves 144, stays 101) | by step t+1..t+6 [19, 43, 3, 1, 0, 1] | goalward 46/67 | gain hist {'7': 25, '4': 20, '0': 2, '2': 1, '-1': 19} | imagined==action cell 15% | longest identical-decision run 19
+    CORTO   decisions   2 teleports 0/12
+    MEDIO   decisions  25 teleports 25/150
+    LARGO   decisions  25 teleports 42/150
+decode_fourroom_am           decisions  22 | teleports   0/132 = 0% (moves 93, stays 39) | by step t+1..t+6 [0, 0, 0, 0, 0, 0] | goalward 0/0 | gain hist {} | imagined==action cell 92% | longest identical-decision run 1
+    CORTO   decisions   2 teleports 0/12
+    MEDIO   decisions   9 teleports 0/54
+    LARGO   decisions  11 teleports 0/66
+rolled_head_fourroom         decisions  22 | teleports   0/132 = 0% (moves 93, stays 39) | by step t+1..t+6 [0, 0, 0, 0, 0, 0] | goalward 0/0 | gain hist {} | imagined==action cell 100% | longest identical-decision run 1
+    CORTO   decisions   2 teleports 0/12
+    MEDIO   decisions   9 teleports 0/54
+    LARGO   decisions  11 teleports 0/66
+rolled_head_fourroom_seed1   decisions  22 | teleports   0/132 = 0% (moves 93, stays 39) | by step t+1..t+6 [0, 0, 0, 0, 0, 0] | goalward 0/0 | gain hist {} | imagined==action cell 89% | longest identical-decision run 1
+    CORTO   decisions   2 teleports 0/12
+    MEDIO   decisions   9 teleports 0/54
+    LARGO   decisions  11 teleports 0/66

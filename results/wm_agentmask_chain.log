@@ -1,0 +1,10 @@
+[00:00:41Z] chain 2 done — agent-mask experiment starts
+[00:00:41Z] START eval_E3_tp05_r2_am
+[00:11:36Z] END   eval_E3_tp05_r2_am — exit 0
+[00:11:36Z] START eval_E3_tp05_s1_r2_am
+[00:22:35Z] END   eval_E3_tp05_s1_r2_am — exit 0
+[00:22:35Z] START eval_E3_tp05_s2_r2_am
+[00:33:10Z] END   eval_E3_tp05_s2_r2_am — exit 0
+[00:33:10Z] START demo_decode_am (data stage, ~70 s)
+[00:33:47Z] END   demo_decode_am — exit 0
+[00:33:48Z] ===== WM_AGENTMASK_DONE =====

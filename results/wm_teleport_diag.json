@@ -44,6 +44,45 @@
   "teleport_rate": 0.21474358974358973,
   "consistency_rate": 0.15064102564102563
  },
+ "decode_fourroom_am": {
+  "file": "checkpoints/worldmodel/demos/decode_fourroom_am.json",
+  "decisions": 22,
+  "transitions": 132,
+  "teleports": 0,
+  "moves": 93,
+  "stays": 39,
+  "teleports_by_step": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "consistent_with_actions": 121,
+  "teleport_gain_hist": {},
+  "teleports_goalward": 0,
+  "longest_identical_decision_run": 1,
+  "episodes": {
+   "CORTO": {
+    "decisions": 2,
+    "teleports": 0,
+    "transitions": 12
+   },
+   "MEDIO": {
+    "decisions": 9,
+    "teleports": 0,
+    "transitions": 54
+   },
+   "LARGO": {
+    "decisions": 11,
+    "teleports": 0,
+    "transitions": 66
+   }
+  },
+  "teleport_rate": 0.0,
+  "consistency_rate": 0.9166666666666666
+ },
  "rolled_head_fourroom": {
   "file": "checkpoints/worldmodel/demos/rolled_head_fourroom.json",
   "decisions": 22,
