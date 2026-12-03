@@ -370,13 +370,13 @@ Underfull \hbox (badness 2351) in paragraph at lines 169--170
 ong and Steerable Text-
  []
 
-[11] [12]
+[11] [12] [13]
 Underfull \hbox (badness 3219) in paragraph at lines 209--210
 []\TU/lmr/m/n/10 Vasilev, V., & Nayak, S. (2026). Does LeWorldModel Preserve Lo
 cal Action Geometry?.
  []
 
-[13] [14]
+[14]
 Underfull \hbox (badness 2020) in paragraph at lines 237--238
 \TU/lmr/m/n/10 and \TU/lmtt/m/n/10 gridworld_hier_jepa_push2v2_sym.json \TU/lmr
 /m/n/10 (JEPA), \TU/lmtt/m/n/10 gridworld_hier_mdlm_pred3_*.json \TU/lmr/m/n/10
@@ -393,4 +393,4 @@ Underfull \hbox (badness 10000) in paragraph at lines 240--241
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 2BA03EE652086810C66B5CD3C257DB66;1891.
  )
-Output written on main.xdv (16 pages, 684128 bytes).
+Output written on main.xdv (16 pages, 690204 bytes).
